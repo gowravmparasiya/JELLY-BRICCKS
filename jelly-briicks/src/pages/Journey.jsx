@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 
 const journeyData = [
@@ -50,28 +50,43 @@ const journeyData = [
 
 export default function JourneyMap() {
   const [activeIndex, setActiveIndex] = useState(0);
-  
-  // Use a simple array of DOM elements (callback ref pattern)
+  const scrollContainerRef = useRef(null);
   const sectionEls = useRef([]);
 
+  // Scroll the right panel to a specific section
   const scrollToSection = (index) => {
-    sectionEls.current[index]?.scrollIntoView({
+    const el = sectionEls.current[index];
+    const container = scrollContainerRef.current;
+    if (!el || !container) return;
+    container.scrollTo({
+      top: el.offsetTop - container.offsetTop - 80,
       behavior: 'smooth',
-      block: 'center'
     });
   };
 
+  // Detect which section is in view as the right panel scrolls
+  const handleScroll = useCallback(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const midpoint = container.scrollTop + container.clientHeight * 0.4;
+    let closest = 0;
+    sectionEls.current.forEach((el, idx) => {
+      if (el && el.offsetTop <= midpoint) closest = idx;
+    });
+    setActiveIndex(closest);
+  }, []);
+
   return (
-    <div className="bg-jelly-dark text-stone font-body relative pt-20">
-      
-      {/* Top Header Row - Fixed to screen when scrolling past */}
-      <div className="w-full px-12 py-8 flex justify-between items-center border-b border-white/5 relative z-20 bg-jelly-dark">
+    <div className="bg-jelly-dark text-stone font-body flex flex-col" style={{ height: '100dvh', paddingTop: '96px' }}>
+
+      {/* Top Header */}
+      <div className="w-full px-12 py-5 flex justify-between items-center border-b border-white/5 shrink-0 bg-jelly-dark z-20">
         <div className="text-xs tracking-[0.2em] text-white/40 font-bold uppercase">
           02 &mdash; THE JOURNEY
         </div>
-        <div className="text-xs tracking-[0.2em] text-white/40 font-bold flex gap-4">
+        <div className="text-xs tracking-[0.2em] text-white/40 font-bold flex gap-6">
           {journeyData.map((_, idx) => (
-            <button 
+            <button
               key={idx}
               onClick={() => scrollToSection(idx)}
               className={`hover:text-jelly-rust transition-colors ${activeIndex === idx ? 'text-jelly-rust' : ''}`}
@@ -82,150 +97,133 @@ export default function JourneyMap() {
         </div>
       </div>
 
-      <div className="px-12 py-6 relative z-10">
-        <p className="font-display italic text-2xl text-stone/60">
-          Marutii Rocks &mdash; the company behind Jelly Briicks. (Scroll to explore)
-        </p>
-      </div>
+      {/* Split Screen Body */}
+      <div className="flex flex-1 overflow-hidden">
 
-      {/* Main Content Layout: Sticky map on left, scrolling text on right */}
-      <div className="flex flex-col lg:flex-row relative">
+        {/* LEFT — Completely Static Map */}
+        <div className="hidden lg:flex w-1/2 shrink-0 items-center justify-center relative overflow-hidden">
+          <div className="relative w-full max-w-[580px] aspect-square mx-auto px-12">
 
-        {/* Left: Map Area — sticky, so it scrolls away with the footer */}
-        <div className="hidden lg:flex w-1/2 shrink-0">
-          <div className="sticky top-24 self-start w-full h-[calc(100vh-96px)] flex items-center justify-center overflow-hidden">
-          {/* Abstract Grid Map Background */}
-          <div className="relative w-full max-w-[600px] aspect-square mx-auto px-12">
-            {/* The India map image, inverted to be white, with very low opacity */}
-            <img 
-              src="/src/assets/india_map.svg" 
-              alt="India Map" 
-              className="absolute inset-0 w-full h-full object-contain filter invert opacity-[0.08]"
+            {/* India map watermark */}
+            <img
+              src="/src/assets/india_map.svg"
+              alt="India Map"
+              className="absolute inset-0 w-full h-full object-contain filter invert opacity-[0.08] pointer-events-none"
             />
-            
-            {/* Subtle Grid overlay */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
 
-            {/* Connecting Path Line - Animated */}
+            {/* Grid overlay */}
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
+
+            {/* Animated connecting path */}
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none z-0">
-              {/* Background faint path */}
               <path
-                d={`M ${parseFloat(journeyData[0].left)} ${parseFloat(journeyData[0].top)} 
-                    L ${parseFloat(journeyData[1].left)} ${parseFloat(journeyData[1].top)} 
-                    L ${parseFloat(journeyData[2].left)} ${parseFloat(journeyData[2].top)} 
+                d={`M ${parseFloat(journeyData[0].left)} ${parseFloat(journeyData[0].top)}
+                    L ${parseFloat(journeyData[1].left)} ${parseFloat(journeyData[1].top)}
+                    L ${parseFloat(journeyData[2].left)} ${parseFloat(journeyData[2].top)}
                     L ${parseFloat(journeyData[3].left)} ${parseFloat(journeyData[3].top)}`}
                 stroke="rgba(255,255,255,0.1)"
                 strokeWidth="0.3"
                 strokeDasharray="1 1"
                 fill="none"
               />
-              
-              {/* Animated active segments */}
               {journeyData.slice(0, -1).map((node, idx) => {
-                const nextNode = journeyData[idx + 1];
-                // If the user has scrolled past this segment, it's fully drawn (1)
-                // If they are on or before the start of this segment, it's not drawn (0)
-                const length = activeIndex > idx ? 1 : 0;
-                
+                const next = journeyData[idx + 1];
                 return (
                   <motion.path
-                    key={`segment-${idx}`}
-                    d={`M ${parseFloat(node.left)} ${parseFloat(node.top)} L ${parseFloat(nextNode.left)} ${parseFloat(nextNode.top)}`}
+                    key={`seg-${idx}`}
+                    d={`M ${parseFloat(node.left)} ${parseFloat(node.top)} L ${parseFloat(next.left)} ${parseFloat(next.top)}`}
                     stroke="#c87a5d"
                     strokeWidth="0.5"
                     fill="none"
                     initial={{ pathLength: 0 }}
-                    animate={{ pathLength: length }}
-                    transition={{ duration: 1, ease: "easeInOut" }}
+                    animate={{ pathLength: activeIndex > idx ? 1 : 0 }}
+                    transition={{ duration: 1, ease: 'easeInOut' }}
                   />
                 );
               })}
             </svg>
 
-            {/* Nodes */}
+            {/* Clickable Nodes */}
             {journeyData.map((node, idx) => {
               const isActive = activeIndex === idx;
               return (
-                <button 
+                <button
                   key={node.id}
                   onClick={() => scrollToSection(idx)}
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-all duration-1000 cursor-pointer group"
+                  className="absolute transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center group"
                   style={{ top: node.top, left: node.left }}
                 >
-                  {/* Outer glow ring for active */}
-                  <div className={`absolute w-16 h-16 rounded-full border transition-all duration-1000 ${isActive ? 'border-jelly-rust opacity-40 scale-100' : 'border-white/20 opacity-0 scale-50 group-hover:opacity-20 group-hover:scale-75'}`}></div>
-                  
-                  {/* Core dot */}
-                  <div className={`w-4 h-4 rounded-full transition-all duration-700 ${isActive ? 'bg-jelly-rust shadow-[0_0_20px_rgba(200,122,93,0.8)]' : 'bg-white/20 group-hover:bg-white/60'}`}></div>
-
-                  {/* Location Label on Map */}
-                  <div className={`absolute left-8 whitespace-nowrap transition-all duration-700 ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4 group-hover:opacity-50 group-hover:translate-x-0'}`}>
-                    <div className="text-white text-sm font-bold tracking-[0.2em]">{node.location}</div>
+                  <div className={`absolute w-16 h-16 rounded-full border transition-all duration-700 ${isActive ? 'border-jelly-rust opacity-40 scale-100' : 'border-white/10 opacity-0 scale-50 group-hover:opacity-20 group-hover:scale-75'}`} />
+                  <div className={`w-4 h-4 rounded-full transition-all duration-500 ${isActive ? 'bg-jelly-rust shadow-[0_0_20px_rgba(200,122,93,0.8)]' : 'bg-white/20 group-hover:bg-white/60'}`} />
+                  <div className={`absolute left-8 whitespace-nowrap transition-all duration-500 ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 group-hover:opacity-40 group-hover:translate-x-0'}`}>
+                    <div className="text-white text-xs font-bold tracking-[0.2em]">{node.location}</div>
                     <div className="text-jelly-rust text-xs font-bold tracking-widest mt-1">{node.year}</div>
                   </div>
                 </button>
-              )
+              );
             })}
           </div>
         </div>
-        </div>
 
-        {/* Right: Scrolling Typography / Info Panel */}
-        <div className="w-full lg:w-1/2 px-12 md:px-16 pb-32 relative">
-          
-          {/* Vertical Timeline Navigation UI */}
-          <div className="hidden lg:flex flex-col gap-8 fixed right-12 top-1/2 -translate-y-1/2 z-50">
+        {/* RIGHT — Scrollable Text Panel */}
+        <div
+          ref={scrollContainerRef}
+          onScroll={handleScroll}
+          className="w-full lg:w-1/2 overflow-y-auto px-12 md:px-16 relative"
+          style={{ scrollbarWidth: 'none' }}
+        >
+          <style dangerouslySetInnerHTML={{ __html: `.journey-scroll::-webkit-scrollbar { display: none; }` }} />
+
+          {/* Vertical sidebar nav dots */}
+          <div className="hidden lg:flex flex-col gap-8 fixed right-10 top-1/2 -translate-y-1/2 z-50">
             {journeyData.map((node, idx) => (
-              <button 
+              <button
                 key={`nav-${idx}`}
                 onClick={() => scrollToSection(idx)}
-                className="flex items-center justify-end gap-4 group"
+                className="flex items-center justify-end gap-3 group"
               >
                 <span className={`text-[10px] tracking-widest font-bold uppercase transition-all duration-300 ${activeIndex === idx ? 'text-jelly-rust opacity-100' : 'text-white/30 opacity-0 group-hover:opacity-100'}`}>
                   {node.year}
                 </span>
-                <div className={`w-[2px] transition-all duration-300 ${activeIndex === idx ? 'h-8 bg-jelly-rust' : 'h-4 bg-white/20 group-hover:bg-white/60'}`}></div>
+                <div className={`w-[2px] transition-all duration-300 ${activeIndex === idx ? 'h-8 bg-jelly-rust' : 'h-3 bg-white/20 group-hover:bg-white/50'}`} />
               </button>
             ))}
           </div>
 
+          {/* Text Sections */}
           {journeyData.map((node, idx) => (
-            <motion.div
+            <div
               key={node.id}
               ref={(el) => { sectionEls.current[idx] = el; }}
-              className="min-h-[80vh] flex flex-col justify-center pt-20"
-              initial={{ opacity: 0.2 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ amount: 0.4, once: false }}
-              onViewportEnter={() => setActiveIndex(idx)}
-              transition={{ duration: 0.5 }}
+              className="min-h-[85vh] flex flex-col justify-center py-16"
             >
-              <h2 className={`font-display text-[8rem] md:text-[10rem] leading-none transition-colors duration-700 mb-2 ${activeIndex === idx ? 'text-jelly-rust' : 'text-white/10'}`}>
-                {node.year}
-              </h2>
-              <div className="text-xs tracking-[0.3em] text-white/40 font-bold mb-12 uppercase">
-                {node.location}
-              </div>
-
-              <h3 className="font-display text-5xl md:text-6xl text-white mb-6">
-                {node.title}
-              </h3>
-              
-              <p className="font-display italic text-3xl text-stone/80 mb-4">
-                {node.name}
-              </p>
-              
-              <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold mb-12 uppercase">
-                {node.type}
-              </div>
-
-              <p className="font-body text-lg md:text-xl text-white/60 max-w-xl leading-relaxed font-light">
-                {node.description}
-              </p>
-            </motion.div>
+              <motion.div
+                initial={{ opacity: 0.15, x: 30 }}
+                animate={activeIndex === idx ? { opacity: 1, x: 0 } : { opacity: 0.15, x: 30 }}
+                transition={{ duration: 0.6, ease: 'easeOut' }}
+              >
+                <h2 className={`font-display text-[8rem] md:text-[10rem] leading-none mb-2 transition-colors duration-700 ${activeIndex === idx ? 'text-jelly-rust' : 'text-white/10'}`}>
+                  {node.year}
+                </h2>
+                <div className="text-xs tracking-[0.3em] text-white/40 font-bold mb-10 uppercase">
+                  {node.location}
+                </div>
+                <h3 className="font-display text-5xl md:text-6xl text-white mb-6">
+                  {node.title}
+                </h3>
+                <p className="font-display italic text-2xl text-stone/70 mb-3">
+                  {node.name}
+                </p>
+                <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold mb-10 uppercase">
+                  {node.type}
+                </div>
+                <p className="font-body text-lg text-white/55 max-w-lg leading-relaxed font-light">
+                  {node.description}
+                </p>
+              </motion.div>
+            </div>
           ))}
         </div>
-
       </div>
     </div>
   );

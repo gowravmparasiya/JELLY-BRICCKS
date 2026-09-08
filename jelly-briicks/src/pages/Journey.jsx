@@ -88,11 +88,12 @@ export default function JourneyMap() {
         </p>
       </div>
 
-      {/* Main Content Layout */}
-      <div className="flex flex-col lg:flex-row relative z-10 px-12 md:px-24 w-full">
-        
-        {/* Left: Map Area (Sticky) */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center sticky top-[160px] h-[calc(100vh-160px)] overflow-hidden">
+      {/* Main Content Layout: Fixed map on left, scrolling text on right */}
+      <div className="relative">
+
+        {/* Left: Map Area — truly fixed to the left half of the screen */}
+        <div className="hidden lg:flex fixed top-[96px] left-0 w-1/2 h-[calc(100vh-96px)] items-center justify-center z-10 overflow-hidden">
+          <div className="w-full max-w-[600px] aspect-square relative mx-auto px-12">
                     {/* Abstract Grid Map Background */}
           <div className="relative w-full max-w-[600px] aspect-square">
             {/* The India map image, inverted to be white, with very low opacity */}
@@ -168,8 +169,8 @@ export default function JourneyMap() {
           </div>
         </div>
 
-        {/* Right: Scrolling Typography / Info Panel */}
-        <div className="w-full lg:w-1/2 pl-0 lg:pl-20 pb-32 relative">
+        {/* Right: Scrolling Typography / Info Panel — offset to right half */}
+        <div className="w-full lg:ml-[50%] lg:w-1/2 px-12 md:px-24 pb-32 relative">
           
           {/* Vertical Timeline Navigation UI */}
           <div className="hidden lg:flex flex-col gap-8 fixed right-12 top-1/2 -translate-y-1/2 z-50">

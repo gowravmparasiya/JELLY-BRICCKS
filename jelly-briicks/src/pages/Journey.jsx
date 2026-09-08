@@ -93,9 +93,8 @@ export default function JourneyMap() {
 
         {/* Left: Map Area — truly fixed to the left half of the screen */}
         <div className="hidden lg:flex fixed top-[96px] left-0 w-1/2 h-[calc(100vh-96px)] items-center justify-center z-10 overflow-hidden">
-          <div className="w-full max-w-[600px] aspect-square relative mx-auto px-12">
-                    {/* Abstract Grid Map Background */}
-          <div className="relative w-full max-w-[600px] aspect-square">
+          {/* Abstract Grid Map Background */}
+          <div className="relative w-full max-w-[600px] aspect-square mx-auto px-12">
             {/* The India map image, inverted to be white, with very low opacity */}
             <img 
               src="/src/assets/india_map.svg" 

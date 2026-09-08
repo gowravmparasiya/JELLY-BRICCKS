@@ -38,9 +38,25 @@ export default function Navigation() {
                 )}
               </Link>
             ))}
-            <Link to="/contact" className="border border-charcoal/20 px-6 py-2 hover:bg-charcoal hover:text-warm-white transition-colors ml-4 text-charcoal">
-              ENQUIRE
-            </Link>
+            
+            <div className="flex items-center space-x-6 pl-4 border-l border-charcoal/10 ml-4">
+              <button className="text-charcoal hover:text-jelly-rust transition-colors" aria-label="Search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+              <button className="text-charcoal hover:text-jelly-rust transition-colors" aria-label="Quote List">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+              </button>
+              <Link to="/contact" className="border border-charcoal/20 px-6 py-2 hover:bg-charcoal hover:text-warm-white transition-colors text-charcoal">
+                ENQUIRE
+              </Link>
+            </div>
           </div>
 
           {/* Mobile Hamburger Toggle */}

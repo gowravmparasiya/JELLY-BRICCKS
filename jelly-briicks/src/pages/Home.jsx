@@ -391,10 +391,9 @@ export default function Home() {
       <MaterialFilter />
 
       {/* Footer Disclaimer */}
-        <div className="py-12 px-12 text-center text-[10px] tracking-[0.2em] text-charcoal/30 font-bold uppercase">
-          [ PRODUCT SPECIFICATIONS, SIZES AND CERTIFICATIONS &mdash; CMS PLACEHOLDER : PUBLISHED AS THE BRAND SUPPLIES VERIFIED DATA ]
-        </div>
-      </section>
+      <div className="py-12 px-12 text-center text-[10px] tracking-[0.2em] text-charcoal/30 font-bold uppercase">
+        [ PRODUCT SPECIFICATIONS, SIZES AND CERTIFICATIONS &mdash; CMS PLACEHOLDER : PUBLISHED AS THE BRAND SUPPLIES VERIFIED DATA ]
+      </div>
     </div>
   );
 }

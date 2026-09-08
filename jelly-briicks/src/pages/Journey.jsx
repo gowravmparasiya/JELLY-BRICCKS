@@ -51,11 +51,11 @@ const journeyData = [
 export default function JourneyMap() {
   const [activeIndex, setActiveIndex] = useState(0);
   
-  // Create refs for each section to enable smooth scrolling
-  const sectionRefs = useRef(journeyData.map(() => ({ current: null })));
+  // Use a simple array of DOM elements (callback ref pattern)
+  const sectionEls = useRef([]);
 
   const scrollToSection = (index) => {
-    sectionRefs.current[index]?.current?.scrollIntoView({
+    sectionEls.current[index]?.scrollIntoView({
       behavior: 'smooth',
       block: 'center'
     });
@@ -191,12 +191,12 @@ export default function JourneyMap() {
 
           {journeyData.map((node, idx) => (
             <motion.div
-              ref={sectionRefs.current[idx]}
               key={node.id}
+              ref={(el) => { sectionEls.current[idx] = el; }}
               className="min-h-[80vh] flex flex-col justify-center pt-20"
               initial={{ opacity: 0.2 }}
               whileInView={{ opacity: 1 }}
-              viewport={{ amount: 0.5 }}
+              viewport={{ amount: 0.4, once: false }}
               onViewportEnter={() => setActiveIndex(idx)}
               transition={{ duration: 0.5 }}
             >

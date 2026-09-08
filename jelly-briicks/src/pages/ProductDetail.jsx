@@ -7,9 +7,9 @@ const productDatabase = {
     name: 'Solid Cement Bricks',
     description: 'Heavy-duty solid cement bricks built for robust foundations and load-bearing walls. Engineered for maximum compressive strength and low water absorption.',
     imageMap: {
-      '4-inch': '/src/assets/4-inch-bg.png',
-      '6-inch': '/src/assets/6-inch-bg.png',
-      '8-inch': '/src/assets/8-inch-bg.png'
+      '4-inch': '/assets/4-inch-bg.png',
+      '6-inch': '/assets/6-inch-bg.png',
+      '8-inch': '/assets/8-inch-bg.png'
     },
     specs: [
       { label: 'Compressive Strength', value: '> 10 N/mm²' },
@@ -22,9 +22,9 @@ const productDatabase = {
     name: 'AAC Blocks',
     description: 'Autoclaved Aerated Concrete blocks. Lightweight, highly insulating, and fire-resistant. Perfect for modern, fast-paced, and efficient construction.',
     imageMap: {
-      '4-inch': '/src/assets/4-inch-bg.png',
-      '6-inch': '/src/assets/6-inch-bg.png',
-      '8-inch': '/src/assets/8-inch-bg.png'
+      '4-inch': '/assets/4-inch-bg.png',
+      '6-inch': '/assets/6-inch-bg.png',
+      '8-inch': '/assets/8-inch-bg.png'
     },
     specs: [
       { label: 'Compressive Strength', value: '3 - 4.5 N/mm²' },
@@ -37,12 +37,12 @@ const productDatabase = {
     name: 'Crushed Aggregates',
     description: 'Precision-crushed stone aggregates graded with discipline. The honest foundation of all structural concrete work.',
     imageMap: {
-      'default': '/src/assets/agg-20mm.jpg',
-      '6mm': '/src/assets/agg-6mm.jpg',
-      '12mm': '/src/assets/agg-12mm.jpg',
-      '20mm': '/src/assets/agg-20mm.jpg',
-      '30mm': '/src/assets/agg-30mm.jpg',
-      '40mm': '/src/assets/agg-40mm.jpg'
+      'default': '/assets/agg-20mm.jpg',
+      '6mm': '/assets/agg-6mm.jpg',
+      '12mm': '/assets/agg-12mm.jpg',
+      '20mm': '/assets/agg-20mm.jpg',
+      '30mm': '/assets/agg-30mm.jpg',
+      '40mm': '/assets/agg-40mm.jpg'
     },
     specs: [
       { label: 'Shape', value: 'Cubical / Angular' },
@@ -55,10 +55,10 @@ const productDatabase = {
     heroText: "SAND & FINE AGGREGATES",
     heroDesc: "Manufactured and river sand alternatives. P-Sand (Plastering), M-Sand (Manufacturing), and C-Sand (Concrete) graded to precise modulus of fineness for superior workability.",
     imageMap: {
-      'default': '/src/assets/sand-1.jpg',
-      'p-sand': '/src/assets/sand-1.jpg',
-      'm-sand': '/src/assets/sand-2.jpg',
-      'c-sand': '/src/assets/sand-3.jpg'
+      'default': '/assets/sand-1.jpg',
+      'p-sand': '/assets/sand-1.jpg',
+      'm-sand': '/assets/sand-2.jpg',
+      'c-sand': '/assets/sand-3.jpg'
     },
     specs: [
       { label: 'Silt Content', value: '< 2%' },

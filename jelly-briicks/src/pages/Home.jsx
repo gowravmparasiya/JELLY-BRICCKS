@@ -38,20 +38,20 @@ const MaterialFilter = () => {
 
   const categories = {
     'aggregates': [
-      { name: '6MM AGGREGATE', image: '/src/assets/agg-6mm.jpg', desc: 'Precision crushed for fine concrete work.' },
-      { name: '12MM AGGREGATE', image: '/src/assets/agg-12mm.jpg', desc: 'Optimal interlocking for structural slabs.' },
-      { name: '20MM AGGREGATE', image: '/src/assets/agg-20mm.jpg', desc: 'High-strength foundation material.' },
-      { name: 'M-SAND', image: '/src/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.' },
+      { name: '6MM AGGREGATE', image: '/assets/agg-6mm.jpg', desc: 'Precision crushed for fine concrete work.' },
+      { name: '12MM AGGREGATE', image: '/assets/agg-12mm.jpg', desc: 'Optimal interlocking for structural slabs.' },
+      { name: '20MM AGGREGATE', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation material.' },
+      { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.' },
     ],
     'bricks': [
-      { name: '4" SOLID BRICK', image: '/src/assets/4-inch-bg.png', desc: 'Standard partition wall block.' },
-      { name: '6" SOLID BRICK', image: '/src/assets/6-inch-bg.png', desc: 'Load-bearing exterior wall block.' },
-      { name: '8" SOLID BRICK', image: '/src/assets/8-inch-bg.png', desc: 'Heavy-duty structural brick.' },
+      { name: '4" SOLID BRICK', image: '/assets/4-inch-bg.png', desc: 'Standard partition wall block.' },
+      { name: '6" SOLID BRICK', image: '/assets/6-inch-bg.png', desc: 'Load-bearing exterior wall block.' },
+      { name: '8" SOLID BRICK', image: '/assets/8-inch-bg.png', desc: 'Heavy-duty structural brick.' },
     ],
     'aac': [
-      { name: '4" AAC BLOCK', image: '/src/assets/4-inch-aac-bg.png', desc: 'Lightweight internal partition block.' },
-      { name: '6" AAC BLOCK', image: '/src/assets/6-inch-bg.png', desc: 'Thermal insulated exterior block.' },
-      { name: '8" AAC BLOCK', image: '/src/assets/8-inch-bg.png', desc: 'Maximum insulation and fire resistance.' },
+      { name: '4" AAC BLOCK', image: '/assets/4-inch-aac-bg.png', desc: 'Lightweight internal partition block.' },
+      { name: '6" AAC BLOCK', image: '/assets/6-inch-bg.png', desc: 'Thermal insulated exterior block.' },
+      { name: '8" AAC BLOCK', image: '/assets/8-inch-bg.png', desc: 'Maximum insulation and fire resistance.' },
     ]
   };
 
@@ -104,11 +104,11 @@ const MaterialFilter = () => {
 
 const HorizontalScrollSection = () => {
   const featured = [
-    { title: "PREMIUM AAC", img: "/src/assets/6-inch-bg.png" },
-    { title: "20MM AGGREGATE", img: "/src/assets/agg-20mm.jpg" },
-    { title: "SOLID BRICK", img: "/src/assets/4-inch-bg.png" },
-    { title: "M-SAND", img: "/src/assets/sand-1.jpg" },
-    { title: "6MM AGGREGATE", img: "/src/assets/agg-6mm.jpg" },
+    { title: "PREMIUM AAC", img: "/assets/6-inch-bg.png" },
+    { title: "20MM AGGREGATE", img: "/assets/agg-20mm.jpg" },
+    { title: "SOLID BRICK", img: "/assets/4-inch-bg.png" },
+    { title: "M-SAND", img: "/assets/sand-1.jpg" },
+    { title: "6MM AGGREGATE", img: "/assets/agg-6mm.jpg" },
   ];
 
   return (
@@ -158,7 +158,7 @@ export default function Home() {
       subtitle: 'Crushed stone, graded with discipline.',
       description: 'The family\'s relationship with stone began in 1975. Aggregates carry that knowledge forward — material reduced to its most honest form, prepared for structures that stay.',
       imageOverlayText: '[ PRODUCT PHOTOGRAPH — AGGREGATES ]',
-      bgImage: '/src/assets/aggregates.png' 
+      bgImage: '/assets/aggregates.png' 
     },
     {
       num: '02',
@@ -166,7 +166,7 @@ export default function Home() {
       subtitle: 'The building unit, reconsidered.',
       description: 'Brick and block — one material family, shaped for walls that become homes, and homes that become memory.',
       imageOverlayText: '[ PRODUCT PHOTOGRAPH — BRICKS / BLOCKS ]',
-      bgImage: '/src/assets/4-inch-aac-bg.png' 
+      bgImage: '/assets/4-inch-aac-bg.png' 
     },
     {
       num: '03',
@@ -190,7 +190,7 @@ export default function Home() {
           transition={{ duration: 2, ease: "easeOut" }}
           className="absolute inset-0 bg-cover bg-center"
           style={{ 
-            backgroundImage: 'url(/src/assets/hero_bg.jpg)',
+            backgroundImage: 'url(/assets/hero_bg.jpg)',
             filter: 'brightness(0.5) grayscale(0.2)' 
           }}
         />
@@ -370,7 +370,7 @@ export default function Home() {
               From the raw granite of the quarry to the mist-curing chambers, our processes are engineered to maximize structural integrity and longevity.
             </p>
             <div className="aspect-[4/3] w-full bg-stone/20 overflow-hidden rounded-xl">
-              <img src="/src/assets/vintage_crusher.jpg" alt="Quarry Operations" className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-1000" />
+              <img src="/assets/vintage_crusher.jpg" alt="Quarry Operations" className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-1000" />
             </div>
           </div>
           

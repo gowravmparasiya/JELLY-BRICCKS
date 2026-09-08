@@ -6,7 +6,7 @@ export const articlesDatabase = {
     title: "The Shift to Manufactured Sand in Modern Construction",
     category: "INDUSTRY INSIGHTS",
     date: "OCT 12",
-    image: "/src/assets/sand-1.jpg",
+    image: "/assets/sand-1.jpg",
     excerpt: "As river sand extraction becomes heavily regulated, manufactured sand (M-Sand) emerges as the sustainable, high-strength alternative.",
     content: `
       <p>For decades, river sand has been the undisputed champion of construction aggregates. However, rampant ecological depletion and strict governmental regulations have forced the industry to look for sustainable alternatives. Enter Manufactured Sand (M-Sand) and Crushed Sand (C-Sand).</p>
@@ -23,7 +23,7 @@ export const articlesDatabase = {
     title: "Understanding Compressive Strength in Solid Cement Bricks",
     category: "TECHNICAL SERIES",
     date: "SEP 28",
-    image: "/src/assets/6-inch-bg.png",
+    image: "/assets/6-inch-bg.png",
     excerpt: "A deep dive into load-bearing capacities and why our strict curing processes yield superior structural integrity.",
     content: `
       <p>The integrity of a masonry wall is fundamentally tied to the compressive strength of its individual units. While traditional red clay bricks hover around 3.5 N/mm², premium solid cement bricks consistently deliver strengths upwards of 10 N/mm².</p>
@@ -40,7 +40,7 @@ export const articlesDatabase = {
     title: "AAC Blocks: Thermal Insulation in High-Rise Architecture",
     category: "CASE STUDY",
     date: "SEP 15",
-    image: "/src/assets/8-inch-bg.png",
+    image: "/assets/8-inch-bg.png",
     excerpt: "How aerated concrete drastically reduces HVAC loads in modern commercial towers.",
     content: `
       <p>Autoclaved Aerated Concrete (AAC) is rapidly becoming the material of choice for high-rise partition walls, and for good reason. Weighing only one-third as much as standard concrete masonry, AAC dramatically reduces the dead load on the structural framework, saving thousands of tons of steel and concrete in a typical skyscraper.</p>
@@ -57,7 +57,7 @@ export const articlesDatabase = {
     title: "A Legacy of Crushing: The Marutii Rocks Story",
     category: "COMPANY NEWS",
     date: "AUG 30",
-    image: "/src/assets/vintage_crusher.jpg",
+    image: "/assets/vintage_crusher.jpg",
     excerpt: "From a single stone crusher in 1990 to an automated material universe.",
     content: `
       <p>Every legacy has a foundation. Ours began in 1975 in Bhuj, Kutch, under the vision of Late Shri Dhanji Lal Parasiya. What started as a modest stone crushing operation has evolved across decades, locations, and generations into the highly automated material universe of Marutii Rocks today.</p>

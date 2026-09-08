@@ -106,7 +106,7 @@ export default function JourneyMap() {
 
             {/* India map watermark */}
             <img
-              src="/src/assets/india_map.svg"
+              src="/assets/india_map.svg"
               alt="India Map"
               className="absolute inset-0 w-full h-full object-contain filter invert opacity-[0.08] pointer-events-none"
             />

@@ -5,35 +5,35 @@ const productsData = [
   {
     category: "SOLID CEMENT BRICKS",
     items: [
-      { name: "4 INCH", path: "/products/solid-cement-bricks/4-inch", img: "/src/assets/4-inch-bg.png" },
-      { name: "6 INCH", path: "/products/solid-cement-bricks/6-inch", img: "/src/assets/6-inch-bg.png" },
-      { name: "8 INCH", path: "/products/solid-cement-bricks/8-inch", img: "/src/assets/8-inch-bg.png" }
+      { name: "4 INCH", path: "/products/solid-cement-bricks/4-inch", img: "/assets/4-inch-bg.png" },
+      { name: "6 INCH", path: "/products/solid-cement-bricks/6-inch", img: "/assets/6-inch-bg.png" },
+      { name: "8 INCH", path: "/products/solid-cement-bricks/8-inch", img: "/assets/8-inch-bg.png" }
     ]
   },
   {
     category: "AAC BLOCKS",
     items: [
-      { name: "4 INCH", path: "/products/aac-blocks/4-inch", img: "/src/assets/4-inch-bg.png" },
-      { name: "6 INCH", path: "/products/aac-blocks/6-inch", img: "/src/assets/6-inch-bg.png" },
-      { name: "8 INCH", path: "/products/aac-blocks/8-inch", img: "/src/assets/8-inch-bg.png" }
+      { name: "4 INCH", path: "/products/aac-blocks/4-inch", img: "/assets/4-inch-bg.png" },
+      { name: "6 INCH", path: "/products/aac-blocks/6-inch", img: "/assets/6-inch-bg.png" },
+      { name: "8 INCH", path: "/products/aac-blocks/8-inch", img: "/assets/8-inch-bg.png" }
     ]
   },
   {
     category: "AGGREGATES",
     items: [
-      { name: "6 MM", path: "/products/aggregates/6mm", img: "/src/assets/agg-6mm.jpg" },
-      { name: "12 MM", path: "/products/aggregates/12mm", img: "/src/assets/agg-12mm.jpg" },
-      { name: "20 MM", path: "/products/aggregates/20mm", img: "/src/assets/agg-20mm.jpg" },
-      { name: "30 MM", path: "/products/aggregates/30mm", img: "/src/assets/agg-30mm.jpg" },
-      { name: "40 MM", path: "/products/aggregates/40mm", img: "/src/assets/agg-40mm.jpg" }
+      { name: "6 MM", path: "/products/aggregates/6mm", img: "/assets/agg-6mm.jpg" },
+      { name: "12 MM", path: "/products/aggregates/12mm", img: "/assets/agg-12mm.jpg" },
+      { name: "20 MM", path: "/products/aggregates/20mm", img: "/assets/agg-20mm.jpg" },
+      { name: "30 MM", path: "/products/aggregates/30mm", img: "/assets/agg-30mm.jpg" },
+      { name: "40 MM", path: "/products/aggregates/40mm", img: "/assets/agg-40mm.jpg" }
     ]
   },
   {
     category: "SAND",
     items: [
-      { name: "P SAND", path: "/products/sand/p-sand", img: "/src/assets/sand-1.jpg" },
-      { name: "M SAND", path: "/products/sand/m-sand", img: "/src/assets/sand-2.jpg" },
-      { name: "C SAND", path: "/products/sand/c-sand", img: "/src/assets/sand-3.jpg" }
+      { name: "P SAND", path: "/products/sand/p-sand", img: "/assets/sand-1.jpg" },
+      { name: "M SAND", path: "/products/sand/m-sand", img: "/assets/sand-2.jpg" },
+      { name: "C SAND", path: "/products/sand/c-sand", img: "/assets/sand-3.jpg" }
     ]
   }
 ];

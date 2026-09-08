@@ -7,7 +7,7 @@ const articles = [
     title: "The Shift to Manufactured Sand in Modern Construction",
     category: "INDUSTRY INSIGHTS",
     date: "OCT 12",
-    image: "/src/assets/sand-1.jpg",
+    image: "/assets/sand-1.jpg",
     excerpt: "As river sand extraction becomes heavily regulated, manufactured sand (M-Sand) emerges as the sustainable, high-strength alternative."
   },
   {
@@ -15,7 +15,7 @@ const articles = [
     title: "Understanding Compressive Strength in Solid Cement Bricks",
     category: "TECHNICAL SERIES",
     date: "SEP 28",
-    image: "/src/assets/6-inch-bg.png",
+    image: "/assets/6-inch-bg.png",
     excerpt: "A deep dive into load-bearing capacities and why our strict curing processes yield superior structural integrity."
   },
   {
@@ -23,7 +23,7 @@ const articles = [
     title: "AAC Blocks: Thermal Insulation in High-Rise Architecture",
     category: "CASE STUDY",
     date: "SEP 15",
-    image: "/src/assets/4-inch-aac-bg.png",
+    image: "/assets/4-inch-aac-bg.png",
     excerpt: "How aerated concrete drastically reduces HVAC loads in modern commercial towers."
   },
   {
@@ -31,7 +31,7 @@ const articles = [
     title: "A Legacy of Crushing: The Marutii Rocks Story",
     category: "COMPANY NEWS",
     date: "AUG 30",
-    image: "/src/assets/vintage_crusher.jpg",
+    image: "/assets/vintage_crusher.jpg",
     excerpt: "From a single stone crusher in 1990 to an automated material universe."
   }
 ];

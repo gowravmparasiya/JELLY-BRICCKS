@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 const familyData = [
   {
     num: 'I',
-    imagePlaceholder: '/src/assets/vintage_crusher.jpg', // AI generated vintage photo
+    imagePlaceholder: '/assets/vintage_crusher.jpg', // AI generated vintage photo
     yearLocation: '1975 — BHUJ, KUTCH',
     name: 'Late Shri Dhanji Lal Parasiya',
     subtitle: 'STONE CRUSHER — THE BEGINNING'

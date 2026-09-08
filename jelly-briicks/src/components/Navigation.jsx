@@ -21,7 +21,7 @@ export default function Navigation() {
         <div className="w-full px-8 md:px-12 mx-auto h-24 flex items-center justify-between">
           
           <Link to="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
-            <img src="/src/assets/logo.png" alt="Marutii Rocks" className="h-14 object-contain" />
+            <img src="/assets/logo.png" alt="Marutii Rocks" className="h-14 object-contain" />
           </Link>
           
           {/* Desktop Nav */}

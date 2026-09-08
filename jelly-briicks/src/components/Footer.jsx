@@ -7,7 +7,7 @@ export default function Footer() {
         
         {/* Brand Column */}
         <div className="flex flex-col items-start">
-          <img src="/src/assets/logo.png" alt="Jelly Briicks" className="h-16 w-auto object-contain mb-8 rounded-sm" />
+          <img src="/assets/logo.png" alt="Jelly Briicks" className="h-16 w-auto object-contain mb-8 rounded-sm" />
           <p className="text-warm-white/60 text-sm leading-relaxed mb-8 max-w-sm">
             Engineered for structural integrity, designed for structures that stay. A premium building material brand delivering consistency and strength.
           </p>

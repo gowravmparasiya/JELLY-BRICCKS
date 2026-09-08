@@ -1,18 +1,17 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 const journeyData = [
   {
-    id: 'bhuj',
+    id: 'kutch',
     year: '1975',
     location: 'BHUJ, KUTCH',
     title: 'THE BEGINNING',
     name: 'Late Shri Dhanji Lal Parasiya',
     type: 'STONE CRUSHER',
-    description: 'The journey began in 1975, when Late Shri Dhanji Lal Parasiya stepped into the construction-material industry by founding a stone crusher in Bhuj, Kutch. This was the first footprint in a legacy of raw material processing.',
-    // Relative positioning % over the India map image
-    top: '46%',
-    left: '18%',
+    description: 'The foundation was laid with a single stone crusher in Gujarat. This established the family\'s core philosophy: a deep respect for the material and an uncompromising approach to quality.',
+    top: '38%',
+    left: '22%',
   },
   {
     id: 'vijayawada',
@@ -51,6 +50,16 @@ const journeyData = [
 
 export default function JourneyMap() {
   const [activeIndex, setActiveIndex] = useState(0);
+  
+  // Create refs for each section to enable smooth scrolling
+  const sectionRefs = useRef(journeyData.map(() => ({ current: null })));
+
+  const scrollToSection = (index) => {
+    sectionRefs.current[index]?.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  };
 
   return (
     <div className="bg-jelly-dark text-stone font-body relative pt-20">
@@ -60,8 +69,16 @@ export default function JourneyMap() {
         <div className="text-xs tracking-[0.2em] text-white/40 font-bold uppercase">
           02 &mdash; THE JOURNEY
         </div>
-        <div className="text-xs tracking-[0.2em] text-white/40 font-bold">
-          0{activeIndex + 1} / 0{journeyData.length}
+        <div className="text-xs tracking-[0.2em] text-white/40 font-bold flex gap-4">
+          {journeyData.map((_, idx) => (
+            <button 
+              key={idx}
+              onClick={() => scrollToSection(idx)}
+              className={`hover:text-jelly-rust transition-colors ${activeIndex === idx ? 'text-jelly-rust' : ''}`}
+            >
+              0{idx + 1}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -128,32 +145,51 @@ export default function JourneyMap() {
             {journeyData.map((node, idx) => {
               const isActive = activeIndex === idx;
               return (
-                <div 
+                <button 
                   key={node.id}
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-all duration-1000"
+                  onClick={() => scrollToSection(idx)}
+                  className="absolute transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-all duration-1000 cursor-pointer group"
                   style={{ top: node.top, left: node.left }}
                 >
                   {/* Outer glow ring for active */}
-                  <div className={`absolute w-16 h-16 rounded-full border transition-all duration-1000 ${isActive ? 'border-jelly-rust opacity-40 scale-100' : 'border-white/20 opacity-0 scale-50'}`}></div>
+                  <div className={`absolute w-16 h-16 rounded-full border transition-all duration-1000 ${isActive ? 'border-jelly-rust opacity-40 scale-100' : 'border-white/20 opacity-0 scale-50 group-hover:opacity-20 group-hover:scale-75'}`}></div>
                   
                   {/* Core dot */}
-                  <div className={`w-4 h-4 rounded-full transition-all duration-700 ${isActive ? 'bg-jelly-rust shadow-[0_0_20px_rgba(200,122,93,0.8)]' : 'bg-white/20'}`}></div>
+                  <div className={`w-4 h-4 rounded-full transition-all duration-700 ${isActive ? 'bg-jelly-rust shadow-[0_0_20px_rgba(200,122,93,0.8)]' : 'bg-white/20 group-hover:bg-white/60'}`}></div>
 
                   {/* Location Label on Map */}
-                  <div className={`absolute left-8 whitespace-nowrap transition-all duration-700 ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
+                  <div className={`absolute left-8 whitespace-nowrap transition-all duration-700 ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4 group-hover:opacity-50 group-hover:translate-x-0'}`}>
                     <div className="text-white text-sm font-bold tracking-[0.2em]">{node.location}</div>
                     <div className="text-jelly-rust text-xs font-bold tracking-widest mt-1">{node.year}</div>
                   </div>
-                </div>
+                </button>
               )
             })}
           </div>
         </div>
 
         {/* Right: Scrolling Typography / Info Panel */}
-        <div className="w-full lg:w-1/2 pl-0 lg:pl-20 pb-32">
+        <div className="w-full lg:w-1/2 pl-0 lg:pl-20 pb-32 relative">
+          
+          {/* Vertical Timeline Navigation UI */}
+          <div className="hidden lg:flex flex-col gap-8 fixed right-12 top-1/2 -translate-y-1/2 z-50">
+            {journeyData.map((node, idx) => (
+              <button 
+                key={`nav-${idx}`}
+                onClick={() => scrollToSection(idx)}
+                className="flex items-center justify-end gap-4 group"
+              >
+                <span className={`text-[10px] tracking-widest font-bold uppercase transition-all duration-300 ${activeIndex === idx ? 'text-jelly-rust opacity-100' : 'text-white/30 opacity-0 group-hover:opacity-100'}`}>
+                  {node.year}
+                </span>
+                <div className={`w-[2px] transition-all duration-300 ${activeIndex === idx ? 'h-8 bg-jelly-rust' : 'h-4 bg-white/20 group-hover:bg-white/60'}`}></div>
+              </button>
+            ))}
+          </div>
+
           {journeyData.map((node, idx) => (
             <motion.div
+              ref={sectionRefs.current[idx]}
               key={node.id}
               className="min-h-[80vh] flex flex-col justify-center pt-20"
               initial={{ opacity: 0.2 }}

@@ -133,7 +133,7 @@ const HorizontalScrollSection = () => {
             <img 
               src={item.img} 
               alt={item.title} 
-              className="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-1000" 
+              className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-1000" 
             />
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent opacity-80" />
             <div className="absolute inset-0 p-8 flex flex-col justify-end">

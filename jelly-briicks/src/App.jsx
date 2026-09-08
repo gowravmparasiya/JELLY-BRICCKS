@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -13,31 +14,55 @@ import Article from './pages/Article';
 import Journey from './pages/Journey';
 import Family from './pages/Family';
 
+const PageWrapper = ({ children }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -15 }}
+      transition={{ duration: 0.4, ease: "easeInOut" }}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
+        <Route path="/products" element={<PageWrapper><Products /></PageWrapper>} />
+        <Route path="/products/:category/:id" element={<PageWrapper><ProductDetail /></PageWrapper>} />
+        <Route path="/applications" element={<PageWrapper><Applications /></PageWrapper>} />
+        <Route path="/journey" element={<PageWrapper><Journey /></PageWrapper>} />
+        <Route path="/family" element={<PageWrapper><Family /></PageWrapper>} />
+        <Route path="/projects" element={<PageWrapper><Projects /></PageWrapper>} />
+        <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
+        <Route path="/journal" element={<PageWrapper><Journal /></PageWrapper>} />
+        <Route path="/journal/:id" element={<PageWrapper><Article /></PageWrapper>} />
+        <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
+        <Route path="*" element={
+          <PageWrapper>
+            <div className="pt-32 text-center min-h-[60vh]">
+              <h2 className="text-3xl font-bold">[SECTION TO BE ADDED]</h2>
+            </div>
+          </PageWrapper>
+        } />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
 function App() {
   return (
     <Router>
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col overflow-x-hidden">
         <Navigation />
         <main className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/products/:category/:id" element={<ProductDetail />} />
-            <Route path="/applications" element={<Applications />} />
-            <Route path="/journey" element={<Journey />} />
-            <Route path="/family" element={<Family />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/journal" element={<Journal />} />
-            <Route path="/journal/:id" element={<Article />} />
-            <Route path="/contact" element={<Contact />} />
-            {/* Fallback route for placeholders */}
-            <Route path="*" element={
-              <div className="pt-32 text-center min-h-[60vh]">
-                <h2 className="text-3xl font-bold">[SECTION TO BE ADDED]</h2>
-              </div>
-            } />
-          </Routes>
+          <AnimatedRoutes />
         </main>
         <Footer />
       </div>

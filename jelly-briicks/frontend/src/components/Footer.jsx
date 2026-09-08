@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 export default function Footer() {
   return (
     <footer className="bg-charcoal text-warm-white py-24 px-12 md:px-24">
-      <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 border-b border-warm-white/10 pb-16">
+      <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-16 border-b border-warm-white/10 pb-16">
         
         {/* Brand Column */}
         <div className="flex flex-col items-start">
@@ -41,27 +41,6 @@ export default function Footer() {
             <li><Link to="#" className="text-sm font-semibold tracking-wide hover:text-jelly-rust transition-colors">CAREERS</Link></li>
             <li><Link to="#" className="text-sm font-semibold tracking-wide hover:text-jelly-rust transition-colors">TERMS OF SERVICE</Link></li>
           </ul>
-        </div>
-
-        {/* Newsletter */}
-        <div>
-          <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-warm-white/40 mb-8">Stay Updated</h4>
-          <p className="text-warm-white/60 text-sm leading-relaxed mb-6">
-            Subscribe to our newsletter for the latest updates on materials, projects, and structural insights.
-          </p>
-          <form className="flex flex-col gap-4">
-            <input 
-              type="email" 
-              placeholder="YOUR EMAIL ADDRESS" 
-              className="bg-transparent border-b border-warm-white/30 px-0 py-2 text-sm text-white placeholder-warm-white/30 focus:outline-none focus:border-jelly-rust transition-colors"
-            />
-            <button 
-              type="button" 
-              className="w-max text-xs font-bold tracking-[0.2em] uppercase text-jelly-rust hover:text-white transition-colors pt-2"
-            >
-              SUBSCRIBE ↗
-            </button>
-          </form>
         </div>
 
       </div>

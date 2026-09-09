@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import PreLoader from './components/PreLoader';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -76,10 +78,18 @@ function AnimatedRoutes() {
   );
 }
 
+
 function App() {
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
+
   return (
     <Router>
       <ScrollToTop />
+      
+      <AnimatePresence>
+        {isInitialLoad && <PreLoader onComplete={() => setIsInitialLoad(false)} />}
+      </AnimatePresence>
+
       <div className="min-h-screen flex flex-col overflow-x-hidden">
         <Navigation />
         <main className="flex-grow">

@@ -12,7 +12,7 @@ const products = [
   // Sand
   { id: 5, category: 'sand', name: 'M-Sand (Concrete)', grade: 'Zone II — Concrete Grade', img: '/assets/sand-1.jpg', specs: ['Fineness Modulus: 2.6–3.0', 'Silt Content: <2%', 'Use: Structural concrete, RCC'] },
   { id: 6, category: 'sand', name: 'P-Sand (Plastering)', grade: 'Zone III — Plastering Grade', img: '/assets/sand-2.jpg', specs: ['Fineness Modulus: 1.5–2.5', 'Silt Content: <3%', 'Use: Internal & external plastering'] },
-  { id: 7, category: 'sand', name: 'ROBO Sand', grade: 'Premium Washed Grade', img: '/assets/sand-3.jpg', specs: ['Zero organic impurities', 'Hydro-cyclone washed', 'Use: High-grade concrete & plastering'] },
+  { id: 7, category: 'sand', name: 'C-Sand (Crushed Sand)', grade: 'Premium Crushed Grade', img: '/assets/c-sand.jpg', specs: ['Zero organic impurities', 'Hydro-cyclone washed', 'Use: High-grade concrete & plastering'] },
 
   // Bricks
   { id: 8, category: 'bricks', name: '4" Solid Brick', grade: 'Standard', img: '/assets/4-inch-bg.png', specs: ['Size: 400×200×100mm', 'Strength: 7.5 N/mm²', 'Use: Partition walls'] },

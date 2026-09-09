@@ -33,7 +33,7 @@ const familyData = [
 
 export default function Family() {
   return (
-    <div className="bg-[#080808] text-white min-h-screen font-body pt-20">
+    <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-20">
       
       {/* Intro Section */}
       <section className="px-12 py-24 w-full border-b border-white/[0.06]">

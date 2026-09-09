@@ -78,14 +78,14 @@ export default function Article() {
 
   if (!article) {
     return (
-      <div className="pt-32 pb-24 px-6 text-center min-h-screen flex items-center justify-center font-display text-3xl">
+      <div className="pt-32 pb-24 px-6 text-center min-h-[100dvh] flex items-center justify-center font-display text-3xl">
         Article not found.
       </div>
     );
   }
 
   return (
-    <div className="bg-[#080808] text-white min-h-screen font-body pt-20">
+    <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-20">
       
       {/* Hero Image */}
       <div className="w-full h-[50vh] md:h-[70vh] bg-white/[0.06] relative">

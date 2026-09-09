@@ -145,7 +145,7 @@ export default function Home() {
     <div className="bg-[#080808] text-white font-body overflow-x-hidden">
 
       {/* ── Hero ──────────────────────────────────────────────── */}
-      <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative w-full min-h-[100dvh] flex items-center justify-center overflow-hidden">
         {/* Background */}
         <motion.div
           initial={{ scale: 1.12 }} animate={{ scale: 1 }}

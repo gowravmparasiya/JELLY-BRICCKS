@@ -32,7 +32,7 @@ export default function Products() {
   const filtered = active === 'all' ? products : products.filter(p => p.category === active);
 
   return (
-    <div className="bg-[#080808] text-white min-h-screen pt-24">
+    <div className="bg-[#080808] text-white min-h-[100dvh] pt-24">
 
       {/* Hero */}
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">

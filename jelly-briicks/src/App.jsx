@@ -90,7 +90,7 @@ function App() {
         {isInitialLoad && <PreLoader onComplete={() => setIsInitialLoad(false)} />}
       </AnimatePresence>
 
-      <div className="min-h-screen flex flex-col overflow-x-hidden">
+      <div className="min-h-[100dvh] flex flex-col overflow-x-hidden">
         <Navigation />
         <main className="flex-grow">
           <AnimatedRoutes />

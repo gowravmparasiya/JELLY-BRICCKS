@@ -86,7 +86,7 @@ export default function ProductDetail() {
   const imageSrc = productInfo.imageMap[id] || productInfo.imageMap['default'] || productInfo.imageMap[Object.keys(productInfo.imageMap)[0]];
 
   return (
-    <div className="bg-[#080808] text-white min-h-screen font-body pt-20">
+    <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-20">
       
       {/* Breadcrumb Navigation */}
       <div className="px-12 py-8 border-b border-white/[0.06] flex items-center space-x-4 text-xs font-bold tracking-[0.2em] uppercase text-white/40">

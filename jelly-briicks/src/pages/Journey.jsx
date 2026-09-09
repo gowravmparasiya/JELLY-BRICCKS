@@ -10,8 +10,8 @@ const journeyData = [
     name: 'Late Shri Dhanji Lal Parasiya',
     type: 'STONE CRUSHER',
     description: 'The foundation was laid with a single stone crusher in Gujarat. This established the family\'s core philosophy: a deep respect for the material and an uncompromising approach to quality.',
-    top: '38%',
-    left: '22%',
+    top: '48%',
+    left: '15%',
   },
   {
     id: 'vijayawada',
@@ -21,8 +21,8 @@ const journeyData = [
     name: 'Late Shri Jayanthi Lal Dhanji Lal Parasiya',
     type: 'SAWMILL',
     description: 'The next chapter began in Vijayawada with the establishment of a sawmill. This expanded the family footprint in the material sector and deepened our understanding of industrial processing and supply chains.',
-    top: '68%',
-    left: '52%',
+    top: '72%',
+    left: '42%',
   },
   {
     id: 'bengaluru1',
@@ -32,8 +32,8 @@ const journeyData = [
     name: 'Shiv Shakthi Stone Crusher',
     type: 'STONE CRUSHER',
     description: 'The family moved to Bengaluru and continued its journey in the construction-material industry through Shiv Shakthi Stone Crusher. This marked a pivotal return to stone and aggregates in a rapidly growing metropolis.',
-    top: '78%',
-    left: '38%',
+    top: '84%',
+    left: '31%',
   },
   {
     id: 'bengaluru2',
@@ -43,8 +43,8 @@ const journeyData = [
     name: 'MARUTII ROCKS',
     type: 'COMPANY FOUNDED',
     description: 'The Shiv Shakthi chapter evolved and the next era began. Marutii Rocks became the foundation for the present-day business, establishing a modern, premium standard for building materials that endure.',
-    top: '80%',
-    left: '40%',
+    top: '86%',
+    left: '33%',
   }
 ];
 

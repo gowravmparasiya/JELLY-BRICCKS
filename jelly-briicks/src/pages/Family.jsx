@@ -33,11 +33,11 @@ const familyData = [
 
 export default function Family() {
   return (
-    <div className="bg-warm-white text-charcoal min-h-screen font-body pt-20">
+    <div className="bg-[#080808] text-white min-h-screen font-body pt-20">
       
       {/* Intro Section */}
-      <section className="px-12 py-24 w-full border-b border-stone/30">
-        <div className="text-xs tracking-[0.2em] text-charcoal/40 font-bold uppercase mb-16">
+      <section className="px-12 py-24 w-full border-b border-white/[0.06]">
+        <div className="text-xs tracking-[0.2em] text-white/40 font-bold uppercase mb-16">
           03 &mdash; THE FAMILY
         </div>
         <motion.h1 
@@ -45,7 +45,7 @@ export default function Family() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="font-display text-7xl md:text-8xl text-charcoal leading-[1.1] mb-12"
+          className="font-display text-7xl md:text-8xl text-white leading-[1.1] mb-12"
         >
           Before the material, <br />
           there was a family<span className="text-jelly-rust">.</span>
@@ -55,7 +55,7 @@ export default function Family() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-xl text-charcoal/60 max-w-2xl leading-relaxed font-light"
+          className="text-xl text-white/60 max-w-2xl leading-relaxed font-light"
         >
           Three generations. Decades of material experience. The story moved across 
           places, businesses and generations &mdash; from stone crushing to sawmill 
@@ -72,18 +72,18 @@ export default function Family() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="flex flex-col lg:flex-row items-center border-b border-stone/30 py-24 px-12 group"
+            className="flex flex-col lg:flex-row items-center border-b border-white/[0.06] py-24 px-12 group"
           >
             {/* Numeral */}
             <div className="w-full lg:w-1/12 mb-12 lg:mb-0">
-              <span className="font-display text-7xl text-stone/40 group-hover:text-charcoal/40 transition-colors duration-500">
+              <span className="font-display text-7xl text-stone/40 group-hover:text-white/40 transition-colors duration-500">
                 {item.num}
               </span>
             </div>
 
             {/* Image Placeholder */}
             <div className="w-full lg:w-5/12 pr-0 lg:pr-16 mb-12 lg:mb-0">
-              <div className="aspect-[4/3] bg-stone/10 border border-stone/30 relative overflow-hidden flex items-center justify-center p-0 text-center">
+              <div className="aspect-[4/3] bg-white/[0.04] border border-white/[0.06] relative overflow-hidden flex items-center justify-center p-0 text-center">
                 <motion.img 
                   src={item.imagePlaceholder} 
                   alt={item.name}
@@ -102,10 +102,10 @@ export default function Family() {
               <div className="text-xs tracking-[0.2em] text-jelly-rust font-bold uppercase mb-6">
                 {item.yearLocation}
               </div>
-              <h3 className="font-display text-5xl text-charcoal mb-4">
+              <h3 className="font-display text-5xl text-white mb-4">
                 {item.name}
               </h3>
-              <div className="text-xs tracking-[0.2em] text-charcoal/40 font-bold uppercase">
+              <div className="text-xs tracking-[0.2em] text-white/40 font-bold uppercase">
                 {item.subtitle}
               </div>
             </div>
@@ -116,3 +116,4 @@ export default function Family() {
     </div>
   );
 }
+

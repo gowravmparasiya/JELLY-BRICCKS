@@ -86,13 +86,13 @@ export default function ProductDetail() {
   const imageSrc = productInfo.imageMap[id] || productInfo.imageMap['default'] || productInfo.imageMap[Object.keys(productInfo.imageMap)[0]];
 
   return (
-    <div className="bg-warm-white text-charcoal min-h-screen font-body pt-20">
+    <div className="bg-[#080808] text-white min-h-screen font-body pt-20">
       
       {/* Breadcrumb Navigation */}
-      <div className="px-12 py-8 border-b border-stone/30 flex items-center space-x-4 text-xs font-bold tracking-[0.2em] uppercase text-charcoal/40">
+      <div className="px-12 py-8 border-b border-white/[0.06] flex items-center space-x-4 text-xs font-bold tracking-[0.2em] uppercase text-white/40">
         <Link to="/products" className="hover:text-jelly-rust transition-colors">MATERIAL UNIVERSE</Link>
         <span>/</span>
-        <span className="text-charcoal">{productInfo.name}</span>
+        <span className="text-white">{productInfo.name}</span>
         <span>/</span>
         <span className="text-jelly-red">{formattedId}</span>
       </div>
@@ -100,7 +100,7 @@ export default function ProductDetail() {
       <div className="flex flex-col lg:flex-row min-h-[calc(100vh-140px)]">
         
         {/* Left: Product Image Showcase */}
-        <div className="w-full lg:w-1/2 bg-stone/10 border-r border-stone/30 p-12 lg:p-24 flex items-center justify-center relative overflow-hidden group">
+        <div className="w-full lg:w-1/2 bg-white/[0.04] border-r border-white/[0.06] p-12 lg:p-24 flex items-center justify-center relative overflow-hidden group">
           <div className="absolute inset-0 bg-[repeating-linear-gradient(-45deg,transparent,transparent_10px,rgba(0,0,0,0.02)_10px,rgba(0,0,0,0.02)_11px)]"></div>
           
           <motion.img 
@@ -113,7 +113,7 @@ export default function ProductDetail() {
           />
 
           {/* Brutalist aesthetic labels */}
-          <div className="absolute top-12 left-12 text-[10px] font-bold tracking-[0.3em] text-charcoal/20 rotate-90 origin-left">
+          <div className="absolute top-12 left-12 text-[10px] font-bold tracking-[0.3em] text-white/20 rotate-90 origin-left">
             ITEM CODE: {category.substring(0,3).toUpperCase()}-{id.split('-')[0]}
           </div>
         </div>
@@ -129,26 +129,26 @@ export default function ProductDetail() {
               {productInfo.name}
             </div>
             
-            <h1 className="font-display text-6xl md:text-8xl text-charcoal leading-none mb-12 uppercase tracking-tighter">
+            <h1 className="font-display text-6xl md:text-8xl text-white leading-none mb-12 uppercase tracking-tighter">
               {formattedId}
             </h1>
 
-            <p className="text-lg text-charcoal/70 leading-relaxed font-light mb-16 max-w-xl">
+            <p className="text-lg text-white/70 leading-relaxed font-light mb-16 max-w-xl">
               {productInfo.description}
             </p>
 
             {/* Specs Grid */}
             <div className="border-t border-charcoal/20 pt-12 mb-16">
-              <h3 className="text-xs tracking-[0.2em] font-bold text-charcoal/40 uppercase mb-8">
+              <h3 className="text-xs tracking-[0.2em] font-bold text-white/40 uppercase mb-8">
                 TECHNICAL SPECIFICATIONS
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12">
                 {productInfo.specs.map((spec, index) => (
-                  <div key={index} className="border-b border-stone/30 pb-4">
-                    <div className="text-[10px] tracking-[0.1em] font-bold text-charcoal/40 uppercase mb-1">
+                  <div key={index} className="border-b border-white/[0.06] pb-4">
+                    <div className="text-[10px] tracking-[0.1em] font-bold text-white/40 uppercase mb-1">
                       {spec.label}
                     </div>
-                    <div className="text-lg font-bold text-charcoal">
+                    <div className="text-lg font-bold text-white">
                       {spec.value}
                     </div>
                   </div>
@@ -166,7 +166,7 @@ export default function ProductDetail() {
               </Link>
               <Link 
                 to="/products" 
-                className="border border-charcoal/20 text-charcoal text-center text-sm font-bold tracking-[0.2em] uppercase py-6 px-12 hover:bg-charcoal hover:text-warm-white transition-colors"
+                className="border border-charcoal/20 text-white text-center text-sm font-bold tracking-[0.2em] uppercase py-6 px-12 hover:bg-charcoal hover:text-warm-white transition-colors"
               >
                 BACK TO CATALOG
               </Link>
@@ -177,3 +177,4 @@ export default function ProductDetail() {
     </div>
   );
 }
+

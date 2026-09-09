@@ -1,47 +1,93 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap');
 
 @theme {
   --font-display: 'Cormorant Garamond', serif;
   --font-body: 'Manrope', sans-serif;
-  
+
+  /* Dark Obsidian Palette */
+  --color-obsidian: #080808;
+  --color-obsidian-2: #0f0f0f;
+  --color-obsidian-3: #161616;
+  --color-glass: rgba(255,255,255,0.04);
+  --color-glass-border: rgba(255,255,255,0.08);
+
+  /* Legacy tokens — kept for Journey page (already dark) */
   --color-warm-white: #f4f4f0;
   --color-stone: #d4d0c8;
   --color-concrete: #9e9e9e;
   --color-charcoal: #121212;
   --color-deep-neutral: #0a0a0a;
   --color-jelly-red: #ff3b3f;
-  --color-jelly-rust: #c87a5d; /* Added rust orange from the screenshot */
-  --color-jelly-dark: #111211; /* Added background dark from screenshot */
+  --color-jelly-rust: #c87a5d;
+  --color-jelly-dark: #080808;
 }
 
 @layer utilities {
-  .animate-marquee {
-    animation: marquee 20s linear infinite;
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
-  .animate-marquee-fast {
-    animation: marquee 10s linear infinite;
+  .glass-hover {
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
-  .animate-marquee-reverse {
-    animation: marquee-reverse 25s linear infinite;
+  .glass-hover:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(200, 122, 93, 0.3);
+    box-shadow: 0 0 40px rgba(200, 122, 93, 0.08);
   }
+
+  /* Rust Glow */
+  .glow-rust {
+    box-shadow: 0 0 60px rgba(200, 122, 93, 0.15), 0 0 120px rgba(200, 122, 93, 0.05);
+  }
+  .text-glow-rust {
+    text-shadow: 0 0 40px rgba(200, 122, 93, 0.4);
+  }
+
+  /* Radial gradient background orbs */
+  .bg-orb-rust {
+    background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(200,122,93,0.12) 0%, transparent 70%);
+  }
+  .bg-orb-rust-top {
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(200,122,93,0.1) 0%, transparent 70%);
+  }
+
+  /* Marquee animations */
+  .animate-marquee { animation: marquee 25s linear infinite; }
+  .animate-marquee-reverse { animation: marquee-reverse 30s linear infinite; }
+
+  /* Hide scrollbar */
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
 }
-
 @keyframes marquee-reverse {
   0% { transform: translateX(-50%); }
   100% { transform: translateX(0%); }
 }
 
 @layer base {
+  html { scroll-behavior: smooth; }
   body {
-    @apply bg-warm-white text-charcoal font-body antialiased;
+    @apply font-body antialiased;
+    background-color: #080808;
+    color: #e4e4e4;
   }
-  
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight text-deep-neutral;
+    @apply font-display tracking-tight;
+    color: #f0f0f0;
   }
+
+  /* Consistent scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #080808; }
+  ::-webkit-scrollbar-thumb { background: rgba(200,122,93,0.4); border-radius: 2px; }
 }

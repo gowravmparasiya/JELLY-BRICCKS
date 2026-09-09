@@ -2,112 +2,67 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
 const articles = [
-  {
-    id: 1,
-    title: "The Shift to Manufactured Sand in Modern Construction",
-    category: "INDUSTRY INSIGHTS",
-    date: "OCT 12",
-    image: "/assets/sand-1.jpg",
-    excerpt: "As river sand extraction becomes heavily regulated, manufactured sand (M-Sand) emerges as the sustainable, high-strength alternative."
-  },
-  {
-    id: 2,
-    title: "Understanding Compressive Strength in Solid Cement Bricks",
-    category: "TECHNICAL SERIES",
-    date: "SEP 28",
-    image: "/assets/6-inch-bg.png",
-    excerpt: "A deep dive into load-bearing capacities and why our strict curing processes yield superior structural integrity."
-  },
-  {
-    id: 3,
-    title: "AAC Blocks: Thermal Insulation in High-Rise Architecture",
-    category: "CASE STUDY",
-    date: "SEP 15",
-    image: "/assets/4-inch-aac-bg.png",
-    excerpt: "How aerated concrete drastically reduces HVAC loads in modern commercial towers."
-  },
-  {
-    id: 4,
-    title: "A Legacy of Crushing: The Marutii Rocks Story",
-    category: "COMPANY NEWS",
-    date: "AUG 30",
-    image: "/assets/vintage_crusher.jpg",
-    excerpt: "From a single stone crusher in 1990 to an automated material universe."
-  }
+  { id: 1, title: "The Shift to Manufactured Sand in Modern Construction", category: "INDUSTRY INSIGHTS", date: "OCT 12", image: "/assets/sand-1.jpg", excerpt: "As river sand extraction becomes heavily regulated, manufactured sand (M-Sand) emerges as the sustainable, high-strength alternative." },
+  { id: 2, title: "Understanding Compressive Strength in Solid Cement Bricks", category: "TECHNICAL SERIES", date: "SEP 28", image: "/assets/6-inch-bg.png", excerpt: "A deep dive into load-bearing capacities and why our strict curing processes yield superior structural integrity." },
+  { id: 3, title: "AAC Blocks: Thermal Insulation in High-Rise Architecture", category: "CASE STUDY", date: "SEP 15", image: "/assets/4-inch-aac-bg.png", excerpt: "How aerated concrete drastically reduces HVAC loads in modern commercial towers." },
+  { id: 4, title: "Grading Aggregates: How Particle Shape Affects Concrete Quality", category: "TECHNICAL SERIES", date: "AUG 30", image: "/assets/agg-20mm.jpg", excerpt: "The hidden science behind aggregate geometry — and why cubical particles outperform flaky ones in structural mixes." },
+  { id: 5, title: "Nelamangala: The Stone Quarry at the Heart of Bengaluru's Growth", category: "BRAND STORY", date: "AUG 10", image: "/assets/vintage_crusher.jpg", excerpt: "A portrait of the quarry town that quietly powers India's construction capital." },
+  { id: 6, title: "Why M-Sand Outperforms River Sand for High-Strength Concrete", category: "INDUSTRY INSIGHTS", date: "JUL 22", image: "/assets/sand-2.jpg", excerpt: "Technical comparison: silt content, grading curves, and workability across natural and manufactured sands." },
 ];
 
 export default function Journal() {
+  const [featured, ...rest] = articles;
+
   return (
-    <div className="bg-warm-white text-charcoal min-h-screen font-body pt-24">
-      
-      <section className="px-12 md:px-24 py-24 w-full border-b border-stone/30">
-        <div className="text-xs tracking-[0.2em] text-charcoal/40 font-bold uppercase mb-16">
-          05 &mdash; THE JOURNAL
-        </div>
-        
-        <div className="flex flex-col lg:flex-row justify-between items-end gap-16">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="font-display text-7xl md:text-8xl text-charcoal leading-[1.1] lg:w-1/2"
-          >
-            Thoughts on <br />
-            material science<span className="text-jelly-rust">.</span>
-          </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl text-charcoal/60 leading-relaxed font-light lg:w-1/3 pb-4"
-          >
-            Insights, technical deep-dives, and industry news from the engineers and builders at Marutii Rocks.
-          </motion.p>
-        </div>
+    <div className="bg-[#080808] text-white min-h-screen pt-24">
+
+      {/* Hero */}
+      <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">
+        <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-8">THE JOURNAL</div>
+        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}
+          className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6"
+        >
+          Material Intelligence<span className="text-jelly-rust">.</span>
+        </motion.h1>
+        <p className="text-white/40 font-light max-w-xl leading-relaxed">
+          Insights, case studies, and technical deep-dives from the minds behind Marutii Rocks.
+        </p>
       </section>
 
-      <section className="w-full px-12 md:px-24 py-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 gap-y-24">
-          {articles.map((article, idx) => (
-            <motion.div 
-              key={article.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: idx * 0.1 }}
-            >
-              <Link to={`/journal/${article.id}`} className="group block">
-                <div className="w-full aspect-[4/3] bg-stone/10 overflow-hidden mb-8 border border-stone/30 rounded-3xl relative">
-                  <img 
-                    src={article.image} 
-                    alt={article.title} 
-                    className="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                  />
+      {/* Featured Article */}
+      <section className="px-8 md:px-20 py-16 border-b border-white/[0.06]">
+        <Link to={`/journal/${featured.id}`} className="group flex flex-col lg:flex-row gap-12">
+          <div className="lg:w-1/2 aspect-[16/9] overflow-hidden rounded-2xl">
+            <img src={featured.image} alt={featured.title} className="w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-105 transition-all duration-1000" />
+          </div>
+          <div className="lg:w-1/2 flex flex-col justify-center">
+            <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-4">{featured.category} — {featured.date}</div>
+            <h2 className="font-display text-4xl md:text-5xl text-white group-hover:text-jelly-rust transition-colors leading-tight mb-6">{featured.title}</h2>
+            <p className="text-white/40 font-light leading-relaxed mb-8">{featured.excerpt}</p>
+            <span className="text-[10px] tracking-[0.25em] font-bold uppercase text-white/30 group-hover:text-jelly-rust transition-colors border-b border-white/10 group-hover:border-jelly-rust pb-1 w-max">READ ARTICLE →</span>
+          </div>
+        </Link>
+      </section>
+
+      {/* Grid */}
+      <section className="px-8 md:px-20 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {rest.map((article, idx) => (
+            <motion.div key={article.id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: idx * 0.08 }}>
+              <Link to={`/journal/${article.id}`} className="group glass glass-hover rounded-2xl overflow-hidden block">
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img src={article.image} alt={article.title} className="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" />
                 </div>
-                <div className="flex justify-between items-center mb-6 border-b border-charcoal/10 pb-4">
-                  <span className="text-[10px] tracking-[0.2em] font-bold text-jelly-rust uppercase">
-                    {article.category}
-                  </span>
-                  <span className="text-xs text-charcoal/40 font-bold tracking-widest uppercase">
-                    {article.date}
-                  </span>
-                </div>
-                <h2 className="font-display text-4xl text-charcoal mb-4 group-hover:text-jelly-rust transition-colors">
-                  {article.title}
-                </h2>
-                <p className="text-charcoal/60 font-light leading-relaxed mb-6">
-                  {article.excerpt}
-                </p>
-                <div className="text-xs tracking-[0.2em] font-bold uppercase text-charcoal group-hover:text-jelly-rust flex items-center gap-2">
-                  READ ARTICLE <span>↗</span>
+                <div className="p-8">
+                  <div className="text-[9px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-3">{article.category} — {article.date}</div>
+                  <h3 className="font-display text-2xl text-white group-hover:text-jelly-rust transition-colors leading-snug mb-3">{article.title}</h3>
+                  <p className="text-xs text-white/35 font-light leading-relaxed">{article.excerpt}</p>
                 </div>
               </Link>
             </motion.div>
           ))}
         </div>
       </section>
-
     </div>
   );
 }

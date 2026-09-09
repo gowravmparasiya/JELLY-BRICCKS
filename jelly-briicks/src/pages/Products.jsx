@@ -1,113 +1,92 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
-const productsData = [
-  {
-    category: "SOLID CEMENT BRICKS",
-    items: [
-      { name: "4 INCH", path: "/products/solid-cement-bricks/4-inch", img: "/assets/4-inch-bg.png" },
-      { name: "6 INCH", path: "/products/solid-cement-bricks/6-inch", img: "/assets/6-inch-bg.png" },
-      { name: "8 INCH", path: "/products/solid-cement-bricks/8-inch", img: "/assets/8-inch-bg.png" }
-    ]
-  },
-  {
-    category: "AAC BLOCKS",
-    items: [
-      { name: "4 INCH", path: "/products/aac-blocks/4-inch", img: "/assets/4-inch-bg.png" },
-      { name: "6 INCH", path: "/products/aac-blocks/6-inch", img: "/assets/6-inch-bg.png" },
-      { name: "8 INCH", path: "/products/aac-blocks/8-inch", img: "/assets/8-inch-bg.png" }
-    ]
-  },
-  {
-    category: "AGGREGATES",
-    items: [
-      { name: "6 MM", path: "/products/aggregates/6mm", img: "/assets/agg-6mm.jpg" },
-      { name: "12 MM", path: "/products/aggregates/12mm", img: "/assets/agg-12mm.jpg" },
-      { name: "20 MM", path: "/products/aggregates/20mm", img: "/assets/agg-20mm.jpg" },
-      { name: "30 MM", path: "/products/aggregates/30mm", img: "/assets/agg-30mm.jpg" },
-      { name: "40 MM", path: "/products/aggregates/40mm", img: "/assets/agg-40mm.jpg" }
-    ]
-  },
-  {
-    category: "SAND",
-    items: [
-      { name: "P SAND", path: "/products/sand/p-sand", img: "/assets/sand-1.jpg" },
-      { name: "M SAND", path: "/products/sand/m-sand", img: "/assets/sand-2.jpg" },
-      { name: "C SAND", path: "/products/sand/c-sand", img: "/assets/sand-3.jpg" }
-    ]
-  }
+const products = [
+  { id: 1, category: 'aggregates', name: '6MM Aggregate', grade: 'Fine Grade', img: '/assets/agg-6mm.jpg', specs: ['Size: 4–8mm', 'Shape: Cubical', 'Use: Plastering mix, M20 concrete'] },
+  { id: 2, category: 'aggregates', name: '12MM Aggregate', grade: 'Standard Grade', img: '/assets/agg-12mm.jpg', specs: ['Size: 10–14mm', 'Shape: Cubical', 'Use: RCC slabs, beams'] },
+  { id: 3, category: 'aggregates', name: '20MM Aggregate', grade: 'Structural Grade', img: '/assets/agg-20mm.jpg', specs: ['Size: 18–22mm', 'Shape: Cubical', 'Use: Foundation, M30+ concrete'] },
+  { id: 4, category: 'aggregates', name: 'M-Sand', grade: 'Washed Grade', img: '/assets/sand-1.jpg', specs: ['Zone: II', 'Silt: <2%', 'Use: Concrete & plastering'] },
+  { id: 5, category: 'bricks', name: '4" Solid Brick', grade: 'Standard', img: '/assets/4-inch-bg.png', specs: ['Size: 400×200×100mm', 'Strength: 7.5 N/mm²', 'Use: Partition walls'] },
+  { id: 6, category: 'bricks', name: '6" Solid Brick', grade: 'Load-Bearing', img: '/assets/6-inch-bg.png', specs: ['Size: 400×200×150mm', 'Strength: 10 N/mm²', 'Use: Exterior walls'] },
+  { id: 7, category: 'bricks', name: '8" Solid Brick', grade: 'Heavy Duty', img: '/assets/8-inch-bg.png', specs: ['Size: 400×200×200mm', 'Strength: 12.5 N/mm²', 'Use: Load-bearing walls'] },
+  { id: 8, category: 'aac', name: '4" AAC Block', grade: 'Lightweight', img: '/assets/4-inch-aac-bg.png', specs: ['Size: 600×200×100mm', 'Density: 550 kg/m³', 'Use: Internal partitions'] },
+  { id: 9, category: 'aac', name: '6" AAC Block', grade: 'Thermal Grade', img: '/assets/6-inch-bg.png', specs: ['Size: 600×200×150mm', 'Density: 550 kg/m³', 'Use: Exterior walls'] },
+  { id: 10, category: 'aac', name: '8" AAC Block', grade: 'Max Insulation', img: '/assets/8-inch-bg.png', specs: ['Size: 600×200×200mm', 'Fire: 4-hour rated', 'Use: High thermal walls'] },
 ];
 
+const filters = ['all', 'aggregates', 'bricks', 'aac'];
+
 export default function Products() {
+  const [active, setActive] = useState('all');
+  const filtered = active === 'all' ? products : products.filter(p => p.category === active);
+
   return (
-    <div className="bg-warm-white text-charcoal min-h-screen font-body pt-20">
-      <section className="px-12 md:px-24 py-24 w-full border-b border-stone/30">
-        <div className="text-xs tracking-[0.2em] text-charcoal/40 font-bold uppercase mb-16">
-          CATALOG &mdash; OUR MATERIAL UNIVERSE
-        </div>
-        
-        <div className="flex flex-col lg:flex-row justify-between items-end gap-16">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="font-display text-7xl md:text-8xl text-charcoal leading-[1.1] lg:w-1/2"
+    <div className="bg-[#080808] text-white min-h-screen pt-24">
+
+      {/* Hero */}
+      <section className="px-8 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">
+        <div className="absolute inset-0 bg-orb-rust-top opacity-60 pointer-events-none" />
+        <div className="relative">
+          <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-8">MATERIAL CATALOG</div>
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}
+            className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6"
           >
-            Engineered for <br />
-            structural integrity<span className="text-jelly-rust">.</span>
+            Every Material,<br /><span className="italic text-jelly-rust">Purpose-Built.</span>
           </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl text-charcoal/60 leading-relaxed font-light lg:w-1/3 pb-4"
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }}
+            className="text-lg text-white/40 font-light max-w-xl leading-relaxed"
           >
-            A complete catalog of Solid Cement Bricks, AAC Blocks, Aggregates, and Sand. 
-            Supplied with consistency to build what comes next.
+            Browse our complete range of aggregates, solid cement bricks, and AAC blocks — graded, tested, and certified.
           </motion.p>
         </div>
       </section>
-      
-      <div className="w-full px-12 md:px-24 py-24 space-y-32">
-        {productsData.map((section, idx) => (
-          <motion.div 
-            key={idx}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-3xl font-display italic text-charcoal border-b border-charcoal/20 pb-4 mb-8">
-              {section.category}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {section.items.map((item, itemIdx) => (
-                <Link to={item.path} key={itemIdx} className="group relative bg-stone/10 overflow-hidden h-[400px] flex flex-col justify-end p-8 border border-stone/30 block rounded-3xl">
-                  
-                  <img 
-                    src={item.img} 
-                    alt={item.name}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-80" 
-                  />
-                  
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-90" />
-                  
-                  <div className="relative z-10 text-warm-white transform transition-transform duration-500 group-hover:-translate-y-2">
-                    <div className="text-[10px] tracking-[0.2em] font-bold text-jelly-rust uppercase mb-2">
-                      {section.category}
-                    </div>
-                    <h3 className="font-display text-4xl text-white mb-4">{item.name}</h3>
-                    <div className="flex items-center gap-2 text-xs tracking-[0.2em] font-bold uppercase text-white/60 group-hover:text-white transition-colors">
-                      VIEW PRODUCT <span>↗</span>
-                    </div>
-                  </div>
+
+      {/* Filter Tabs */}
+      <section className="px-8 md:px-20 py-10 border-b border-white/[0.06] sticky top-24 z-30 bg-[#080808]/90 backdrop-blur-md">
+        <div className="flex flex-wrap gap-3 md:gap-10">
+          {filters.map(f => (
+            <button key={f} onClick={() => setActive(f)}
+              className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === f ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/30 hover:text-white'}`}
+            >
+              {f === 'aac' ? 'AAC Blocks' : f === 'all' ? 'All Products' : f}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Products Grid */}
+      <section className="px-8 md:px-20 py-20">
+        <motion.div key={active} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {filtered.map((p, idx) => (
+            <motion.div key={p.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: idx * 0.06 }}
+              className="glass glass-hover rounded-2xl overflow-hidden group"
+            >
+              <div className="aspect-[4/3] overflow-hidden">
+                <img src={p.img} alt={p.name} className="w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
+              </div>
+              <div className="p-8">
+                <div className="text-[9px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-3">{p.grade}</div>
+                <h3 className="font-display text-3xl text-white mb-5 group-hover:text-jelly-rust transition-colors">{p.name}</h3>
+                <ul className="space-y-2 mb-6">
+                  {p.specs.map((s, i) => (
+                    <li key={i} className="flex items-center gap-2 text-xs text-white/35 font-light">
+                      <span className="w-1 h-1 rounded-full bg-jelly-rust shrink-0" />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+                <Link to="/contact" className="text-[10px] tracking-[0.2em] font-bold uppercase text-white/30 hover:text-jelly-rust transition-colors border-b border-white/10 hover:border-jelly-rust pb-1">
+                  ENQUIRE →
                 </Link>
-              ))}
-            </div>
-          </motion.div>
-        ))}
-      </div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+
     </div>
   );
 }

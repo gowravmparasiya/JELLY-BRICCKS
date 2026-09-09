@@ -1,103 +1,85 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const projects = [
-  {
-    id: 1,
-    name: "Aura Skyscraper",
-    location: "BENGALURU, KARNATAKA",
-    material: "AAC BLOCKS & M-SAND",
-    image: "https://images.unsplash.com/photo-1541888081622-4a0bfa2125e9?q=80&w=1200&auto=format&fit=crop", 
-  },
-  {
-    id: 2,
-    name: "Vertex Tech Park",
-    location: "HYDERABAD, TELANGANA",
-    material: "SOLID CEMENT BRICKS & 20MM AGGREGATE",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop", 
-  },
-  {
-    id: 3,
-    name: "Lumina Residences",
-    location: "CHENNAI, TAMIL NADU",
-    material: "P-SAND & 12MM AGGREGATE",
-    image: "https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a?q=80&w=1200&auto=format&fit=crop",
-  }
+  { id: 1, name: 'Prestige Lakeside Habitat', category: 'Residential', location: 'Whitefield, Bengaluru', material: 'AAC Blocks + M-Sand', qty: '12,000 blocks', img: '/assets/hero_bg.jpg', tags: ['High-Rise', 'AAC', 'Thermal'] },
+  { id: 2, name: 'Sobha Neopolis', category: 'Commercial', location: 'KIAL Road, Bengaluru', material: 'Aggregates + Solid Bricks', qty: '80 tonnes aggregate', img: '/assets/aggregates.png', tags: ['Foundation', 'Commercial', 'Grade 30'] },
+  { id: 3, name: 'Brigade Cornerstone Utopia', category: 'Mixed-Use', location: 'JP Nagar, Bengaluru', material: '8" AAC Blocks', qty: '25,000 blocks', img: '/assets/8-inch-bg.png', tags: ['Fire-Rated', 'AAC', 'Large-Scale'] },
+  { id: 4, name: 'BBMP Ward Roads Project', category: 'Infrastructure', location: 'Nelamangala, Bengaluru Rural', material: '20MM & 40MM Aggregates', qty: '200+ tonnes', img: '/assets/agg-20mm.jpg', tags: ['Infrastructure', 'Aggregate', 'Government'] },
+  { id: 5, name: 'Adarsh Palm Retreat', category: 'Residential', location: 'Sarjapur Road, Bengaluru', material: 'Solid Bricks + M-Sand', qty: '15,000 bricks', img: '/assets/4-inch-bg.png', tags: ['Villa', 'Load-Bearing', 'Mist-Cured'] },
+  { id: 6, name: 'Embassy Manyata Tech Park', category: 'Commercial', location: 'Hebbal, Bengaluru', material: 'AAC + Aggregates (Multiple grades)', qty: '50,000+ units', img: '/assets/vintage_crusher.jpg', tags: ['Large-Scale', 'Multi-Material', 'Corporate'] },
 ];
 
+const filters = ['All', 'Residential', 'Commercial', 'Infrastructure', 'Mixed-Use'];
+
+import { useState } from 'react';
+
 export default function Projects() {
+  const [active, setActive] = useState('All');
+  const filtered = active === 'All' ? projects : projects.filter(p => p.category === active);
+
   return (
-    <div className="bg-warm-white text-charcoal min-h-screen font-body pt-24">
-      
-      <section className="px-12 md:px-24 py-24 w-full border-b border-stone/30">
-        <div className="text-xs tracking-[0.2em] text-charcoal/40 font-bold uppercase mb-16">
-          PROJECTS &mdash; OUR MATERIALS IN THE WILD
-        </div>
-        
-        <div className="flex flex-col lg:flex-row justify-between items-end gap-16">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="font-display text-7xl md:text-8xl text-charcoal leading-[1.1] lg:w-1/2"
+    <div className="bg-[#080808] text-white min-h-screen pt-24">
+
+      {/* Hero */}
+      <section className="px-8 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">
+        <div className="absolute inset-0 bg-orb-rust-top opacity-50 pointer-events-none" />
+        <div className="relative">
+          <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-8">PROJECT PORTFOLIO</div>
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}
+            className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6"
           >
-            Structures <br />
-            that stay<span className="text-jelly-rust">.</span>
+            Built to<br /><span className="italic text-jelly-rust">Last a Lifetime.</span>
           </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl text-charcoal/60 leading-relaxed font-light lg:w-1/3 pb-4"
-          >
-            Explore the commercial and residential landmarks built using the structural integrity of Marutii Rocks materials.
-          </motion.p>
+          <p className="text-white/40 font-light max-w-xl leading-relaxed">
+            A selection of landmark projects across Bengaluru and beyond — built on the foundation of Marutii Rocks materials.
+          </p>
         </div>
       </section>
 
-      <section className="w-full px-12 md:px-24 py-24">
-        <div className="space-y-32">
-          {projects.map((project, idx) => (
-            <motion.div 
-              key={project.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8 }}
-              className="flex flex-col lg:flex-row gap-12 items-center group"
+      {/* Filters */}
+      <section className="px-8 md:px-20 py-10 border-b border-white/[0.06] sticky top-24 z-30 bg-[#080808]/90 backdrop-blur-md">
+        <div className="flex flex-wrap gap-3 md:gap-10">
+          {filters.map(f => (
+            <button key={f} onClick={() => setActive(f)}
+              className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === f ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/30 hover:text-white'}`}
             >
-              <div className="w-full lg:w-2/3 h-[60vh] bg-stone/10 overflow-hidden rounded-3xl relative">
-                <img 
-                  src={project.image} 
-                  alt={project.name} 
-                  className="absolute inset-0 w-full h-full object-cover filter grayscale opacity-90 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
-                />
-              </div>
-              
-              <div className="w-full lg:w-1/3 lg:pl-12">
-                <div className="text-[10px] tracking-[0.2em] font-bold text-jelly-rust uppercase mb-6">
-                  {project.location}
-                </div>
-                <h2 className="font-display text-6xl text-charcoal mb-8">
-                  {project.name}
-                </h2>
-                <div className="border-t border-charcoal/10 pt-8 mb-8">
-                  <div className="text-xs text-charcoal/40 font-bold tracking-widest uppercase mb-2">
-                    MATERIALS SUPPLIED
-                  </div>
-                  <div className="text-lg font-bold text-charcoal">
-                    {project.material}
-                  </div>
-                </div>
-                <div className="text-xs tracking-[0.2em] font-bold uppercase text-charcoal/40 group-hover:text-jelly-rust flex items-center gap-2 cursor-pointer transition-colors">
-                  VIEW CASE STUDY <span>↗</span>
-                </div>
-              </div>
-            </motion.div>
+              {f}
+            </button>
           ))}
         </div>
       </section>
 
+      {/* Grid */}
+      <section className="px-8 md:px-20 py-20">
+        <motion.div key={active} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {filtered.map((p, idx) => (
+            <motion.div key={p.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: idx * 0.07 }}
+              className="glass glass-hover rounded-2xl overflow-hidden group"
+            >
+              <div className="aspect-[16/10] overflow-hidden relative">
+                <img src={p.img} alt={p.name} className="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-1000" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                  {p.tags.map(t => (
+                    <span key={t} className="text-[9px] tracking-[0.15em] font-bold uppercase px-2 py-1 glass rounded-full text-white/60">{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="p-8">
+                <div className="text-[9px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-3">{p.category} — {p.location}</div>
+                <h3 className="font-display text-2xl text-white group-hover:text-jelly-rust transition-colors mb-5">{p.name}</h3>
+                <div className="space-y-2 text-xs text-white/35 font-light">
+                  <p><span className="text-white/20 uppercase tracking-wider text-[9px]">Material:</span> {p.material}</p>
+                  <p><span className="text-white/20 uppercase tracking-wider text-[9px]">Quantity:</span> {p.qty}</p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
     </div>
   );
 }

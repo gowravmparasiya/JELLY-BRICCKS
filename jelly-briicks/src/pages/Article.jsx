@@ -13,7 +13,7 @@ export const articlesDatabase = {
       <br/>
       <p>M-Sand is produced by crushing hard granite stone into fine, cubical particles. Unlike river sand, which relies on natural weathering and often contains organic impurities and silt, M-Sand is engineered. The crushing and washing processes are meticulously controlled to ensure a consistent modulus of fineness, completely free from deleterious materials.</p>
       <br/>
-      <h3 class="text-2xl font-display text-charcoal my-6">Why M-Sand Outperforms</h3>
+      <h3 class="text-2xl font-display text-white my-6">Why M-Sand Outperforms</h3>
       <p>The primary advantage of M-Sand lies in its cubical shape and grounded edges. These properties provide excellent interlocking in concrete mixtures, significantly enhancing the compressive strength of the final structure. Furthermore, the absence of silt means that the water-to-cement ratio can be optimized, leading to fewer shrinkage cracks and better durability over time.</p>
       <br/>
       <p>At Marutii Rocks, our washing plants utilize state-of-the-art hydro-cyclone technology to ensure that the micro-fines in our M-Sand and P-Sand (Plastering Sand) are perfectly balanced. This isn't just a replacement for river sand; it is a structural upgrade.</p>
@@ -28,7 +28,7 @@ export const articlesDatabase = {
     content: `
       <p>The integrity of a masonry wall is fundamentally tied to the compressive strength of its individual units. While traditional red clay bricks hover around 3.5 N/mm², premium solid cement bricks consistently deliver strengths upwards of 10 N/mm².</p>
       <br/>
-      <h3 class="text-2xl font-display text-charcoal my-6">The Science of Curing</h3>
+      <h3 class="text-2xl font-display text-white my-6">The Science of Curing</h3>
       <p>Compressive strength isn't just about the mix ratio of cement, aggregate, and water—it is heavily dependent on the curing process. Hydration is an exothermic reaction. If a brick is allowed to dry out too quickly, the hydration process halts prematurely, leaving unreacted cement and a weak internal matrix.</p>
       <br/>
       <p>Marutii Rocks employs a controlled mist-curing environment for all solid cement blocks. By maintaining 90%+ ambient humidity for the crucial first 72 hours, we ensure maximum cement hydration. The result is a highly dense, low-porosity block that resists water absorption (under 10%) and can effortlessly support load-bearing structural requirements.</p>
@@ -45,7 +45,7 @@ export const articlesDatabase = {
     content: `
       <p>Autoclaved Aerated Concrete (AAC) is rapidly becoming the material of choice for high-rise partition walls, and for good reason. Weighing only one-third as much as standard concrete masonry, AAC dramatically reduces the dead load on the structural framework, saving thousands of tons of steel and concrete in a typical skyscraper.</p>
       <br/>
-      <h3 class="text-2xl font-display text-charcoal my-6">The Secret of the Bubbles</h3>
+      <h3 class="text-2xl font-display text-white my-6">The Secret of the Bubbles</h3>
       <p>The defining characteristic of AAC is its porous structure. During manufacturing, aluminum powder reacts with calcium hydroxide to form microscopic hydrogen bubbles. When these bubbles are locked into place during the high-pressure autoclaving process, they form millions of tiny insulating air pockets.</p>
       <br/>
       <p>These air pockets give AAC a thermal conductivity (K-value) of just 0.16 W/mK. In tropical climates, this means heat struggles to penetrate the building envelope. Commercial towers utilizing AAC for perimeter walls have reported up to a 30% reduction in HVAC (air conditioning) operational costs.</p>
@@ -62,7 +62,7 @@ export const articlesDatabase = {
     content: `
       <p>Every legacy has a foundation. Ours began in 1975 in Bhuj, Kutch, under the vision of Late Shri Dhanji Lal Parasiya. What started as a modest stone crushing operation has evolved across decades, locations, and generations into the highly automated material universe of Marutii Rocks today.</p>
       <br/>
-      <h3 class="text-2xl font-display text-charcoal my-6">Decades of Adaptation</h3>
+      <h3 class="text-2xl font-display text-white my-6">Decades of Adaptation</h3>
       <p>In 1986, the journey expanded to Vijayawada, venturing into sawmill operations. But the call of raw, structural material was strong. By 1990, the family established Shiv Shakthi Stone Crusher in Nelamangala, Bengaluru. This was a pivotal moment—laying the groundwork for a massive scaling of operations to meet the demands of a rapidly urbanizing India.</p>
       <br/>
       <p>Today, under the leadership of Manoj and Rohith Jayanthilal Parasiya, Marutii Rocks operates state-of-the-art aggregate crushing plants, fully automated brick molding units, and advanced sand washing facilities. We have transitioned from simply breaking stone to engineering structural integrity.</p>
@@ -85,10 +85,10 @@ export default function Article() {
   }
 
   return (
-    <div className="bg-warm-white text-charcoal min-h-screen font-body pt-20">
+    <div className="bg-[#080808] text-white min-h-screen font-body pt-20">
       
       {/* Hero Image */}
-      <div className="w-full h-[50vh] md:h-[70vh] bg-stone/20 relative">
+      <div className="w-full h-[50vh] md:h-[70vh] bg-white/[0.06] relative">
         <img 
           src={article.image} 
           alt={article.title} 
@@ -111,19 +111,21 @@ export default function Article() {
 
       {/* Article Content */}
       <div className="max-w-[800px] mx-auto px-12 py-24">
-        <Link to="/journal" className="text-xs tracking-[0.2em] font-bold text-charcoal/40 uppercase hover:text-jelly-rust transition-colors mb-16 inline-block">
+        <Link to="/journal" className="text-xs tracking-[0.2em] font-bold text-white/40 uppercase hover:text-jelly-rust transition-colors mb-16 inline-block">
           ← BACK TO JOURNAL
         </Link>
         
-        <p className="text-2xl font-light text-charcoal/80 italic mb-16 leading-relaxed border-l-2 border-jelly-rust pl-6">
+        <p className="text-2xl font-light text-white/80 italic mb-16 leading-relaxed border-l-2 border-jelly-rust pl-6">
           {article.excerpt}
         </p>
 
         <div 
-          className="prose prose-lg prose-stone max-w-none font-body text-charcoal/70 leading-relaxed"
+          className="prose prose-lg prose-stone max-w-none font-body text-white/70 leading-relaxed"
           dangerouslySetInnerHTML={{ __html: article.content }}
         />
       </div>
     </div>
   );
 }
+
+

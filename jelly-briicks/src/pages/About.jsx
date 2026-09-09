@@ -1,162 +1,96 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
-const journeyData = [
-  {
-    id: 'bhuj',
-    year: '1975',
-    location: 'BHUJ, KUTCH',
-    name: 'Late Shri Dhanji Lal Parasiya',
-    description: 'The journey began in Bhuj, Kutch, with the founding of a stone crusher and an entry into the construction-material industry.',
-    cx: 250,
-    cy: 150
-  },
-  {
-    id: 'vijayawada',
-    year: '1986',
-    location: 'VIJAYAWADA',
-    name: 'Late Shri Jayanthi Lal Dhanji Lal Parasiya',
-    description: 'The next chapter began in Vijayawada with the establishment of a sawmill.',
-    cx: 550,
-    cy: 350
-  },
-  {
-    id: 'bengaluru1',
-    year: '1990',
-    location: 'BENGALURU / NELAMANGALA',
-    name: 'Shiv Shakthi Stone Crusher',
-    description: 'The family moved to Bengaluru/Nelamangala and continued its journey in the construction-material industry through Shiv Shakthi Stone Crusher.',
-    cx: 350,
-    cy: 480
-  },
-  {
-    id: 'bengaluru2',
-    year: '2006',
-    location: 'BENGALURU',
-    name: 'MARUTII ROCKS',
-    description: 'The Shiv Shakthi Stone Crusher chapter came to an end and the next chapter began. This became the foundation for the present-day business.',
-    cx: 370,
-    cy: 530
-  }
+const values = [
+  { num: '01', title: 'Honesty of Material', desc: 'We never compromise on grade. Every product that leaves our facility is tested, documented, and honest to its specification.' },
+  { num: '02', title: 'Generational Thinking', desc: 'We build for structures that outlive us. Every decision is made with a 50-year horizon — not a quarterly target.' },
+  { num: '03', title: 'Craft over Speed', desc: 'Mist-curing takes 72 hours. Autoclaving takes 12. We do not rush the process because the process is the product.' },
+  { num: '04', title: 'The Land We Come From', desc: 'From the quarries of Bhuj to the construction sites of Bengaluru — we are tied to this land and responsible to it.' },
 ];
 
 export default function About() {
-  const [activeNode, setActiveNode] = useState(journeyData[0]);
-
   return (
-    <div className="pt-32 pb-24 px-6 max-w-6xl mx-auto min-h-screen flex flex-col items-center">
-      <div className="max-w-4xl text-center mb-32">
-        <h1 className="text-5xl md:text-6xl font-bold mb-12">ABOUT JELLY BRIICKS</h1>
-        <div className="text-xl text-charcoal/80 space-y-8 leading-relaxed">
-          <p>
-            <strong>JELLY BRIICKS</strong> is the building-material brand of MARUTII ROCKS.
-          </p>
-          <p>
-            We supply the essential materials that build what comes next. From solid cement bricks and AAC blocks to carefully graded aggregates and sand, our approach is built on precision, quality, and consistent supply.
-          </p>
-          <p>
-            We are not just a supplier; we are a material partner, backed by decades of experience in the construction material industry.
-          </p>
+    <div className="bg-[#080808] text-white min-h-screen pt-24">
+
+      {/* Hero */}
+      <section className="px-8 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">
+        <div className="absolute inset-0 bg-orb-rust-top opacity-40 pointer-events-none" />
+        <div className="relative">
+          <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-8">THE FAMILY</div>
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}
+            className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6"
+          >
+            Three Generations.<br /><span className="italic text-jelly-rust">One Obsession.</span>
+          </motion.h1>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
+            className="text-lg text-white/40 font-light max-w-2xl leading-relaxed"
+          >
+            Marutii Rocks is not a company. It is a family's relationship with stone, spanning half a century and three generations.
+          </motion.p>
         </div>
-      </div>
+      </section>
 
-      <div className="w-full border-t border-stone/30 pt-24 pb-12">
-        <h2 className="text-4xl font-bold mb-16 text-center tracking-tight">OUR JOURNEY</h2>
-        
-        <div className="flex flex-col lg:flex-row gap-16 items-start justify-center">
-          
-          {/* Architectural SVG Map */}
-          <div className="w-full lg:w-1/2 relative bg-stone/5 p-8 border border-stone/20 rounded-sm aspect-square flex items-center justify-center">
-            <svg viewBox="0 0 800 700" className="w-full h-full drop-shadow-sm">
-              {/* Abstract Map Background Grids */}
-              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(28, 28, 28, 0.03)" strokeWidth="1"/>
-              </pattern>
-              <rect width="800" height="700" fill="url(#grid)" />
-
-              {/* Connecting Paths */}
-              <motion.path 
-                d={`M ${journeyData[0].cx} ${journeyData[0].cy} 
-                    L ${journeyData[1].cx} ${journeyData[1].cy} 
-                    L ${journeyData[2].cx} ${journeyData[2].cy} 
-                    L ${journeyData[3].cx} ${journeyData[3].cy}`} 
-                fill="none" 
-                stroke="#d4d0c8" 
-                strokeWidth="2"
-                strokeDasharray="6 6"
-              />
-
-              {/* Highlight Path up to active node */}
-              <motion.path 
-                d={`M ${journeyData[0].cx} ${journeyData[0].cy} 
-                    ${journeyData.slice(1, journeyData.findIndex(n => n.id === activeNode.id) + 1).map(n => `L ${n.cx} ${n.cy}`).join(' ')}`} 
-                fill="none" 
-                stroke="#ff3b3f" 
-                strokeWidth="2"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.5, ease: "easeInOut" }}
-              />
-
-              {/* Nodes */}
-              {journeyData.map((node, idx) => (
-                <g 
-                  key={node.id} 
-                  className="cursor-pointer group"
-                  onClick={() => setActiveNode(node)}
-                  onMouseEnter={() => setActiveNode(node)}
-                >
-                  <circle 
-                    cx={node.cx} 
-                    cy={node.cy} 
-                    r={activeNode.id === node.id ? 10 : 6} 
-                    fill={activeNode.id === node.id ? '#ff3b3f' : '#2a2a2a'} 
-                    className="transition-all duration-300"
-                  />
-                  <circle 
-                    cx={node.cx} 
-                    cy={node.cy} 
-                    r={24} 
-                    fill="transparent" 
-                    stroke={activeNode.id === node.id ? 'rgba(255, 59, 63, 0.2)' : 'transparent'} 
-                    strokeWidth="1"
-                    className="transition-all duration-300"
-                  />
-                  <text 
-                    x={node.cx + 20} 
-                    y={node.cy + 5} 
-                    className={`text-sm font-bold tracking-widest transition-colors duration-300 ${activeNode.id === node.id ? 'fill-jelly-red' : 'fill-charcoal/50 group-hover:fill-charcoal'}`}
-                  >
-                    {node.year}
-                  </text>
-                </g>
-              ))}
-            </svg>
+      {/* Narrative */}
+      <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">
+        <div className="flex flex-col lg:flex-row gap-24 items-start">
+          <div className="lg:w-1/2">
+            <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1 }}
+              className="aspect-[4/5] rounded-2xl overflow-hidden glass"
+            >
+              <img src="/assets/vintage_crusher.jpg" alt="Legacy" className="w-full h-full object-cover opacity-60 grayscale hover:grayscale-0 hover:opacity-90 transition-all duration-1000" />
+            </motion.div>
           </div>
-
-          {/* Interactive Info Panel */}
-          <div className="w-full lg:w-1/2 min-h-[400px] flex flex-col justify-center bg-white p-12 border border-stone/20 shadow-sm relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-2 h-full bg-jelly-red transition-all duration-500"></div>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeNode.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-              >
-                <span className="text-jelly-red font-bold tracking-widest text-lg mb-2 block">{activeNode.year}</span>
-                <h3 className="text-4xl font-bold mb-4 text-charcoal">{activeNode.location}</h3>
-                <h4 className="text-xl font-bold mb-6 text-charcoal/90">{activeNode.name}</h4>
-                <p className="text-lg text-charcoal/70 leading-relaxed">
-                  {activeNode.description}
-                </p>
-              </motion.div>
-            </AnimatePresence>
+          <div className="lg:w-1/2 flex flex-col justify-center gap-10">
+            <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
+              className="font-display text-3xl md:text-4xl text-white/80 italic leading-snug"
+            >
+              "The first time my grandfather touched granite in Bhuj, he knew it was more than stone. It was the material of permanence."
+            </motion.p>
+            <div className="space-y-6 text-white/45 font-light leading-relaxed text-base">
+              <p>
+                In 1975, Late Shri Dhanji Lal Parasiya founded a stone crusher in Bhuj, Kutch. This was not a business plan — it was a calling. An instinct for material, for structure, for the honest weight of things built to last.
+              </p>
+              <p>
+                The family grew with India. From Kutch to Vijayawada, from a sawmill to a stone crusher in Nelamangala, each chapter added depth. In 2006, Marutii Rocks was established in Bengaluru — the natural evolution of five decades of learning.
+              </p>
+              <p>
+                Today, Jelly Briicks is the consumer face of that legacy — a premium product line that brings the family's engineering discipline to every construction project across Karnataka.
+              </p>
+            </div>
+            <Link to="/journey" className="text-[11px] tracking-[0.25em] font-bold uppercase text-jelly-rust hover:text-white transition-colors border-b border-jelly-rust/30 hover:border-white pb-1 w-max">
+              EXPLORE THE FULL JOURNEY →
+            </Link>
           </div>
-
         </div>
-      </div>
+      </section>
+
+      {/* Values */}
+      <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">
+        <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-16">CORE VALUES</div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {values.map((v, idx) => (
+            <motion.div key={v.num} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: idx * 0.1 }}
+              className="glass glass-hover rounded-2xl p-10"
+            >
+              <span className="text-[10px] tracking-[0.3em] text-white/20 font-bold uppercase">{v.num}</span>
+              <h3 className="font-display text-3xl text-white mt-4 mb-4">{v.title}</h3>
+              <p className="text-sm text-white/40 font-light leading-relaxed">{v.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="px-8 md:px-20 py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-orb-rust opacity-40 pointer-events-none" />
+        <div className="relative text-center max-w-2xl mx-auto">
+          <h2 className="font-display text-5xl text-white mb-6">Build with heritage<span className="text-jelly-rust">.</span></h2>
+          <p className="text-white/40 font-light mb-10">Reach out to the Marutii Rocks team for your next project.</p>
+          <Link to="/contact" className="px-12 py-4 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust">
+            GET IN TOUCH
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

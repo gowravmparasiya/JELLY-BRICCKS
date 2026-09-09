@@ -3,6 +3,7 @@
 
 @theme {
   --font-display: 'Cormorant Garamond', serif;
+  --font-sans: 'Manrope', sans-serif;
   --font-body: 'Manrope', sans-serif;
 
   /* Dark Obsidian Palette */

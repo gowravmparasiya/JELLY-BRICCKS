@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
 const projects = [
@@ -52,11 +52,10 @@ export default function Projects() {
 
       {/* Grid */}
       <section className="px-8 md:px-20 py-20">
-        <motion.div key={active} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
           {filtered.map((p, idx) => (
-            <motion.div key={p.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: idx * 0.07 }}
+            <motion.div key={p.id} layout initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.5, delay: idx * 0.05 }}
               className="glass glass-hover rounded-2xl overflow-hidden group"
             >
               <div className="aspect-[16/10] overflow-hidden relative">
@@ -78,6 +77,7 @@ export default function Projects() {
               </div>
             </motion.div>
           ))}
+          </AnimatePresence>
         </motion.div>
       </section>
     </div>

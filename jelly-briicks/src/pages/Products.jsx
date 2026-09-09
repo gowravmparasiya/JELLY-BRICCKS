@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const products = [
   // Aggregates
@@ -67,11 +67,10 @@ export default function Products() {
 
       {/* Products Grid */}
       <section className="px-8 md:px-20 py-20">
-        <motion.div key={active} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {filtered.map((p, idx) => (
-            <motion.div key={p.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: idx * 0.06 }}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((p, idx) => (
+            <motion.div key={p.id} layout initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.5, delay: idx * 0.05 }}
               className="glass glass-hover rounded-2xl overflow-hidden group"
             >
               <div className="aspect-[4/3] overflow-hidden">
@@ -94,6 +93,7 @@ export default function Products() {
               </div>
             </motion.div>
           ))}
+          </AnimatePresence>
         </motion.div>
       </section>
 

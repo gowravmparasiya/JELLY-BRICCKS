@@ -100,9 +100,9 @@ export default function JourneyMap() {
       {/* Split Screen Body */}
       <div className="flex flex-1 overflow-hidden">
 
-        {/* LEFT — Completely Static Map */}
-        <div className="hidden lg:flex w-1/2 shrink-0 items-center justify-center relative overflow-hidden">
-          <div className="relative w-full max-w-[580px] aspect-square mx-auto px-12">
+        {/* LEFT — Map Watermark (Absolute on Mobile, Side-by-Side on Desktop) */}
+        <div className="absolute lg:relative inset-0 w-full lg:w-1/2 flex shrink-0 items-center justify-center overflow-hidden pointer-events-none lg:pointer-events-auto z-0 opacity-40 lg:opacity-100">
+          <div className="relative w-full max-w-[580px] aspect-square mx-auto px-6 md:px-12">
 
             {/* India map watermark */}
             <img
@@ -121,10 +121,10 @@ export default function JourneyMap() {
                     L ${parseFloat(journeyData[1].left)} ${parseFloat(journeyData[1].top)}
                     L ${parseFloat(journeyData[2].left)} ${parseFloat(journeyData[2].top)}
                     L ${parseFloat(journeyData[3].left)} ${parseFloat(journeyData[3].top)}`}
-                stroke="rgba(255,255,255,0.1)"
-                strokeWidth="0.3"
-                strokeDasharray="1 1"
                 fill="none"
+                stroke="rgba(255,255,255,0.1)"
+                strokeWidth="0.5"
+                strokeDasharray="2 2"
               />
               {journeyData.slice(0, -1).map((node, idx) => {
                 const next = journeyData[idx + 1];
@@ -143,19 +143,19 @@ export default function JourneyMap() {
               })}
             </svg>
 
-            {/* Clickable Nodes */}
+            {/* Nodes */}
             {journeyData.map((node, idx) => {
               const isActive = activeIndex === idx;
               return (
                 <button
                   key={node.id}
                   onClick={() => scrollToSection(idx)}
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center group"
+                  className="absolute transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center group pointer-events-auto"
                   style={{ top: node.top, left: node.left }}
                 >
-                  <div className={`absolute w-16 h-16 rounded-full border transition-all duration-700 ${isActive ? 'border-jelly-rust opacity-40 scale-100' : 'border-white/10 opacity-0 scale-50 group-hover:opacity-20 group-hover:scale-75'}`} />
-                  <div className={`w-4 h-4 rounded-full transition-all duration-500 ${isActive ? 'bg-jelly-rust shadow-[0_0_20px_rgba(200,122,93,0.8)]' : 'bg-white/20 group-hover:bg-white/60'}`} />
-                  <div className={`absolute left-8 whitespace-nowrap transition-all duration-500 ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 group-hover:opacity-40 group-hover:translate-x-0'}`}>
+                  <div className={`absolute w-12 md:w-16 h-12 md:h-16 rounded-full border transition-all duration-700 ${isActive ? 'border-jelly-rust opacity-40 scale-100' : 'border-white/10 opacity-0 scale-50 group-hover:opacity-20 group-hover:scale-75'}`} />
+                  <div className={`w-3 md:w-4 h-3 md:h-4 rounded-full transition-all duration-500 ${isActive ? 'bg-jelly-rust shadow-[0_0_20px_rgba(200,122,93,0.8)]' : 'bg-white/20 group-hover:bg-white/60'}`} />
+                  <div className={`absolute left-6 md:left-8 whitespace-nowrap transition-all duration-500 hidden md:block ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 group-hover:opacity-40 group-hover:translate-x-0'}`}>
                     <div className="text-white text-xs font-bold tracking-[0.2em]">{node.location}</div>
                     <div className="text-jelly-rust text-xs font-bold tracking-widest mt-1">{node.year}</div>
                   </div>
@@ -169,7 +169,7 @@ export default function JourneyMap() {
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
-          className="w-full lg:w-1/2 overflow-y-auto px-12 md:px-16 relative"
+          className="w-full lg:w-1/2 overflow-y-auto px-6 md:px-16 relative z-10"
           style={{ scrollbarWidth: 'none' }}
         >
           <style dangerouslySetInnerHTML={{ __html: `.journey-scroll::-webkit-scrollbar { display: none; }` }} />

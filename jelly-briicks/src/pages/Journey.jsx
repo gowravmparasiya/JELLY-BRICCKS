@@ -108,7 +108,7 @@ export default function JourneyMap() {
             <img
               src="/assets/india_map.svg"
               alt="India Map"
-              className="absolute inset-0 w-full h-full object-contain filter invert opacity-[0.08] pointer-events-none"
+              className="absolute inset-0 w-full h-full object-contain opacity-10 pointer-events-none"
             />
 
             {/* Grid overlay */}

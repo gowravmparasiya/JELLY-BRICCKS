@@ -36,10 +36,10 @@ const HorizontalScroll = () => {
   const scrollRef = useRef(null);
 
   const featured = [
-    { title: 'PREMIUM AAC', sub: 'Lightweight masonry', img: '/assets/6-inch-bg.png' },
-    { title: '20MM AGGREGATE', sub: 'Structural grade', img: '/assets/agg-20mm.jpg' },
     { title: 'SOLID BRICK', sub: 'Load-bearing excellence', img: '/assets/4-inch-bg.png' },
+    { title: 'PREMIUM AAC', sub: 'Lightweight masonry', img: '/assets/6-inch-bg.png' },
     { title: 'M-SAND', sub: 'Zero-silt washed sand', img: '/assets/sand-1.jpg' },
+    { title: '20MM AGGREGATE', sub: 'Structural grade', img: '/assets/agg-20mm.jpg' },
     { title: '6MM AGGREGATE', sub: 'Fine concrete mix', img: '/assets/agg-6mm.jpg' },
   ];
 
@@ -108,14 +108,8 @@ const HorizontalScroll = () => {
 
 /* ─── Material Filter ─────────────────────────────────────────── */
 const MaterialFilter = () => {
-  const [active, setActive] = useState('aggregates');
+  const [active, setActive] = useState('bricks');
   const categories = {
-    aggregates: [
-      { name: '6MM AGGREGATE', image: '/assets/agg-6mm.jpg', desc: 'Precision crushed for fine concrete work.' },
-      { name: '12MM AGGREGATE', image: '/assets/agg-12mm.jpg', desc: 'Optimal interlocking for structural slabs.' },
-      { name: '20MM AGGREGATE', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation material.' },
-      { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.' },
-    ],
     bricks: [
       { name: '4" SOLID BRICK', image: '/assets/4-inch-bg.png', desc: 'Standard partition wall block.' },
       { name: '6" SOLID BRICK', image: '/assets/6-inch-bg.png', desc: 'Load-bearing exterior wall block.' },
@@ -126,6 +120,12 @@ const MaterialFilter = () => {
       { name: '6" AAC BLOCK', image: '/assets/6-inch-bg.png', desc: 'Thermal insulated exterior block.' },
       { name: '8" AAC BLOCK', image: '/assets/8-inch-bg.png', desc: 'Maximum insulation and fire resistance.' },
     ],
+    aggregates: [
+      { name: '6MM AGGREGATE', image: '/assets/agg-6mm.jpg', desc: 'Precision crushed for fine concrete work.' },
+      { name: '12MM AGGREGATE', image: '/assets/agg-12mm.jpg', desc: 'Optimal interlocking for structural slabs.' },
+      { name: '20MM AGGREGATE', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation material.' },
+      { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.' },
+    ],
   };
   return (
     <section className="px-8 md:px-20 py-32 border-b border-white/[0.06] relative overflow-hidden">
@@ -133,7 +133,7 @@ const MaterialFilter = () => {
       <div className="relative">
         <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-16 text-center">03 — BROWSE BY GRADE</div>
         <div className="flex flex-wrap justify-center gap-4 md:gap-12 mb-16">
-          {['aggregates', 'bricks', 'aac'].map((cat) => (
+          {['bricks', 'aac', 'aggregates'].map((cat) => (
             <button key={cat} onClick={() => setActive(cat)}
               className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === cat ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/30 hover:text-white'}`}
             >
@@ -179,14 +179,14 @@ export default function Home() {
   const stats = [
     { value: '50+', label: 'Years of Legacy', sub: 'Est. 1975, Bhuj Kutch' },
     { value: '3', label: 'Generations', sub: 'Family craftsmanship' },
-    { value: '4', label: 'Material Lines', sub: 'Aggregates • Bricks • AAC • Sand' },
+    { value: '4', label: 'Material Lines', sub: 'Bricks • AAC • Aggregates • Sand' },
     { value: '10K+', label: 'Tonnes Delivered', sub: 'Across Karnataka & beyond' },
   ];
 
   const materials = [
-    { num: '01', title: 'AGGREGATES', subtitle: 'Crushed stone, graded with discipline.', description: 'From the quarry to the pour — precision-graded granite aggregates for structural concrete.', img: '/assets/aggregates.png' },
-    { num: '02', title: 'BRICKS & BLOCKS', subtitle: 'The building unit, reconsidered.', description: 'Mist-cured solid cement bricks delivering 10+ N/mm² compressive strength.', img: '/assets/4-inch-bg.png' },
-    { num: '03', title: 'AAC BLOCKS', subtitle: 'Thermal precision for modern walls.', description: 'Autoclaved aerated concrete — 30% HVAC savings, 4-hour fire resistance.', img: '/assets/4-inch-aac-bg.png' },
+    { num: '01', title: 'SOLID BRICKS', subtitle: 'The building unit, reconsidered.', description: 'Mist-cured solid cement bricks delivering 10+ N/mm² compressive strength.', img: '/assets/4-inch-bg.png' },
+    { num: '02', title: 'AAC BLOCKS', subtitle: 'Thermal precision for modern walls.', description: 'Autoclaved aerated concrete — 30% HVAC savings, 4-hour fire resistance.', img: '/assets/4-inch-aac-bg.png' },
+    { num: '03', title: 'AGGREGATES', subtitle: 'Crushed stone, graded with discipline.', description: 'From the quarry to the pour — precision-graded granite aggregates for structural concrete.', img: '/assets/aggregates.png' },
   ];
 
   const processItems = [

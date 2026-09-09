@@ -3,19 +3,29 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const products = [
-  { id: 1, category: 'aggregates', name: '6MM Aggregate', grade: 'Fine Grade', img: '/assets/agg-6mm.jpg', specs: ['Size: 4–8mm', 'Shape: Cubical', 'Use: Plastering mix, M20 concrete'] },
-  { id: 2, category: 'aggregates', name: '12MM Aggregate', grade: 'Standard Grade', img: '/assets/agg-12mm.jpg', specs: ['Size: 10–14mm', 'Shape: Cubical', 'Use: RCC slabs, beams'] },
-  { id: 3, category: 'aggregates', name: '20MM Aggregate', grade: 'Structural Grade', img: '/assets/agg-20mm.jpg', specs: ['Size: 18–22mm', 'Shape: Cubical', 'Use: Foundation, M30+ concrete'] },
-  { id: 4, category: 'aggregates', name: 'M-Sand', grade: 'Washed Grade', img: '/assets/sand-1.jpg', specs: ['Zone: II', 'Silt: <2%', 'Use: Concrete & plastering'] },
-  { id: 5, category: 'bricks', name: '4" Solid Brick', grade: 'Standard', img: '/assets/4-inch-bg.png', specs: ['Size: 400×200×100mm', 'Strength: 7.5 N/mm²', 'Use: Partition walls'] },
-  { id: 6, category: 'bricks', name: '6" Solid Brick', grade: 'Load-Bearing', img: '/assets/6-inch-bg.png', specs: ['Size: 400×200×150mm', 'Strength: 10 N/mm²', 'Use: Exterior walls'] },
-  { id: 7, category: 'bricks', name: '8" Solid Brick', grade: 'Heavy Duty', img: '/assets/8-inch-bg.png', specs: ['Size: 400×200×200mm', 'Strength: 12.5 N/mm²', 'Use: Load-bearing walls'] },
-  { id: 8, category: 'aac', name: '4" AAC Block', grade: 'Lightweight', img: '/assets/4-inch-aac-bg.png', specs: ['Size: 600×200×100mm', 'Density: 550 kg/m³', 'Use: Internal partitions'] },
-  { id: 9, category: 'aac', name: '6" AAC Block', grade: 'Thermal Grade', img: '/assets/6-inch-bg.png', specs: ['Size: 600×200×150mm', 'Density: 550 kg/m³', 'Use: Exterior walls'] },
-  { id: 10, category: 'aac', name: '8" AAC Block', grade: 'Max Insulation', img: '/assets/8-inch-bg.png', specs: ['Size: 600×200×200mm', 'Fire: 4-hour rated', 'Use: High thermal walls'] },
+  // Aggregates
+  { id: 1, category: 'aggregates', name: '6MM Aggregate', grade: 'Fine Grade', img: '/assets/agg-6mm.jpg', specs: ['Size: 4–8mm', 'Shape: Cubical VSI', 'Use: Plastering mix, M20 concrete'] },
+  { id: 2, category: 'aggregates', name: '12MM Aggregate', grade: 'Standard Grade', img: '/assets/agg-12mm.jpg', specs: ['Size: 10–14mm', 'Shape: Cubical VSI', 'Use: RCC slabs, beams, columns'] },
+  { id: 3, category: 'aggregates', name: '20MM Aggregate', grade: 'Structural Grade', img: '/assets/agg-20mm.jpg', specs: ['Size: 18–22mm', 'Shape: Cubical VSI', 'Use: Foundation, M30+ concrete'] },
+  { id: 4, category: 'aggregates', name: '40MM Aggregate', grade: 'Heavy Grade', img: '/assets/agg-40mm.jpg', specs: ['Size: 35–45mm', 'Shape: Cubical', 'Use: PCC, mass concrete, roads'] },
+
+  // Sand
+  { id: 5, category: 'sand', name: 'M-Sand (Concrete)', grade: 'Zone II — Concrete Grade', img: '/assets/sand-1.jpg', specs: ['Fineness Modulus: 2.6–3.0', 'Silt Content: <2%', 'Use: Structural concrete, RCC'] },
+  { id: 6, category: 'sand', name: 'P-Sand (Plastering)', grade: 'Zone III — Plastering Grade', img: '/assets/sand-2.jpg', specs: ['Fineness Modulus: 1.5–2.5', 'Silt Content: <3%', 'Use: Internal & external plastering'] },
+  { id: 7, category: 'sand', name: 'ROBO Sand', grade: 'Premium Washed Grade', img: '/assets/sand-3.jpg', specs: ['Zero organic impurities', 'Hydro-cyclone washed', 'Use: High-grade concrete & plastering'] },
+
+  // Bricks
+  { id: 8, category: 'bricks', name: '4" Solid Brick', grade: 'Standard', img: '/assets/4-inch-bg.png', specs: ['Size: 400×200×100mm', 'Strength: 7.5 N/mm²', 'Use: Partition walls'] },
+  { id: 9, category: 'bricks', name: '6" Solid Brick', grade: 'Load-Bearing', img: '/assets/6-inch-bg.png', specs: ['Size: 400×200×150mm', 'Strength: 10 N/mm²', 'Use: Exterior walls'] },
+  { id: 10, category: 'bricks', name: '8" Solid Brick', grade: 'Heavy Duty', img: '/assets/8-inch-bg.png', specs: ['Size: 400×200×200mm', 'Strength: 12.5 N/mm²', 'Use: Load-bearing walls'] },
+
+  // AAC
+  { id: 11, category: 'aac', name: '4" AAC Block', grade: 'Lightweight', img: '/assets/4-inch-aac-bg.png', specs: ['Size: 600×200×100mm', 'Density: 550 kg/m³', 'Use: Internal partitions'] },
+  { id: 12, category: 'aac', name: '6" AAC Block', grade: 'Thermal Grade', img: '/assets/6-inch-bg.png', specs: ['Size: 600×200×150mm', 'Density: 550 kg/m³', 'Use: Exterior walls'] },
+  { id: 13, category: 'aac', name: '8" AAC Block', grade: 'Max Insulation', img: '/assets/8-inch-bg.png', specs: ['Size: 600×200×200mm', 'Fire: 4-hour rated', 'Use: High thermal walls'] },
 ];
 
-const filters = ['all', 'aggregates', 'bricks', 'aac'];
+const filters = ['all', 'aggregates', 'sand', 'bricks', 'aac'];
 
 export default function Products() {
   const [active, setActive] = useState('all');
@@ -49,7 +59,7 @@ export default function Products() {
             <button key={f} onClick={() => setActive(f)}
               className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === f ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/30 hover:text-white'}`}
             >
-              {f === 'aac' ? 'AAC Blocks' : f === 'all' ? 'All Products' : f}
+              {f === 'aac' ? 'AAC Blocks' : f === 'all' ? 'All Products' : f === 'sand' ? 'Sand' : f}
             </button>
           ))}
         </div>

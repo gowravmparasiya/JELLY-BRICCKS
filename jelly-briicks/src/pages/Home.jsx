@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 
 /* ─── Accordion ──────────────────────────────────────────────── */
 const AccordionItem = ({ title, content, idx }) => {
@@ -118,10 +118,13 @@ const HorizontalScroll = () => {
 
 /* ─── Main Home ───────────────────────────────────────────────── */
 export default function Home() {
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 1000], [0, 300]);
+
   const stats = [
     { value: '50+', label: 'Years of Legacy', sub: 'Est. 1975, Bhuj Kutch' },
     { value: '3', label: 'Generations', sub: 'Family craftsmanship' },
-    { value: '4', label: 'Material Lines', sub: 'Aggregates · Bricks · AAC · Sand' },
+    { value: '4', label: 'Material Lines', sub: 'Aggregates • Bricks • AAC • Sand' },
     { value: '10K+', label: 'Tonnes Delivered', sub: 'Across Karnataka & beyond' },
   ];
 
@@ -148,7 +151,7 @@ export default function Home() {
           initial={{ scale: 1.12 }} animate={{ scale: 1 }}
           transition={{ duration: 3, ease: 'easeOut' }}
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url(/assets/hero_bg.jpg)', filter: 'brightness(0.35)' }}
+          style={{ backgroundImage: 'url(/assets/hero_bg.jpg)', filter: 'brightness(0.35)', y }}
         />
         {/* Rust orb */}
         <div className="absolute inset-0 bg-orb-rust-top pointer-events-none" />

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+import Magnetic from './Magnetic';
 
 const navLinks = [
   { name: 'CATALOG', path: '/products' },
@@ -14,18 +15,31 @@ export default function Navigation() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious();
+    if (latest > 100) setScrolled(true);
+    else setScrolled(false);
+    
+    if (latest > 150 && latest > previous) {
+      setHidden(true); // scrolling down
+    } else {
+      setHidden(false); // scrolling up
+    }
+  });
 
   useEffect(() => setMenuOpen(false), [location]);
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-50 h-24 flex items-center px-8 md:px-16 transition-all duration-500 ${scrolled ? 'bg-black/60 backdrop-blur-xl border-b border-white/[0.06]' : 'bg-transparent'}`}>
+      <motion.nav 
+        variants={{ visible: { y: 0 }, hidden: { y: "-100%" } }}
+        animate={hidden ? "hidden" : "visible"}
+        transition={{ duration: 0.4, ease: [0.33, 1, 0.68, 1] }}
+        className={`fixed top-0 left-0 right-0 z-50 h-24 flex items-center px-8 md:px-16 transition-colors duration-500 ${scrolled ? 'bg-black/60 backdrop-blur-xl border-b border-white/[0.06]' : 'bg-transparent'}`}
+      >
         
         {/* Logo */}
         <Link to="/" className="flex-shrink-0">
@@ -47,9 +61,11 @@ export default function Navigation() {
             </Link>
           ))}
 
-          <Link to="/contact" className="ml-8 px-6 py-2 text-[10px] tracking-[0.2em] font-bold border border-white/15 text-white/70 hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300">
-            ENQUIRE
-          </Link>
+          <Magnetic>
+            <Link to="/contact" className="ml-8 px-6 py-2 text-[10px] tracking-[0.2em] font-bold border border-white/15 text-white/70 hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300 inline-block">
+              START A CONVERSATION
+            </Link>
+          </Magnetic>
         </div>
 
         {/* Mobile Hamburger */}
@@ -64,7 +80,7 @@ export default function Navigation() {
             <span className={`block h-px bg-current transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </div>
         </button>
-      </nav>
+      </motion.nav>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>

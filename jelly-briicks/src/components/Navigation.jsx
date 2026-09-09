@@ -29,7 +29,7 @@ export default function Navigation() {
         
         {/* Logo */}
         <Link to="/" className="flex-shrink-0">
-          <img src="/assets/logo.png" alt="Jelly Briicks" className="h-10 w-auto brightness-0 invert opacity-90 hover:opacity-100 transition-opacity" />
+          <img src="/assets/logo.png" alt="Jelly Briicks" className="h-12 w-auto" />
         </Link>
 
         {/* Desktop Links */}
@@ -47,24 +47,9 @@ export default function Navigation() {
             </Link>
           ))}
 
-          {/* Icons */}
-          <div className="flex items-center gap-5 ml-6 pl-6 border-l border-white/10">
-            <button className="text-white/40 hover:text-white transition-colors" aria-label="Search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-              </svg>
-            </button>
-            <button className="text-white/40 hover:text-white transition-colors" aria-label="Quote">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-                <line x1="3" y1="6" x2="21" y2="6"/>
-                <path d="M16 10a4 4 0 0 1-8 0"/>
-              </svg>
-            </button>
-            <Link to="/contact" className="px-5 py-2 text-[10px] tracking-[0.2em] font-bold border border-white/15 text-white/70 hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300">
-              ENQUIRE
-            </Link>
-          </div>
+          <Link to="/contact" className="ml-8 px-6 py-2 text-[10px] tracking-[0.2em] font-bold border border-white/15 text-white/70 hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300">
+            ENQUIRE
+          </Link>
         </div>
 
         {/* Mobile Hamburger */}

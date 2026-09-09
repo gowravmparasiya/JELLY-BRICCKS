@@ -10,7 +10,7 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <img src="/assets/logo.png" alt="Jelly Briicks" className="h-12 w-auto brightness-0 invert opacity-70 mb-8" />
+            <img src="/assets/logo.png" alt="Jelly Briicks" className="h-12 w-auto opacity-80 mb-8" />
             <p className="text-sm text-white/40 leading-relaxed max-w-xs">
               Engineered for structural integrity, designed for structures that stay. A premium building material brand.
             </p>

@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="max-w-[1600px] mx-auto">
 
         {/* Top row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 pb-16 border-b border-white/[0.06]">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-white/[0.06]">
 
           {/* Brand */}
           <div>
@@ -14,11 +14,22 @@ export default function Footer() {
             <p className="text-sm text-white/40 leading-relaxed max-w-xs">
               Engineered for structural integrity, designed for structures that stay. A premium building material brand.
             </p>
-            <a href="mailto:info@marutiirocks.com" className="block mt-6 text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors">
-              INFO@MARUTIIROCKS.COM
+            <a href="mailto:jellybriicks@gmail.com" className="block mt-6 text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors">
+              JELLYBRIICKS@GMAIL.COM
             </a>
-            <a href="tel:+919876543210" className="block mt-2 text-xs tracking-[0.15em] font-bold text-white/30 hover:text-white transition-colors">
-              +91 98765 43210
+            <a href="tel:+919513001155" className="block mt-2 text-xs tracking-[0.15em] font-bold text-white/30 hover:text-white transition-colors">
+              +91 95130 01155
+            </a>
+            <a
+              href="https://www.instagram.com/jellybriicks?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 mt-5 text-[10px] tracking-[0.2em] font-bold text-white/25 hover:text-jelly-rust transition-colors uppercase"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+              INSTAGRAM
             </a>
           </div>
 
@@ -49,6 +60,36 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
+          {/* Map */}
+          <div>
+            <h4 className="text-[10px] tracking-[0.25em] font-bold text-white/25 uppercase mb-8">Find Us</h4>
+            <a
+              href="https://maps.app.goo.gl/qWEMxWeKxUnFuATQ6"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block group"
+            >
+              {/* Map Preview iframe */}
+              <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-white/[0.06] group-hover:border-jelly-rust/40 transition-colors mb-3">
+                <iframe
+                  title="Jelly Briicks Location"
+                  src="https://maps.google.com/maps?q=Nelamangala,Bengaluru&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                  width="100%"
+                  height="100%"
+                  className="opacity-60 group-hover:opacity-90 transition-opacity grayscale"
+                  style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg)' }}
+                  loading="lazy"
+                  allowFullScreen
+                />
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/60 to-transparent" />
+                <div className="absolute bottom-3 left-3 text-[9px] tracking-[0.2em] font-bold text-white/60 uppercase">Open in Maps ↗</div>
+              </div>
+            </a>
+            <p className="text-xs text-white/25 font-light leading-relaxed">
+              Nelamangala, Bengaluru Rural<br />Karnataka, India
+            </p>
+          </div>
         </div>
 
         {/* Bottom row */}
@@ -56,11 +97,14 @@ export default function Footer() {
           <div className="text-[10px] tracking-[0.2em] font-bold text-white/20 uppercase">
             © MARUTII ROCKS. ALL RIGHTS RESERVED.
           </div>
-          <div className="flex gap-8">
-            <a href="#" className="text-[10px] tracking-[0.2em] font-bold text-white/25 hover:text-jelly-rust transition-colors uppercase">
-              INSTAGRAM
-            </a>
-          </div>
+          <a
+            href="https://www.instagram.com/jellybriicks?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[10px] tracking-[0.2em] font-bold text-white/25 hover:text-jelly-rust transition-colors uppercase"
+          >
+            INSTAGRAM
+          </a>
         </div>
       </div>
     </footer>

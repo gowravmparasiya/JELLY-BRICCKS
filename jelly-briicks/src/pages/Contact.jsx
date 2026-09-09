@@ -118,33 +118,53 @@ export default function Contact() {
             <div>
               <h3 className="font-display text-3xl text-white mb-4">Corporate Studio<span className="text-jelly-rust">.</span></h3>
               <p className="text-white/40 font-light leading-loose text-sm">
-                124, 2nd Floor, Marutii Rocks Tower<br />
-                Residency Road, Bengaluru<br />
-                Karnataka, India 560025
+                Jelly Briicks — Marutii Rocks<br />
+                Nelamangala, Bengaluru Rural<br />
+                Karnataka, India
               </p>
-              <a href="mailto:info@marutiirocks.com" className="block mt-6 text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors uppercase">
-                INFO@MARUTIIROCKS.COM
+              <a href="mailto:jellybriicks@gmail.com" className="block mt-6 text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors uppercase">
+                jellybriicks@gmail.com
               </a>
-              <a href="tel:+919876543210" className="block mt-2 text-xs tracking-[0.15em] font-bold text-white/30 hover:text-jelly-rust transition-colors">
-                +91 98765 43210
+              <a href="tel:+919513001155" className="block mt-2 text-xs tracking-[0.15em] font-bold text-white/30 hover:text-jelly-rust transition-colors">
+                +91 95130 01155
               </a>
             </div>
 
             <div>
-              <h3 className="font-display text-3xl text-white mb-4">Plant & Quarry<span className="text-jelly-rust">.</span></h3>
-              <p className="text-white/40 font-light leading-loose text-sm">
-                Marutii Rocks Industrial Area<br />
-                Nelamangala Taluk<br />
-                Bengaluru Rural District 562123
-              </p>
-              <p className="text-white/25 text-xs mt-4 italic">Visits by prior appointment only.</p>
+              <h3 className="font-display text-3xl text-white mb-4">Location<span className="text-jelly-rust">.</span></h3>
+              <a
+                href="https://maps.app.goo.gl/qWEMxWeKxUnFuATQ6"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block group"
+              >
+                <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-white/[0.06] group-hover:border-jelly-rust/40 transition-colors mb-3">
+                  <iframe
+                    title="Jelly Briicks Location"
+                    src="https://maps.google.com/maps?q=Nelamangala,Bengaluru&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="100%"
+                    className="opacity-60 group-hover:opacity-90 transition-opacity"
+                    style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg)' }}
+                    loading="lazy"
+                    allowFullScreen
+                  />
+                  <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/50 to-transparent" />
+                  <div className="absolute bottom-3 left-3 text-[9px] tracking-[0.2em] font-bold text-white/60 uppercase">Open in Google Maps ↗</div>
+                </div>
+              </a>
             </div>
 
             <div>
               <h3 className="font-display text-xl text-white mb-5">Follow</h3>
-              <div className="flex flex-col gap-3">
-                <a href="#" className="text-[11px] tracking-[0.2em] font-bold text-white/25 hover:text-jelly-rust transition-colors uppercase">INSTAGRAM</a>
-              </div>
+              <a
+                href="https://www.instagram.com/jellybriicks?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] tracking-[0.2em] font-bold text-white/25 hover:text-jelly-rust transition-colors uppercase"
+              >
+                INSTAGRAM
+              </a>
             </div>
           </motion.div>
         </div>

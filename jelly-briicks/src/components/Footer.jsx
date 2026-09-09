@@ -57,11 +57,9 @@ export default function Footer() {
             © MARUTII ROCKS. ALL RIGHTS RESERVED.
           </div>
           <div className="flex gap-8">
-            {['INSTAGRAM', 'LINKEDIN', 'YOUTUBE'].map((s) => (
-              <a key={s} href="#" className="text-[10px] tracking-[0.2em] font-bold text-white/25 hover:text-jelly-rust transition-colors uppercase">
-                {s}
-              </a>
-            ))}
+            <a href="#" className="text-[10px] tracking-[0.2em] font-bold text-white/25 hover:text-jelly-rust transition-colors uppercase">
+              INSTAGRAM
+            </a>
           </div>
         </div>
       </div>

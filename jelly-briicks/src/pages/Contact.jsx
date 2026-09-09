@@ -143,9 +143,7 @@ export default function Contact() {
             <div>
               <h3 className="font-display text-xl text-white mb-5">Follow</h3>
               <div className="flex flex-col gap-3">
-                {['INSTAGRAM', 'LINKEDIN', 'YOUTUBE'].map(s => (
-                  <a key={s} href="#" className="text-[11px] tracking-[0.2em] font-bold text-white/25 hover:text-jelly-rust transition-colors uppercase">{s}</a>
-                ))}
+                <a href="#" className="text-[11px] tracking-[0.2em] font-bold text-white/25 hover:text-jelly-rust transition-colors uppercase">INSTAGRAM</a>
               </div>
             </div>
           </motion.div>

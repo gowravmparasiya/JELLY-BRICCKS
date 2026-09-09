@@ -19,7 +19,6 @@ import Journey from './pages/Journey';
 import Family from './pages/Family';
 import TechnicalSpecs from './pages/TechnicalSpecs';
 import Sustainability from './pages/Sustainability';
-import Careers from './pages/Careers';
 import Terms from './pages/Terms';
 
 /* ── Staggered Curtain Transition ──────────────────────── */
@@ -95,7 +94,6 @@ function AnimatedRoutes() {
         {/* Footer Pages */}
         <Route path="/technical-specs" element={<PageWrapper><TechnicalSpecs /></PageWrapper>} />
         <Route path="/sustainability" element={<PageWrapper><Sustainability /></PageWrapper>} />
-        <Route path="/careers" element={<PageWrapper><Careers /></PageWrapper>} />
         <Route path="/terms" element={<PageWrapper><Terms /></PageWrapper>} />
         
         <Route path="*" element={

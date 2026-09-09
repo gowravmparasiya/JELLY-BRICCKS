@@ -60,7 +60,7 @@ export default function Footer() {
           <div>
             <h4 className="text-[10px] tracking-[0.25em] font-bold text-white/25 uppercase mb-8">Resources</h4>
             <ul className="space-y-4">
-              {[['CONTACT US', '/contact'], ['TECHNICAL SPECS', '/technical-specs'], ['SUSTAINABILITY', '/sustainability'], ['CAREERS', '/careers'], ['TERMS OF SERVICE', '/terms']].map(([name, path]) => (
+              {[['CONTACT US', '/contact'], ['TECHNICAL SPECS', '/technical-specs'], ['SUSTAINABILITY', '/sustainability'], ['TERMS OF SERVICE', '/terms']].map(([name, path]) => (
                 <li key={name}>
                   {name === 'CONTACT US' ? (
                     <Magnetic>

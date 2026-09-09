@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import SplitText from '../components/SplitText';
+import Magnetic from '../components/Magnetic';
 
 export default function Contact() {
   const [status, setStatus] = useState('');
@@ -21,11 +23,13 @@ export default function Contact() {
         <div className="absolute inset-0 bg-orb-rust-top opacity-50 pointer-events-none" />
         <div className="relative max-w-3xl">
           <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-8">GET IN TOUCH</div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}
-            className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6"
-          >
-            Build with the<br /><span className="italic text-jelly-rust">right material.</span>
-          </motion.h1>
+          <h1 className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6">
+            <SplitText>Build with the</SplitText>
+            <br />
+            <span className="italic text-jelly-rust">
+              <SplitText delay={0.15}>right material.</SplitText>
+            </span>
+          </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
             className="text-lg text-white/40 font-light leading-relaxed"
           >
@@ -102,11 +106,13 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit"
-                  className="px-14 py-5 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust"
-                >
-                  SUBMIT ENQUIRY
-                </button>
+                <Magnetic>
+                  <button type="submit"
+                    className="px-14 py-5 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust"
+                  >
+                    SUBMIT ENQUIRY
+                  </button>
+                </Magnetic>
               </motion.form>
             )}
           </div>

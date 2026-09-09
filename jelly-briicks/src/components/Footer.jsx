@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Magnetic from './Magnetic';
 
 export default function Footer() {
   return (
@@ -14,12 +15,20 @@ export default function Footer() {
             <p className="text-sm text-white/40 leading-relaxed max-w-xs">
               Engineered for structural integrity, designed for structures that stay. A premium building material brand.
             </p>
-            <a href="mailto:jellybriicks@gmail.com" className="block mt-6 text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors">
-              JELLYBRIICKS@GMAIL.COM
-            </a>
-            <a href="tel:+919513001155" className="block mt-2 text-xs tracking-[0.15em] font-bold text-white/30 hover:text-white transition-colors">
-              +91 95130 01155
-            </a>
+            <div className="mt-6">
+              <Magnetic>
+                <a href="mailto:jellybriicks@gmail.com" className="text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors inline-block">
+                  JELLYBRIICKS@GMAIL.COM
+                </a>
+              </Magnetic>
+            </div>
+            <div className="mt-2">
+              <Magnetic>
+                <a href="tel:+919513001155" className="text-xs tracking-[0.15em] font-bold text-white/30 hover:text-white transition-colors inline-block">
+                  +91 95130 01155
+                </a>
+              </Magnetic>
+            </div>
             <a
               href="https://www.instagram.com/jellybriicks?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="
               target="_blank"
@@ -53,9 +62,17 @@ export default function Footer() {
             <ul className="space-y-4">
               {[['CONTACT US', '/contact'], ['TECHNICAL SPECS', '#'], ['SUSTAINABILITY', '#'], ['CAREERS', '#'], ['TERMS OF SERVICE', '#']].map(([name, path]) => (
                 <li key={name}>
-                  <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/40 hover:text-jelly-rust transition-colors uppercase">
-                    {name}
-                  </Link>
+                  {name === 'CONTACT US' ? (
+                    <Magnetic>
+                      <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/40 hover:text-jelly-rust transition-colors uppercase inline-block">
+                        {name}
+                      </Link>
+                    </Magnetic>
+                  ) : (
+                    <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/40 hover:text-jelly-rust transition-colors uppercase">
+                      {name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

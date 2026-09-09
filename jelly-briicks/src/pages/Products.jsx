@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import ImageReveal from '../components/ImageReveal';
+import SplitText from '../components/SplitText';
 
 const products = [
   // Aggregates
@@ -40,8 +42,11 @@ export default function Products() {
         <div className="relative">
           <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-8">MATERIAL CATALOG</div>
           <h1 className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6">
-            <span className="block overflow-hidden"><motion.span className="block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}>Every Material,</motion.span></span>
-            <span className="block overflow-hidden"><motion.span className="block italic text-jelly-rust" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: [0.33, 1, 0.68, 1] }}>Purpose-Built.</motion.span></span>
+            <SplitText>Every Material,</SplitText>
+            <br />
+            <span className="italic text-jelly-rust">
+              <SplitText delay={0.1}>Purpose-Built.</SplitText>
+            </span>
           </h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }}
             className="text-lg text-white/40 font-light max-w-xl leading-relaxed"

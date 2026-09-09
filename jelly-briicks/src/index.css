@@ -75,7 +75,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: auto; }
   body {
     @apply font-body antialiased;
     background-color: #080808;

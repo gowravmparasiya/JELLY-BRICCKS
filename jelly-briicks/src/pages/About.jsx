@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import SplitText from '../components/SplitText';
+import ImageReveal from '../components/ImageReveal';
 
 const values = [
   { num: '01', title: 'Honesty of Material', desc: 'We never compromise on grade. Every product that leaves our facility is tested, documented, and honest to its specification.' },
@@ -18,8 +20,11 @@ export default function About() {
         <div className="relative">
           <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-8">THE FAMILY</div>
           <h1 className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6">
-            <span className="block overflow-hidden"><motion.span className="block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}>Three Generations.</motion.span></span>
-            <span className="block overflow-hidden"><motion.span className="block italic text-jelly-rust" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: [0.33, 1, 0.68, 1] }}>One Obsession.</motion.span></span>
+            <SplitText>Three Generations.</SplitText>
+            <br />
+            <span className="italic text-jelly-rust">
+              <SplitText delay={0.1}>One Obsession.</SplitText>
+            </span>
           </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
             className="text-lg text-white/40 font-light max-w-2xl leading-relaxed"
@@ -33,11 +38,12 @@ export default function About() {
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">
         <div className="flex flex-col lg:flex-row gap-24 items-start">
           <div className="lg:w-1/2">
-            <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1 }}
-              className="aspect-[4/5] rounded-2xl overflow-hidden glass"
-            >
-              <img src="/assets/vintage_crusher.jpg" alt="Legacy" className="w-full h-full object-cover opacity-60 grayscale hover:grayscale-0 hover:opacity-90 transition-all duration-1000" />
-            </motion.div>
+            <ImageReveal
+              src="/assets/vintage_crusher.jpg"
+              alt="Legacy"
+              className="aspect-[4/5] rounded-2xl glass"
+              direction="left"
+            />
           </div>
           <div className="lg:w-1/2 flex flex-col justify-center gap-10">
             <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}

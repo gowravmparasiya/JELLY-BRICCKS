@@ -171,6 +171,7 @@ export default function JourneyMap() {
           onScroll={handleScroll}
           className="w-full lg:w-1/2 overflow-y-auto px-6 md:px-16 relative z-10"
           style={{ scrollbarWidth: 'none' }}
+          data-lenis-prevent="true"
         >
           <style dangerouslySetInnerHTML={{ __html: `.journey-scroll::-webkit-scrollbar { display: none; }` }} />
 

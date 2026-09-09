@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-
 import Magnetic from './Magnetic';
 
 const navLinks = [
-  { name: 'CATALOG', path: '/products' },
+  { name: 'HOME', path: '/' },
   { 
     name: 'ABOUT US', 
     path: '/about',
@@ -13,6 +13,7 @@ const navLinks = [
       { name: 'THE FAMILY', path: '/family' }
     ]
   },
+  { name: 'CATALOG', path: '/products' },
   { name: 'PROJECTS', path: '/projects' },
   { name: 'JOURNAL', path: '/journal' },
 ];
@@ -131,12 +132,6 @@ export default function Navigation() {
             {/* Menu Links */}
             <div className="flex-1 flex flex-col justify-center px-10 -mt-12 overflow-y-auto">
               <div className="flex flex-col gap-6 py-10">
-                
-                <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: 0 }}>
-                  <Link to="/" className={`font-display text-4xl sm:text-5xl transition-colors ${location.pathname === '/' ? 'text-jelly-rust' : 'text-white/80 hover:text-jelly-rust'}`}>
-                    HOME
-                  </Link>
-                </motion.div>
 
                 {navLinks.map((link, i) => (
                   <motion.div

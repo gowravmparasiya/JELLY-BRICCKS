@@ -23,16 +23,16 @@ export default function TechnicalSpecs() {
             <div className="glass p-8 rounded-2xl">
               <h3 className="text-white text-xl font-display mb-4">Solid Cement Bricks</h3>
               <ul className="space-y-4 text-sm">
-                <li className="flex justify-between border-b border-white/5 pb-2"><span>Compressive Strength</span> <span className="text-white">&gt;10 N/mm²</span></li>
+                <li className="flex justify-between border-b border-white/5 pb-2"><span>Compressive Strength</span> <span className="text-white">&gt;10 N/mmÂ²</span></li>
                 <li className="flex justify-between border-b border-white/5 pb-2"><span>Water Absorption</span> <span className="text-white">&lt;10%</span></li>
-                <li className="flex justify-between border-b border-white/5 pb-2"><span>Dry Density</span> <span className="text-white">1800 kg/m³</span></li>
+                <li className="flex justify-between border-b border-white/5 pb-2"><span>Dry Density</span> <span className="text-white">1800 kg/mÂ³</span></li>
               </ul>
             </div>
             
             <div className="glass p-8 rounded-2xl">
               <h3 className="text-white text-xl font-display mb-4">AAC Blocks</h3>
               <ul className="space-y-4 text-sm">
-                <li className="flex justify-between border-b border-white/5 pb-2"><span>Compressive Strength</span> <span className="text-white">3-4 N/mm²</span></li>
+                <li className="flex justify-between border-b border-white/5 pb-2"><span>Compressive Strength</span> <span className="text-white">3-4 N/mmÂ²</span></li>
                 <li className="flex justify-between border-b border-white/5 pb-2"><span>Thermal Conductivity (k)</span> <span className="text-white">0.16 W/mK</span></li>
                 <li className="flex justify-between border-b border-white/5 pb-2"><span>Fire Resistance</span> <span className="text-white">Up to 4 hours</span></li>
               </ul>

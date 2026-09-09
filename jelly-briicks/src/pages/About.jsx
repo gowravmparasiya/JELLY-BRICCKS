@@ -17,11 +17,10 @@ export default function About() {
         <div className="absolute inset-0 bg-orb-rust-top opacity-40 pointer-events-none" />
         <div className="relative">
           <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-8">THE FAMILY</div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}
-            className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6"
-          >
-            Three Generations.<br /><span className="italic text-jelly-rust">One Obsession.</span>
-          </motion.h1>
+          <h1 className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6">
+            <span className="block overflow-hidden"><motion.span className="block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}>Three Generations.</motion.span></span>
+            <span className="block overflow-hidden"><motion.span className="block italic text-jelly-rust" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: [0.33, 1, 0.68, 1] }}>One Obsession.</motion.span></span>
+          </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
             className="text-lg text-white/40 font-light max-w-2xl leading-relaxed"
           >

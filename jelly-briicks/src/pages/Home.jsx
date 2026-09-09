@@ -163,11 +163,11 @@ export default function Home() {
             MARUTII ROCKS PRESENTS
           </motion.div>
 
-          <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.4 }}
+          <motion.h1 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.4 }}
             className="font-display text-6xl md:text-8xl lg:text-[8rem] text-white leading-[1.05] mb-8"
           >
-            Structure is a Story.<br />
-            <span className="italic text-jelly-rust text-glow-rust">We Write it in Stone.</span>
+            <span className="block overflow-hidden"><motion.span className="block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.4, ease: [0.33, 1, 0.68, 1] }}>Structure is a Story.</motion.span></span>
+            <span className="block overflow-hidden"><motion.span className="block italic text-jelly-rust text-glow-rust" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.55, ease: [0.33, 1, 0.68, 1] }}>We Write it in Stone.</motion.span></span>
           </motion.h1>
 
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7 }}
@@ -201,11 +201,10 @@ export default function Home() {
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">
         <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-16">01 — THE MATERIAL</div>
         <div className="flex flex-col lg:flex-row justify-between items-end gap-16">
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9 }}
-            className="font-display text-5xl md:text-7xl text-white leading-[1.1] lg:w-1/2"
-          >
-            Every structure<br />begins with material<span className="text-jelly-rust">.</span>
-          </motion.h2>
+          <h2 className="font-display text-5xl md:text-7xl text-white leading-[1.1] lg:w-1/2">
+            <span className="block overflow-hidden"><motion.span className="block" initial={{ y: "100%" }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}>Every structure</motion.span></span>
+            <span className="block overflow-hidden"><motion.span className="block" initial={{ y: "100%" }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.1, ease: [0.33, 1, 0.68, 1] }}>begins with material<span className="text-jelly-rust">.</span></motion.span></span>
+          </h2>
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.2 }}
             className="text-xl text-white/40 leading-relaxed font-light lg:w-1/3"
           >
@@ -264,11 +263,10 @@ export default function Home() {
         <div className="flex flex-col lg:flex-row gap-24">
           <div className="lg:w-1/2">
             <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-14">02 — MANUFACTURING & CRAFT</div>
-            <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9 }}
-              className="font-display text-5xl md:text-7xl text-white leading-[1.1] mb-8"
-            >
-              The Science<br />of Strength<span className="text-jelly-rust">.</span>
-            </motion.h2>
+            <h2 className="font-display text-5xl md:text-7xl text-white leading-[1.1] mb-8">
+              <span className="block overflow-hidden"><motion.span className="block" initial={{ y: "100%" }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}>The Science</motion.span></span>
+              <span className="block overflow-hidden"><motion.span className="block" initial={{ y: "100%" }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.1, ease: [0.33, 1, 0.68, 1] }}>of Strength<span className="text-jelly-rust">.</span></motion.span></span>
+            </h2>
             <p className="text-white/40 font-light leading-relaxed mb-12 max-w-md">
               From raw granite to mist-curing chambers — every process engineered to maximise structural integrity.
             </p>
@@ -291,11 +289,10 @@ export default function Home() {
       <section className="relative py-32 px-8 md:px-20 overflow-hidden">
         <div className="absolute inset-0 bg-orb-rust pointer-events-none" />
         <div className="relative text-center max-w-3xl mx-auto">
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9 }}
-            className="font-display text-5xl md:text-7xl text-white mb-8"
-          >
-            Ready to build<br /><span className="italic text-jelly-rust">something lasting?</span>
-          </motion.h2>
+          <h2 className="font-display text-5xl md:text-7xl text-white mb-8">
+            <span className="block overflow-hidden pb-2"><motion.span className="block" initial={{ y: "100%" }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}>Ready to build</motion.span></span>
+            <span className="block overflow-hidden"><motion.span className="block italic text-jelly-rust" initial={{ y: "100%" }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.1, ease: [0.33, 1, 0.68, 1] }}>something lasting?</motion.span></span>
+          </h2>
           <p className="text-white/40 font-light mb-12 leading-relaxed">Get in touch with our team and let us support your next project with the right material.</p>
           <Link to="/contact" className="px-14 py-5 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust">
             START A CONVERSATION

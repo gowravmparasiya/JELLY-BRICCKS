@@ -17,6 +17,10 @@ import Journal from './pages/Journal';
 import Article from './pages/Article';
 import Journey from './pages/Journey';
 import Family from './pages/Family';
+import TechnicalSpecs from './pages/TechnicalSpecs';
+import Sustainability from './pages/Sustainability';
+import Careers from './pages/Careers';
+import Terms from './pages/Terms';
 
 /* ── Staggered Curtain Transition ──────────────────────── */
 const NUM_BARS = 5;
@@ -87,6 +91,13 @@ function AnimatedRoutes() {
         <Route path="/journal" element={<PageWrapper><Journal /></PageWrapper>} />
         <Route path="/journal/:id" element={<PageWrapper><Article /></PageWrapper>} />
         <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
+        
+        {/* Footer Pages */}
+        <Route path="/technical-specs" element={<PageWrapper><TechnicalSpecs /></PageWrapper>} />
+        <Route path="/sustainability" element={<PageWrapper><Sustainability /></PageWrapper>} />
+        <Route path="/careers" element={<PageWrapper><Careers /></PageWrapper>} />
+        <Route path="/terms" element={<PageWrapper><Terms /></PageWrapper>} />
+        
         <Route path="*" element={
           <PageWrapper>
             <div className="pt-32 text-center min-h-[60vh]">

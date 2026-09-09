@@ -5,8 +5,14 @@ import Magnetic from './Magnetic';
 
 const navLinks = [
   { name: 'CATALOG', path: '/products' },
-  { name: 'JOURNEY', path: '/journey' },
-  { name: 'THE FAMILY', path: '/family' },
+  { 
+    name: 'ABOUT US', 
+    path: '/about',
+    sub: [
+      { name: 'OUR JOURNEY', path: '/journey' },
+      { name: 'THE FAMILY', path: '/family' }
+    ]
+  },
   { name: 'PROJECTS', path: '/projects' },
   { name: 'JOURNAL', path: '/journal' },
 ];
@@ -47,18 +53,34 @@ export default function Navigation() {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-10 ml-auto">
+        <div className="hidden lg:flex items-center h-full gap-10 ml-auto">
           {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className={`relative text-[11px] tracking-[0.2em] font-semibold transition-colors duration-300 ${location.pathname === link.path ? 'text-jelly-rust' : 'text-white/50 hover:text-white'}`}
-            >
-              {link.name}
-              {location.pathname === link.path && (
-                <motion.div layoutId="nav-underline" className="absolute -bottom-1 left-0 right-0 h-px bg-jelly-rust" />
+            <div key={link.name} className="relative group h-full flex items-center">
+              <Link
+                to={link.path}
+                className={`relative text-[11px] tracking-[0.2em] font-semibold transition-colors duration-300 ${location.pathname === link.path ? 'text-jelly-rust' : 'text-white/50 hover:text-white'}`}
+              >
+                {link.name}
+                {location.pathname === link.path && (
+                  <motion.div layoutId="nav-underline" className="absolute -bottom-1 left-0 right-0 h-px bg-jelly-rust" />
+                )}
+              </Link>
+
+              {/* Dropdown for Desktop */}
+              {link.sub && (
+                <div className="absolute top-full -left-6 w-56 bg-[#080808]/95 backdrop-blur-xl border border-white/[0.06] rounded-b-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col py-3 shadow-2xl z-50 transform origin-top -translate-y-2 group-hover:translate-y-0">
+                  {link.sub.map(sub => (
+                    <Link
+                      key={sub.name}
+                      to={sub.path}
+                      className={`px-6 py-3 text-[10px] tracking-[0.2em] font-semibold transition-colors hover:bg-white/5 ${location.pathname === sub.path ? 'text-jelly-rust' : 'text-white/50 hover:text-white'}`}
+                    >
+                      {sub.name}
+                    </Link>
+                  ))}
+                </div>
               )}
-            </Link>
+            </div>
           ))}
 
           <Magnetic>
@@ -107,14 +129,22 @@ export default function Navigation() {
             </div>
 
             {/* Menu Links */}
-            <div className="flex-1 flex flex-col justify-center px-10 -mt-12">
-              <div className="flex flex-col gap-6">
-                {[{ name: 'HOME', path: '/' }, ...navLinks].map((link, i) => (
+            <div className="flex-1 flex flex-col justify-center px-10 -mt-12 overflow-y-auto">
+              <div className="flex flex-col gap-6 py-10">
+                
+                <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: 0 }}>
+                  <Link to="/" className={`font-display text-4xl sm:text-5xl transition-colors ${location.pathname === '/' ? 'text-jelly-rust' : 'text-white/80 hover:text-jelly-rust'}`}>
+                    HOME
+                  </Link>
+                </motion.div>
+
+                {navLinks.map((link, i) => (
                   <motion.div
                     key={link.name}
                     initial={{ opacity: 0, x: -30 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4, delay: i * 0.05 }}
+                    transition={{ duration: 0.4, delay: (i + 1) * 0.05 }}
+                    className="flex flex-col gap-3"
                   >
                     <Link
                       to={link.path}
@@ -122,8 +152,24 @@ export default function Navigation() {
                     >
                       {link.name}
                     </Link>
+                    
+                    {/* Inline submenu for mobile */}
+                    {link.sub && (
+                      <div className="flex flex-col gap-3 pl-4 border-l border-white/10 mt-1 mb-2">
+                        {link.sub.map(sub => (
+                          <Link
+                            key={sub.name}
+                            to={sub.path}
+                            className={`font-body text-[11px] tracking-[0.2em] uppercase font-bold transition-colors ${location.pathname === sub.path ? 'text-jelly-rust' : 'text-white/40 hover:text-white'}`}
+                          >
+                            {sub.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </motion.div>
                 ))}
+
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}

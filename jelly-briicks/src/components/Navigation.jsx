@@ -86,23 +86,52 @@ export default function Navigation() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col justify-center px-10"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            className="fixed inset-0 z-[60] bg-black/98 backdrop-blur-2xl flex flex-col"
           >
-            <div className="flex flex-col gap-8">
-              {[{ name: 'HOME', path: '/' }, ...navLinks].map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className="font-display text-5xl text-white/80 hover:text-jelly-rust transition-colors"
+            {/* Close Button */}
+            <div className="h-24 flex items-center justify-end px-8">
+              <button
+                onClick={() => setMenuOpen(false)}
+                className="text-white/60 hover:text-white transition-colors p-2"
+                aria-label="Close menu"
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <line x1="4" y1="4" x2="20" y2="20" />
+                  <line x1="20" y1="4" x2="4" y2="20" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Menu Links */}
+            <div className="flex-1 flex flex-col justify-center px-10 -mt-12">
+              <div className="flex flex-col gap-6">
+                {[{ name: 'HOME', path: '/' }, ...navLinks].map((link, i) => (
+                  <motion.div
+                    key={link.name}
+                    initial={{ opacity: 0, x: -30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: i * 0.05 }}
+                  >
+                    <Link
+                      to={link.path}
+                      className={`font-display text-4xl sm:text-5xl transition-colors ${location.pathname === link.path ? 'text-jelly-rust' : 'text-white/80 hover:text-jelly-rust'}`}
+                    >
+                      {link.name}
+                    </Link>
+                  </motion.div>
+                ))}
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: 0.35 }}
                 >
-                  {link.name}
-                </Link>
-              ))}
-              <Link to="/contact" className="font-display text-5xl text-jelly-rust">ENQUIRE</Link>
+                  <Link to="/contact" className="font-display text-4xl sm:text-5xl text-jelly-rust">ENQUIRE</Link>
+                </motion.div>
+              </div>
             </div>
           </motion.div>
         )}

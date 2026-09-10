@@ -21,54 +21,47 @@ import TechnicalSpecs from './pages/TechnicalSpecs';
 import Sustainability from './pages/Sustainability';
 import Terms from './pages/Terms';
 
-/* ── Staggered Curtain Transition ──────────────────────── */
-const NUM_BARS = 5;
-const barDelay = 0.05;
+/* ── Crushing Stone Grid Transition ──────────────────────── */
+const ROWS = 5;
+const COLS = 5;
+const blocks = Array.from({ length: ROWS * COLS });
 
 const PageWrapper = ({ children }) => {
   return (
     <>
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full h-full"
+        initial={{ opacity: 0, filter: 'blur(10px)', scale: 0.98 }}
+        animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+        exit={{ opacity: 0, filter: 'blur(10px)', scale: 1.02 }}
+        transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full h-full origin-center"
       >
         {children}
       </motion.div>
       
-      {/* Staggered curtain bars — entry */}
-      {[...Array(NUM_BARS)].map((_, i) => (
-        <motion.div
-          key={`bar-enter-${i}`}
-          initial={{ scaleY: 1 }}
-          animate={{ scaleY: 0 }}
-          exit={{ scaleY: 1 }}
-          transition={{
-            duration: 0.5,
-            delay: i * barDelay,
-            ease: [0.76, 0, 0.24, 1],
-          }}
-          className="fixed z-[70] pointer-events-none origin-bottom"
-          style={{
-            top: 0,
-            left: `${(i / NUM_BARS) * 100}%`,
-            width: `${100 / NUM_BARS + 0.5}%`,
-            height: '100%',
-            backgroundColor: i % 2 === 0 ? '#080808' : '#0a0a0a',
-          }}
-        />
-      ))}
-
-      {/* Rust accent flash */}
-      <motion.div
-        initial={{ scaleY: 0 }}
-        animate={{ scaleY: 0 }}
-        exit={{ scaleY: 1 }}
-        transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-        className="fixed inset-0 bg-jelly-rust z-[80] origin-top pointer-events-none"
-      />
+      {/* Masonry Crushing Reveal */}
+      <div className="fixed inset-0 z-[70] pointer-events-none grid grid-cols-5 grid-rows-5">
+        {blocks.map((_, i) => {
+          const row = Math.floor(i / COLS);
+          const col = i % COLS;
+          const delay = (row + col) * 0.05;
+          
+          return (
+            <motion.div
+              key={`stone-${i}`}
+              initial={{ scale: 1.05, opacity: 1, borderRadius: '0%' }}
+              animate={{ scale: 0, opacity: 0, borderRadius: '50%', rotate: 45 }}
+              exit={{ scale: 1.05, opacity: 1, borderRadius: '0%', rotate: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: delay,
+                ease: [0.76, 0, 0.24, 1],
+              }}
+              className="w-full h-full bg-[#121212] border border-white/[0.03] shadow-[inset_0_0_30px_rgba(0,0,0,0.8)] origin-center"
+            />
+          );
+        })}
+      </div>
     </>
   );
 };

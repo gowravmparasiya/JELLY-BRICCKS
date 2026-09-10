@@ -124,16 +124,23 @@ const MaterialFilter = () => {
       { name: '6mm Aggregate', image: '/assets/agg-6mm.jpg', desc: 'Precision crushed for fine concrete work.' },
       { name: '12mm Aggregate', image: '/assets/agg-12mm.jpg', desc: 'Optimal interlocking for structural slabs.' },
       { name: '20mm Aggregate', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation material.' },
-      { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.' },
+      { name: '40mm Aggregate', image: '/assets/agg-40mm.jpg', desc: 'Heavy grade mass concrete material.' },
     ],
+    sand: [
+      { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.' },
+      { name: 'C-SAND', image: '/assets/c-sand.jpg', desc: 'Premium crushed plastering sand.' },
+    ]
   };
+
   return (
     <section className="px-8 md:px-20 py-32 border-b border-white/[0.06] relative overflow-hidden">
       <div className="absolute inset-0 bg-orb-rust opacity-40 pointer-events-none" />
       <div className="relative">
         <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-16 text-center">03 — BROWSE BY GRADE</div>
+        
+        {/* Category Tabs */}
         <div className="flex flex-wrap justify-center gap-4 md:gap-12 mb-16">
-          {['bricks', 'aac', 'aggregates'].map((cat) => (
+          {['bricks', 'aac', 'aggregates', 'sand'].map((cat) => (
             <button key={cat} onClick={() => setActive(cat)}
               className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === cat ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/50 hover:text-white'}`}
             >

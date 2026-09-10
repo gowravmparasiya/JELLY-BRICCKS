@@ -5,7 +5,7 @@ const projects = [
   { id: 1, name: 'Prestige Lakeside Habitat', category: 'Residential', location: 'Whitefield, Bengaluru', material: 'AAC Blocks + M-Sand', qty: '12,000 blocks', img: '/assets/hero_bg.jpg', tags: ['High-Rise', 'AAC', 'Thermal'] },
   { id: 2, name: 'Sobha Neopolis', category: 'Commercial', location: 'KIAL Road, Bengaluru', material: 'Aggregates + Solid Bricks', qty: '80 tonnes aggregate', img: '/assets/aggregates.png', tags: ['Foundation', 'Commercial', 'Grade 30'] },
   { id: 3, name: 'Brigade Cornerstone Utopia', category: 'Mixed-Use', location: 'JP Nagar, Bengaluru', material: '8" AAC Blocks', qty: '25,000 blocks', img: '/assets/8-inch-bg.png', tags: ['Fire-Rated', 'AAC', 'Large-Scale'] },
-  { id: 4, name: 'BBMP Ward Roads Project', category: 'Infrastructure', location: 'Nelamangala, Bengaluru Rural', material: '20MM & 40MM Aggregates', qty: '200+ tonnes', img: '/assets/agg-20mm.jpg', tags: ['Infrastructure', 'Aggregate', 'Government'] },
+  { id: 4, name: 'BBMP Ward Roads Project', category: 'Infrastructure', location: 'Nelamangala, Bengaluru Rural', material: '20mm & 40mm Aggregates', qty: '200+ tonnes', img: '/assets/agg-20mm.jpg', tags: ['Infrastructure', 'Aggregate', 'Government'] },
   { id: 5, name: 'Adarsh Palm Retreat', category: 'Residential', location: 'Sarjapur Road, Bengaluru', material: 'Solid Bricks + M-Sand', qty: '15,000 bricks', img: '/assets/4-inch-bg.png', tags: ['Villa', 'Load-Bearing', 'Mist-Cured'] },
   { id: 6, name: 'Embassy Manyata Tech Park', category: 'Commercial', location: 'Hebbal, Bengaluru', material: 'AAC + Aggregates (Multiple grades)', qty: '50,000+ units', img: '/assets/vintage_crusher.jpg', tags: ['Large-Scale', 'Multi-Material', 'Corporate'] },
 ];

@@ -39,8 +39,8 @@ const HorizontalScroll = () => {
     { title: 'SOLID BRICK', sub: 'Load-bearing excellence', img: '/assets/4-inch-bg.png' },
     { title: 'PREMIUM AAC', sub: 'Lightweight masonry', img: '/assets/6-inch-bg.png' },
     { title: 'M-SAND', sub: 'Zero-silt washed sand', img: '/assets/sand-1.jpg' },
-    { title: '20MM AGGREGATE', sub: 'Structural grade', img: '/assets/agg-20mm.jpg' },
-    { title: '6MM AGGREGATE', sub: 'Fine concrete mix', img: '/assets/agg-6mm.jpg' },
+    { title: '20mm Aggregate', sub: 'Structural grade', img: '/assets/agg-20mm.jpg' },
+    { title: '6mm Aggregate', sub: 'Fine concrete mix', img: '/assets/agg-6mm.jpg' },
   ];
 
   useEffect(() => {
@@ -121,9 +121,9 @@ const MaterialFilter = () => {
       { name: '8" AAC BLOCK', image: '/assets/8-inch-bg.png', desc: 'Maximum insulation and fire resistance.' },
     ],
     aggregates: [
-      { name: '6MM AGGREGATE', image: '/assets/agg-6mm.jpg', desc: 'Precision crushed for fine concrete work.' },
-      { name: '12MM AGGREGATE', image: '/assets/agg-12mm.jpg', desc: 'Optimal interlocking for structural slabs.' },
-      { name: '20MM AGGREGATE', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation material.' },
+      { name: '6mm Aggregate', image: '/assets/agg-6mm.jpg', desc: 'Precision crushed for fine concrete work.' },
+      { name: '12mm Aggregate', image: '/assets/agg-12mm.jpg', desc: 'Optimal interlocking for structural slabs.' },
+      { name: '20mm Aggregate', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation material.' },
       { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.' },
     ],
   };

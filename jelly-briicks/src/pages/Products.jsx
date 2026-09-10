@@ -16,10 +16,10 @@ const products = [
   { id: 13, category: 'aac', name: '8" AAC Block', grade: 'Max Insulation', img: '/assets/8-inch-bg.png', specs: ['Size: 600×200×200mm', 'Fire: 4-hour rated', 'Use: High thermal walls'] },
 
   // Aggregates
-  { id: 1, category: 'aggregates', name: '6MM Aggregate', grade: 'Fine Grade', img: '/assets/agg-6mm.jpg', specs: ['Size: 4–8mm', 'Shape: Cubical VSI', 'Use: Plastering mix, M20 concrete'] },
-  { id: 2, category: 'aggregates', name: '12MM Aggregate', grade: 'Standard Grade', img: '/assets/agg-12mm.jpg', specs: ['Size: 10–14mm', 'Shape: Cubical VSI', 'Use: RCC slabs, beams, columns'] },
-  { id: 3, category: 'aggregates', name: '20MM Aggregate', grade: 'Structural Grade', img: '/assets/agg-20mm.jpg', specs: ['Size: 18–22mm', 'Shape: Cubical VSI', 'Use: Foundation, M30+ concrete'] },
-  { id: 4, category: 'aggregates', name: '40MM Aggregate', grade: 'Heavy Grade', img: '/assets/agg-40mm.jpg', specs: ['Size: 35–45mm', 'Shape: Cubical', 'Use: PCC, mass concrete, roads'] },
+  { id: 1, category: 'aggregates', name: '6mm Aggregate', grade: 'Fine Grade', img: '/assets/agg-6mm.jpg', specs: ['Size: 4–8mm', 'Shape: Cubical VSI', 'Use: Plastering mix, M20 concrete'] },
+  { id: 2, category: 'aggregates', name: '12mm Aggregate', grade: 'Standard Grade', img: '/assets/agg-12mm.jpg', specs: ['Size: 10–14mm', 'Shape: Cubical VSI', 'Use: RCC slabs, beams, columns'] },
+  { id: 3, category: 'aggregates', name: '20mm Aggregate', grade: 'Structural Grade', img: '/assets/agg-20mm.jpg', specs: ['Size: 18–22mm', 'Shape: Cubical VSI', 'Use: Foundation, M30+ concrete'] },
+  { id: 4, category: 'aggregates', name: '40mm Aggregate', grade: 'Heavy Grade', img: '/assets/agg-40mm.jpg', specs: ['Size: 35–45mm', 'Shape: Cubical', 'Use: PCC, mass concrete, roads'] },
 
   // Sand
   { id: 5, category: 'sand', name: 'M-Sand (Concrete)', grade: 'Zone II — Concrete Grade', img: '/assets/sand-1.jpg', specs: ['Fineness Modulus: 2.6–3.0', 'Silt Content: <2%', 'Use: Structural concrete, RCC'] },

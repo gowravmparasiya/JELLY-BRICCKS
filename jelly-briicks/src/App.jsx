@@ -21,48 +21,18 @@ import TechnicalSpecs from './pages/TechnicalSpecs';
 import Sustainability from './pages/Sustainability';
 import Terms from './pages/Terms';
 
-/* ── Crushing Stone Grid Transition ──────────────────────── */
-const ROWS = 5;
-const COLS = 5;
-const blocks = Array.from({ length: ROWS * COLS });
-
+/* ── Iris Circle Reveal Transition ──────────────────────── */
 const PageWrapper = ({ children }) => {
   return (
-    <>
-      <motion.div
-        initial={{ opacity: 0, filter: 'blur(10px)', scale: 0.98 }}
-        animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
-        exit={{ opacity: 0, filter: 'blur(10px)', scale: 1.02 }}
-        transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full h-full origin-center"
-      >
-        {children}
-      </motion.div>
-      
-      {/* Masonry Crushing Reveal */}
-      <div className="fixed inset-0 z-[70] pointer-events-none grid grid-cols-5 grid-rows-5">
-        {blocks.map((_, i) => {
-          const row = Math.floor(i / COLS);
-          const col = i % COLS;
-          const delay = (row + col) * 0.05;
-          
-          return (
-            <motion.div
-              key={`stone-${i}`}
-              initial={{ scale: 1.05, opacity: 1, borderRadius: '0%' }}
-              animate={{ scale: 0, opacity: 0, borderRadius: '50%', rotate: 45 }}
-              exit={{ scale: 1.05, opacity: 1, borderRadius: '0%', rotate: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: delay,
-                ease: [0.76, 0, 0.24, 1],
-              }}
-              className="w-full h-full bg-[#121212] border border-white/[0.03] shadow-[inset_0_0_30px_rgba(0,0,0,0.8)] origin-center"
-            />
-          );
-        })}
-      </div>
-    </>
+    <motion.div
+      initial={{ clipPath: 'circle(0% at 50% 50%)', filter: 'blur(10px)' }}
+      animate={{ clipPath: 'circle(150% at 50% 50%)', filter: 'blur(0px)' }}
+      exit={{ clipPath: 'circle(0% at 50% 50%)', filter: 'blur(10px)' }}
+      transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+      className="w-full h-full bg-[#080808]"
+    >
+      {children}
+    </motion.div>
   );
 };
 

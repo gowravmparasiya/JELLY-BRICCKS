@@ -21,18 +21,44 @@ import TechnicalSpecs from './pages/TechnicalSpecs';
 import Sustainability from './pages/Sustainability';
 import Terms from './pages/Terms';
 
-/* ── Iris Circle Reveal Transition ──────────────────────── */
+/* ── Hydraulic Stone Crusher Transition ──────────────────────── */
 const PageWrapper = ({ children }) => {
   return (
-    <motion.div
-      initial={{ clipPath: 'circle(0% at 50% 50%)', filter: 'blur(10px)' }}
-      animate={{ clipPath: 'circle(150% at 50% 50%)', filter: 'blur(0px)' }}
-      exit={{ clipPath: 'circle(0% at 50% 50%)', filter: 'blur(10px)' }}
-      transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-      className="w-full h-full bg-[#080808]"
-    >
-      {children}
-    </motion.div>
+    <>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
+        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+        exit={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
+        transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full h-full origin-center"
+      >
+        {children}
+      </motion.div>
+
+      {/* Top Crusher Plate */}
+      <motion.div
+        initial={{ y: '0%' }}
+        animate={{ y: '-100%' }}
+        exit={{ y: '0%' }}
+        transition={{ duration: 0.7, ease: [0.85, 0, 0.15, 1] }}
+        className="fixed top-0 left-0 right-0 h-1/2 bg-[#0a0a0a] z-[100] pointer-events-none border-b-[8px] border-jelly-rust flex items-end justify-center overflow-hidden"
+        style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.8\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\' opacity=\'0.05\'/%3E%3C/svg%3E")' }}
+      >
+        <div className="absolute bottom-0 w-full h-24 bg-gradient-to-t from-black/80 to-transparent" />
+      </motion.div>
+
+      {/* Bottom Crusher Plate */}
+      <motion.div
+        initial={{ y: '0%' }}
+        animate={{ y: '100%' }}
+        exit={{ y: '0%' }}
+        transition={{ duration: 0.7, ease: [0.85, 0, 0.15, 1] }}
+        className="fixed bottom-0 left-0 right-0 h-1/2 bg-[#0a0a0a] z-[100] pointer-events-none border-t-[8px] border-jelly-rust flex items-start justify-center overflow-hidden"
+        style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.8\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\' opacity=\'0.05\'/%3E%3C/svg%3E")' }}
+      >
+        <div className="absolute top-0 w-full h-24 bg-gradient-to-b from-black/80 to-transparent" />
+      </motion.div>
+    </>
   );
 };
 

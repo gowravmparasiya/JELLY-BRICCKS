@@ -31,7 +31,7 @@ export default function Projects() {
           >
             Built to<br /><span className="italic text-jelly-rust">Last a Lifetime.</span>
           </motion.h1>
-          <p className="text-white/40 font-light max-w-xl leading-relaxed">
+          <p className="text-white/60 font-light max-w-xl leading-relaxed">
             A selection of landmark projects across Bengaluru and beyond — built on the foundation of Marutii Rocks materials.
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function Projects() {
         <div className="flex flex-wrap gap-3 md:gap-10">
           {filters.map(f => (
             <button key={f} onClick={() => setActive(f)}
-              className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === f ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/30 hover:text-white'}`}
+              className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === f ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/50 hover:text-white'}`}
             >
               {f}
             </button>
@@ -70,7 +70,7 @@ export default function Projects() {
               <div className="p-8">
                 <div className="text-[9px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-3">{p.category} — {p.location}</div>
                 <h3 className="font-display text-2xl text-white group-hover:text-jelly-rust transition-colors mb-5">{p.name}</h3>
-                <div className="space-y-2 text-xs text-white/35 font-light">
+                <div className="space-y-2 text-xs text-white/50 font-light">
                   <p><span className="text-white/20 uppercase tracking-wider text-[9px]">Material:</span> {p.material}</p>
                   <p><span className="text-white/20 uppercase tracking-wider text-[9px]">Quantity:</span> {p.qty}</p>
                 </div>

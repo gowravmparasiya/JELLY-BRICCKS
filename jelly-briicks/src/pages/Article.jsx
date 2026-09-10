@@ -111,7 +111,7 @@ export default function Article() {
 
       {/* Article Content */}
       <div className="max-w-[800px] mx-auto px-12 py-24">
-        <Link to="/journal" className="text-xs tracking-[0.2em] font-bold text-white/40 uppercase hover:text-jelly-rust transition-colors mb-16 inline-block">
+        <Link to="/journal" className="text-xs tracking-[0.2em] font-bold text-white/60 uppercase hover:text-jelly-rust transition-colors mb-16 inline-block">
           ← BACK TO JOURNAL
         </Link>
         

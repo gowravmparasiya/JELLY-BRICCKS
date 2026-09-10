@@ -81,10 +81,10 @@ export default function JourneyMap() {
 
       {/* Top Header */}
       <div className="w-full px-12 py-5 flex justify-between items-center border-b border-white/5 shrink-0 bg-jelly-dark z-20">
-        <div className="text-xs tracking-[0.2em] text-white/40 font-bold uppercase">
+        <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase">
           02 &mdash; THE JOURNEY
         </div>
-        <div className="text-xs tracking-[0.2em] text-white/40 font-bold flex gap-6">
+        <div className="text-xs tracking-[0.2em] text-white/60 font-bold flex gap-6">
           {journeyData.map((_, idx) => (
             <button
               key={idx}
@@ -108,7 +108,7 @@ export default function JourneyMap() {
             <img
               src="/assets/india_map.svg"
               alt="India Map"
-              className="absolute inset-0 w-full h-full object-contain opacity-10 pointer-events-none"
+              className="absolute inset-0 w-full h-full object-contain opacity-40 pointer-events-none"
             />
 
             {/* Grid overlay */}
@@ -183,7 +183,7 @@ export default function JourneyMap() {
                 onClick={() => scrollToSection(idx)}
                 className="flex items-center justify-end gap-3 group"
               >
-                <span className={`text-[10px] tracking-widest font-bold uppercase transition-all duration-300 ${activeIndex === idx ? 'text-jelly-rust opacity-100' : 'text-white/30 opacity-0 group-hover:opacity-100'}`}>
+                <span className={`text-[10px] tracking-widest font-bold uppercase transition-all duration-300 ${activeIndex === idx ? 'text-jelly-rust opacity-100' : 'text-white/50 opacity-0 group-hover:opacity-100'}`}>
                   {node.year}
                 </span>
                 <div className={`w-[2px] transition-all duration-300 ${activeIndex === idx ? 'h-8 bg-jelly-rust' : 'h-3 bg-white/20 group-hover:bg-white/50'}`} />
@@ -206,7 +206,7 @@ export default function JourneyMap() {
                 <h2 className={`font-display text-[8rem] md:text-[10rem] leading-none mb-2 transition-colors duration-700 ${activeIndex === idx ? 'text-jelly-rust' : 'text-white/10'}`}>
                   {node.year}
                 </h2>
-                <div className="text-xs tracking-[0.3em] text-white/40 font-bold mb-10 uppercase">
+                <div className="text-xs tracking-[0.3em] text-white/60 font-bold mb-10 uppercase">
                   {node.location}
                 </div>
                 <h3 className="font-display text-5xl md:text-6xl text-white mb-6">

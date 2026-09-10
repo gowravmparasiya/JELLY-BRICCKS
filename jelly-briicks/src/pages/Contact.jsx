@@ -31,7 +31,7 @@ export default function Contact() {
             </span>
           </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
-            className="text-lg text-white/40 font-light leading-relaxed"
+            className="text-lg text-white/60 font-light leading-relaxed"
           >
             Enquire about our products and let us support your next project.
           </motion.p>
@@ -50,7 +50,7 @@ export default function Contact() {
               >
                 <div className="text-6xl mb-6 text-jelly-rust">✓</div>
                 <h3 className="font-display text-4xl text-white mb-4">Thank you.</h3>
-                <p className="text-white/40 font-light">Our team will contact you within 24 hours.</p>
+                <p className="text-white/60 font-light">Our team will contact you within 24 hours.</p>
               </motion.div>
             ) : (
               <motion.form onSubmit={handleSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
@@ -58,31 +58,31 @@ export default function Contact() {
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                   <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/30 font-bold uppercase mb-4">Name *</label>
+                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Name *</label>
                     <input required type="text" placeholder="Your full name" onFocus={() => setFocused('name')} onBlur={() => setFocused('')} className={inputClass('name')} />
                   </div>
                   <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/30 font-bold uppercase mb-4">Company</label>
+                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Company</label>
                     <input type="text" placeholder="Your company" onFocus={() => setFocused('company')} onBlur={() => setFocused('')} className={inputClass('company')} />
                   </div>
                   <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/30 font-bold uppercase mb-4">Phone *</label>
+                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Phone *</label>
                     <input required type="tel" placeholder="+91 XXXXX XXXXX" onFocus={() => setFocused('phone')} onBlur={() => setFocused('')} className={inputClass('phone')} />
                   </div>
                   <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/30 font-bold uppercase mb-4">Email</label>
+                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Email</label>
                     <input type="email" placeholder="you@example.com" onFocus={() => setFocused('email')} onBlur={() => setFocused('')} className={inputClass('email')} />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] tracking-[0.25em] text-white/30 font-bold uppercase mb-4">Location / Site</label>
+                  <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Location / Site</label>
                   <input type="text" placeholder="Project site location" onFocus={() => setFocused('location')} onBlur={() => setFocused('')} className={inputClass('location')} />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                   <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/30 font-bold uppercase mb-4">Product Interested In</label>
+                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Product Interested In</label>
                     <select onFocus={() => setFocused('product')} onBlur={() => setFocused('')}
                       className={`${inputClass('product')} appearance-none bg-[#080808]`}
                     >
@@ -94,13 +94,13 @@ export default function Contact() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/30 font-bold uppercase mb-4">Quantity / Requirement</label>
+                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Quantity / Requirement</label>
                     <input type="text" placeholder="e.g. 5000 pieces" onFocus={() => setFocused('qty')} onBlur={() => setFocused('')} className={inputClass('qty')} />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] tracking-[0.25em] text-white/30 font-bold uppercase mb-4">Message</label>
+                  <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Message</label>
                   <textarea rows={4} placeholder="Tell us about your project…" onFocus={() => setFocused('msg')} onBlur={() => setFocused('')}
                     className={`${inputClass('msg')} resize-none`}
                   />
@@ -123,7 +123,7 @@ export default function Contact() {
           >
             <div>
               <h3 className="font-display text-3xl text-white mb-4">Corporate Studio<span className="text-jelly-rust">.</span></h3>
-              <p className="text-white/40 font-light leading-loose text-sm">
+              <p className="text-white/60 font-light leading-loose text-sm">
                 Jelly Briicks — Marutii Rocks<br />
                 Nelamangala, Bengaluru Rural<br />
                 Karnataka, India
@@ -131,14 +131,14 @@ export default function Contact() {
               <a href="mailto:jellybriicks@gmail.com" className="block mt-6 text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors uppercase">
                 jellybriicks@gmail.com
               </a>
-              <a href="tel:+919513001155" className="block mt-2 text-xs tracking-[0.15em] font-bold text-white/30 hover:text-jelly-rust transition-colors">
+              <a href="tel:+919513001155" className="block mt-2 text-xs tracking-[0.15em] font-bold text-white/50 hover:text-jelly-rust transition-colors">
                 +91 95130 01155
               </a>
               <a
                 href="https://wa.me/917892881650"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-3 text-xs tracking-[0.15em] font-bold text-white/30 hover:text-green-400 transition-colors"
+                className="inline-flex items-center gap-2 mt-3 text-xs tracking-[0.15em] font-bold text-white/50 hover:text-green-400 transition-colors"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>

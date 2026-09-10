@@ -12,7 +12,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <img src="/assets/logo.png" alt="Jelly Briicks" className="h-12 w-auto opacity-80 mb-8" />
-            <p className="text-sm text-white/40 leading-relaxed max-w-xs">
+            <p className="text-sm text-white/60 leading-relaxed max-w-xs">
               Engineered for structural integrity, designed for structures that stay. A premium building material brand.
             </p>
             <div className="mt-6">
@@ -24,7 +24,7 @@ export default function Footer() {
             </div>
             <div className="mt-2">
               <Magnetic>
-                <a href="tel:+919513001155" className="text-xs tracking-[0.15em] font-bold text-white/30 hover:text-white transition-colors inline-block">
+                <a href="tel:+919513001155" className="text-xs tracking-[0.15em] font-bold text-white/50 hover:text-white transition-colors inline-block">
                   +91 95130 01155
                 </a>
               </Magnetic>
@@ -48,7 +48,7 @@ export default function Footer() {
             <ul className="space-y-4">
               {[['HOME', '/'], ['MATERIAL CATALOG', '/products'], ['OUR JOURNEY', '/journey'], ['THE FAMILY', '/family'], ['JOURNAL', '/journal']].map(([name, path]) => (
                 <li key={name}>
-                  <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/40 hover:text-jelly-rust transition-colors uppercase">
+                  <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/60 hover:text-jelly-rust transition-colors uppercase">
                     {name}
                   </Link>
                 </li>
@@ -64,12 +64,12 @@ export default function Footer() {
                 <li key={name}>
                   {name === 'CONTACT US' ? (
                     <Magnetic>
-                      <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/40 hover:text-jelly-rust transition-colors uppercase inline-block">
+                      <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/60 hover:text-jelly-rust transition-colors uppercase inline-block">
                         {name}
                       </Link>
                     </Magnetic>
                   ) : (
-                    <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/40 hover:text-jelly-rust transition-colors uppercase">
+                    <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/60 hover:text-jelly-rust transition-colors uppercase">
                       {name}
                     </Link>
                   )}

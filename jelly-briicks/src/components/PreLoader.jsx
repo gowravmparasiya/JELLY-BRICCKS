@@ -32,7 +32,7 @@ export default function PreLoader({ onComplete }) {
       <div className="absolute inset-0 bg-orb-rust opacity-20 pointer-events-none" />
 
       {/* Top Info */}
-      <div className="relative z-10 flex justify-between items-start text-[9px] md:text-[10px] tracking-[0.3em] font-bold uppercase text-white/40">
+      <div className="relative z-10 flex justify-between items-start text-[9px] md:text-[10px] tracking-[0.3em] font-bold uppercase text-white/60">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
           Jelly Briicks<br />
           <span className="text-white/20">Marutii Rocks</span>
@@ -70,7 +70,7 @@ export default function PreLoader({ onComplete }) {
       {/* Bottom Counter & Bar */}
       <div className="relative z-10 flex flex-col gap-5">
         <div className="flex justify-between items-end">
-          <span className="text-[9px] tracking-[0.3em] uppercase text-white/30">
+          <span className="text-[9px] tracking-[0.3em] uppercase text-white/50">
             Loading System
           </span>
           <div className="overflow-hidden">

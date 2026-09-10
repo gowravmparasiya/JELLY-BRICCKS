@@ -24,7 +24,7 @@ export default function Journal() {
         >
           Material Intelligence<span className="text-jelly-rust">.</span>
         </motion.h1>
-        <p className="text-white/40 font-light max-w-xl leading-relaxed">
+        <p className="text-white/60 font-light max-w-xl leading-relaxed">
           Insights, case studies, and technical deep-dives from the minds behind Marutii Rocks.
         </p>
       </section>
@@ -38,8 +38,8 @@ export default function Journal() {
           <div className="lg:w-1/2 flex flex-col justify-center">
             <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-4">{featured.category} — {featured.date}</div>
             <h2 className="font-display text-4xl md:text-5xl text-white group-hover:text-jelly-rust transition-colors leading-tight mb-6">{featured.title}</h2>
-            <p className="text-white/40 font-light leading-relaxed mb-8">{featured.excerpt}</p>
-            <span className="text-[10px] tracking-[0.25em] font-bold uppercase text-white/30 group-hover:text-jelly-rust transition-colors border-b border-white/10 group-hover:border-jelly-rust pb-1 w-max">READ ARTICLE →</span>
+            <p className="text-white/60 font-light leading-relaxed mb-8">{featured.excerpt}</p>
+            <span className="text-[10px] tracking-[0.25em] font-bold uppercase text-white/50 group-hover:text-jelly-rust transition-colors border-b border-white/10 group-hover:border-jelly-rust pb-1 w-max">READ ARTICLE →</span>
           </div>
         </Link>
       </section>
@@ -56,7 +56,7 @@ export default function Journal() {
                 <div className="p-8">
                   <div className="text-[9px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-3">{article.category} — {article.date}</div>
                   <h3 className="font-display text-2xl text-white group-hover:text-jelly-rust transition-colors leading-snug mb-3">{article.title}</h3>
-                  <p className="text-xs text-white/35 font-light leading-relaxed">{article.excerpt}</p>
+                  <p className="text-xs text-white/50 font-light leading-relaxed">{article.excerpt}</p>
                 </div>
               </Link>
             </motion.div>

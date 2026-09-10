@@ -89,7 +89,7 @@ export default function ProductDetail() {
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-20">
       
       {/* Breadcrumb Navigation */}
-      <div className="px-12 py-8 border-b border-white/[0.06] flex items-center space-x-4 text-xs font-bold tracking-[0.2em] uppercase text-white/40">
+      <div className="px-12 py-8 border-b border-white/[0.06] flex items-center space-x-4 text-xs font-bold tracking-[0.2em] uppercase text-white/60">
         <Link to="/products" className="hover:text-jelly-rust transition-colors">MATERIAL UNIVERSE</Link>
         <span>/</span>
         <span className="text-white">{productInfo.name}</span>
@@ -139,13 +139,13 @@ export default function ProductDetail() {
 
             {/* Specs Grid */}
             <div className="border-t border-charcoal/20 pt-12 mb-16">
-              <h3 className="text-xs tracking-[0.2em] font-bold text-white/40 uppercase mb-8">
+              <h3 className="text-xs tracking-[0.2em] font-bold text-white/60 uppercase mb-8">
                 TECHNICAL SPECIFICATIONS
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12">
                 {productInfo.specs.map((spec, index) => (
                   <div key={index} className="border-b border-white/[0.06] pb-4">
-                    <div className="text-[10px] tracking-[0.1em] font-bold text-white/40 uppercase mb-1">
+                    <div className="text-[10px] tracking-[0.1em] font-bold text-white/60 uppercase mb-1">
                       {spec.label}
                     </div>
                     <div className="text-lg font-bold text-white">

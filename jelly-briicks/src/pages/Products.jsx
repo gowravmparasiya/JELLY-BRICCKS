@@ -49,7 +49,7 @@ export default function Products() {
             </span>
           </h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }}
-            className="text-lg text-white/40 font-light max-w-xl leading-relaxed"
+            className="text-lg text-white/60 font-light max-w-xl leading-relaxed"
           >
             Browse our complete range of aggregates, solid cement bricks, and AAC blocks — graded, tested, and certified.
           </motion.p>
@@ -61,7 +61,7 @@ export default function Products() {
         <div className="flex flex-wrap gap-3 md:gap-10">
           {filters.map(f => (
             <button key={f} onClick={() => setActive(f)}
-              className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === f ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/30 hover:text-white'}`}
+              className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === f ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/50 hover:text-white'}`}
             >
               {f === 'aac' ? 'AAC Blocks' : f === 'all' ? 'All Products' : f === 'sand' ? 'Sand' : f}
             </button>
@@ -85,13 +85,13 @@ export default function Products() {
                 <h3 className="font-display text-3xl text-white mb-5 group-hover:text-jelly-rust transition-colors">{p.name}</h3>
                 <ul className="space-y-2 mb-6">
                   {p.specs.map((s, i) => (
-                    <li key={i} className="flex items-center gap-2 text-xs text-white/35 font-light">
+                    <li key={i} className="flex items-center gap-2 text-xs text-white/50 font-light">
                       <span className="w-1 h-1 rounded-full bg-jelly-rust shrink-0" />
                       {s}
                     </li>
                   ))}
                 </ul>
-                <Link to="/contact" className="text-[10px] tracking-[0.2em] font-bold uppercase text-white/30 hover:text-jelly-rust transition-colors border-b border-white/10 hover:border-jelly-rust pb-1">
+                <Link to="/contact" className="text-[10px] tracking-[0.2em] font-bold uppercase text-white/50 hover:text-jelly-rust transition-colors border-b border-white/10 hover:border-jelly-rust pb-1">
                   ENQUIRE →
                 </Link>
               </div>

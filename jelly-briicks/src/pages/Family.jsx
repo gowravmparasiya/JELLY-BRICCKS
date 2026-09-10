@@ -37,7 +37,7 @@ export default function Family() {
       
       {/* Intro Section */}
       <section className="px-12 py-24 w-full border-b border-white/[0.06]">
-        <div className="text-xs tracking-[0.2em] text-white/40 font-bold uppercase mb-16">
+        <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase mb-16">
           03 &mdash; THE FAMILY
         </div>
         <motion.h1 
@@ -76,7 +76,7 @@ export default function Family() {
           >
             {/* Numeral */}
             <div className="w-full lg:w-1/12 mb-12 lg:mb-0">
-              <span className="font-display text-7xl text-stone/40 group-hover:text-white/40 transition-colors duration-500">
+              <span className="font-display text-7xl text-stone/40 group-hover:text-white/60 transition-colors duration-500">
                 {item.num}
               </span>
             </div>
@@ -105,7 +105,7 @@ export default function Family() {
               <h3 className="font-display text-5xl text-white mb-4">
                 {item.name}
               </h3>
-              <div className="text-xs tracking-[0.2em] text-white/40 font-bold uppercase">
+              <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase">
                 {item.subtitle}
               </div>
             </div>

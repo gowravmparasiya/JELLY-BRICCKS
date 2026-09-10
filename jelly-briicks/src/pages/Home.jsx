@@ -22,7 +22,7 @@ const AccordionItem = ({ title, content, idx }) => {
       <AnimatePresence>
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4 }} className="overflow-hidden">
-            <p className="text-white/40 font-light leading-relaxed pb-8 text-base max-w-xl">{content}</p>
+            <p className="text-white/60 font-light leading-relaxed pb-8 text-base max-w-xl">{content}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -135,7 +135,7 @@ const MaterialFilter = () => {
         <div className="flex flex-wrap justify-center gap-4 md:gap-12 mb-16">
           {['bricks', 'aac', 'aggregates'].map((cat) => (
             <button key={cat} onClick={() => setActive(cat)}
-              className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === cat ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/30 hover:text-white'}`}
+              className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === cat ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/50 hover:text-white'}`}
             >
               {cat === 'aac' ? 'AAC Blocks' : cat}
             </button>
@@ -151,7 +151,7 @@ const MaterialFilter = () => {
               </div>
               <div className="p-5">
                 <h4 className="font-display text-xl text-white mb-1 group-hover:text-jelly-rust transition-colors">{item.name}</h4>
-                <p className="text-xs text-white/40 font-light">{item.desc}</p>
+                <p className="text-xs text-white/60 font-light">{item.desc}</p>
               </div>
             </Link>
           ))}
@@ -266,7 +266,7 @@ export default function Home() {
           transition={{ delay: 2 }}
           className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
         >
-          <span className="text-[9px] tracking-[0.4em] text-white/30 uppercase">Scroll</span>
+          <span className="text-[9px] tracking-[0.4em] text-white/50 uppercase">Scroll</span>
           <motion.div
             animate={{ scaleY: [1, 0.5, 1], opacity: [0.3, 0.8, 0.3] }}
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
@@ -286,7 +286,7 @@ export default function Home() {
             <span className="text-jelly-rust">.</span>
           </h2>
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.3 }}
-            className="text-xl text-white/40 leading-relaxed font-light lg:w-1/3"
+            className="text-xl text-white/60 leading-relaxed font-light lg:w-1/3"
           >
             Before a wall becomes a home, before a home becomes a memory — there is stone, crushed and graded; there is brick, formed and finished. This is where Marutii Rocks lives.
           </motion.p>
@@ -302,7 +302,7 @@ export default function Home() {
             >
               <CountUp end={s.value} className="font-display text-5xl md:text-6xl text-jelly-rust mb-3 text-glow-rust" duration={2.5} />
               <span className="text-sm font-semibold text-white/80 tracking-wide mb-1">{s.label}</span>
-              <span className="text-xs text-white/30 font-light">{s.sub}</span>
+              <span className="text-xs text-white/50 font-light">{s.sub}</span>
             </motion.div>
           ))}
         </div>
@@ -330,8 +330,8 @@ export default function Home() {
                   <span className="text-xs text-white/20 font-bold">{m.num}</span>
                 </div>
                 <p className="font-display italic text-xl text-white/60 mb-4">{m.subtitle}</p>
-                <p className="text-sm text-white/35 leading-relaxed font-light">{m.description}</p>
-                <Link to="/products" className="mt-8 inline-flex items-center gap-2 text-[10px] tracking-[0.2em] font-bold uppercase text-white/40 group-hover:text-jelly-rust transition-colors border-b border-white/10 group-hover:border-jelly-rust pb-1">
+                <p className="text-sm text-white/50 leading-relaxed font-light">{m.description}</p>
+                <Link to="/products" className="mt-8 inline-flex items-center gap-2 text-[10px] tracking-[0.2em] font-bold uppercase text-white/60 group-hover:text-jelly-rust transition-colors border-b border-white/10 group-hover:border-jelly-rust pb-1">
                   EXPLORE MATERIAL <span>↗</span>
                 </Link>
               </div>
@@ -354,7 +354,7 @@ export default function Home() {
               <SplitText delay={0.1}>of Strength</SplitText>
               <span className="text-jelly-rust">.</span>
             </h2>
-            <p className="text-white/40 font-light leading-relaxed mb-12 max-w-md">
+            <p className="text-white/60 font-light leading-relaxed mb-12 max-w-md">
               From raw granite to mist-curing chambers — every process engineered to maximise structural integrity.
             </p>
             <ImageReveal
@@ -386,7 +386,7 @@ export default function Home() {
               <SplitText delay={0.15}>something lasting?</SplitText>
             </span>
           </h2>
-          <p className="text-white/40 font-light mb-12 leading-relaxed">Get in touch with our team and let us support your next project with the right material.</p>
+          <p className="text-white/60 font-light mb-12 leading-relaxed">Get in touch with our team and let us support your next project with the right material.</p>
           <Magnetic>
             <Link to="/contact" className="px-14 py-5 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust inline-block">
               START A CONVERSATION

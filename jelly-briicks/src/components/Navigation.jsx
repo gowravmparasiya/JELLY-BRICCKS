@@ -155,7 +155,7 @@ export default function Navigation() {
                           <Link
                             key={sub.name}
                             to={sub.path}
-                            className={`font-body text-[11px] tracking-[0.2em] uppercase font-bold transition-colors ${location.pathname === sub.path ? 'text-jelly-rust' : 'text-white/40 hover:text-white'}`}
+                            className={`font-body text-[11px] tracking-[0.2em] uppercase font-bold transition-colors ${location.pathname === sub.path ? 'text-jelly-rust' : 'text-white/60 hover:text-white'}`}
                           >
                             {sub.name}
                           </Link>

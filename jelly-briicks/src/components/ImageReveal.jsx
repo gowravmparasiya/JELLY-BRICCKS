@@ -10,37 +10,40 @@ export default function ImageReveal({
   duration = 0.8,
   once = true
 }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once, margin: '-15% 0px' });
-
   const curtainVariants = {
-    left:  { initial: { x: '0%' },   animate: { x: '101%' } },
-    right: { initial: { x: '0%' },   animate: { x: '-101%' } },
-    up:    { initial: { y: '0%' },   animate: { y: '-101%' } },
-    down:  { initial: { y: '0%' },   animate: { y: '101%' } },
+    left:  { hidden: { x: '0%' },   visible: { x: '101%' } },
+    right: { hidden: { x: '0%' },   visible: { x: '-101%' } },
+    up:    { hidden: { y: '0%' },   visible: { y: '-101%' } },
+    down:  { hidden: { y: '0%' },   visible: { y: '101%' } },
   };
 
-  const variant = curtainVariants[direction];
+  const curtainVar = curtainVariants[direction];
 
   return (
-    <div ref={ref} className={`relative overflow-hidden ${className}`}>
+    <motion.div 
+      className={`relative overflow-hidden ${className}`}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: once, margin: "0px" }}
+    >
       {/* The image underneath — starts zoomed in, scales to normal */}
       <motion.img
         src={src}
         alt={alt}
         className="w-full h-full object-cover"
-        initial={{ scale: 1.3, opacity: 0 }}
-        animate={isInView ? { scale: 1, opacity: 1 } : { scale: 1.3, opacity: 0 }}
+        variants={{
+          hidden: { scale: 1.3, opacity: 0 },
+          visible: { scale: 1, opacity: 1 }
+        }}
         transition={{ duration: duration * 1.5, delay: delay + 0.1, ease: [0.33, 1, 0.68, 1] }}
       />
 
       {/* The curtain overlay */}
       <motion.div
-        className="absolute inset-0 bg-jelly-rust z-10"
-        initial={variant.initial}
-        animate={isInView ? variant.animate : variant.initial}
+        className="absolute inset-0 bg-jelly-rust z-10 pointer-events-none"
+        variants={curtainVar}
         transition={{ duration, delay, ease: [0.76, 0, 0.24, 1] }}
       />
-    </div>
+    </motion.div>
   );
 }

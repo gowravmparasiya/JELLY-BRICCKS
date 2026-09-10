@@ -27,7 +27,7 @@ export default function About() {
             </span>
           </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
-            className="text-lg text-white/40 font-light max-w-2xl leading-relaxed"
+            className="text-lg text-white/60 font-light max-w-2xl leading-relaxed"
           >
             Marutii Rocks is not a company. It is a family's relationship with stone, spanning half a century and three generations.
           </motion.p>
@@ -79,7 +79,7 @@ export default function About() {
             >
               <span className="text-[10px] tracking-[0.3em] text-white/20 font-bold uppercase">{v.num}</span>
               <h3 className="font-display text-3xl text-white mt-4 mb-4">{v.title}</h3>
-              <p className="text-sm text-white/40 font-light leading-relaxed">{v.desc}</p>
+              <p className="text-sm text-white/60 font-light leading-relaxed">{v.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -90,7 +90,7 @@ export default function About() {
         <div className="absolute inset-0 bg-orb-rust opacity-40 pointer-events-none" />
         <div className="relative text-center max-w-2xl mx-auto">
           <h2 className="font-display text-5xl text-white mb-6">Build with heritage<span className="text-jelly-rust">.</span></h2>
-          <p className="text-white/40 font-light mb-10">Reach out to the Marutii Rocks team for your next project.</p>
+          <p className="text-white/60 font-light mb-10">Reach out to the Marutii Rocks team for your next project.</p>
           <Link to="/contact" className="px-12 py-4 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust">
             GET IN TOUCH
           </Link>

@@ -196,8 +196,6 @@ export default function Home() {
     { title: 'Mist-Curing Solid Bricks', content: 'Controlled 90%+ humidity mist chambers for 72 hours. Maximum cement hydration, zero shrinkage cracks, and compressive strength beyond 10 N/mm².' },
   ];
 
-  const marqueeWords = 'STRUCTURE • LEGACY • STONE • CRAFT • PRECISION • INTEGRITY • ';
-
   return (
     <div className="bg-[#080808] text-white font-body overflow-x-hidden">
 
@@ -214,13 +212,6 @@ export default function Home() {
         <div className="absolute inset-0 bg-orb-rust-top pointer-events-none" />
         {/* Grain overlay */}
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\'/%3E%3C/svg%3E")' }} />
-
-        {/* Background marquee text */}
-        <div className="absolute inset-0 flex items-center overflow-hidden pointer-events-none z-0">
-          <div className="animate-marquee whitespace-nowrap text-[12vw] font-display text-white/[0.03] font-light leading-none select-none">
-            {marqueeWords.repeat(4)}
-          </div>
-        </div>
 
         {/* Content */}
         <motion.div 

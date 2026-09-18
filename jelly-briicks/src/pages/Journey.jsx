@@ -21,8 +21,8 @@ const journeyData = [
     name: 'Late Shri Jayanthi Lal Dhanji Lal Parasiya',
     type: 'SAWMILL',
     description: 'The next chapter began in Vijayawada with the establishment of a sawmill. This expanded the family footprint in the material sector and deepened our understanding of industrial processing and supply chains.',
-    top: '72%',
-    left: '42%',
+    top: '68%',
+    left: '37%',
   },
   {
     id: 'bengaluru1',

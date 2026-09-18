@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import ImageReveal from '../components/ImageReveal';
 import SplitText from '../components/SplitText';
+import WallAssembly from '../components/WallAssembly';
 
 const products = [
   // Bricks
@@ -55,6 +56,9 @@ export default function Products() {
           </motion.p>
         </div>
       </section>
+
+      {/* ── Interactive Wall Assembly ── */}
+      <WallAssembly />
 
       {/* Filter Tabs */}
       <section className="px-8 md:px-20 py-10 border-b border-white/[0.06] sticky top-24 z-30 bg-[#080808]/90 backdrop-blur-md">

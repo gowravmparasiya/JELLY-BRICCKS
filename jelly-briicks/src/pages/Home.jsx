@@ -7,6 +7,8 @@ import SplitText from '../components/SplitText';
 import ImageReveal from '../components/ImageReveal';
 import CountUp from '../components/CountUp';
 import Magnetic from '../components/Magnetic';
+import PreLoader from '../components/PreLoader';
+import Sustainability from '../components/Sustainability';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -381,6 +383,9 @@ export default function Home() {
 
       {/* ── Browse by Grade ───────────────────────────────────── */}
       <MaterialFilter />
+
+      {/* ── Sustainability ────────────────────────────────────── */}
+      <Sustainability />
 
       {/* ── CTA Strip ─────────────────────────────────────────── */}
       <section className="relative py-32 px-8 md:px-20 overflow-hidden">

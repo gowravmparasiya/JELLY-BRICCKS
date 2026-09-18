@@ -61,7 +61,7 @@ export default function Products() {
       <WallAssembly />
 
       {/* Filter Tabs */}
-      <section className="px-8 md:px-20 py-10 border-b border-white/[0.06] sticky top-24 z-30 bg-[#080808]/90 backdrop-blur-md">
+      <section className="px-8 md:px-20 py-10 border-b border-white/[0.06]">
         <div className="flex flex-wrap gap-3 md:gap-10">
           {filters.map(f => (
             <button key={f} onClick={() => setActive(f)}

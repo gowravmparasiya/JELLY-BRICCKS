@@ -5,14 +5,7 @@ import Magnetic from './Magnetic';
 
 const navLinks = [
   { name: 'HOME', path: '/' },
-  { 
-    name: 'ABOUT US', 
-    path: '/about',
-    sub: [
-      { name: 'OUR JOURNEY', path: '/journey' },
-      { name: 'THE FAMILY', path: '/family' }
-    ]
-  },
+  { name: 'ABOUT US', path: '/about' },
   { name: 'CATALOG', path: '/products' },
   { name: 'JOURNAL', path: '/journal' },
 ];

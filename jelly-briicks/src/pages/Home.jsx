@@ -206,7 +206,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="bg-[#080808] text-white font-body overflow-x-hidden">
+    <div className="bg-[#080808] text-white font-body overflow-clip">
 
       {/* ── Hero ──────────────────────────────────────────────── */}
       <section className="relative w-full min-h-[100dvh] flex items-center justify-center overflow-hidden">

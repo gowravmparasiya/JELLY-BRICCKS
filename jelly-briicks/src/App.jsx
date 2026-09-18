@@ -110,7 +110,7 @@ function App() {
 
         {/* Main content wrapper — footer peeks from behind */}
         <div className="relative z-10 bg-[#080808]">
-          <div className="min-h-[100dvh] flex flex-col overflow-x-hidden">
+          <div className="min-h-[100dvh] flex flex-col overflow-clip">
             <Navigation />
             <main className="flex-grow">
               <AnimatedRoutes />

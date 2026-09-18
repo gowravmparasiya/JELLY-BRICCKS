@@ -14,7 +14,6 @@ const navLinks = [
     ]
   },
   { name: 'CATALOG', path: '/products' },
-  { name: 'PROJECTS', path: '/projects' },
   { name: 'JOURNAL', path: '/journal' },
 ];
 

@@ -12,7 +12,6 @@ import Contact from './pages/Contact';
 import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
 import Applications from './pages/Applications';
-import Projects from './pages/Projects';
 import Journal from './pages/Journal';
 import Article from './pages/Article';
 import Journey from './pages/Journey';
@@ -74,7 +73,6 @@ function AnimatedRoutes() {
         <Route path="/applications" element={<PageWrapper><Applications /></PageWrapper>} />
         <Route path="/journey" element={<PageWrapper><Journey /></PageWrapper>} />
         <Route path="/family" element={<PageWrapper><Family /></PageWrapper>} />
-        <Route path="/projects" element={<PageWrapper><Projects /></PageWrapper>} />
         <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
         <Route path="/journal" element={<PageWrapper><Journal /></PageWrapper>} />
         <Route path="/journal/:id" element={<PageWrapper><Article /></PageWrapper>} />

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import SplitText from '../components/SplitText';
 import Magnetic from '../components/Magnetic';
+import { Helmet } from 'react-helmet-async';
 
 export default function Contact() {
   const [status, setStatus] = useState('');
@@ -16,7 +17,11 @@ export default function Contact() {
     `w-full bg-transparent border-b py-4 text-white font-light text-base focus:outline-none transition-all duration-300 placeholder:text-white/20 ${focused === field ? 'border-jelly-rust' : 'border-white/[0.1] hover:border-white/20'}`;
 
   return (
-    <div className="bg-[#080808] text-white min-h-[100dvh] pt-24">
+    <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body">
+      <Helmet>
+        <title>Contact Us | Jelly Briicks</title>
+        <meta name="description" content="Get in touch with the Marutii Rocks team in Bengaluru for project inquiries, aggregate orders, and product details." />
+      </Helmet>
 
       {/* Hero */}
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">

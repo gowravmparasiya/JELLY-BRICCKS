@@ -9,6 +9,7 @@ import CountUp from '../components/CountUp';
 import Magnetic from '../components/Magnetic';
 import PreLoader from '../components/PreLoader';
 import Sustainability from '../components/Sustainability';
+import { Helmet } from 'react-helmet-async';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -207,6 +208,10 @@ export default function Home() {
 
   return (
     <div className="bg-[#080808] text-white font-body overflow-clip">
+      <Helmet>
+        <title>Home | Jelly Briicks by Marutii Rocks</title>
+        <meta name="description" content="Discover Jelly Briicks, the premium consumer line of Marutii Rocks. We engineer solid bricks, AAC blocks, and aggregates for structures that outlive us." />
+      </Helmet>
 
       {/* ── Hero ──────────────────────────────────────────────── */}
       <section className="relative w-full min-h-[100dvh] flex items-center justify-center overflow-hidden">

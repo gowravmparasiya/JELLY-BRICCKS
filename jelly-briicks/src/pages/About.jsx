@@ -1,9 +1,15 @@
 import Journey from './Journey';
 import Family from './Family';
+import { Helmet } from 'react-helmet-async';
 
 export default function About() {
   return (
     <div className="bg-[#080808] w-full flex flex-col">
+      <Helmet>
+        <title>About Us | The Journey & Family</title>
+        <meta name="description" content="Discover the legacy of Marutii Rocks. A family's relationship with stone spanning half a century and three generations, from Bhuj to Bengaluru." />
+      </Helmet>
+
       {/* 
         Journey component uses 100dvh internally and has a scrolling right panel. 
         We render it first.

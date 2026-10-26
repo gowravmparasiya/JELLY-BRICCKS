@@ -3,22 +3,19 @@ import { motion } from 'framer-motion';
 const familyData = [
   {
     num: 'I',
-    imagePlaceholder: '/assets/vintage_crusher.jpg', // AI generated vintage photo
-    yearLocation: '1975 — BHUJ, KUTCH',
+    imagePlaceholder: '/assets/dhanjilal-parasiya.jpg',     yearLocation: '1975 — BHUJ, KUTCH',
     name: 'Late Shri Dhanji Lal Parasiya',
     subtitle: 'STONE CRUSHER — THE BEGINNING'
   },
   {
     num: 'II',
-    imagePlaceholder: 'https://images.unsplash.com/photo-1542156822-6924d1a71ace?q=80&w=800&auto=format&fit=crop', // Stock founder portrait
-    yearLocation: '1986 — VIJAYAWADA',
+    imagePlaceholder: '/assets/jayanthilal-parasiya.jpg',     yearLocation: '1986 — VIJAYAWADA',
     name: 'Late Shri Jayanthi Lal Dhanji Lal Parasiya',
     subtitle: 'SAWMILL — THE JOURNEY EXPANDS'
   },
   {
     num: 'III',
-    imagePlaceholder: 'https://images.unsplash.com/photo-1508215885820-4585e5610d28?q=80&w=800&auto=format&fit=crop', // Stock industrial archive
-    yearLocation: '1990 — BENGALURU / NELAMANGALA',
+    imagePlaceholder: '/assets/vintage_crusher.jpg',     yearLocation: '1990 — BENGALURU / NELAMANGALA',
     name: 'Shiv Shakthi Stone Crusher',
     subtitle: 'THE MATERIAL JOURNEY CONTINUES'
   },
@@ -87,7 +84,7 @@ export default function Family() {
                 <motion.img 
                   src={item.imagePlaceholder} 
                   alt={item.name}
-                  className="w-full h-full object-cover filter grayscale opacity-80 mix-blend-multiply group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top filter grayscale opacity-80 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
                 />
                 {/* Corner markers */}
                 <div className="absolute top-4 left-4 text-stone/40 text-xs">+</div>

@@ -1,74 +1,155 @@
 # Jelly Briicks by Marutii Rocks
 
-![Jelly Briicks](https://img.shields.io/badge/Status-Live-success)
-![React](https://img.shields.io/badge/React-19-blue?logo=react)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38B2AC?logo=tailwind-css)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-13-FF0055?logo=framer)
+[![Live Demo](https://img.shields.io/badge/Demo-jelly--briccks.vercel.app-ff4400?style=for-the-badge&logo=vercel)](https://jelly-briccks.vercel.app)
+[![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-13-FF0055?style=for-the-badge&logo=framer)](https://www.framer.com/motion/)
 
-A premium, Awwwards-style architectural showcase for **Jelly Briicks** & **Marutii Rocks**—a leading manufacturer of solid cement bricks, premium aggregates, and construction materials. 
+> **Materials that build what's next.**  
+> A premium, Awwwards-inspired architectural and building-material platform engineered for **Jelly Briicks**, the consumer and commercial product line by **Marutii Rocks**.
 
-This platform was built to communicate legacy, structural integrity, and industrial precision through highly cinematic web experiences.
+---
 
-## 🚀 Key Features
+## 🌐 Live Website
 
-- **Industrial UI/UX:** A dark, immersive "Obsidian & Rust" aesthetic utilizing glassmorphism and subtle grain textures.
-- **Cinematic Storytelling:** 
-  - **Lenis Smooth Scroll:** Fluid, physics-based inertia scrolling.
-  - **GSAP ScrollTrigger:** Pinned, horizontal parallax scrolling sections.
-  - **Magnetic Buttons:** Interactive CTA buttons that snap to the user's cursor.
-- **Bespoke Animations:** 
-  - **Hydraulic Crusher Wipe:** A custom, heavy-duty page transition where massive stone plates slam shut to reveal new routes.
-  - **Staggered Text Reveals:** Typographic animations for headings.
-- **Responsive Architecture:** Perfectly fluid grid and flex layouts adapting seamlessly from 4K displays down to mobile devices.
+- **Production URL:** [https://jelly-briccks.vercel.app](https://jelly-briccks.vercel.app)
+- **Deployment Platform:** Vercel
+
+---
+
+## 🏛️ Brand & Product Architecture
+
+- **Consumer-Facing Brand:** **JELLY BRIICKS** — High-performance structural materials engineered for longevity.
+- **Parent Company & Legacy:** **MARUTII ROCKS** — Three generations and five decades of quarrying, stone crushing, and material processing expertise.
+
+### Core Product Portfolio
+1. **Solid Cement Bricks:** Standard 4", Heavy Duty 6", and Structural 8" blocks (up to 12+ N/mm² compressive strength).
+2. **Autoclaved Aerated Concrete (AAC) Blocks:** High thermal insulation (4-hour fire rating, 550-650 kg/m³ density).
+3. **VSI Aggregates:** 6mm, 12mm, 20mm, and 40mm cubical aggregates shaped via Vertical Shaft Impactors for optimal concrete interlocking.
+4. **Engineered Sand:** Hydro-cyclone washed M-Sand (Zone II Concrete), P-Sand (Zone IV Plastering), and C-Sand (Crushed Sand) with zero organic impurities.
+
+---
+
+## 🚀 Key Features & Experiences
+
+- **🧱 Scroll-Driven Wall Assembly (`WallAssembly.jsx`):**
+  An interactive scrollytelling section that deconstructs an exterior wall layer-by-layer as the user scrolls—stripping away Exterior Paint, Weatherproof Plaster, Solid Masonry, and Reinforced Concrete.
+
+- **🗺️ Interactive Geographic Journey (`Journey.jsx`):**
+  A bespoke interactive vector map illustrating the family's material migration across India:
+  - **1975:** Bhuj, Kutch (Stone Crusher — The Beginning)
+  - **1986:** Vijayawada (Sawmill Operations)
+  - **1990:** Bengaluru / Nelamangala (Shiv Shakthi Stone Crusher)
+  - **2006 – Present:** Bengaluru (Marutii Rocks Foundation)
+
+- **👴 Archival Family Heritage (`Family.jsx`):**
+  A museum-grade biographical tribute featuring authentic photography of the founding patriarchs (**Late Shri Dhanji Lal Parasiya** and **Late Shri Jayanthi Lal Dhanji Lal Parasiya**), utilizing a monochromatic archive finish that transitions to full color on interaction.
+
+- **🌿 Sustainability Metrics (`Sustainability.jsx`):**
+  Transparent data highlighting eco-responsibility: 0% riverbed depletion, 72-hour controlled mist-curing, and up to 30% HVAC reduction in AAC installations.
+
+- **🔍 Dynamic SEO & Open Graph:**
+  Equipped with `react-helmet-async` for route-specific titles, meta descriptions, and rich social media link previews across WhatsApp, Twitter, and LinkedIn.
+
+- **✨ Cinematic Motion & Aesthetics:**
+  - **Lenis Smooth Scroll:** Hardware-accelerated, inertia-based smooth scrolling.
+  - **GSAP ScrollTrigger:** Multi-layered parallax pin states and text animations.
+  - **Magnetic Buttons:** Interactive magnetic cursor tracking on primary actions.
+  - **Obsidian & Rust Visual System:** Deep dark mode (`#080808`) balanced with warm stone and rust accents.
+
+---
 
 ## 🛠️ Tech Stack
 
-- **Framework:** React 19 + Vite 8
-- **Styling:** Tailwind CSS v4
-- **Routing:** React Router v7
-- **Animation Engine:** Framer Motion 13 + GSAP 3
-- **Scroll Engine:** Lenis (Studio Freight)
-- **Typography:** Cormorant Garamond & Manrope
+| Layer | Technology |
+|---|---|
+| **Framework** | [React 19](https://react.dev/) + [Vite 8](https://vitejs.dev/) |
+| **Routing** | [React Router v7](https://reactrouter.com/) |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) |
+| **Animations** | [Framer Motion 13](https://www.framer.com/motion/) + [GSAP 3](https://gsap.com/) |
+| **Smooth Scroll** | [Lenis (Studio Freight)](https://lenis.darkroom.engineering/) |
+| **SEO & Head** | [react-helmet-async](https://github.com/staylor/react-helmet-async) |
+| **Icons** | [Lucide React](https://lucide.dev/) |
+
+---
 
 ## 📂 Project Structure
 
-The React application source code is located inside the `/jelly-briicks` directory.
-
 ```text
-/jelly-briicks
+jelly-briicks/
+├── public/
+│   ├── assets/              # High-resolution product renders, SVGs, and family archival portraits
+│   └── favicon.svg
 ├── src/
-│   ├── components/      # Reusable UI (Navigation, Footer, Magnetic Buttons, SmoothScroll)
-│   ├── pages/           # Route views (Home, Products, Journey, Family, Contact, etc.)
-│   ├── App.jsx          # Route definitions & Hydraulic Crusher transition logic
-│   ├── main.jsx         # React entry point
-│   └── index.css        # Tailwind v4 theme and global CSS utilities
-├── public/              # Static assets
-└── package.json         # Project dependencies
+│   ├── components/
+│   │   ├── Navigation.jsx   # Desktop & mobile responsive header
+│   │   ├── Footer.jsx       # Global footer with direct navigation
+│   │   ├── WallAssembly.jsx # Scrollytelling interactive wall layer component
+│   │   ├── Sustainability.jsx # Eco-friendly structural metrics
+│   │   ├── Magnetic.jsx     # Magnetic physics cursor wrapper
+│   │   ├── ImageReveal.jsx  # Parallax image container
+│   │   ├── SplitText.jsx    # Text reveal animation
+│   │   └── SmoothScroll.jsx # Lenis wrapper configuration
+│   ├── pages/
+│   │   ├── Home.jsx         # Hero, product highlights, scrollytelling & specs
+│   │   ├── About.jsx        # Unified About Us combining Journey & Family
+│   │   ├── Journey.jsx      # Interactive map of historical milestones
+│   │   ├── Family.jsx       # Archival generational timeline
+│   │   ├── Products.jsx     # Full catalog with category filters
+│   │   ├── Applications.jsx # Structural use-cases & engineering guides
+│   │   ├── Journal.jsx      # Articles, case studies, and insights
+│   │   └── Contact.jsx      # Enquiry form & facility details
+│   ├── App.jsx              # Application router & layout orchestration
+│   ├── main.jsx             # React root with HelmetProvider
+│   └── index.css            # Tailwind theme tokens & custom animations
+├── index.html               # Base HTML with Open Graph & Twitter meta tags
+├── package.json
+└── vite.config.js
 ```
 
-## ⚙️ Getting Started
+---
 
-To run this project locally, ensure you have Node.js installed, then execute the following:
+## ⚙️ Local Development
+
+### Prerequisites
+- Node.js (v18.0 or higher recommended)
+- npm or pnpm
+
+### Getting Started
 
 ```bash
-# 1. Navigate to the frontend directory
-cd jelly-briicks
+# 1. Clone the repository
+git clone https://github.com/ShreyasVavley/JELLY-BRICCKS.git
 
-# 2. Install dependencies
+# 2. Navigate to the project directory
+cd JELLY-BRICCKS/jelly-briicks
+
+# 3. Install dependencies
 npm install
 
-# 3. Start the development server
+# 4. Start the local development server
 npm run dev
 ```
 
-## 🏗️ Build for Production
+Open your browser at `http://localhost:5173`.
+
+---
+
+## 🏗️ Production Build
+
+To test or generate a production build:
 
 ```bash
 cd jelly-briicks
 npm run build
 ```
-The optimized production files will be output to the `jelly-briicks/dist` directory.
+
+The compiled assets will be output in `jelly-briicks/dist/`.
 
 ---
-*Built with precision and integrity.*
+
+## 📄 License & Attribution
+
+Designed and developed for **Jelly Briicks** & **Marutii Rocks**.  
+All rights reserved.

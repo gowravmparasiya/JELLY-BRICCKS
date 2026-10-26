@@ -66,11 +66,11 @@ export default function Products() {
       <WallAssembly />
 
       {/* Filter Tabs */}
-      <section className="px-8 md:px-20 py-10 border-b border-white/[0.06]">
-        <div className="flex flex-wrap gap-3 md:gap-10">
+      <section className="px-6 md:px-20 py-6 md:py-8 border-b border-white/[0.06] overflow-hidden">
+        <div className="flex items-center gap-6 md:gap-10 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap py-2 px-1">
           {filters.map(f => (
             <button key={f} onClick={() => setActive(f)}
-              className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === f ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/50 hover:text-white'}`}
+              className={`shrink-0 text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all cursor-pointer ${active === f ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/50 hover:text-white'}`}
             >
               {f === 'aac' ? 'AAC Blocks' : f === 'all' ? 'All Products' : f === 'sand' ? 'Sand' : f}
             </button>

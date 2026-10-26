@@ -35,7 +35,7 @@ export default function PreLoader({ onComplete }) {
       <div className="relative z-10 flex justify-between items-start text-[9px] md:text-[10px] tracking-[0.3em] font-bold uppercase text-white/60">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
           Jelly Briicks<br />
-          <span className="text-white/20">Marutii Rocks</span>
+          <span className="text-white/20">Jelly Briicks by Marutii Rocks</span>
         </motion.div>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="text-right">
           Bengaluru, India<br />

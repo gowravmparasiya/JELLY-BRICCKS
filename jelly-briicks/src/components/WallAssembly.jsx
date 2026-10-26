@@ -33,7 +33,7 @@ const layers = [
     id: 'finish',
     name: '4. Finish',
     material: 'Premium Paint / Facade',
-    desc: 'The final aesthetic layer. Built upon the flawless geometry of Marutii Rocks materials, requiring less putty and fewer coats of paint.',
+    desc: 'The final aesthetic layer. Built upon the flawless geometry of Jelly Briicks materials, requiring less putty and fewer coats of paint.',
     color: '#C87A5D',
     bg: 'none',
     zIndex: 40,
@@ -99,11 +99,11 @@ export default function WallAssembly() {
             INTERACTIVE WALL ASSEMBLY
           </div>
           <h2 className="font-display text-4xl md:text-5xl text-white leading-tight mb-8">
-            The Anatomy of a <br/><span className="italic text-white/50">Perfect Wall.</span>
+            Interactive <br/><span className="italic text-white/50">Wall Assembly.</span>
           </h2>
           
           <p className="text-white/50 font-light leading-relaxed mb-12 max-w-lg">
-            A structure is only as strong as its layers. Scroll down to physically strip back the facade and see how Marutii Rocks materials form the DNA of modern construction.
+            Explore the cross-section layers from structural base aggregates to masonry blocks and fine plaster finish.
           </p>
 
           {/* Layer Controls (Now act as status indicators instead of buttons) */}

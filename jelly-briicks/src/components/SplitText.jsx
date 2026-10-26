@@ -16,10 +16,24 @@ export default function SplitText({
     return <span className={className}>{children}</span>;
   }
 
-  // Ensure words are split by whitespace, keeping punctuation attached to preceding word
-  const items = type === 'chars' 
-    ? children.split('') 
-    : children.trim().split(/\s+/);
+  // Pre-process: remove any stray whitespace right before punctuation marks (e.g. "word ." -> "word.")
+  const cleanedText = children.trim().replace(/\s+([.,!?:;]+)/g, '$1');
+
+  // Tokenize words, ensuring punctuation is attached to preceding word token
+  let items = [];
+  if (type === 'chars') {
+    items = cleanedText.split('');
+  } else {
+    const raw = cleanedText.split(/\s+/);
+    for (let i = 0; i < raw.length; i++) {
+      const token = raw[i];
+      if (/^[.,!?:;]+$/.test(token) && items.length > 0) {
+        items[items.length - 1] += token;
+      } else {
+        items.push(token);
+      }
+    }
+  }
 
   return (
     <span ref={ref} className={`inline ${className}`} aria-label={children}>

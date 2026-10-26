@@ -25,7 +25,7 @@ export default function Journal() {
           Material Intelligence<span className="text-jelly-rust">.</span>
         </motion.h1>
         <p className="text-white/60 font-light max-w-xl leading-relaxed">
-          Insights, case studies, and technical deep-dives from the minds behind Marutii Rocks.
+          Insights, case studies, and technical deep-dives from the material engineers at Jelly Briicks.
         </p>
       </section>
 

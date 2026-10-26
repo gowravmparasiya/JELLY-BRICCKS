@@ -141,10 +141,10 @@ const MaterialFilter = () => {
         <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-16 text-center">03 — BROWSE BY GRADE</div>
         
         {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-4 md:gap-12 mb-16">
+        <div className="flex items-center md:justify-center gap-6 md:gap-12 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap mb-16 py-2 px-1">
           {['bricks', 'aac', 'aggregates', 'sand'].map((cat) => (
             <button key={cat} onClick={() => setActive(cat)}
-              className={`text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all ${active === cat ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/50 hover:text-white'}`}
+              className={`shrink-0 text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all cursor-pointer ${active === cat ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/50 hover:text-white'}`}
             >
               {cat === 'aac' ? 'AAC Blocks' : cat}
             </button>
@@ -234,7 +234,7 @@ export default function Home() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}
             className="text-[10px] tracking-[0.5em] font-bold text-jelly-rust uppercase mb-10"
           >
-            MARUTII ROCKS PRESENTS
+            JELLY BRIICKS BY MARUTII ROCKS
           </motion.div>
 
           <h1 className="font-display text-6xl md:text-8xl lg:text-[8rem] text-white leading-[1.05] mb-8">

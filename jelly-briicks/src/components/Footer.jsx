@@ -112,7 +112,7 @@ export default function Footer() {
         {/* Bottom row */}
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-[10px] tracking-[0.2em] font-bold text-white/20 uppercase">
-            © MARUTII ROCKS. ALL RIGHTS RESERVED.
+            © JELLY BRIICKS BY MARUTII ROCKS. ALL RIGHTS RESERVED.
           </div>
           <a
             href="https://www.instagram.com/jellybriicks?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="

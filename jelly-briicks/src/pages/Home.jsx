@@ -81,8 +81,7 @@ const HorizontalScroll = () => {
         <div className="px-8 md:px-20 mb-10">
           <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-4">FEATURED STRUCTURAL MATERIALS</div>
           <h2 className="font-display text-4xl md:text-5xl text-white">
-            <SplitText>Engineered Additions</SplitText>
-            <span className="text-jelly-rust">.</span>
+            <SplitText>Engineered Additions</SplitText><span className="text-jelly-rust">.</span>
           </h2>
         </div>
         <div ref={scrollRef} className="flex gap-6 px-8 md:px-20 will-change-transform">
@@ -187,16 +186,16 @@ export default function Home() {
   const heroScale = useTransform(scrollY, [0, 600], [1, 0.95]);
 
   const stats = [
-    { value: '50+', label: 'Years of Legacy', sub: 'Est. 1975, Bhuj Kutch' },
-    { value: '3', label: 'Generations', sub: 'Family craftsmanship' },
-    { value: '4', label: 'Material Lines', sub: 'Bricks • AAC • Aggregates • Sand' },
-    { value: '10K+', label: 'Tonnes Delivered', sub: 'Across Karnataka & beyond' },
+    { value: '50', suffix: '+', label: 'Years of Legacy', sub: 'Est. 1975, Bhuj Kutch' },
+    { value: '3', suffix: '', label: 'Generations', sub: 'Family craftsmanship' },
+    { value: '4', suffix: '', label: 'Material Lines', sub: 'Bricks · AAC · Aggregates · Sand' },
+    { value: '100', suffix: 'K+', label: 'Tonnes Delivered', sub: 'Across Karnataka & beyond' },
   ];
 
   const materials = [
-    { num: '01', title: 'SOLID BRICKS', subtitle: 'The building unit, reconsidered.', description: 'Mist-cured solid cement bricks delivering 10+ N/mm² compressive strength.', img: '/assets/4-inch-bg.png' },
-    { num: '02', title: 'AAC BLOCKS', subtitle: 'Thermal precision for modern walls.', description: 'Autoclaved aerated concrete — 30% HVAC savings, 4-hour fire resistance.', img: '/assets/4-inch-aac-bg.png' },
-    { num: '03', title: 'AGGREGATES', subtitle: 'Crushed stone, graded with discipline.', description: 'From the quarry to the pour — precision-graded granite aggregates for structural concrete.', img: '/assets/aggregates.png' },
+    { num: '01', title: 'SOLID BRICKS', subtitle: 'High-Density Cement Bricks (10+ N/mm²)', description: 'Mist-cured solid cement bricks delivering 10+ N/mm² compressive strength.', img: '/assets/4-inch-bg.png' },
+    { num: '02', title: 'AAC BLOCKS', subtitle: 'Precision-Cut Autoclaved Aerated Concrete Blocks', description: 'Autoclaved aerated concrete — 30% HVAC savings, 4-hour fire resistance.', img: '/assets/4-inch-aac-bg.png' },
+    { num: '03', title: 'AGGREGATES', subtitle: 'VSI-Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'From the quarry to the pour — precision-graded granite aggregates for structural concrete.', img: '/assets/aggregates.png' },
   ];
 
   const processItems = [
@@ -241,12 +240,12 @@ export default function Home() {
           <h1 className="font-display text-6xl md:text-8xl lg:text-[8rem] text-white leading-[1.05] mb-8">
             <span className="block overflow-hidden">
               <motion.span className="block" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.4, ease: [0.33, 1, 0.68, 1] }}>
-                Structure is a Story.
+                High-Strength Masonry &
               </motion.span>
             </span>
             <span className="block overflow-hidden">
               <motion.span className="block italic text-jelly-rust text-glow-rust" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.55, ease: [0.33, 1, 0.68, 1] }}>
-                We Write it in Stone.
+                Precision Aggregates.
               </motion.span>
             </span>
           </h1>
@@ -254,7 +253,7 @@ export default function Home() {
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7 }}
             className="text-base md:text-lg text-white/50 font-light max-w-2xl mx-auto mb-14 leading-relaxed"
           >
-            Premium solid cement bricks, AAC blocks, and crushed aggregates. Three generations of engineering integrity delivered across India.
+            Direct-from-quarry materials engineered to IS specifications. Supplying builders, contractors, and infrastructure projects across Karnataka.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1 }}
@@ -296,13 +295,12 @@ export default function Home() {
           <h2 className="font-display text-5xl md:text-7xl text-white leading-[1.1] lg:w-1/2">
             <SplitText delay={0}>Every structure</SplitText>
             <br />
-            <SplitText delay={0.15}>begins with material</SplitText>
-            <span className="text-jelly-rust">.</span>
+            <SplitText delay={0.15}>begins with material</SplitText><span className="text-jelly-rust">.</span>
           </h2>
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.3 }}
             className="text-xl text-white/60 leading-relaxed font-light lg:w-1/3"
           >
-            Before a wall becomes a home, before a home becomes a memory — there is stone, crushed and graded; there is brick, formed and finished. This is where Marutii Rocks lives.
+            Direct-from-quarry materials engineered to IS specifications. Supplying builders, contractors, and infrastructure projects across Karnataka.
           </motion.p>
         </div>
       </section>
@@ -314,7 +312,9 @@ export default function Home() {
             <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.1 }}
               className="glass glass-hover rounded-2xl p-8 flex flex-col"
             >
-              <CountUp end={s.value} className="font-display text-5xl md:text-6xl text-jelly-rust mb-3 text-glow-rust" duration={2.5} />
+              <div className="font-display text-5xl md:text-6xl text-jelly-rust mb-3 text-glow-rust">
+                <CountUp end={s.value} suffix={s.suffix} duration={2.5} />
+              </div>
               <span className="text-sm font-semibold text-white/80 tracking-wide mb-1">{s.label}</span>
               <span className="text-xs text-white/50 font-light">{s.sub}</span>
             </motion.div>
@@ -365,8 +365,7 @@ export default function Home() {
             <h2 className="font-display text-5xl md:text-7xl text-white leading-[1.1] mb-8">
               <SplitText>The Science</SplitText>
               <br />
-              <SplitText delay={0.1}>of Strength</SplitText>
-              <span className="text-jelly-rust">.</span>
+              <SplitText delay={0.1}>of Strength</SplitText><span className="text-jelly-rust">.</span>
             </h2>
             <p className="text-white/60 font-light leading-relaxed mb-12 max-w-md">
               From raw granite to mist-curing chambers — every process engineered to maximise structural integrity.

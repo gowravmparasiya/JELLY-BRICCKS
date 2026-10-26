@@ -13,7 +13,7 @@ export default function Footer() {
           <div>
             <img src="/assets/logo.png" alt="Jelly Briicks" className="h-12 w-auto opacity-80 mb-8" />
             <p className="text-sm text-white/60 leading-relaxed max-w-xs">
-              Engineered for structural integrity, designed for structures that stay. A premium building material brand.
+              Quality construction aggregates, bricks, and sands engineered for long-term durability.
             </p>
             <div className="mt-6">
               <Magnetic>

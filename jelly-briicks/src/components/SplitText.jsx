@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 export default function SplitText({ 
@@ -16,9 +16,10 @@ export default function SplitText({
     return <span className={className}>{children}</span>;
   }
 
+  // Ensure words are split by whitespace, keeping punctuation attached to preceding word
   const items = type === 'chars' 
     ? children.split('') 
-    : children.split(' ');
+    : children.trim().split(/\s+/);
 
   return (
     <span ref={ref} className={`inline ${className}`} aria-label={children}>

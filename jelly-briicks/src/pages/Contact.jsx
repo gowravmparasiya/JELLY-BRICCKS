@@ -1,21 +1,9 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import SplitText from '../components/SplitText';
-import Magnetic from '../components/Magnetic';
+import GuidedQuoteForm from '../components/GuidedQuoteForm';
 import { Helmet } from 'react-helmet-async';
 
 export default function Contact() {
-  const [status, setStatus] = useState('');
-  const [focused, setFocused] = useState('');
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setStatus('success');
-  };
-
-  const inputClass = (field) =>
-    `w-full bg-transparent border-b py-4 text-white font-light text-base focus:outline-none transition-all duration-300 placeholder:text-white/20 ${focused === field ? 'border-jelly-rust' : 'border-white/[0.1] hover:border-white/20'}`;
-
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body">
       <Helmet>
@@ -38,88 +26,18 @@ export default function Contact() {
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
             className="text-lg text-white/60 font-light leading-relaxed"
           >
-            Enquire about our products and let us support your next project.
+            Select your project scope in a few taps to receive tailored material pricing and supply timelines.
           </motion.p>
         </div>
       </section>
 
       {/* Form + Info */}
       <section className="px-8 md:px-20 py-24">
-        <div className="flex flex-col lg:flex-row gap-24">
+        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
 
-          {/* Form */}
+          {/* Guided Quote Form */}
           <div className="lg:w-2/3">
-            {status === 'success' ? (
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                className="glass rounded-2xl p-16 text-center"
-              >
-                <div className="text-6xl mb-6 text-jelly-rust">✓</div>
-                <h3 className="font-display text-4xl text-white mb-4">Thank you.</h3>
-                <p className="text-white/60 font-light">Our team will contact you within 24 hours.</p>
-              </motion.div>
-            ) : (
-              <motion.form onSubmit={handleSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
-                className="space-y-12"
-              >
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                  <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Name *</label>
-                    <input required type="text" placeholder="Your full name" onFocus={() => setFocused('name')} onBlur={() => setFocused('')} className={inputClass('name')} />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Company</label>
-                    <input type="text" placeholder="Your company" onFocus={() => setFocused('company')} onBlur={() => setFocused('')} className={inputClass('company')} />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Phone *</label>
-                    <input required type="tel" placeholder="+91 XXXXX XXXXX" onFocus={() => setFocused('phone')} onBlur={() => setFocused('')} className={inputClass('phone')} />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Email</label>
-                    <input type="email" placeholder="you@example.com" onFocus={() => setFocused('email')} onBlur={() => setFocused('')} className={inputClass('email')} />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Location / Site</label>
-                  <input type="text" placeholder="Project site location" onFocus={() => setFocused('location')} onBlur={() => setFocused('')} className={inputClass('location')} />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                  <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Product Interested In</label>
-                    <select onFocus={() => setFocused('product')} onBlur={() => setFocused('')}
-                      className={`${inputClass('product')} appearance-none bg-[#080808]`}
-                    >
-                      <option value="">Select a product…</option>
-                      <option>Solid Cement Bricks</option>
-                      <option>AAC Blocks</option>
-                      <option>Aggregates</option>
-                      <option>M-Sand</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Quantity / Requirement</label>
-                    <input type="text" placeholder="e.g. 5000 pieces" onFocus={() => setFocused('qty')} onBlur={() => setFocused('')} className={inputClass('qty')} />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-4">Message</label>
-                  <textarea rows={4} placeholder="Tell us about your project…" onFocus={() => setFocused('msg')} onBlur={() => setFocused('')}
-                    className={`${inputClass('msg')} resize-none`}
-                  />
-                </div>
-
-                <Magnetic>
-                  <button type="submit"
-                    className="px-14 py-5 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust"
-                  >
-                    SUBMIT ENQUIRY
-                  </button>
-                </Magnetic>
-              </motion.form>
-            )}
+            <GuidedQuoteForm />
           </div>
 
           {/* Studio Info */}

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import ImageReveal from '../components/ImageReveal';
 import SplitText from '../components/SplitText';
 import WallAssembly from '../components/WallAssembly';
 import { Helmet } from 'react-helmet-async';
@@ -46,7 +45,7 @@ export default function Products() {
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">
         <div className="absolute inset-0 bg-orb-rust-top opacity-60 pointer-events-none" />
         <div className="relative">
-          <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-8">MATERIAL CATALOG</div>
+          <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-8">MATERIAL CATALOG</div>
           <h1 className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6">
             <SplitText>Every Material,</SplitText>
             <br />

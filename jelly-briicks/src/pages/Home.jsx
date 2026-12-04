@@ -1,13 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SplitText from '../components/SplitText';
 import ImageReveal from '../components/ImageReveal';
 import CountUp from '../components/CountUp';
 import Magnetic from '../components/Magnetic';
-import PreLoader from '../components/PreLoader';
 import Sustainability from '../components/Sustainability';
 import { Helmet } from 'react-helmet-async';
 
@@ -138,7 +137,7 @@ const MaterialFilter = () => {
     <section className="px-8 md:px-20 py-32 border-b border-white/[0.06] relative overflow-hidden">
       <div className="absolute inset-0 bg-orb-rust opacity-40 pointer-events-none" />
       <div className="relative">
-        <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-16 text-center">03 — BROWSE BY GRADE</div>
+        <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-16 text-center">03 — BROWSE BY GRADE</div>
         
         {/* Category Tabs */}
         <div className="flex items-center md:justify-center gap-6 md:gap-12 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap mb-16 py-2 px-1">
@@ -193,9 +192,9 @@ export default function Home() {
   ];
 
   const materials = [
-    { num: '01', title: 'SOLID BRICKS', subtitle: 'High-Density Cement Bricks (10+ N/mm²)', description: 'Mist-cured solid cement bricks delivering 10+ N/mm² compressive strength.', img: '/assets/4-inch-bg.png' },
-    { num: '02', title: 'AAC BLOCKS', subtitle: 'Precision-Cut Autoclaved Aerated Concrete Blocks', description: 'Autoclaved aerated concrete — 30% HVAC savings, 4-hour fire resistance.', img: '/assets/4-inch-aac-bg.png' },
-    { num: '03', title: 'AGGREGATES', subtitle: 'VSI-Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'From the quarry to the pour — precision-graded granite aggregates for structural concrete.', img: '/assets/aggregates.png' },
+    { num: '01', title: 'SOLID BRICKS', subtitle: 'High-Density Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" blocks mist-cured for 72 hours for low water absorption and crisp masonry alignment.', img: '/assets/4-inch-bg.png' },
+    { num: '02', title: 'AAC BLOCKS', subtitle: 'Precision-Cut Autoclaved Aerated Concrete Blocks', description: 'Lightweight 550–650 kg/m³ blocks delivering up to 30% HVAC energy savings and a 4-hour fire rating.', img: '/assets/4-inch-aac-bg.png' },
+    { num: '03', title: 'AGGREGATES', subtitle: 'VSI-Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces cubical particle geometry for superior concrete interlocking.', img: '/assets/aggregates.png' },
   ];
 
   const processItems = [
@@ -290,7 +289,7 @@ export default function Home() {
 
       {/* ── Intro ─────────────────────────────────────────────── */}
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">
-        <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-16">01 — THE MATERIAL</div>
+        <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-16">01 — THE MATERIAL</div>
         <div className="flex flex-col lg:flex-row justify-between items-end gap-16">
           <h2 className="font-display text-5xl md:text-7xl text-white leading-[1.1] lg:w-1/2">
             <SplitText delay={0}>Every structure</SplitText>
@@ -300,7 +299,7 @@ export default function Home() {
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.3 }}
             className="text-xl text-white/60 leading-relaxed font-light lg:w-1/3"
           >
-            Direct-from-quarry materials engineered to IS specifications. Supplying builders, contractors, and infrastructure projects across Karnataka.
+            Every load-bearing wall, slab, and plinth relies on consistent material grading. From VSI granite crushing to mist-cured masonry blocks, Marutii Rocks maintains strict batch control.
           </motion.p>
         </div>
       </section>
@@ -361,7 +360,7 @@ export default function Home() {
       <section className="px-8 md:px-20 py-32 border-b border-white/[0.06]">
         <div className="flex flex-col lg:flex-row gap-24">
           <div className="lg:w-1/2">
-            <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-14">02 — MANUFACTURING & CRAFT</div>
+            <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-14">02 — MANUFACTURING & CRAFT</div>
             <h2 className="font-display text-5xl md:text-7xl text-white leading-[1.1] mb-8">
               <SplitText>The Science</SplitText>
               <br />
@@ -371,8 +370,8 @@ export default function Home() {
               From raw granite to mist-curing chambers — every process engineered to maximise structural integrity.
             </p>
             <ImageReveal
-              src="/assets/vintage_crusher.jpg"
-              alt="Quarry"
+              src="/assets/archival-quarry.jpg"
+              alt="Marutii Rocks granite stone quarry and aggregate loading operation"
               className="aspect-[4/3] rounded-2xl"
               direction="up"
             />
@@ -405,7 +404,7 @@ export default function Home() {
           <p className="text-white/60 font-light mb-12 leading-relaxed">Get in touch with our team and let us support your next project with the right material.</p>
           <Magnetic>
             <Link to="/contact" className="px-14 py-5 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust inline-block">
-              START A CONVERSATION
+              REQUEST A QUOTE
             </Link>
           </Magnetic>
         </div>

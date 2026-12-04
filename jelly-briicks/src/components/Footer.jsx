@@ -5,26 +5,30 @@ export default function Footer() {
   return (
     <footer className="bg-[#050505] border-t border-white/[0.06] text-white py-20 px-10 md:px-20">
       <div className="max-w-[1600px] mx-auto">
-
         {/* Top row */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-white/[0.06]">
-
           {/* Brand */}
           <div>
-            <img src="/assets/logo.png" alt="Jelly Briicks" className="h-12 w-auto opacity-80 mb-8" />
+            <img src="/assets/logo.png" alt="Jelly Briicks" className="h-12 w-auto opacity-85 mb-8" />
             <p className="text-sm text-white/60 leading-relaxed max-w-xs">
               Quality construction aggregates, bricks, and sands engineered for long-term durability.
             </p>
             <div className="mt-6">
               <Magnetic>
-                <a href="mailto:jellybriicks@gmail.com" className="text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors inline-block">
+                <a
+                  href="mailto:jellybriicks@gmail.com"
+                  className="text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors inline-block"
+                >
                   JELLYBRIICKS@GMAIL.COM
                 </a>
               </Magnetic>
             </div>
             <div className="mt-2">
               <Magnetic>
-                <a href="tel:+919513001155" className="text-xs tracking-[0.15em] font-bold text-white/50 hover:text-white transition-colors inline-block">
+                <a
+                  href="tel:+919513001155"
+                  className="text-xs tracking-[0.15em] font-bold text-white/60 hover:text-white transition-colors inline-block"
+                >
                   +91 95130 01155
                 </a>
               </Magnetic>
@@ -33,10 +37,21 @@ export default function Footer() {
               href="https://www.instagram.com/jellybriicks?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-5 text-[10px] tracking-[0.2em] font-bold text-white/25 hover:text-jelly-rust transition-colors uppercase"
+              className="inline-flex items-center gap-2 mt-5 text-[10px] tracking-[0.2em] font-bold text-white/45 hover:text-jelly-rust transition-colors uppercase"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
               </svg>
               INSTAGRAM
             </a>
@@ -44,11 +59,22 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <h4 className="text-[10px] tracking-[0.25em] font-bold text-white/25 uppercase mb-8">Navigation</h4>
+            <h4 className="text-[10px] tracking-[0.25em] font-bold text-white/45 uppercase mb-8">
+              Navigation
+            </h4>
             <ul className="space-y-4">
-              {[['HOME', '/'], ['MATERIAL CATALOG', '/products'], ['OUR JOURNEY', '/journey'], ['THE FAMILY', '/family'], ['JOURNAL', '/journal']].map(([name, path]) => (
+              {[
+                ['HOME', '/'],
+                ['ABOUT US', '/about'],
+                ['MATERIAL CATALOG', '/products'],
+                ['APPLICATIONS', '/applications'],
+                ['JOURNAL', '/journal'],
+              ].map(([name, path]) => (
                 <li key={name}>
-                  <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/60 hover:text-jelly-rust transition-colors uppercase">
+                  <Link
+                    to={path}
+                    className="text-xs tracking-[0.15em] font-semibold text-white/65 hover:text-jelly-rust transition-colors uppercase"
+                  >
                     {name}
                   </Link>
                 </li>
@@ -58,18 +84,31 @@ export default function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="text-[10px] tracking-[0.25em] font-bold text-white/25 uppercase mb-8">Resources</h4>
+            <h4 className="text-[10px] tracking-[0.25em] font-bold text-white/45 uppercase mb-8">
+              Resources
+            </h4>
             <ul className="space-y-4">
-              {[['CONTACT US', '/contact'], ['TECHNICAL SPECS', '/technical-specs'], ['SUSTAINABILITY', '/sustainability'], ['TERMS OF SERVICE', '/terms']].map(([name, path]) => (
+              {[
+                ['REQUEST A QUOTE', '/contact'],
+                ['TECHNICAL SPECS', '/technical-specs'],
+                ['SUSTAINABILITY', '/sustainability'],
+                ['TERMS OF SERVICE', '/terms'],
+              ].map(([name, path]) => (
                 <li key={name}>
-                  {name === 'CONTACT US' ? (
+                  {name === 'REQUEST A QUOTE' ? (
                     <Magnetic>
-                      <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/60 hover:text-jelly-rust transition-colors uppercase inline-block">
+                      <Link
+                        to={path}
+                        className="text-xs tracking-[0.15em] font-semibold text-white/65 hover:text-jelly-rust transition-colors uppercase inline-block"
+                      >
                         {name}
                       </Link>
                     </Magnetic>
                   ) : (
-                    <Link to={path} className="text-xs tracking-[0.15em] font-semibold text-white/60 hover:text-jelly-rust transition-colors uppercase">
+                    <Link
+                      to={path}
+                      className="text-xs tracking-[0.15em] font-semibold text-white/65 hover:text-jelly-rust transition-colors uppercase"
+                    >
                       {name}
                     </Link>
                   )}
@@ -80,7 +119,9 @@ export default function Footer() {
 
           {/* Map */}
           <div>
-            <h4 className="text-[10px] tracking-[0.25em] font-bold text-white/25 uppercase mb-8">Find Us</h4>
+            <h4 className="text-[10px] tracking-[0.25em] font-bold text-white/45 uppercase mb-8">
+              Find Us
+            </h4>
             <a
               href="https://maps.app.goo.gl/qWEMxWeKxUnFuATQ6"
               target="_blank"
@@ -100,25 +141,29 @@ export default function Footer() {
                   allowFullScreen
                 />
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-3 left-3 text-[9px] tracking-[0.2em] font-bold text-white/60 uppercase">Open in Maps ↗</div>
+                <div className="absolute bottom-3 left-3 text-[9px] tracking-[0.2em] font-bold text-white/70 uppercase">
+                  Open in Maps ↗
+                </div>
               </div>
             </a>
-            <p className="text-xs text-white/25 font-light leading-relaxed">
-              Nelamangala, Bengaluru Rural<br />Karnataka, India
+            <p className="text-xs text-white/45 font-light leading-relaxed">
+              Nelamangala, Bengaluru Rural
+              <br />
+              Karnataka, India
             </p>
           </div>
         </div>
 
         {/* Bottom row */}
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-[10px] tracking-[0.2em] font-bold text-white/20 uppercase">
+          <div className="text-[10px] tracking-[0.2em] font-bold text-white/40 uppercase">
             © JELLY BRIICKS BY MARUTII ROCKS. ALL RIGHTS RESERVED.
           </div>
           <a
             href="https://www.instagram.com/jellybriicks?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] tracking-[0.2em] font-bold text-white/25 hover:text-jelly-rust transition-colors uppercase"
+            className="text-[10px] tracking-[0.2em] font-bold text-white/45 hover:text-jelly-rust transition-colors uppercase"
           >
             INSTAGRAM
           </a>

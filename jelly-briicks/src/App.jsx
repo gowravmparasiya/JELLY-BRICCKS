@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import SmoothScroll from './components/SmoothScroll';
 import PreLoader from './components/PreLoader';
@@ -85,8 +85,30 @@ function AnimatedRoutes() {
         
         <Route path="*" element={
           <PageWrapper>
-            <div className="pt-32 text-center min-h-[60vh]">
-              <h2 className="text-3xl font-bold">[SECTION TO BE ADDED]</h2>
+            <div className="bg-[#080808] text-white min-h-[75dvh] pt-36 pb-24 px-8 flex flex-col items-center justify-center text-center">
+              <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-6">
+                404 — PAGE NOT FOUND
+              </div>
+              <h1 className="font-display text-5xl md:text-7xl text-white mb-6">
+                Page not found<span className="text-jelly-rust">.</span>
+              </h1>
+              <p className="text-white/60 font-light max-w-md mb-10 text-sm leading-relaxed">
+                The page you are looking for has moved or does not exist. Explore our material catalog or return home.
+              </p>
+              <div className="flex flex-wrap gap-4 justify-center">
+                <Link
+                  to="/"
+                  className="px-8 py-4 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-colors"
+                >
+                  RETURN HOME
+                </Link>
+                <Link
+                  to="/products"
+                  className="px-8 py-4 border border-white/15 text-white/75 text-[11px] font-bold tracking-[0.2em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-colors"
+                >
+                  VIEW CATALOG
+                </Link>
+              </div>
             </div>
           </PageWrapper>
         } />

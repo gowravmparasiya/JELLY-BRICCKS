@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import Magnetic from './Magnetic';
@@ -28,8 +28,6 @@ export default function Navigation() {
       setHidden(false); // scrolling up
     }
   });
-
-  useEffect(() => setMenuOpen(false), [location]);
 
   return (
     <>
@@ -78,7 +76,7 @@ export default function Navigation() {
 
           <Magnetic>
             <Link to="/contact" className="ml-8 px-6 py-2 text-[10px] tracking-[0.2em] font-bold border border-white/15 text-white/70 hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300 inline-block">
-              START A CONVERSATION
+              REQUEST QUOTE
             </Link>
           </Magnetic>
         </div>
@@ -135,6 +133,7 @@ export default function Navigation() {
                   >
                     <Link
                       to={link.path}
+                      onClick={() => setMenuOpen(false)}
                       className={`font-display text-4xl sm:text-5xl transition-colors ${location.pathname === link.path ? 'text-jelly-rust' : 'text-white/80 hover:text-jelly-rust'}`}
                     >
                       {link.name}
@@ -162,7 +161,7 @@ export default function Navigation() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.4, delay: 0.35 }}
                 >
-                  <Link to="/contact" className="font-display text-4xl sm:text-5xl text-jelly-rust">ENQUIRE</Link>
+                  <Link to="/contact" onClick={() => setMenuOpen(false)} className="font-display text-4xl sm:text-5xl text-jelly-rust">ENQUIRE</Link>
                 </motion.div>
               </div>
             </div>

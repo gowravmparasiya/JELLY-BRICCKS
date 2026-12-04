@@ -1,13 +1,119 @@
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Helmet } from 'react-helmet-async';
+import SplitText from '../components/SplitText';
+
+const applications = [
+  {
+    code: '01',
+    title: 'Foundations & Plinths',
+    materials: '20mm & 40mm Aggregates · M-Sand · 8" Solid Bricks',
+    desc: 'High-density structural mixes engineered for footings, retaining walls, and heavy ground-bearing slabs across residential and commercial plots.',
+    img: '/assets/agg-20mm.jpg',
+  },
+  {
+    code: '02',
+    title: 'Load-Bearing & Boundary Masonry',
+    materials: '6" & 8" Solid Cement Bricks (10+ N/mm²)',
+    desc: 'Mist-cured concrete bricks offering low water absorption, crisp edges for thinner mortar joints, and reliable compressive load performance.',
+    img: '/assets/6-inch-bg.png',
+  },
+  {
+    code: '03',
+    title: 'Multi-Storey Thermal Envelopes',
+    materials: '4", 6" & 8" AAC Blocks',
+    desc: 'Lightweight autoclaved blocks reduce structural dead load on high-rise frames while delivering up to 30% HVAC cooling savings and 4-hour fire resistance.',
+    img: '/assets/4-inch-aac-bg.png',
+  },
+  {
+    code: '04',
+    title: 'Structural Concrete & Plastering',
+    materials: '6mm & 12mm Aggregates · M-Sand · P-Sand · C-Sand',
+    desc: 'Hydro-cyclone washed sand with <2% silt and cubical VSI crushed stone ensure smooth pumpability, zero honeycombing, and crack-resistant plastering.',
+    img: '/assets/sand-1.jpg',
+  },
+];
+
 export default function Applications() {
   return (
-    <div className="pt-32 pb-24 px-6 max-w-7xl mx-auto min-h-[100dvh]">
-      <h1 className="text-5xl md:text-6xl font-bold mb-16">APPLICATIONS</h1>
-      <div className="text-xl text-charcoal/80 mb-16 max-w-3xl">
-        FROM GROUND TO STRUCTURE. Materials become buildings, roads, foundations and infrastructure.
-      </div>
-      <div className="p-12 bg-stone/10 border border-stone/30 text-center">
-        <p className="text-lg font-bold">[APPLICATIONS CONTENT TO BE ADDED]</p>
-      </div>
+    <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body">
+      <Helmet>
+        <title>Structural Applications | Jelly Briicks by Marutii Rocks</title>
+        <meta
+          name="description"
+          content="Explore where Jelly Briicks bricks, AAC blocks, VSI granite aggregates, and washed M-Sand perform across residential, commercial, and infrastructure projects."
+        />
+      </Helmet>
+
+      {/* Hero */}
+      <section className="px-8 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">
+        <div className="absolute inset-0 bg-orb-rust-top opacity-50 pointer-events-none" />
+        <div className="relative max-w-3xl">
+          <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-8">
+            STRUCTURAL APPLICATIONS
+          </div>
+          <h1 className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6">
+            <SplitText>From Ground</SplitText>
+            <br />
+            <span className="italic text-jelly-rust">
+              <SplitText delay={0.15}>to Structure.</SplitText>
+            </span>
+          </h1>
+          <p className="text-lg text-white/60 font-light leading-relaxed">
+            Matching each material line to its structural job across foundations, masonry envelopes, and concrete batching.
+          </p>
+        </div>
+      </section>
+
+      {/* Applications Grid */}
+      <section className="px-8 md:px-20 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {applications.map((app, idx) => (
+            <motion.div
+              key={app.code}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: idx * 0.08 }}
+              className="glass glass-hover rounded-2xl overflow-hidden flex flex-col"
+            >
+              <div className="aspect-[16/9] overflow-hidden relative">
+                <img
+                  src={app.img}
+                  alt={app.title}
+                  className="w-full h-full object-cover opacity-75 hover:opacity-100 hover:scale-105 transition-all duration-700"
+                />
+                <div className="absolute top-4 left-4 text-[10px] tracking-[0.25em] font-bold bg-black/70 backdrop-blur-md px-3 py-1 rounded text-jelly-rust">
+                  {app.code}
+                </div>
+              </div>
+              <div className="p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="text-[10px] tracking-[0.2em] text-jelly-rust font-bold uppercase mb-3">
+                    {app.materials}
+                  </div>
+                  <h2 className="font-display text-3xl text-white mb-4">{app.title}</h2>
+                  <p className="text-sm text-white/60 font-light leading-relaxed mb-8">{app.desc}</p>
+                </div>
+                <div className="flex gap-6">
+                  <Link
+                    to="/products"
+                    className="text-[10px] tracking-[0.2em] font-bold uppercase text-white/70 hover:text-jelly-rust transition-colors border-b border-white/15 hover:border-jelly-rust pb-1"
+                  >
+                    VIEW MATERIALS →
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="text-[10px] tracking-[0.2em] font-bold uppercase text-jelly-rust hover:text-white transition-colors border-b border-jelly-rust/40 hover:border-white pb-1"
+                  >
+                    REQUEST QUOTE ↗
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

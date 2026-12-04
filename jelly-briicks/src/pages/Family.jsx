@@ -3,88 +3,94 @@ import { motion } from 'framer-motion';
 const familyData = [
   {
     num: 'I',
-    imagePlaceholder: '/assets/dhanjilal-parasiya.jpg',     yearLocation: '1975 — BHUJ, KUTCH',
+    image: '/assets/dhanjilal-parasiya.jpg',
+    imagePos: 'object-top',
+    yearLocation: '1975 — BHUJ, KUTCH',
     name: 'Late Shri Dhanji Lal Parasiya',
-    subtitle: 'STONE CRUSHER — THE BEGINNING'
+    subtitle: 'STONE CRUSHER — THE BEGINNING',
   },
   {
     num: 'II',
-    imagePlaceholder: '/assets/jayanthilal-parasiya.jpg',     yearLocation: '1986 — VIJAYAWADA',
+    image: '/assets/jayanthilal-parasiya.jpg',
+    imagePos: 'object-top',
+    yearLocation: '1986 — VIJAYAWADA',
     name: 'Late Shri Jayanthi Lal Dhanji Lal Parasiya',
-    subtitle: 'SAWMILL — THE JOURNEY EXPANDS'
+    subtitle: 'SAWMILL — THE JOURNEY EXPANDS',
   },
   {
     num: 'III',
-    imagePlaceholder: '/assets/vintage_crusher.jpg',     yearLocation: '1990 — BENGALURU / NELAMANGALA',
+    image: '/assets/shiv-shakthi-crusher.jpg',
+    imagePos: 'object-center',
+    yearLocation: '1990 — BENGALURU / NELAMANGALA',
     name: 'Shiv Shakthi Stone Crusher',
-    subtitle: 'THE MATERIAL JOURNEY CONTINUES'
+    subtitle: 'THE MATERIAL JOURNEY CONTINUES',
   },
   {
     num: 'IV',
-    imagePlaceholder: 'https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=800&auto=format&fit=crop', // Stock dual portraits
+    image: '/assets/hero_bg.jpg',
+    imagePos: 'object-center',
     yearLocation: '2006 — PRESENT · BENGALURU',
     name: 'Manoj & Rohith Jayanthilal Parasiya',
-    subtitle: 'MARUTII ROCKS — THE NEXT CHAPTER'
-  }
+    subtitle: 'MARUTII ROCKS — THE NEXT CHAPTER',
+  },
 ];
 
 export default function Family() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-20">
-      
       {/* Intro Section */}
-      <section className="px-12 py-24 w-full border-b border-white/[0.06]">
+      <section className="px-8 md:px-12 py-24 w-full border-b border-white/[0.06]">
         <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase mb-16">
           03 &mdash; THE FAMILY
         </div>
-        <motion.h1 
+        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="font-display text-7xl md:text-8xl text-white leading-[1.1] mb-12"
+          className="font-display text-5xl sm:text-7xl md:text-8xl text-white leading-[1.1] mb-12"
         >
           Before the material, <br />
           there was a family<span className="text-jelly-rust">.</span>
         </motion.h1>
-        <motion.p 
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-xl text-white/60 max-w-2xl leading-relaxed font-light"
+          className="text-lg md:text-xl text-white/60 max-w-2xl leading-relaxed font-light"
         >
-          Three generations. Decades of material experience. The story moved across 
-          places, businesses and generations &mdash; from stone crushing to sawmill 
+          Three generations. Decades of material experience. The story moved across
+          places, businesses and generations &mdash; from stone crushing to sawmill
           operations, from Shiv Shakthi Stone Crusher to Marutii Rocks.
         </motion.p>
       </section>
 
       {/* Timeline List */}
       <section className="w-full pb-32">
-        {familyData.map((item, idx) => (
-          <motion.div 
+        {familyData.map((item) => (
+          <motion.div
             key={item.num}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8 }}
-            className="flex flex-col lg:flex-row items-center border-b border-white/[0.06] py-24 px-12 group"
+            className="flex flex-col lg:flex-row items-center border-b border-white/[0.06] py-16 md:py-24 px-8 md:px-12 group"
           >
             {/* Numeral */}
-            <div className="w-full lg:w-1/12 mb-12 lg:mb-0">
-              <span className="font-display text-7xl text-stone/40 group-hover:text-white/60 transition-colors duration-500">
+            <div className="w-full lg:w-1/12 mb-8 lg:mb-0">
+              <span className="font-display text-6xl md:text-7xl text-stone/40 group-hover:text-white/60 transition-colors duration-500">
                 {item.num}
               </span>
             </div>
 
-            {/* Image Placeholder */}
-            <div className="w-full lg:w-5/12 pr-0 lg:pr-16 mb-12 lg:mb-0">
-              <div className="aspect-[4/3] bg-white/[0.04] border border-white/[0.06] relative overflow-hidden flex items-center justify-center p-0 text-center">
-                <motion.img 
-                  src={item.imagePlaceholder} 
+            {/* Archival Image */}
+            <div className="w-full lg:w-5/12 pr-0 lg:pr-16 mb-10 lg:mb-0">
+              <div className="aspect-[4/3] bg-white/[0.04] border border-white/[0.06] relative overflow-hidden flex items-center justify-center rounded-xl">
+                <motion.img
+                  src={item.image}
                   alt={item.name}
-                  className="w-full h-full object-cover object-top filter grayscale opacity-80 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
+                  className={`w-full h-full object-cover ${item.imagePos} filter grayscale opacity-85 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105`}
                 />
                 {/* Corner markers */}
                 <div className="absolute top-4 left-4 text-stone/40 text-xs">+</div>
@@ -99,7 +105,7 @@ export default function Family() {
               <div className="text-xs tracking-[0.2em] text-jelly-rust font-bold uppercase mb-6">
                 {item.yearLocation}
               </div>
-              <h3 className="font-display text-5xl text-white mb-4">
+              <h3 className="font-display text-4xl md:text-5xl text-white mb-4">
                 {item.name}
               </h3>
               <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase">
@@ -109,8 +115,6 @@ export default function Family() {
           </motion.div>
         ))}
       </section>
-
     </div>
   );
 }
-

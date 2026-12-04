@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import SplitText from '../components/SplitText';
 import WallAssembly from '../components/WallAssembly';
 import { Helmet } from 'react-helmet-async';
@@ -79,36 +79,43 @@ export default function Products() {
 
       {/* Products Grid */}
       <section className="px-8 md:px-20 py-20">
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((p, idx) => (
-            <motion.div key={p.id} layout initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.5, delay: idx * 0.05 }}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((p, idx) => (
+            <motion.div
+              key={`${active}-${p.id}`}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: Math.min(idx * 0.03, 0.15) }}
               className="glass glass-hover rounded-2xl overflow-hidden group"
             >
               <div className="aspect-[4/3] overflow-hidden">
-                <img src={p.img} alt={p.name} className="w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
+                <img
+                  src={p.img}
+                  alt={p.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                />
               </div>
               <div className="p-8">
                 <div className="text-[9px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-3">{p.grade}</div>
                 <h3 className="font-display text-3xl text-white mb-5 group-hover:text-jelly-rust transition-colors">{p.name}</h3>
                 <ul className="space-y-2 mb-6">
                   {p.specs.map((s, i) => (
-                    <li key={i} className="flex items-center gap-2 text-xs text-white/50 font-light">
+                    <li key={i} className="flex items-center gap-2 text-xs text-white/55 font-light">
                       <span className="w-1 h-1 rounded-full bg-jelly-rust shrink-0" />
                       {s}
                     </li>
                   ))}
                 </ul>
-                <Link to="/contact" className="text-[10px] tracking-[0.2em] font-bold uppercase text-white/50 hover:text-jelly-rust transition-colors border-b border-white/10 hover:border-jelly-rust pb-1">
+                <Link to="/contact" className="text-[10px] tracking-[0.2em] font-bold uppercase text-white/60 hover:text-jelly-rust transition-colors border-b border-white/15 hover:border-jelly-rust pb-1">
                   ENQUIRE →
                 </Link>
               </div>
             </motion.div>
           ))}
-          </AnimatePresence>
-        </motion.div>
+        </div>
       </section>
-
     </div>
   );
 }

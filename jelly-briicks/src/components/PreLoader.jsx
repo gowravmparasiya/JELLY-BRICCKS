@@ -10,7 +10,7 @@ export default function PreLoader({ onComplete }) {
     let rafId;
 
     const step = (now) => {
-      const elapsed = now - start;
+      const elapsed = Math.max(0, now - start);
       const pct = Math.min(100, Math.round((elapsed / duration) * 100));
       setProgress(pct);
 

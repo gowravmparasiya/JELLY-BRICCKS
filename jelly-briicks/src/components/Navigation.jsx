@@ -35,7 +35,7 @@ export default function Navigation() {
         variants={{ visible: { y: 0 }, hidden: { y: "-100%" } }}
         animate={hidden ? "hidden" : "visible"}
         transition={{ duration: 0.4, ease: [0.33, 1, 0.68, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 h-24 flex items-center px-8 md:px-16 transition-colors duration-500 ${scrolled ? 'bg-black/60 backdrop-blur-xl border-b border-white/[0.06]' : 'bg-transparent'}`}
+        className={`fixed top-0 left-0 right-0 z-50 h-24 flex items-center px-8 md:px-16 transition-colors duration-500 ${scrolled ? 'bg-black/75 backdrop-blur-xl border-b border-white/[0.06]' : 'bg-gradient-to-b from-black/80 to-transparent'}`}
       >
         
         {/* Logo */}

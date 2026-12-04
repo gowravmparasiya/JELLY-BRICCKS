@@ -98,7 +98,7 @@ export default function JourneyMap() {
       </div>
 
       {/* Split Screen Body */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="relative flex flex-1 overflow-hidden">
 
         {/* LEFT — Map Watermark (Absolute on Mobile, Side-by-Side on Desktop) */}
         <div className="absolute lg:relative inset-0 w-full lg:w-1/2 flex shrink-0 items-center justify-center overflow-hidden pointer-events-none lg:pointer-events-auto z-0 opacity-40 lg:opacity-100">
@@ -169,28 +169,9 @@ export default function JourneyMap() {
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
-          className="w-full lg:w-1/2 overflow-y-auto px-6 md:px-16 relative z-10"
-          style={{ scrollbarWidth: 'none' }}
+          className="w-full lg:w-1/2 overflow-y-auto px-6 md:px-16 relative z-10 no-scrollbar"
           data-lenis-prevent="true"
         >
-          <style dangerouslySetInnerHTML={{ __html: `.journey-scroll::-webkit-scrollbar { display: none; }` }} />
-
-          {/* Vertical sidebar nav dots */}
-          <div className="hidden lg:flex flex-col gap-8 fixed right-10 top-1/2 -translate-y-1/2 z-50">
-            {journeyData.map((node, idx) => (
-              <button
-                key={`nav-${idx}`}
-                onClick={() => scrollToSection(idx)}
-                className="flex items-center justify-end gap-3 group"
-              >
-                <span className={`text-[10px] tracking-widest font-bold uppercase transition-all duration-300 ${activeIndex === idx ? 'text-jelly-rust opacity-100' : 'text-white/50 opacity-0 group-hover:opacity-100'}`}>
-                  {node.year}
-                </span>
-                <div className={`w-[2px] transition-all duration-300 ${activeIndex === idx ? 'h-8 bg-jelly-rust' : 'h-3 bg-white/20 group-hover:bg-white/50'}`} />
-              </button>
-            ))}
-          </div>
-
           {/* Text Sections */}
           {journeyData.map((node, idx) => (
             <div
@@ -223,6 +204,22 @@ export default function JourneyMap() {
                 </p>
               </motion.div>
             </div>
+          ))}
+        </div>
+
+        {/* Vertical sidebar nav dots (scoped strictly inside Journey split-screen) */}
+        <div className="hidden lg:flex flex-col gap-8 absolute right-10 top-1/2 -translate-y-1/2 z-40">
+          {journeyData.map((node, idx) => (
+            <button
+              key={`nav-${idx}`}
+              onClick={() => scrollToSection(idx)}
+              className="flex items-center justify-end gap-3 group cursor-pointer"
+            >
+              <span className={`text-[10px] tracking-widest font-bold uppercase transition-all duration-300 ${activeIndex === idx ? 'text-jelly-rust opacity-100' : 'text-white/50 opacity-0 group-hover:opacity-100'}`}>
+                {node.year}
+              </span>
+              <div className={`w-[2px] transition-all duration-300 ${activeIndex === idx ? 'h-8 bg-jelly-rust' : 'h-3 bg-white/20 group-hover:bg-white/50'}`} />
+            </button>
           ))}
         </div>
       </div>

@@ -1,16 +1,16 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
-export default function SplitText({ 
-  children, 
-  className = '', 
-  delay = 0, 
-  stagger = 0.03, 
+export default function SplitText({
+  children,
+  className = '',
+  delay = 0,
+  stagger = 0.03,
   once = true,
-  type = 'words' // 'words' | 'chars'
+  type = 'words', // 'words' | 'chars'
 }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once, margin: '-10% 0px' });
+  const isInView = useInView(ref, { once, amount: 'some' });
 
   if (typeof children !== 'string') {
     return <span className={className}>{children}</span>;
@@ -38,13 +38,13 @@ export default function SplitText({
   return (
     <span ref={ref} className={`inline ${className}`} aria-label={children}>
       {items.map((item, i) => (
-        <span key={i} className="inline-block overflow-hidden">
+        <span key={i} className="inline-block overflow-hidden align-bottom">
           <motion.span
             className="inline-block"
             initial={{ y: '110%', opacity: 0 }}
             animate={isInView ? { y: '0%', opacity: 1 } : { y: '110%', opacity: 0 }}
             transition={{
-              duration: 0.6,
+              duration: 0.55,
               delay: delay + i * stagger,
               ease: [0.33, 1, 0.68, 1],
             }}

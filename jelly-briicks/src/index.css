@@ -29,11 +29,9 @@
     font-variant-numeric: lining-nums;
   }
   
-  /* Glassmorphism */
+  /* Card surfaces — GPU-friendly without heavy per-card backdrop blur */
   .glass {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.035);
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
   .glass-hover {

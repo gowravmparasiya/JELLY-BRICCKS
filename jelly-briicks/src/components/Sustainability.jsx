@@ -25,8 +25,11 @@ const ecoData = [
 export default function Sustainability() {
   return (
     <section className="px-8 md:px-20 py-32 border-b border-white/[0.06] relative overflow-hidden bg-[#050505]">
-      {/* Background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-green-900/20 blur-[120px] rounded-[100%] pointer-events-none opacity-50" />
+      {/* Background glow (pure radial gradient, zero GPU blur cost) */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-60"
+        style={{ background: 'radial-gradient(ellipse 60% 45% at 50% 0%, rgba(20, 83, 45, 0.25) 0%, transparent 70%)' }}
+      />
       
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="text-[10px] tracking-[0.3em] text-green-500/80 font-bold uppercase mb-8 text-center">
@@ -46,8 +49,8 @@ export default function Sustainability() {
               key={item.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: idx * 0.2 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: idx * 0.12 }}
               className="bg-white/[0.02] border border-white/[0.05] p-10 hover:bg-white/[0.04] transition-colors duration-500 rounded-2xl flex flex-col items-start"
             >
               <div className="text-[9px] tracking-[0.3em] text-white/40 font-bold uppercase mb-10">

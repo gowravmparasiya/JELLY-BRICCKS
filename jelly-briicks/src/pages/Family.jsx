@@ -71,10 +71,10 @@ export default function Family() {
         {familyData.map((item) => (
           <motion.div
             key={item.num}
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.8 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.6 }}
             className="flex flex-col lg:flex-row items-center border-b border-white/[0.06] py-16 md:py-24 px-8 md:px-12 group"
           >
             {/* Numeral */}
@@ -90,7 +90,9 @@ export default function Family() {
                 <motion.img
                   src={item.image}
                   alt={item.name}
-                  className={`w-full h-full object-cover ${item.imagePos} filter grayscale opacity-85 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105`}
+                  loading="lazy"
+                  decoding="async"
+                  className={`w-full h-full object-cover ${item.imagePos} filter grayscale opacity-85 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105`}
                 />
                 {/* Corner markers */}
                 <div className="absolute top-4 left-4 text-stone/40 text-xs">+</div>

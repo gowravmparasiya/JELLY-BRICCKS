@@ -1,16 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'framer-motion';
 import SplitText from '../components/SplitText';
 import ImageReveal from '../components/ImageReveal';
 import CountUp from '../components/CountUp';
 import Magnetic from '../components/Magnetic';
 import Sustainability from '../components/Sustainability';
 import { Helmet } from 'react-helmet-async';
-
-gsap.registerPlugin(ScrollTrigger);
 
 /* ─── Accordion ──────────────────────────────────────────────── */
 const AccordionItem = ({ title, content, idx }) => {
@@ -32,10 +28,15 @@ const AccordionItem = ({ title, content, idx }) => {
   );
 };
 
-/* ─── Horizontal Scroll (GSAP Pinned) ─────────────────────────── */
+/* ─── Horizontal Scroll (Sticky + Scroll-Driven Track) ─────────── */
 const HorizontalScroll = () => {
   const sectionRef = useRef(null);
-  const scrollRef = useRef(null);
+  const stickyRef = useRef(null);
+  const trackRef = useRef(null);
+  const [maxTranslate, setMaxTranslate] = useState(0);
+  const [viewportH, setViewportH] = useState(800);
+
+  const isSectionInView = useInView(stickyRef, { once: true, amount: 'some' });
 
   const featured = [
     { title: 'SOLID BRICK', sub: 'Load-bearing excellence', img: '/assets/4-inch-bg.png' },
@@ -46,62 +47,93 @@ const HorizontalScroll = () => {
   ];
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const scroll = scrollRef.current;
-    if (!section || !scroll) return;
+    const updateDimensions = () => {
+      if (!stickyRef.current || !trackRef.current) return;
+      const containerW = stickyRef.current.clientWidth;
+      const trackW = trackRef.current.scrollWidth;
+      setMaxTranslate(Math.max(0, trackW - containerW));
+      setViewportH(window.innerHeight);
+    };
 
-    const totalScroll = scroll.scrollWidth - scroll.clientWidth;
-
-    const tween = gsap.to(scroll, {
-      x: -totalScroll,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: () => `+=${totalScroll}`,
-        scrub: 1,
-        pin: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-      },
-    });
+    updateDimensions();
+    const ro = new ResizeObserver(updateDimensions);
+    if (stickyRef.current) ro.observe(stickyRef.current);
+    if (trackRef.current) ro.observe(trackRef.current);
+    window.addEventListener('resize', updateDimensions);
 
     return () => {
-      tween.kill();
-      ScrollTrigger.getAll().forEach(t => {
-        if (t.trigger === section) t.kill();
-      });
+      ro.disconnect();
+      window.removeEventListener('resize', updateDimensions);
     };
   }, []);
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const x = useTransform(scrollYProgress, [0, 1], [0, -maxTranslate]);
+
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[#050505] min-h-[100dvh]">
-      <div className="h-[100dvh] flex flex-col justify-center">
-        <div className="px-8 md:px-20 mb-10">
-          <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-4">FEATURED STRUCTURAL MATERIALS</div>
-          <h2 className="font-display text-4xl md:text-5xl text-white">
-            <SplitText>Engineered Additions</SplitText><span className="text-jelly-rust">.</span>
-          </h2>
+    <section
+      ref={sectionRef}
+      style={{ height: maxTranslate > 0 ? `${viewportH + maxTranslate}px` : '180dvh' }}
+      className="relative bg-[#050505] border-b border-white/[0.06]"
+    >
+      <div
+        ref={stickyRef}
+        className="sticky top-0 h-[100dvh] w-full flex flex-col justify-center overflow-hidden pt-24 pb-8"
+      >
+        <div className="px-8 md:px-20 mb-6 md:mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-3">
+              FEATURED STRUCTURAL MATERIALS
+            </div>
+            <h2 className="font-display text-4xl md:text-5xl text-white">
+              <SplitText>Engineered Additions</SplitText>
+              <span className="text-jelly-rust">.</span>
+            </h2>
+          </div>
+
+          {/* Subtle scroll progress bar */}
+          <div className="w-32 md:w-48 h-[2px] bg-white/10 rounded-full overflow-hidden">
+            <motion.div
+              style={{ scaleX: scrollYProgress, transformOrigin: 'left' }}
+              className="h-full bg-jelly-rust"
+            />
+          </div>
         </div>
-        <div ref={scrollRef} className="flex gap-6 px-8 md:px-20 will-change-transform">
+
+        <motion.div
+          ref={trackRef}
+          style={{ x }}
+          className="flex gap-6 px-8 md:px-20 w-max will-change-transform"
+        >
           {featured.map((item, idx) => (
-            <div key={idx} className="min-w-[300px] md:min-w-[400px] aspect-[3/4] relative group overflow-hidden rounded-2xl glass cursor-pointer shrink-0">
+            <Link
+              to="/products"
+              key={idx}
+              className="w-[72vw] sm:w-[290px] md:w-[340px] aspect-[3/4] relative group overflow-hidden rounded-2xl glass cursor-pointer shrink-0 block"
+            >
               <ImageReveal
                 src={item.img}
                 alt={item.title}
                 className="absolute inset-0 w-full h-full"
                 direction="left"
-                delay={idx * 0.1}
+                delay={idx * 0.08}
+                animateNow={isSectionInView}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-20" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-20" />
               <div className="absolute inset-0 p-8 flex flex-col justify-end z-30">
-                <p className="text-[10px] tracking-[0.2em] text-white/50 uppercase mb-2">{item.sub}</p>
-                <h3 className="font-display text-3xl text-white group-hover:text-jelly-rust transition-colors duration-500">{item.title}</h3>
+                <p className="text-[10px] tracking-[0.2em] text-white/60 uppercase mb-2">{item.sub}</p>
+                <h3 className="font-display text-3xl text-white group-hover:text-jelly-rust transition-colors duration-500">
+                  {item.title}
+                </h3>
                 <div className="h-px w-0 bg-jelly-rust mt-3 group-hover:w-10 transition-all duration-500" />
               </div>
-            </div>
+            </Link>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -155,7 +187,7 @@ const MaterialFilter = () => {
           {categories[active].map((item, idx) => (
             <Link to={`/products`} key={idx} className="group glass glass-hover rounded-2xl overflow-hidden block">
               <div className="aspect-square overflow-hidden">
-                <img src={item.image} alt={item.name} className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                <img src={item.image} alt={item.name} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
               </div>
               <div className="p-5">
                 <h4 className="font-display text-xl text-white mb-1 group-hover:text-jelly-rust transition-colors">{item.name}</h4>
@@ -178,7 +210,7 @@ const MaterialFilter = () => {
 
 
 /* ─── Main Home ───────────────────────────────────────────────── */
-export default function Home() {
+export default function Home({ ready = true }) {
   const { scrollY } = useScroll();
   const heroY = useTransform(scrollY, [0, 1000], [0, 300]);
   const heroOpacity = useTransform(scrollY, [0, 600], [1, 0]);
@@ -227,10 +259,10 @@ export default function Home() {
 
         {/* Content */}
         <motion.div 
-          className="relative z-10 text-center px-6 max-w-6xl mx-auto pt-24"
+          className="relative z-10 text-center px-6 max-w-6xl mx-auto pt-24 pb-24"
           style={{ opacity: heroOpacity, scale: heroScale }}
         >
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.7, delay: 0.05 }}
             className="text-[10px] tracking-[0.5em] font-bold text-jelly-rust uppercase mb-10"
           >
             JELLY BRIICKS BY MARUTII ROCKS
@@ -238,24 +270,24 @@ export default function Home() {
 
           <h1 className="font-display text-6xl md:text-8xl lg:text-[8rem] text-white leading-[1.05] mb-8">
             <span className="block overflow-hidden">
-              <motion.span className="block" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.4, ease: [0.33, 1, 0.68, 1] }}>
+              <motion.span className="block" initial={{ y: '100%' }} animate={ready ? { y: 0 } : { y: '100%' }} transition={{ duration: 0.75, delay: 0.15, ease: [0.33, 1, 0.68, 1] }}>
                 High-Strength Masonry &
               </motion.span>
             </span>
             <span className="block overflow-hidden">
-              <motion.span className="block italic text-jelly-rust text-glow-rust" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.55, ease: [0.33, 1, 0.68, 1] }}>
+              <motion.span className="block italic text-jelly-rust text-glow-rust" initial={{ y: '100%' }} animate={ready ? { y: 0 } : { y: '100%' }} transition={{ duration: 0.75, delay: 0.28, ease: [0.33, 1, 0.68, 1] }}>
                 Precision Aggregates.
               </motion.span>
             </span>
           </h1>
 
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7 }}
-            className="text-base md:text-lg text-white/50 font-light max-w-2xl mx-auto mb-14 leading-relaxed"
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-base md:text-lg text-white/55 font-light max-w-2xl mx-auto mb-14 leading-relaxed"
           >
             Direct-from-quarry materials engineered to IS specifications. Supplying builders, contractors, and infrastructure projects across Karnataka.
           </motion.p>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1 }}
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.8, delay: 0.55 }}
             className="flex flex-col sm:flex-row gap-5 justify-center"
           >
             <Magnetic>
@@ -275,14 +307,14 @@ export default function Home() {
         <motion.div 
           initial={{ opacity: 0 }} 
           animate={{ opacity: 1 }} 
-          transition={{ delay: 2 }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
+          transition={{ delay: 0.9 }}
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
         >
           <span className="text-[9px] tracking-[0.4em] text-white/50 uppercase">Scroll</span>
           <motion.div
             animate={{ scaleY: [1, 0.5, 1], opacity: [0.3, 0.8, 0.3] }}
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-px h-14 bg-gradient-to-b from-jelly-rust to-transparent origin-top"
+            className="w-px h-10 bg-gradient-to-b from-jelly-rust to-transparent origin-top"
           />
         </motion.div>
       </section>
@@ -296,7 +328,7 @@ export default function Home() {
             <br />
             <SplitText delay={0.15}>begins with material</SplitText><span className="text-jelly-rust">.</span>
           </h2>
-          <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.3 }}
+          <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7, delay: 0.15 }}
             className="text-xl text-white/60 leading-relaxed font-light lg:w-1/3"
           >
             Every load-bearing wall, slab, and plinth relies on consistent material grading. From VSI granite crushing to mist-cured masonry blocks, Marutii Rocks maintains strict batch control.
@@ -308,7 +340,7 @@ export default function Home() {
       <section className="px-8 md:px-20 py-20 border-b border-white/[0.06]">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {stats.map((s, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.1 }}
+            <motion.div key={i} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.5, delay: i * 0.08 }}
               className="glass glass-hover rounded-2xl p-8 flex flex-col"
             >
               <div className="font-display text-5xl md:text-6xl text-jelly-rust mb-3 text-glow-rust">
@@ -325,7 +357,7 @@ export default function Home() {
       <section className="border-b border-white/[0.06]">
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.06]">
           {materials.map((m, idx) => (
-            <motion.div key={m.num} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: idx * 0.15 }}
+            <motion.div key={m.num} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, delay: idx * 0.1 }}
               className="group bg-[#080808] hover:bg-[#0f0f0f] transition-colors duration-500"
             >
               <div className="aspect-[4/3] overflow-hidden relative">
@@ -334,13 +366,13 @@ export default function Home() {
                   alt={m.title}
                   className="w-full h-full"
                   direction={idx === 0 ? 'left' : idx === 1 ? 'up' : 'right'}
-                  delay={idx * 0.15}
+                  delay={idx * 0.1}
                 />
               </div>
               <div className="p-10">
                 <div className="flex justify-between mb-6">
                   <h3 className="font-display text-4xl text-white uppercase group-hover:text-jelly-rust transition-colors">{m.title}</h3>
-                  <span className="text-xs text-white/20 font-bold">{m.num}</span>
+                  <span className="text-xs text-white/40 font-bold">{m.num}</span>
                 </div>
                 <p className="font-display italic text-xl text-white/60 mb-4">{m.subtitle}</p>
                 <p className="text-sm text-white/50 leading-relaxed font-light">{m.description}</p>

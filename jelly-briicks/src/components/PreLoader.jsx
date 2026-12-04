@@ -5,27 +5,30 @@ export default function PreLoader({ onComplete }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        const jump = Math.floor(Math.random() * 12) + 2; // Jump by 2-13%
-        const next = prev + jump;
-        
-        if (next >= 100) {
-          clearInterval(interval);
-          setTimeout(onComplete, 600); // Wait slightly at 100% before wiping away
-          return 100;
-        }
-        return next;
-      });
-    }, 150); // Every 150ms
+    const duration = 650;
+    const start = performance.now();
+    let rafId;
 
-    return () => clearInterval(interval);
+    const step = (now) => {
+      const elapsed = now - start;
+      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+      setProgress(pct);
+
+      if (pct < 100) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        setTimeout(onComplete, 180);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
   }, [onComplete]);
 
   return (
     <motion.div
       key="preloader"
-      exit={{ y: "-100dvh", transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] } }}
+      exit={{ y: '-100dvh', transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
       className="fixed inset-0 z-[100] bg-[#050505] flex flex-col justify-between p-8 md:p-16 text-white overflow-hidden"
     >
       {/* Subtle background glow */}
@@ -33,37 +36,32 @@ export default function PreLoader({ onComplete }) {
 
       {/* Top Info */}
       <div className="relative z-10 flex justify-between items-start text-[9px] md:text-[10px] tracking-[0.3em] font-bold uppercase text-white/60">
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-          Jelly Briicks<br />
-          <span className="text-white/20">Jelly Briicks by Marutii Rocks</span>
-        </motion.div>
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="text-right">
-          Bengaluru, India<br />
-          <span className="text-white/20">Est. 1975</span>
-        </motion.div>
+        <div>
+          Jelly Briicks
+          <br />
+          <span className="text-white/40">Jelly Briicks by Marutii Rocks</span>
+        </div>
+        <div className="text-right">
+          Bengaluru, India
+          <br />
+          <span className="text-white/40">Est. 1975</span>
+        </div>
       </div>
 
       {/* Center Branding */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center">
         <div className="overflow-hidden mb-6">
-          <motion.img 
-            initial={{ y: 100 }} 
-            animate={{ y: 0 }} 
-            transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}
-            src="/assets/logo.png" 
-            alt="Jelly Briicks" 
+          <motion.img
+            initial={{ y: 40, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.45, ease: [0.33, 1, 0.68, 1] }}
+            src="/assets/logo.png"
+            alt="Jelly Briicks"
             className="h-16 md:h-20 w-auto"
           />
         </div>
-        <div className="overflow-hidden">
-          <motion.div 
-            initial={{ y: "100%" }} 
-            animate={{ y: 0 }} 
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.33, 1, 0.68, 1] }}
-            className="text-[10px] tracking-[0.5em] font-bold uppercase text-jelly-rust glow-rust"
-          >
-            Engineering Strength
-          </motion.div>
+        <div className="text-[10px] tracking-[0.5em] font-bold uppercase text-jelly-rust glow-rust">
+          Engineering Strength
         </div>
       </div>
 
@@ -73,25 +71,15 @@ export default function PreLoader({ onComplete }) {
           <span className="text-[9px] tracking-[0.3em] uppercase text-white/50">
             Loading System
           </span>
-          <div className="overflow-hidden">
-            <motion.span 
-              initial={{ y: 50 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1] }}
-              className="font-display text-6xl md:text-8xl text-white inline-block"
-            >
-              {progress}%
-            </motion.span>
-          </div>
+          <span className="font-display text-6xl md:text-8xl text-white inline-block tabular-nums">
+            {progress}%
+          </span>
         </div>
-        
-        {/* Progress Bar */}
+
         <div className="w-full h-[2px] bg-white/5 relative overflow-hidden rounded-full">
-          <motion.div 
-            className="absolute top-0 left-0 h-full bg-jelly-rust shadow-[0_0_15px_rgba(200,122,93,0.8)]"
-            initial={{ width: "0%" }}
-            animate={{ width: `${progress}%` }}
-            transition={{ ease: "easeOut", duration: 0.2 }}
+          <div
+            className="absolute top-0 left-0 h-full bg-jelly-rust shadow-[0_0_15px_rgba(200,122,93,0.8)] transition-none"
+            style={{ width: `${progress}%` }}
           />
         </div>
       </div>

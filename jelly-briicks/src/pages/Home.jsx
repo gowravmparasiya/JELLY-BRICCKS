@@ -168,7 +168,7 @@ const MaterialFilter = () => {
       { name: '8" SOLID BRICK', image: '/assets/8-inch-bg.png', desc: 'Heavy-duty structural brick.', href: '/products/solid-cement-bricks/8-inch' },
     ],
     blocks: [
-      { name: '4" SOLID BLOCK', image: '/assets/4-inch-aac-bg.png', desc: 'Dense internal partition block.', href: '/products/solid-cement-blocks/4-inch' },
+      { name: '4" SOLID BLOCK', image: '/assets/4-inch-block-bg.png', desc: 'Dense internal partition block.', href: '/products/solid-cement-blocks/4-inch' },
       { name: '6" SOLID BLOCK', image: '/assets/6-inch-bg.png', desc: 'Load-bearing exterior wall block.', href: '/products/solid-cement-blocks/6-inch' },
       { name: '8" SOLID BLOCK', image: '/assets/8-inch-bg.png', desc: 'Heavy-duty perimeter & plinth block.', href: '/products/solid-cement-blocks/8-inch' },
     ],
@@ -192,7 +192,7 @@ const MaterialFilter = () => {
         <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-16 text-center">03 — BROWSE BY GRADE</div>
         
         {/* Category Tabs */}
-        <div className="flex items-center md:justify-center gap-6 md:gap-12 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap mb-16 py-2 px-1">
+        <div className="flex items-center justify-start sm:justify-center gap-6 md:gap-12 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap mb-14 md:mb-16 py-2 px-1">
           {['bricks', 'blocks', 'aggregates', 'sand'].map((cat) => (
             <button
               key={cat}
@@ -263,7 +263,7 @@ export default function Home({ ready = true }) {
 
   const materials = [
     { num: '01', title: 'SOLID BRICKS', subtitle: 'Hydro-Pressed Solid Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" bricks formed on high-tonnage hydraulic presses and mist-cured for 72 hours for low water absorption and clean masonry courses.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
-    { num: '02', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Cement Blocks (4", 6", 8")', description: 'High-density 400×200mm hydro-pressed concrete blocks mist-cured for 72 hours for heavy load-bearing walls and low water absorption.', img: '/assets/4-inch-aac-bg.png', href: '/products?category=blocks' },
+    { num: '02', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Cement Blocks (4", 6", 8")', description: 'High-density 400×200mm hydro-pressed concrete blocks mist-cured for 72 hours for heavy load-bearing walls and low water absorption.', img: '/assets/4-inch-block-bg.png', href: '/products?category=blocks' },
     { num: '03', title: 'AGGREGATES', subtitle: 'VSI Crushed Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces uniform cubical stone aggregates for dense concrete packing.', img: '/assets/agg-20mm.jpg', href: '/products?category=aggregates' },
     { num: '04', title: 'WASHED SAND', subtitle: 'Crusher-Processed M-Sand, P-Sand & C-Sand', description: 'Crushed from granite at our plant and hydro-cyclone washed for <2% silt content and IS 383 Zone II & Zone IV grading.', img: '/assets/sand-crusher.jpg', href: '/products?category=sand' },
   ];
@@ -287,11 +287,20 @@ export default function Home({ ready = true }) {
         {/* Background with lightweight GPU parallax — Active granite quarry */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.34 }}
+          animate={{ opacity: 0.42 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
           className="absolute inset-0 bg-cover will-change-transform pointer-events-none"
           style={{ backgroundImage: 'url(/assets/granite-quarry.jpg)', backgroundPosition: 'center 68%', y: heroY }}
         />
+        {/* High-contrast dark vignette & radial scrim for crisp typography readability */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse 75% 60% at 50% 48%, rgba(8,8,8,0.78) 0%, rgba(8,8,8,0.62) 55%, rgba(8,8,8,0.94) 100%)',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/35 to-[#080808] pointer-events-none" />
         {/* Rust orb */}
         <div className="absolute inset-0 bg-orb-rust-top pointer-events-none" />
 
@@ -301,15 +310,15 @@ export default function Home({ ready = true }) {
           style={{ opacity: heroOpacity }}
         >
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.7, delay: 0.05 }}
-            className="text-[10px] tracking-[0.5em] font-bold text-jelly-rust uppercase mb-10"
+            className="text-[10px] tracking-[0.42em] sm:tracking-[0.5em] font-bold text-jelly-rust uppercase mb-8 sm:mb-10 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
           >
             JELLY BRIICKS BY MARUTII ROCKS
           </motion.div>
 
-          <h1 className="font-display text-6xl md:text-8xl lg:text-[8rem] text-white leading-[1.05] mb-8">
+          <h1 className="font-display text-4xl sm:text-6xl md:text-8xl lg:text-[8rem] text-white leading-[1.06] mb-7 sm:mb-8 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
             <span className="block overflow-hidden">
               <motion.span className="block" initial={{ y: '100%' }} animate={ready ? { y: 0 } : { y: '100%' }} transition={{ duration: 0.75, delay: 0.15, ease: [0.33, 1, 0.68, 1] }}>
-                High-Strength Masonry &
+                High-Strength Masonry &amp;
               </motion.span>
             </span>
             <span className="block overflow-hidden">
@@ -320,21 +329,27 @@ export default function Home({ ready = true }) {
           </h1>
 
           <motion.p initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-base md:text-lg text-white/55 font-light max-w-2xl mx-auto mb-14 leading-relaxed"
+            className="text-base md:text-lg text-white/80 font-light max-w-2xl mx-auto mb-12 sm:mb-14 leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
           >
             Direct-from-quarry materials graded to IS specifications. Supplying builders, contractors, and infrastructure projects across Karnataka.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.8, delay: 0.55 }}
-            className="flex flex-col sm:flex-row gap-5 justify-center"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5"
           >
             <Magnetic>
-              <Link to="/products" className="px-10 py-4 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust inline-block">
+              <Link
+                to="/products"
+                className="inline-flex items-center justify-center min-w-[210px] px-9 py-4 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust rounded-xl border border-transparent"
+              >
                 EXPLORE CATALOG
               </Link>
             </Magnetic>
             <Magnetic>
-              <Link to="/contact" className="px-10 py-4 border border-white/20 text-white/75 text-[11px] font-bold tracking-[0.2em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300 bg-black/30 inline-block">
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center min-w-[210px] px-9 py-4 border border-white/30 text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300 bg-black/55 backdrop-blur-sm rounded-xl"
+              >
                 GET IN TOUCH
               </Link>
             </Magnetic>

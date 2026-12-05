@@ -165,7 +165,7 @@ export const productsData = [
     quoteMaterial: 'Solid Cement Blocks',
     name: '4" Solid Block',
     grade: 'Standard · Partition Block',
-    img: '/assets/4-inch-aac-bg.png',
+    img: '/assets/4-inch-block-bg.png',
     specs: ['Size: 400×200×100mm', 'Strength: 7.5 N/mm²', 'Use: Internal partitions'],
     overview:
       'Dense 4-inch (100mm) hydro-pressed solid cement block formed on hydraulic presses for internal room partitions, corridor walls, and apartment dividers where clean corners and strong anchor holding matter.',

@@ -40,7 +40,7 @@ export const articlesData = [
     title: 'Solid Cement Blocks vs. Red Clay Bricks: What Holds Up Better',
     category: 'CASE STUDY',
     date: 'SEP 15',
-    image: '/assets/4-inch-aac-bg.png',
+    image: '/assets/4-inch-block-bg.png',
     excerpt:
       'Comparing compressive load capacity, water absorption, and plastering speed on residential and commercial construction sites.',
     content: `

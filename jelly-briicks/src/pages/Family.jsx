@@ -72,7 +72,7 @@ export default function Family() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col lg:flex-row items-start lg:items-center border-b border-white/[0.06] py-16 md:py-24 px-8 md:px-12 group"
+            className="flex flex-col lg:flex-row items-start lg:items-center border-b border-white/[0.06] py-14 md:py-24 px-6 md:px-12 group"
           >
             {/* Numeral */}
             <div className="w-full lg:w-1/12 mb-8 lg:mb-0">

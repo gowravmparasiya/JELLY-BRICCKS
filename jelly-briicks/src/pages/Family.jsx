@@ -28,11 +28,11 @@ const familyData = [
   },
   {
     num: 'IV',
-    image: '/assets/hero_bg.jpg',
-    imagePos: 'object-center',
+    image: null,
     yearLocation: '2006 — PRESENT · BENGALURU',
-    name: 'Manoj & Rohith Jayanthilal Parasiya',
-    subtitle: 'MARUTII ROCKS — THE NEXT CHAPTER',
+    name: 'Marutii Rocks',
+    subtitle: 'THE NEXT CHAPTER',
+    namesLine: 'Manoj Jayanthilal Parasiya & Rohith Jayanthilal Parasiya',
   },
 ];
 
@@ -72,7 +72,7 @@ export default function Family() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col lg:flex-row items-center border-b border-white/[0.06] py-16 md:py-24 px-8 md:px-12 group"
+            className="flex flex-col lg:flex-row items-start lg:items-center border-b border-white/[0.06] py-16 md:py-24 px-8 md:px-12 group"
           >
             {/* Numeral */}
             <div className="w-full lg:w-1/12 mb-8 lg:mb-0">
@@ -82,26 +82,28 @@ export default function Family() {
               <div className="h-[2px] w-0 bg-jelly-rust mt-3 group-hover:w-10 transition-all duration-500" />
             </div>
 
-            {/* Archival Image */}
-            <div className="w-full lg:w-5/12 pr-0 lg:pr-16 mb-10 lg:mb-0">
-              <div className="aspect-[4/3] bg-white/[0.04] border border-white/[0.06] relative overflow-hidden flex items-center justify-center rounded-xl">
-                <motion.img
-                  src={item.image}
-                  alt={item.name}
-                  loading="lazy"
-                  decoding="async"
-                  className={`w-full h-full object-cover ${item.imagePos} filter grayscale opacity-85 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105`}
-                />
-                {/* Corner markers */}
-                <div className="absolute top-4 left-4 text-stone/40 text-xs">+</div>
-                <div className="absolute top-4 right-4 text-stone/40 text-xs">+</div>
-                <div className="absolute bottom-4 left-4 text-stone/40 text-xs">+</div>
-                <div className="absolute bottom-4 right-4 text-stone/40 text-xs">+</div>
+            {/* Archival Image (when present) */}
+            {item.image && (
+              <div className="w-full lg:w-5/12 pr-0 lg:pr-16 mb-10 lg:mb-0">
+                <div className="aspect-[4/3] bg-white/[0.04] border border-white/[0.06] relative overflow-hidden flex items-center justify-center rounded-xl">
+                  <motion.img
+                    src={item.image}
+                    alt={item.name}
+                    loading="lazy"
+                    decoding="async"
+                    className={`w-full h-full object-cover ${item.imagePos} filter grayscale opacity-85 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105`}
+                  />
+                  {/* Corner markers */}
+                  <div className="absolute top-4 left-4 text-stone/40 text-xs">+</div>
+                  <div className="absolute top-4 right-4 text-stone/40 text-xs">+</div>
+                  <div className="absolute bottom-4 left-4 text-stone/40 text-xs">+</div>
+                  <div className="absolute bottom-4 right-4 text-stone/40 text-xs">+</div>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Text Content */}
-            <div className="w-full lg:w-6/12 pl-0 lg:pl-16">
+            <div className={item.image ? 'w-full lg:w-6/12 pl-0 lg:pl-16' : 'w-full lg:w-11/12 pl-0 lg:pl-16'}>
               <div className="text-xs tracking-[0.2em] text-jelly-rust font-bold uppercase mb-6">
                 {item.yearLocation}
               </div>
@@ -111,6 +113,11 @@ export default function Family() {
               <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase">
                 {item.subtitle}
               </div>
+              {item.namesLine && (
+                <p className="mt-4 text-sm font-medium text-white/60 tracking-normal">
+                  {item.namesLine}
+                </p>
+              )}
             </div>
           </motion.div>
         ))}

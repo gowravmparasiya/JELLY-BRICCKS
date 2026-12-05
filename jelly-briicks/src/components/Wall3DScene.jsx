@@ -51,53 +51,26 @@ function clamp01(v) {
   return Math.max(0, Math.min(1, v));
 }
 
-export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway', masonryType = 'bricks' }) {
+function easeOutCubic(v) {
+  const x = clamp01(v);
+  return 1 - Math.pow(1 - x, 3);
+}
+
+export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
   const mountRef = useRef(null);
   const [webglFailed, setWebglFailed] = useState(false);
 
-  // Live state synced into animation loop via effect without mutating ref in render
-  const liveRef = useRef({ scrollProgress, cameraMode, masonryType });
+  // Sync React props to animation loop safely via effect
+  const liveRef = useRef({ scrollProgress, activeLayer });
+  const pulseTimerRef = useRef({ layer: activeLayer, pulse: 0 });
+
   useEffect(() => {
-    liveRef.current = { scrollProgress, cameraMode, masonryType };
-  }, [scrollProgress, cameraMode, masonryType]);
-
-  const masonryMatRef = useRef(null);
-  const mortarMatRef = useRef(null);
-  const brickTexRef = useRef(null);
-  const aacTexRef = useRef(null);
-  const cameraPresetRequestRef = useRef(null);
-
-  // Update masonry block appearance dynamically when user toggles Solid Bricks vs AAC Blocks
-  useEffect(() => {
-    const mat = masonryMatRef.current;
-    const mortarMat = mortarMatRef.current;
-    if (!mat || !mortarMat) return;
-
-    if (masonryType === 'aac') {
-      mat.map = aacTexRef.current;
-      mat.color.set('#e2dcd2');
-      mat.roughness = 0.9;
-      mortarMat.color.set('#969187');
-    } else {
-      mat.map = brickTexRef.current;
-      mat.color.set('#6b6863');
-      mat.roughness = 0.82;
-      mortarMat.color.set('#282624');
+    const prevLayer = liveRef.current.activeLayer;
+    liveRef.current = { scrollProgress, activeLayer };
+    if (prevLayer !== activeLayer) {
+      pulseTimerRef.current = { layer: activeLayer, pulse: 1 };
     }
-    mat.needsUpdate = true;
-    mortarMat.needsUpdate = true;
-  }, [masonryType]);
-
-  // Smoothly re-aim camera when cameraMode preset changes
-  useEffect(() => {
-    if (cameraMode === 'exploded') {
-      cameraPresetRequestRef.current = new THREE.Vector3(3.9, 1.5, 4.9);
-    } else if (cameraMode === 'elevation') {
-      cameraPresetRequestRef.current = new THREE.Vector3(0.0, 0.15, 5.7);
-    } else {
-      cameraPresetRequestRef.current = new THREE.Vector3(3.1, 1.15, 4.8);
-    }
-  }, [cameraMode]);
+  }, [scrollProgress, activeLayer]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -127,7 +100,7 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
       0.1,
       50
     );
-    camera.position.set(3.1, 1.15, 4.8);
+    camera.position.set(3.15, 1.18, 4.75);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableZoom = false;
@@ -139,13 +112,21 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
     controls.target.set(0, -0.08, 0.1);
     controls.update();
 
-    // If user starts dragging manually, cancel automatic preset snap
+    let isDragging = false;
+    let lastInteractionTime = -10;
+    const clock = new THREE.Clock();
+
     const onControlStart = () => {
-      cameraPresetRequestRef.current = null;
+      isDragging = true;
+    };
+    const onControlEnd = () => {
+      isDragging = false;
+      lastInteractionTime = clock.getElapsedTime();
     };
     controls.addEventListener('start', onControlStart);
+    controls.addEventListener('end', onControlEnd);
 
-    // Architectural Studio Lighting (360-degree balanced illumination)
+    // 360-degree architectural studio lighting
     const hemi = new THREE.HemisphereLight('#eef4fa', '#2d2621', 0.95);
     scene.add(hemi);
 
@@ -203,15 +184,11 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
     // Procedural Material Textures
     const concreteTex = createGranularTexture('#3a3b3d', '#6e7175', '#1d1e20', 2200);
     const brickTex = createGranularTexture('#484542', '#6b6661', '#262422', 1800);
-    const aacTex = createGranularTexture('#d9d3c9', '#f2ede4', '#aca59a', 1500);
     const plasterTex = createGranularTexture('#8f8a82', '#b5afa6', '#69645e', 1600);
     const finishTex = createGranularTexture('#c87a5d', '#df967b', '#9c563d', 1100);
 
-    brickTexRef.current = brickTex;
-    aacTexRef.current = aacTex;
-
-    const trackedGeometries = [];
-    const trackedMaterials = [];
+    const trackedGeometries = [shadowFloor.geometry];
+    const trackedMaterials = [shadowFloor.material];
     const trackGeo = (g) => {
       trackedGeometries.push(g);
       return g;
@@ -224,6 +201,42 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
     const wallRoot = new THREE.Group();
     scene.add(wallRoot);
 
+    // ── Floating Architectural Dust / Aggregate Motes ──
+    const particleCount = 65;
+    const pPositions = new Float32Array(particleCount * 3);
+    const pSpeeds = [];
+    for (let i = 0; i < particleCount; i++) {
+      pPositions[i * 3] = (Math.random() - 0.5) * 6.5;
+      pPositions[i * 3 + 1] = -1.4 + Math.random() * 3.2;
+      pPositions[i * 3 + 2] = (Math.random() - 0.5) * 3.8;
+      pSpeeds.push(0.12 + Math.random() * 0.22);
+    }
+    const particleGeo = trackGeo(new THREE.BufferGeometry());
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+    const particleMat = trackMat(
+      new THREE.PointsMaterial({
+        color: '#e59a7d',
+        size: 0.032,
+        transparent: true,
+        opacity: 0.45,
+        depthWrite: false,
+      })
+    );
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    // ── Animated Laser Scan Frame around Cutaway ──
+    const scanEdgesGeo = trackGeo(new THREE.EdgesGeometry(trackGeo(new THREE.BoxGeometry(4.25, 0.018, 1.45))));
+    const scanEdgesMat = trackMat(
+      new THREE.LineBasicMaterial({
+        color: '#e09377',
+        transparent: true,
+        opacity: 0.45,
+      })
+    );
+    const scanWire = new THREE.LineSegments(scanEdgesGeo, scanEdgesMat);
+    wallRoot.add(scanWire);
+
     // ── LAYER 1: STRUCTURE (RCC Plinth, Column, Lintel Beam, Core & Rebar) ──
     const structureGroup = new THREE.Group();
     wallRoot.add(structureGroup);
@@ -234,18 +247,19 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
         color: '#73777e',
         roughness: 0.85,
         metalness: 0.08,
+        emissive: new THREE.Color('#c87a5d'),
+        emissiveIntensity: 0,
       })
     );
 
     const rebarMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#8f98a3',
-        roughness: 0.35,
-        metalness: 0.82,
+        color: '#96a0ac',
+        roughness: 0.32,
+        metalness: 0.84,
       })
     );
 
-    // Plinth foundation slab
     const plinth = new THREE.Mesh(
       trackGeo(new RoundedBoxGeometry(4.1, 0.34, 1.45, 3, 0.03)),
       concreteMat
@@ -255,7 +269,6 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
     plinth.receiveShadow = true;
     structureGroup.add(plinth);
 
-    // Left vertical RCC column
     const column = new THREE.Mesh(
       trackGeo(new RoundedBoxGeometry(0.46, 2.45, 0.68, 3, 0.03)),
       concreteMat
@@ -265,7 +278,6 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
     column.receiveShadow = true;
     structureGroup.add(column);
 
-    // Top RCC lintel beam
     const lintel = new THREE.Mesh(
       trackGeo(new RoundedBoxGeometry(3.7, 0.34, 0.62, 3, 0.03)),
       concreteMat
@@ -275,7 +287,6 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
     lintel.receiveShadow = true;
     structureGroup.add(lintel);
 
-    // Back structural concrete core panel
     const backCore = new THREE.Mesh(
       trackGeo(new RoundedBoxGeometry(3.18, 2.04, 0.14, 2, 0.02)),
       concreteMat
@@ -285,7 +296,6 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
     backCore.receiveShadow = true;
     structureGroup.add(backCore);
 
-    // Exposed vertical steel rebars rising out of RCC column
     const vertRebarGeo = trackGeo(new THREE.CylinderGeometry(0.026, 0.026, 0.52, 12));
     [
       [-1.74, -0.3],
@@ -299,7 +309,6 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
       structureGroup.add(rod);
     });
 
-    // Exposed horizontal steel rebars projecting out of right cutaway of lintel
     const horizRebarGeo = trackGeo(new THREE.CylinderGeometry(0.024, 0.024, 0.48, 12));
     [
       [1.14, -0.28],
@@ -314,29 +323,28 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
       structureGroup.add(rod);
     });
 
-    // ── LAYER 2: MASONRY (21 Individual 3D Interlocking Running-Bond Bricks/AAC) ──
+    // ── LAYER 2: MASONRY (21 Individual 3D Interlocking Running-Bond Bricks) ──
     const masonryGroup = new THREE.Group();
     wallRoot.add(masonryGroup);
 
     const masonryMat = trackMat(
       new THREE.MeshStandardMaterial({
-        map: liveRef.current.masonryType === 'aac' ? aacTex : brickTex,
-        color: liveRef.current.masonryType === 'aac' ? '#e2dcd2' : '#6b6863',
-        roughness: liveRef.current.masonryType === 'aac' ? 0.9 : 0.82,
+        map: brickTex,
+        color: '#6b6863',
+        roughness: 0.82,
         metalness: 0.04,
+        emissive: new THREE.Color('#c87a5d'),
+        emissiveIntensity: 0,
       })
     );
-    masonryMatRef.current = masonryMat;
 
     const mortarMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: liveRef.current.masonryType === 'aac' ? '#969187' : '#282624',
+        color: '#282624',
         roughness: 0.95,
       })
     );
-    mortarMatRef.current = mortarMat;
 
-    // Subtle recessed mortar bed behind blocks so gaps between bricks read cleanly
     const mortarBed = new THREE.Mesh(
       trackGeo(new THREE.BoxGeometry(3.06, 1.98, 0.24)),
       mortarMat
@@ -377,6 +385,8 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
           baseX: spec.x,
           baseY: y,
           baseZ: -0.06,
+          rowIdx: r,
+          colIdx: cIdx,
           waveDelay: r * 0.1 + cIdx * 0.07,
         };
         brick.castShadow = true;
@@ -396,10 +406,11 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
         color: '#a39d94',
         roughness: 0.94,
         metalness: 0.02,
+        emissive: new THREE.Color('#c87a5d'),
+        emissiveIntensity: 0,
       })
     );
 
-    // Lower wider plaster cutaway + upper inset step so bricks peek cleanly in cutaway view
     const plasterLower = new THREE.Mesh(
       trackGeo(new RoundedBoxGeometry(2.72, 1.05, 0.11, 2, 0.015)),
       plasterMat
@@ -428,6 +439,8 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
         color: '#d28062',
         roughness: 0.62,
         metalness: 0.06,
+        emissive: new THREE.Color('#ffd3bf'),
+        emissiveIntensity: 0,
       })
     );
 
@@ -456,7 +469,6 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
     finishUpper.receiveShadow = true;
     finishGroup.add(finishUpper);
 
-    // Architectural facade shadow-reveal lines
     [-0.78, -0.28, 0.25].forEach((gy, i) => {
       const stripW = i === 2 ? 1.38 : 2.08;
       const stripX = i === 2 ? -0.65 : -0.3;
@@ -468,100 +480,133 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
       finishGroup.add(groove);
     });
 
-    // Animated state targets
+    // Animated state
     const cur = {
-      structZ: 0,
-      masonryZ: 0,
+      structZ: -0.6,
+      masonryZ: 0.35,
       masonryOp: 1,
-      plasterZ: 0,
-      plasterX: 0,
+      plasterZ: 0.9,
+      plasterX: 0.25,
+      plasterRotY: 0,
       plasterOp: 1,
-      finishZ: 0,
-      finishX: 0,
+      finishZ: 1.4,
+      finishX: 0.45,
+      finishY: 0.2,
+      finishRotY: 0,
       finishOp: 1,
+      rootRotY: 0,
     };
 
     let rafId;
-    const clock = new THREE.Clock();
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
-      const { scrollProgress: sp, cameraMode: mode } = liveRef.current;
+      const { scrollProgress: sp, activeLayer: curLayer } = liveRef.current;
 
-      // Smooth preset camera glide when preset button clicked
-      if (cameraPresetRequestRef.current) {
-        camera.position.lerp(cameraPresetRequestRef.current, 0.08);
-        if (camera.position.distanceTo(cameraPresetRequestRef.current) < 0.02) {
-          cameraPresetRequestRef.current = null;
-        }
-      }
-
-      let tgtStructZ = 0;
-      let tgtMasonryZ = 0;
-      let tgtMasonryOp = 1;
-      let tgtPlasterZ = 0;
-      let tgtPlasterX = 0;
-      let tgtPlasterOp = 1;
-      let tgtFinishZ = 0;
-      let tgtFinishX = 0;
-      let tgtFinishOp = 1;
-
-      if (mode === 'exploded') {
-        // Exploded 3D shows all 4 structural layers separated cleanly in space
-        tgtStructZ = -0.82;
-        tgtMasonryZ = -0.02;
-        tgtPlasterZ = 0.68;
-        tgtFinishZ = 1.32;
+      // Decay active layer highlight pulse
+      if (pulseTimerRef.current.pulse > 0.001) {
+        pulseTimerRef.current.pulse = lerpVal(pulseTimerRef.current.pulse, 0, 0.05);
       } else {
-        // Scroll-driven Cutaway Peel (Finish -> Plaster -> Masonry -> Structure)
-        const finishPeel = clamp01((sp - 0.14) / 0.16);
-        const plasterPeel = clamp01((sp - 0.39) / 0.16);
-        const masonryPeel = clamp01((sp - 0.64) / 0.16);
-
-        tgtFinishZ = finishPeel * 1.65;
-        tgtFinishX = finishPeel * 1.45;
-        tgtFinishOp = 1 - finishPeel;
-
-        tgtPlasterZ = plasterPeel * 1.55;
-        tgtPlasterX = plasterPeel * 1.4;
-        tgtPlasterOp = 1 - plasterPeel;
-
-        tgtMasonryZ = masonryPeel * 1.35;
-        tgtMasonryOp = 1 - masonryPeel;
+        pulseTimerRef.current.pulse = 0;
       }
+      const activePulse = pulseTimerRef.current.pulse;
 
-      const k = 0.11;
+      // Intro architectural assembly drop-in over first ~1.5s
+      const introStruct = easeOutCubic(t / 0.75);
+      const introPlaster = easeOutCubic((t - 0.35) / 0.75);
+      const introFinish = easeOutCubic((t - 0.55) / 0.75);
+
+      // Scroll-driven Cutaway Peel with subtle 3D rotation & breathing separation
+      const finishPeel = clamp01((sp - 0.14) / 0.16);
+      const plasterPeel = clamp01((sp - 0.39) / 0.16);
+      const masonryPeel = clamp01((sp - 0.64) / 0.16);
+
+      // Subtle perpetual architectural accordion breathe
+      const breathe = Math.sin(t * 1.15) * 0.035;
+
+      const tgtStructZ = (1 - introStruct) * -0.9 + (curLayer === 0 ? activePulse * 0.12 : 0);
+      const tgtMasonryZ = masonryPeel * 1.35 + breathe * 0.3 + (curLayer === 1 ? activePulse * 0.16 : 0);
+      const tgtMasonryOp = 1 - masonryPeel;
+
+      const tgtPlasterZ = (1 - introPlaster) * 0.9 + plasterPeel * 1.6 + breathe * 0.7 + (curLayer === 2 ? activePulse * 0.16 : 0);
+      const tgtPlasterX = plasterPeel * 1.45;
+      const tgtPlasterRotY = plasterPeel * 0.24;
+      const tgtPlasterOp = introPlaster * (1 - plasterPeel);
+
+      const tgtFinishZ = (1 - introFinish) * 1.35 + finishPeel * 1.7 + breathe * 1.15 + (curLayer === 3 ? activePulse * 0.18 : 0);
+      const tgtFinishX = finishPeel * 1.5;
+      const tgtFinishY = finishPeel * 0.16 + (1 - introFinish) * 0.4;
+      const tgtFinishRotY = finishPeel * 0.3;
+      const tgtFinishOp = introFinish * (1 - finishPeel);
+
+      const k = 0.1;
       cur.structZ = lerpVal(cur.structZ, tgtStructZ, k);
       cur.masonryZ = lerpVal(cur.masonryZ, tgtMasonryZ, k);
       cur.masonryOp = lerpVal(cur.masonryOp, tgtMasonryOp, k);
+
       cur.plasterZ = lerpVal(cur.plasterZ, tgtPlasterZ, k);
       cur.plasterX = lerpVal(cur.plasterX, tgtPlasterX, k);
+      cur.plasterRotY = lerpVal(cur.plasterRotY, tgtPlasterRotY, k);
       cur.plasterOp = lerpVal(cur.plasterOp, tgtPlasterOp, k);
+
       cur.finishZ = lerpVal(cur.finishZ, tgtFinishZ, k);
       cur.finishX = lerpVal(cur.finishX, tgtFinishX, k);
+      cur.finishY = lerpVal(cur.finishY, tgtFinishY, k);
+      cur.finishRotY = lerpVal(cur.finishRotY, tgtFinishRotY, k);
       cur.finishOp = lerpVal(cur.finishOp, tgtFinishOp, k);
 
       structureGroup.position.z = cur.structZ;
       masonryGroup.position.z = cur.masonryZ;
       plasterGroup.position.set(cur.plasterX, 0, cur.plasterZ);
-      finishGroup.position.set(cur.finishX, 0, cur.finishZ);
+      plasterGroup.rotation.y = cur.plasterRotY;
+      finishGroup.position.set(cur.finishX, cur.finishY, cur.finishZ);
+      finishGroup.rotation.y = cur.finishRotY;
 
       setGroupOpacity(masonryGroup, cur.masonryOp);
       setGroupOpacity(plasterGroup, cur.plasterOp);
       setGroupOpacity(finishGroup, cur.finishOp);
 
-      // Subtle individual 3D brick stagger wave when masonry separates
-      const staggerAmount = Math.max(0, 1 - cur.masonryOp) * 0.55;
+      // Subtle emissive highlight pulse on newly focused layer
+      concreteMat.emissiveIntensity = curLayer === 0 ? activePulse * 0.35 + 0.03 : 0;
+      masonryMat.emissiveIntensity = curLayer === 1 ? activePulse * 0.35 + 0.03 : 0;
+      plasterMat.emissiveIntensity = curLayer === 2 ? activePulse * 0.3 + 0.02 : 0;
+      finishMat.emissiveIntensity = curLayer === 3 ? activePulse * 0.25 + 0.02 : 0;
+
+      // Animated individual 3D brick entrance cascade + peel ripple
+      const staggerAmount = Math.max(0, 1 - cur.masonryOp) * 0.6;
+      const idleBrickPulse = curLayer === 1 ? Math.sin(t * 2.1) * 0.016 : 0;
       brickMeshes.forEach((b) => {
-        const { baseX, baseY, baseZ, waveDelay } = b.userData;
-        b.position.x = baseX + staggerAmount * Math.sin(waveDelay * 5) * 0.18;
-        b.position.y = baseY + staggerAmount * 0.25 * waveDelay;
-        b.position.z = baseZ + staggerAmount * waveDelay * 0.65;
+        const { baseX, baseY, baseZ, rowIdx, colIdx, waveDelay } = b.userData;
+        const brickIntro = easeOutCubic((t - (rowIdx * 0.09 + colIdx * 0.04)) / 0.55);
+        const dropY = (1 - brickIntro) * 0.85;
+        const waveZ = idleBrickPulse * Math.sin(t * 2.2 - waveDelay * 4);
+        b.position.x = baseX + staggerAmount * Math.sin(waveDelay * 5) * 0.2;
+        b.position.y = baseY + dropY + staggerAmount * 0.28 * waveDelay;
+        b.position.z = baseZ + staggerAmount * waveDelay * 0.72 + waveZ;
+        b.rotation.x = staggerAmount * Math.sin(waveDelay * 4) * 0.14;
+        b.rotation.y = staggerAmount * Math.cos(waveDelay * 3) * 0.12;
       });
 
-      // Gentle ambient architectural hover breath
-      wallRoot.position.y = Math.sin(t * 1.1) * 0.025;
+      // Architectural wireframe laser scan sweeping smoothly across the wall height
+      scanWire.position.y = Math.sin(t * 0.85) * 1.25;
+      scanEdgesMat.opacity = 0.22 + (Math.sin(t * 2.2) * 0.5 + 0.5) * 0.22;
+
+      // Floating warm dust/aggregate motes drifting gently around the assembly
+      const posAttr = particleGeo.getAttribute('position');
+      for (let i = 0; i < particleCount; i++) {
+        let py = posAttr.getY(i) + pSpeeds[i] * 0.008;
+        if (py > 1.85) py = -1.45;
+        posAttr.setY(i, py);
+      }
+      posAttr.needsUpdate = true;
+
+      // Gentle ambient idle showcase turntable sway (pauses while dragging or right after drag)
+      const idleActive = !isDragging && t - lastInteractionTime > 1.8;
+      const tgtRootRotY = idleActive ? Math.sin(t * 0.42) * 0.15 : 0;
+      cur.rootRotY = lerpVal(cur.rootRotY, tgtRootRotY, 0.04);
+      wallRoot.rotation.y = cur.rootRotY;
+      wallRoot.position.y = Math.sin(t * 1.15) * 0.028;
 
       controls.update();
       renderer.render(scene, camera);
@@ -585,10 +630,11 @@ export default function Wall3DScene({ scrollProgress = 0, cameraMode = 'cutaway'
       cancelAnimationFrame(rafId);
       ro.disconnect();
       controls.removeEventListener('start', onControlStart);
+      controls.removeEventListener('end', onControlEnd);
       controls.dispose();
       trackedGeometries.forEach((g) => g.dispose());
       trackedMaterials.forEach((m) => m.dispose());
-      [concreteTex, brickTex, aacTex, plasterTex, finishTex].forEach((t) => t.dispose());
+      [concreteTex, brickTex, plasterTex, finishTex].forEach((tex) => tex.dispose());
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);

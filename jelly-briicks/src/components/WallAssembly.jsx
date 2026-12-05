@@ -16,9 +16,9 @@ const layers = [
     id: 'masonry',
     step: '02',
     name: '2. Masonry',
-    material: 'Solid Cement Bricks / AAC Blocks',
+    material: 'Solid Cement Bricks & AAC Blocks',
     thickness: '150–200 MM',
-    desc: 'Interlocking running-bond masonry wall. Toggle between high-density mist-cured Solid Bricks and lightweight AAC Blocks in 3D.',
+    desc: 'Interlocking running-bond masonry course engineered for high compressive strength and true-plumb wall alignment.',
   },
   {
     id: 'plaster',
@@ -38,12 +38,6 @@ const layers = [
   },
 ];
 
-const CAMERA_MODES = [
-  { id: 'cutaway', label: 'Cutaway Peel' },
-  { id: 'exploded', label: 'Exploded 3D' },
-  { id: 'elevation', label: 'Front View' },
-];
-
 export default function WallAssembly() {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -53,8 +47,6 @@ export default function WallAssembly() {
 
   const [activeLayer, setActiveLayer] = useState(3);
   const [scrollVal, setScrollVal] = useState(0);
-  const [cameraMode, setCameraMode] = useState('cutaway');
-  const [masonryType, setMasonryType] = useState('bricks');
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     setScrollVal(latest);
@@ -67,13 +59,14 @@ export default function WallAssembly() {
   const scrollToLayer = (idx) => {
     const el = containerRef.current;
     if (!el) return;
-    if (cameraMode === 'exploded') setCameraMode('cutaway');
     const progressByLayer = { 3: 0.04, 2: 0.34, 1: 0.6, 0: 0.92 };
     const top = el.offsetTop;
     const scrollable = Math.max(0, el.offsetHeight - window.innerHeight);
     const targetY = top + scrollable * (progressByLayer[idx] ?? 0);
     window.scrollTo({ top: targetY, behavior: 'smooth' });
   };
+
+  const currentLayer = layers[activeLayer];
 
   return (
     <section ref={containerRef} className="relative bg-[#030303] h-[280vh]">
@@ -82,9 +75,25 @@ export default function WallAssembly() {
         <div className="w-full lg:w-[54%] h-[300px] sm:h-[360px] lg:h-[66vh] shrink-0 relative rounded-2xl overflow-hidden glass border border-white/10">
           {/* Top HUD */}
           <div className="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-            <span className="text-[10px] tracking-[0.22em] font-bold uppercase px-3 py-1.5 rounded bg-black/80 border border-white/10 text-jelly-rust">
-              {cameraMode === 'exploded' ? 'ALL 4 LAYERS · 3D EXPLODED' : `LAYER ${layers[activeLayer].step} / 04`}
-            </span>
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded bg-black/80 border border-white/10">
+              <motion.span
+                animate={{ opacity: [0.35, 1, 0.35], scale: [0.85, 1.15, 0.85] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                className="w-1.5 h-1.5 rounded-full bg-jelly-rust"
+              />
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={currentLayer.step}
+                  initial={{ y: 6, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -6, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="text-[10px] tracking-[0.22em] font-bold uppercase text-jelly-rust"
+                >
+                  COURSE {currentLayer.step} / 04
+                </motion.span>
+              </AnimatePresence>
+            </div>
 
             <div className="flex items-center gap-3">
               <span className="hidden sm:inline text-[9px] tracking-[0.2em] uppercase text-white/50">
@@ -107,86 +116,120 @@ export default function WallAssembly() {
               </div>
             }
           >
-            <Wall3DScene
-              scrollProgress={scrollVal}
-              cameraMode={cameraMode}
-              masonryType={masonryType}
-            />
+            <Wall3DScene scrollProgress={scrollVal} activeLayer={activeLayer} />
           </Suspense>
 
-          {/* Bottom HUD: Masonry Switcher + Camera Mode Switcher */}
-          <div className="absolute bottom-3.5 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2">
-            {/* Brick vs AAC Block 3D Unit Switcher */}
-            <div className="flex items-center gap-1 p-1 rounded-full bg-black/80 border border-white/15">
-              {[
-                { id: 'bricks', label: 'Solid Bricks' },
-                { id: 'aac', label: 'AAC Blocks' },
-              ].map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setMasonryType(m.id)}
-                  className={`px-2.5 py-1 rounded-full text-[9px] tracking-[0.15em] font-bold uppercase whitespace-nowrap transition-colors cursor-pointer ${
-                    masonryType === m.id
-                      ? 'bg-white text-black'
-                      : 'text-white/55 hover:text-white'
-                  }`}
+          {/* Bottom HUD: Animated Course Telemetry Bar (replaces removed option pills) */}
+          <div className="absolute bottom-3.5 left-4 right-4 z-20 flex items-center justify-between gap-3 pointer-events-none">
+            {/* Animated Active Layer Material Telemetry */}
+            <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-black/75 backdrop-blur-md border border-white/10 overflow-hidden">
+              <motion.span
+                animate={{ scaleX: [0.6, 1, 0.6], opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+                className="w-3 h-[2px] bg-jelly-rust rounded-full origin-left shrink-0"
+              />
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={currentLayer.id}
+                  initial={{ y: 8, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -8, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-[9px] sm:text-[10px] tracking-[0.18em] font-semibold uppercase text-white/85 whitespace-nowrap"
                 >
-                  {m.label}
-                </button>
-              ))}
+                  {currentLayer.material}
+                </motion.span>
+              </AnimatePresence>
             </div>
 
-            {/* Camera Viewpoint Presets */}
-            <div className="flex items-center gap-1 p-1 rounded-full bg-black/80 border border-white/15 whitespace-nowrap">
-              {CAMERA_MODES.map((cfg) => (
-                <button
-                  key={cfg.id}
-                  type="button"
-                  onClick={() => setCameraMode(cfg.id)}
-                  className={`px-2.5 py-1 rounded-full text-[9px] tracking-[0.15em] font-bold uppercase whitespace-nowrap transition-colors cursor-pointer ${
-                    cameraMode === cfg.id
-                      ? 'bg-jelly-rust text-white'
-                      : 'text-white/55 hover:text-white'
-                  }`}
+            {/* Animated 4-Stage Course Timeline Indicator */}
+            <div className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-black/75 backdrop-blur-md border border-white/10">
+              {layers.map((layer, idx) => {
+                const isActive = activeLayer === idx;
+                return (
+                  <div key={layer.id} className="relative flex items-center">
+                    <motion.div
+                      animate={{
+                        width: isActive ? 22 : 6,
+                        backgroundColor: isActive ? '#c87a5d' : 'rgba(255,255,255,0.22)',
+                      }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+                      className="h-1.5 rounded-full"
+                    />
+                  </div>
+                );
+              })}
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={currentLayer.thickness}
+                  initial={{ opacity: 0, x: 4 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -4 }}
+                  transition={{ duration: 0.2 }}
+                  className="hidden sm:inline ml-1.5 text-[9px] tracking-[0.16em] font-bold uppercase text-jelly-rust whitespace-nowrap"
                 >
-                  {cfg.label}
-                </button>
-              ))}
+                  {currentLayer.thickness}
+                </motion.span>
+              </AnimatePresence>
             </div>
           </div>
         </div>
 
         {/* Right: Layer Controls & Briefing */}
         <div className="w-full lg:w-[46%] flex flex-col justify-center">
-          <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-2.5">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-2.5"
+          >
             INTERACTIVE 3D WALL ASSEMBLY
-          </div>
-          <h2 className="font-display text-3xl md:text-5xl text-white leading-tight mb-3">
+          </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, delay: 0.05 }}
+            className="font-display text-3xl md:text-5xl text-white leading-tight mb-3"
+          >
             Interactive <br />
             <span className="italic text-white/50">Wall Assembly.</span>
-          </h2>
+          </motion.h2>
 
-          <p className="text-white/55 font-light leading-relaxed mb-6 max-w-lg text-sm">
-            Drag to rotate the 3D structural wall, toggle Solid Bricks vs. AAC Blocks, or scroll to peel each construction course.
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-white/55 font-light leading-relaxed mb-6 max-w-lg text-sm"
+          >
+            Drag to orbit the 3D structural wall in 360°, or scroll to animate and peel back every course from exterior finish down to reinforced RCC.
+          </motion.p>
 
           {/* Layer Selector Stack */}
           <div className="flex flex-col gap-2 max-w-md">
             {[...layers].reverse().map((layer, reversedIdx) => {
               const actualIdx = 3 - reversedIdx;
-              const isActive = cameraMode !== 'exploded' && activeLayer === actualIdx;
+              const isActive = activeLayer === actualIdx;
               return (
                 <button
                   key={layer.id}
                   type="button"
                   onClick={() => scrollToLayer(actualIdx)}
-                  className={`text-left p-3.5 md:p-4 border-l-2 transition-all duration-300 cursor-pointer ${
+                  className={`relative text-left p-3.5 md:p-4 border-l-2 transition-colors duration-300 cursor-pointer ${
                     isActive
-                      ? 'border-jelly-rust bg-white/[0.04]'
+                      ? 'border-transparent bg-white/[0.04]'
                       : 'border-white/[0.08] opacity-55 hover:opacity-90'
                   }`}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="wallLayerActiveBar"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      className="absolute left-[-2px] top-0 bottom-0 w-[2px] bg-jelly-rust"
+                    />
+                  )}
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`text-xs tracking-[0.2em] font-bold uppercase ${

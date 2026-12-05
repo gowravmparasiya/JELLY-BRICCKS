@@ -26,9 +26,9 @@ export const categoryBriefings = {
     summary:
       'High-density solid cement blocks pressed from graded quarry aggregates and OPC cement, then mist-cured for 72 hours. Built in standard 400×200mm profiles for high load-bearing strength, low water absorption (<10%), and sound damping.',
     highlights: ['400×200×100 / 150 / 200mm', '7.5 to 12 N/mm² Strength', '72h Mist-Cured'],
-    img: '/assets/8-inch-bg.png',
-    imgAlt: 'Stacked solid cement concrete blocks',
-    imgBadge: 'VIBRO-COMPACTED BLOCKS',
+    img: '/assets/house-solid-blocks.jpg',
+    imgAlt: 'Residential building constructed using Jelly Briicks 6-inch solid cement blocks',
+    imgBadge: 'SITE USE · 6" SOLID BLOCKS',
   },
   aggregates: {
     eyebrow: 'LINE 03 · VSI GRANITE AGGREGATES',
@@ -198,6 +198,8 @@ export const productsData = [
     name: '6" Solid Block',
     grade: 'Heavy Duty · Wall Block',
     img: '/assets/6-inch-bg.png',
+    siteImg: '/assets/house-solid-blocks.jpg',
+    siteCaption: '6-inch solid cement blocks in actual residential house construction',
     specs: ['Size: 400×200×150mm', 'Strength: 10+ N/mm²', 'Use: Exterior & load-bearing walls'],
     overview:
       'Our primary 6-inch (150mm) solid cement block for residential and commercial walls. Pressed from crushed granite and OPC cement to reach 10+ N/mm² compressive strength with low water seepage.',

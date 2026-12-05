@@ -59,7 +59,7 @@ const HorizontalScroll = () => {
 
   const featured = [
     { title: 'SOLID BRICK', sub: 'Load-bearing masonry', img: '/assets/4-inch-bg.png', href: '/products/solid-cement-bricks/4-inch' },
-    { title: '6" SOLID BLOCK', sub: 'Load-bearing concrete masonry', img: '/assets/6-inch-bg.png', href: '/products/solid-cement-blocks/6-inch' },
+    { title: '6" SOLID BLOCK', sub: 'In active residential builds', img: '/assets/house-solid-blocks.jpg', href: '/products/solid-cement-blocks/6-inch' },
     { title: 'M-SAND', sub: 'Zero-silt washed sand', img: '/assets/sand-1.jpg', href: '/products/sand/m-sand' },
     { title: '20mm Aggregate', sub: 'Structural grade', img: '/assets/agg-20mm.jpg', href: '/products/aggregates/20mm' },
     { title: '6mm Aggregate', sub: 'Fine concrete mix', img: '/assets/agg-6mm.jpg', href: '/products/aggregates/6mm' },

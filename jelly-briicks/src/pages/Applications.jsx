@@ -20,10 +20,10 @@ const applications = [
   },
   {
     code: '03',
-    title: 'Compound & High-Acoustic Walls',
-    materials: '4", 6" & 8" Solid Cement Blocks',
-    desc: 'High-density 400×200mm solid concrete blocks deliver impact resistance, low water absorption, and strong sound damping for commercial partitions and perimeter enclosures.',
-    img: '/assets/8-inch-bg.png',
+    title: 'Residential & Multi-Storey Walls',
+    materials: '6" & 8" Solid Cement Blocks',
+    desc: '6-inch and 8-inch solid cement blocks in actual multi-storey residential use — delivering high compressive strength, clean plumb lines, and sound damping.',
+    img: '/assets/house-solid-blocks.jpg',
   },
   {
     code: '04',

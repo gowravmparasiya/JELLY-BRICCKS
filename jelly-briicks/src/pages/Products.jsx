@@ -102,7 +102,7 @@ export default function Products() {
                 alt={briefing.imgAlt || briefing.title}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover opacity-85"
+                className={`w-full h-full object-cover opacity-85 ${briefing.imgPos || ''}`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
               {briefing.imgBadge && (

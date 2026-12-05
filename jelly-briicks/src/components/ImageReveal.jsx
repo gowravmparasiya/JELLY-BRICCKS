@@ -4,6 +4,7 @@ export default function ImageReveal({
   src,
   alt = '',
   className = '',
+  imgClassName = '',
   direction = 'left', // 'left' | 'right' | 'up' | 'down'
   delay = 0,
   duration = 0.65,
@@ -39,7 +40,7 @@ export default function ImageReveal({
         alt={alt}
         loading="lazy"
         decoding="async"
-        className="w-full h-full object-cover"
+        className={`w-full h-full object-cover ${imgClassName}`}
         variants={{
           hidden: { scale: 1.18, opacity: 0 },
           visible: { scale: 1, opacity: 1 },

@@ -71,17 +71,17 @@ export const articlesData = [
   },
   {
     id: 5,
-    title: "Nelamangala: The Stone Quarry at the Heart of Bengaluru's Growth",
-    category: 'BRAND STORY',
+    title: "Shiv Shakthi Stone Crusher (1998): Heritage Archive",
+    category: 'HERITAGE ARCHIVE · 1998',
     date: 'AUG 10',
     image: '/assets/archival-quarry.jpg',
     excerpt:
-      "Inside the granite belt and three-generation legacy powering Karnataka's structural supply chain since 1990.",
+      "Inside our 1998 Shiv Shakthi Stone Crusher heritage archive and the three-generation family journey powering Karnataka's supply chain.",
     content: `
       <p>Every legacy has a foundation. Our family's journey in construction materials began in 1975 in Bhuj, Kutch under Late Shri Dhanji Lal Parasiya, expanded through sawmill operations in Vijayawada in 1986 under Late Shri Jayanthi Lal Dhanji Lal Parasiya, and took root in Nelamangala, Bengaluru in 1990 with Shiv Shakthi Stone Crusher.</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">From Hand-Loaded Tippers to Batching Plants</h3>
-      <p>Archival photographs from our early Nelamangala quarry and crusher sheds show hand-selected granite loaded directly into tipper trucks for Bengaluru's early expansion. Over three decades later, Marutii Rocks operates high-capacity VSI crushing plants, hydro-cyclone sand washers, and mist-cured brick lines.</p>
+      <h3 class="text-2xl font-display text-white my-6">1998 Shiv Shakthi Stone Crusher Archive</h3>
+      <p>This 1998 archival photograph from Shiv Shakthi Stone Crusher captures early quarry loading — hand-selected granite transferred into tipper trucks for Bengaluru's rapid expansion. Over the decades since, Marutii Rocks has scaled into modern mechanized quarrying, VSI crushing plants, hydro-cyclone sand washers, and mist-cured brick lines.</p>
       <br/>
       <p>Through Jelly Briicks, that direct-from-quarry discipline now serves builders, architects, and infrastructure contractors across Karnataka with dependable grade consistency.</p>
     `,

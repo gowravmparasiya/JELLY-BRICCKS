@@ -5,9 +5,10 @@ export const categoryBriefings = {
     summary:
       'Every material supplied by Jelly Briicks by Marutii Rocks begins at our granite quarry reserve in Nelamangala, Bengaluru — mined, crushed, washed, and cured under controlled plant standards for residential, commercial, and infrastructure work.',
     highlights: ['Granite Quarry Origin', 'IS Specification Grade', 'Batch-Tested Consistency'],
-    img: '/assets/archival-quarry.jpg',
-    imgAlt: 'Marutii Rocks granite quarry mining reserve',
+    img: '/assets/granite-quarry.jpg',
+    imgAlt: 'Active granite quarry excavation and tipper loading at Marutii Rocks',
     imgBadge: 'MINING ORIGIN · GRANITE QUARRY',
+    imgPos: 'object-[center_68%]',
   },
   bricks: {
     eyebrow: 'LINE 01 · SOLID CEMENT BRICKS',
@@ -35,9 +36,10 @@ export const categoryBriefings = {
     summary:
       'Mined directly from our granite quarry and processed through multi-stage cone crushers and Vertical Shaft Impactors (VSI) to produce cubical granite stones with low flakiness — improving concrete pumpability, density, and load transfer.',
     highlights: ['6mm · 12mm · 20mm · 40mm', 'Cubical VSI Shape', 'IS 383 Graded'],
-    img: '/assets/archival-quarry.jpg',
-    imgAlt: 'Open granite quarry mining reserve supplying crushed aggregates',
+    img: '/assets/granite-quarry.jpg',
+    imgAlt: 'Open granite quarry excavation supplying crushed aggregates',
     imgBadge: 'QUARRY SOURCE · GRANITE RESERVE',
+    imgPos: 'object-[center_68%]',
   },
   sand: {
     eyebrow: 'LINE 04 · WASHED & CRUSHED SAND',

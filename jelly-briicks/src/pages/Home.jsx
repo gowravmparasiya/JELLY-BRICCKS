@@ -284,13 +284,13 @@ export default function Home({ ready = true }) {
 
       {/* ── Hero ──────────────────────────────────────────────── */}
       <section className="relative w-full min-h-[100dvh] flex items-center justify-center overflow-hidden">
-        {/* Background with lightweight GPU parallax — Quarry mining origin */}
+        {/* Background with lightweight GPU parallax — Active granite quarry */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.34 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="absolute inset-0 bg-cover bg-center will-change-transform pointer-events-none"
-          style={{ backgroundImage: 'url(/assets/archival-quarry.jpg)', y: heroY }}
+          className="absolute inset-0 bg-cover will-change-transform pointer-events-none"
+          style={{ backgroundImage: 'url(/assets/granite-quarry.jpg)', backgroundPosition: 'center 68%', y: heroY }}
         />
         {/* Rust orb */}
         <div className="absolute inset-0 bg-orb-rust-top pointer-events-none" />
@@ -467,9 +467,10 @@ export default function Home({ ready = true }) {
             </p>
             <div className="relative">
               <ImageReveal
-                src="/assets/archival-quarry.jpg"
-                alt="Marutii Rocks granite stone quarry — primary mining origin"
+                src="/assets/granite-quarry.jpg"
+                alt="Active granite quarry excavation and aggregate tipper loading at Marutii Rocks"
                 className="aspect-[4/3] rounded-2xl"
+                imgClassName="object-[center_68%]"
                 direction="up"
               />
               <span className="absolute bottom-4 left-4 z-30 text-[9px] tracking-[0.22em] font-bold uppercase px-3 py-1.5 rounded bg-black/80 border border-white/10 text-jelly-rust">

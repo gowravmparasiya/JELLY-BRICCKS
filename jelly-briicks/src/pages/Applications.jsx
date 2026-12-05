@@ -16,7 +16,7 @@ const applications = [
     title: 'Load-Bearing & Boundary Masonry',
     materials: '6" & 8" Solid Cement Bricks (10+ N/mm²)',
     desc: 'Mist-cured concrete bricks offering low water absorption, crisp edges for thinner mortar joints, and reliable compressive load performance.',
-    img: '/assets/6-inch-bg.png',
+    img: '/assets/6-inch-solid-blocks.jpg',
   },
   {
     code: '03',

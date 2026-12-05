@@ -164,7 +164,7 @@ const MaterialFilter = () => {
   const categories = {
     bricks: [
       { name: '4" SOLID BRICK', image: '/assets/4-inch-bg.png', desc: 'Standard partition wall block.', href: '/products/solid-cement-bricks/4-inch' },
-      { name: '6" SOLID BRICK', image: '/assets/6-inch-bg.png', desc: 'Load-bearing exterior wall block.', href: '/products/solid-cement-bricks/6-inch' },
+      { name: '6" SOLID BRICK', image: '/assets/6-inch-solid-blocks.jpg', desc: 'Load-bearing exterior wall block.', href: '/products/solid-cement-bricks/6-inch' },
       { name: '8" SOLID BRICK', image: '/assets/8-inch-bg.png', desc: 'Heavy-duty structural brick.', href: '/products/solid-cement-bricks/8-inch' },
     ],
     aac: [

@@ -80,7 +80,7 @@ export const productsData = [
     quoteMaterial: 'Solid Cement Bricks',
     name: '6" Solid Brick',
     grade: 'Heavy Duty · Load-Bearing',
-    img: '/assets/6-inch-bg.png',
+    img: '/assets/6-inch-solid-blocks.jpg',
     specs: ['Size: 400×200×150mm', 'Strength: 10+ N/mm²', 'Use: Load-bearing walls'],
     overview:
       'Engineered as our core workhorse masonry unit for Karnataka residential and commercial builds. Delivering 10+ N/mm² compressive strength, the 6-inch solid brick balances robust structural load capacity with clean carpet-area efficiency.',

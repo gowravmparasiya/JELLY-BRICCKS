@@ -23,7 +23,7 @@ export const articlesData = [
     title: 'Understanding Compressive Strength in Solid Cement Bricks',
     category: 'TECHNICAL SERIES',
     date: 'SEP 28',
-    image: '/assets/6-inch-bg.png',
+    image: '/assets/6-inch-solid-blocks.jpg',
     excerpt:
       'A deep dive into load-bearing capacities and why controlled mist-curing yields superior structural integrity.',
     content: `

@@ -66,14 +66,30 @@ export default function Products() {
 
       {/* Filter Tabs */}
       <section className="px-6 md:px-20 py-6 md:py-8 border-b border-white/[0.06] overflow-hidden">
-        <div className="flex items-center gap-6 md:gap-10 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap py-2 px-1">
-          {filters.map(f => (
-            <button key={f} onClick={() => setActive(f)}
-              className={`shrink-0 text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all cursor-pointer ${active === f ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/50 hover:text-white'}`}
-            >
-              {f === 'aac' ? 'AAC Blocks' : f === 'all' ? 'All Products' : f === 'sand' ? 'Sand' : f}
-            </button>
-          ))}
+        <div className="flex items-center justify-between gap-6">
+          <div className="flex items-center gap-6 md:gap-10 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap py-2 px-1">
+            {filters.map((f) => (
+              <button
+                key={f}
+                onClick={() => setActive(f)}
+                className={`relative shrink-0 text-xs tracking-[0.2em] font-bold uppercase pb-2.5 transition-colors cursor-pointer ${
+                  active === f ? 'text-jelly-rust' : 'text-white/50 hover:text-white'
+                }`}
+              >
+                {f === 'aac' ? 'AAC Blocks' : f === 'all' ? 'All Products' : f === 'sand' ? 'Sand' : f}
+                {active === f && (
+                  <motion.div
+                    layoutId="catalog-filter-underline"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-jelly-rust"
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+          <div className="hidden md:block text-[10px] tracking-[0.25em] text-white/40 font-bold uppercase shrink-0">
+            {filtered.length} {filtered.length === 1 ? 'ITEM' : 'ITEMS'}
+          </div>
         </div>
       </section>
 
@@ -108,8 +124,8 @@ export default function Products() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/contact" className="text-[10px] tracking-[0.2em] font-bold uppercase text-white/60 hover:text-jelly-rust transition-colors border-b border-white/15 hover:border-jelly-rust pb-1">
-                  ENQUIRE →
+                <Link to="/contact" className="inline-flex items-center gap-2 text-[10px] tracking-[0.2em] font-bold uppercase text-white/60 hover:text-jelly-rust transition-colors border-b border-white/15 hover:border-jelly-rust pb-1">
+                  ENQUIRE <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </Link>
               </div>
             </motion.div>

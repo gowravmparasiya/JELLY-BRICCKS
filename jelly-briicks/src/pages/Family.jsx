@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import SplitText from '../components/SplitText';
 
 const familyData = [
   {
@@ -43,16 +44,12 @@ export default function Family() {
         <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase mb-16">
           03 &mdash; THE FAMILY
         </div>
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="font-display text-5xl sm:text-7xl md:text-8xl text-white leading-[1.1] mb-12"
-        >
-          Before the material, <br />
-          there was a family<span className="text-jelly-rust">.</span>
-        </motion.h1>
+        <h1 className="font-display text-5xl sm:text-7xl md:text-8xl text-white leading-[1.1] mb-12">
+          <SplitText>Before the material,</SplitText>
+          <br />
+          <SplitText delay={0.12}>there was a family</SplitText>
+          <span className="text-jelly-rust">.</span>
+        </h1>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -79,9 +76,10 @@ export default function Family() {
           >
             {/* Numeral */}
             <div className="w-full lg:w-1/12 mb-8 lg:mb-0">
-              <span className="font-display text-6xl md:text-7xl text-stone/40 group-hover:text-white/60 transition-colors duration-500">
+              <span className="font-display text-6xl md:text-7xl text-stone/40 group-hover:text-jelly-rust transition-colors duration-500 block">
                 {item.num}
               </span>
+              <div className="h-[2px] w-0 bg-jelly-rust mt-3 group-hover:w-10 transition-all duration-500" />
             </div>
 
             {/* Archival Image */}

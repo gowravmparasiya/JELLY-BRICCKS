@@ -75,15 +75,17 @@ export default function Applications() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: idx * 0.08 }}
-              className="glass glass-hover rounded-2xl overflow-hidden flex flex-col"
+              className="group glass glass-hover rounded-2xl overflow-hidden flex flex-col relative"
             >
               <div className="aspect-[16/9] overflow-hidden relative">
                 <img
                   src={app.img}
                   alt={app.title}
-                  className="w-full h-full object-cover opacity-75 hover:opacity-100 hover:scale-105 transition-all duration-700"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                 />
-                <div className="absolute top-4 left-4 text-[10px] tracking-[0.25em] font-bold bg-black/70 backdrop-blur-md px-3 py-1 rounded text-jelly-rust">
+                <div className="absolute top-4 left-4 text-[10px] tracking-[0.25em] font-bold bg-black/70 border border-white/10 px-3 py-1 rounded text-jelly-rust">
                   {app.code}
                 </div>
               </div>
@@ -92,15 +94,15 @@ export default function Applications() {
                   <div className="text-[10px] tracking-[0.2em] text-jelly-rust font-bold uppercase mb-3">
                     {app.materials}
                   </div>
-                  <h2 className="font-display text-3xl text-white mb-4">{app.title}</h2>
+                  <h2 className="font-display text-3xl text-white group-hover:text-jelly-rust transition-colors mb-4">{app.title}</h2>
                   <p className="text-sm text-white/60 font-light leading-relaxed mb-8">{app.desc}</p>
                 </div>
                 <div className="flex gap-6">
                   <Link
                     to="/products"
-                    className="text-[10px] tracking-[0.2em] font-bold uppercase text-white/70 hover:text-jelly-rust transition-colors border-b border-white/15 hover:border-jelly-rust pb-1"
+                    className="inline-flex items-center gap-2 text-[10px] tracking-[0.2em] font-bold uppercase text-white/70 hover:text-jelly-rust transition-colors border-b border-white/15 hover:border-jelly-rust pb-1"
                   >
-                    VIEW MATERIALS →
+                    VIEW MATERIALS <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
                   </Link>
                   <Link
                     to="/contact"

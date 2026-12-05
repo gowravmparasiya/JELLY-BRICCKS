@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import SplitText from '../components/SplitText';
 import { articlesData } from '../data/articles';
 
 export default function Journal() {
@@ -19,14 +20,10 @@ export default function Journal() {
       {/* Hero */}
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">
         <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-8">THE JOURNAL</div>
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9 }}
-          className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6"
-        >
-          Material Intelligence<span className="text-jelly-rust">.</span>
-        </motion.h1>
+        <h1 className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6">
+          <SplitText>Material Intelligence</SplitText>
+          <span className="text-jelly-rust">.</span>
+        </h1>
         <p className="text-white/60 font-light max-w-xl leading-relaxed">
           Insights, case studies, and technical deep-dives from the material engineers at Jelly Briicks.
         </p>
@@ -50,8 +47,8 @@ export default function Journal() {
               {featured.title}
             </h2>
             <p className="text-white/60 font-light leading-relaxed mb-8">{featured.excerpt}</p>
-            <span className="text-[10px] tracking-[0.25em] font-bold uppercase text-white/60 group-hover:text-jelly-rust transition-colors border-b border-white/10 group-hover:border-jelly-rust pb-1 w-max">
-              READ ARTICLE →
+            <span className="inline-flex items-center gap-2 text-[10px] tracking-[0.25em] font-bold uppercase text-white/60 group-hover:text-jelly-rust transition-colors border-b border-white/10 group-hover:border-jelly-rust pb-1 w-max">
+              READ ARTICLE <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
             </span>
           </div>
         </Link>

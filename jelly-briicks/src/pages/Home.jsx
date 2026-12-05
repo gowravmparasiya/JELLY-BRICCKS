@@ -12,15 +12,34 @@ import { Helmet } from 'react-helmet-async';
 const AccordionItem = ({ title, content, idx }) => {
   const [open, setOpen] = useState(idx === 0);
   return (
-    <div className="border-b border-white/[0.06]">
-      <button onClick={() => setOpen(!open)} className="w-full py-7 flex justify-between items-center text-left group focus:outline-none">
-        <span className="font-display text-2xl md:text-3xl text-white/80 group-hover:text-jelly-rust transition-colors">{title}</span>
-        <span className="text-2xl text-white/20 transition-transform duration-300" style={{ transform: open ? 'rotate(45deg)' : 'rotate(0)' }}>+</span>
+    <div className={`border-b transition-colors duration-300 ${open ? 'border-jelly-rust/40' : 'border-white/[0.06]'}`}>
+      <button onClick={() => setOpen(!open)} className="w-full py-7 flex justify-between items-center gap-6 text-left group focus:outline-none cursor-pointer">
+        <div className="flex items-baseline gap-5">
+          <span className={`text-[10px] tracking-[0.2em] font-bold transition-colors ${open ? 'text-jelly-rust' : 'text-white/30 group-hover:text-white/60'}`}>
+            0{idx + 1}
+          </span>
+          <span className={`font-display text-2xl md:text-3xl transition-colors ${open ? 'text-white' : 'text-white/80 group-hover:text-jelly-rust'}`}>
+            {title}
+          </span>
+        </div>
+        <motion.span
+          animate={{ rotate: open ? 45 : 0 }}
+          transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+          className={`text-2xl shrink-0 transition-colors ${open ? 'text-jelly-rust' : 'text-white/30 group-hover:text-white/60'}`}
+        >
+          +
+        </motion.span>
       </button>
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {open && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4 }} className="overflow-hidden">
-            <p className="text-white/60 font-light leading-relaxed pb-8 text-base max-w-xl">{content}</p>
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <p className="text-white/60 font-light leading-relaxed pb-8 pl-9 text-base max-w-xl">{content}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -174,24 +193,40 @@ const MaterialFilter = () => {
         {/* Category Tabs */}
         <div className="flex items-center md:justify-center gap-6 md:gap-12 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap mb-16 py-2 px-1">
           {['bricks', 'aac', 'aggregates', 'sand'].map((cat) => (
-            <button key={cat} onClick={() => setActive(cat)}
-              className={`shrink-0 text-xs tracking-[0.2em] font-bold uppercase pb-2 border-b-2 transition-all cursor-pointer ${active === cat ? 'border-jelly-rust text-jelly-rust' : 'border-transparent text-white/50 hover:text-white'}`}
+            <button
+              key={cat}
+              onClick={() => setActive(cat)}
+              className={`relative shrink-0 text-xs tracking-[0.2em] font-bold uppercase pb-2.5 transition-colors cursor-pointer ${
+                active === cat ? 'text-jelly-rust' : 'text-white/50 hover:text-white'
+              }`}
             >
               {cat === 'aac' ? 'AAC Blocks' : cat}
+              {active === cat && (
+                <motion.div
+                  layoutId="home-grade-underline"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-jelly-rust"
+                />
+              )}
             </button>
           ))}
         </div>
-        <motion.div key={active} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
+        <motion.div
+          key={active}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           {categories[active].map((item, idx) => (
-            <Link to={`/products`} key={idx} className="group glass glass-hover rounded-2xl overflow-hidden block">
+            <Link to="/products" key={idx} className="group glass glass-hover rounded-2xl overflow-hidden block relative">
               <div className="aspect-square overflow-hidden">
                 <img src={item.image} alt={item.name} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
               </div>
               <div className="p-5">
                 <h4 className="font-display text-xl text-white mb-1 group-hover:text-jelly-rust transition-colors">{item.name}</h4>
                 <p className="text-xs text-white/60 font-light">{item.desc}</p>
+                <div className="h-[1px] w-0 bg-jelly-rust mt-4 group-hover:w-12 transition-all duration-500" />
               </div>
             </Link>
           ))}
@@ -317,6 +352,26 @@ export default function Home({ ready = true }) {
         </motion.div>
       </section>
 
+      {/* ── Spec Marquee Strip ────────────────────────────────── */}
+      <div className="border-y border-white/[0.06] bg-[#050505] py-4 overflow-hidden select-none">
+        <div className="flex w-max animate-marquee">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-12 pr-12 text-[10px] tracking-[0.3em] font-bold uppercase text-white/45 whitespace-nowrap">
+              <span>10+ N/mm² Solid Cement Bricks</span>
+              <span className="text-jelly-rust">◆</span>
+              <span>4-Hr Fire Rated AAC Blocks</span>
+              <span className="text-jelly-rust">◆</span>
+              <span>VSI Cubical Granite Aggregates</span>
+              <span className="text-jelly-rust">◆</span>
+              <span>Hydro-Cyclone Washed M-Sand</span>
+              <span className="text-jelly-rust">◆</span>
+              <span>Direct From Quarry · Karnataka</span>
+              <span className="text-jelly-rust">◆</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* ── Intro ─────────────────────────────────────────────── */}
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">
         <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-16">01 — THE MATERIAL</div>
@@ -339,8 +394,12 @@ export default function Home({ ready = true }) {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {stats.map((s, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="glass glass-hover rounded-2xl p-8 flex flex-col"
+              className="group relative overflow-hidden glass glass-hover rounded-2xl p-8 flex flex-col"
             >
+              <div className="absolute top-0 left-0 h-[2px] w-0 bg-jelly-rust group-hover:w-full transition-all duration-500" />
+              <span className="absolute top-6 right-6 text-[10px] tracking-[0.2em] font-bold text-white/25 group-hover:text-jelly-rust/70 transition-colors">
+                0{i + 1}
+              </span>
               <div className="font-display text-5xl md:text-6xl text-jelly-rust mb-3 text-glow-rust">
                 <CountUp end={s.value} suffix={s.suffix} duration={2.5} />
               </div>

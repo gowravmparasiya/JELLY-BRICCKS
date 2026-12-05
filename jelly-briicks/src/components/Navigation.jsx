@@ -15,7 +15,7 @@ export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious();
@@ -93,6 +93,12 @@ export default function Navigation() {
             <span className={`block h-px bg-current transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </div>
         </button>
+
+        {/* Razor-thin scroll progress hairline */}
+        <motion.div
+          style={{ scaleX: scrollYProgress, transformOrigin: 'left' }}
+          className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-jelly-rust/80 pointer-events-none"
+        />
       </motion.nav>
 
       {/* Mobile Menu Overlay */}

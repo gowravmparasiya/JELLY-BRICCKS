@@ -262,24 +262,24 @@ export default function Home({ ready = true }) {
   ];
 
   const materials = [
-    { num: '01', title: 'SOLID BRICKS', subtitle: 'High-Density Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" blocks mist-cured for 72 hours for low water absorption and clean masonry courses.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
-    { num: '02', title: 'SOLID BLOCKS', subtitle: 'Vibro-Compacted Solid Cement Blocks (4", 6", 8")', description: 'High-density 400×200mm solid concrete blocks mist-cured for 72 hours for heavy load-bearing walls and low water absorption.', img: '/assets/4-inch-aac-bg.png', href: '/products?category=blocks' },
-    { num: '03', title: 'AGGREGATES', subtitle: 'VSI-Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces uniform cubical granite for dense concrete packing.', img: '/assets/agg-20mm.jpg', href: '/products?category=aggregates' },
+    { num: '01', title: 'SOLID BRICKS', subtitle: 'Hydro-Pressed Solid Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" bricks formed on high-tonnage hydraulic presses and mist-cured for 72 hours for low water absorption and clean masonry courses.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
+    { num: '02', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Cement Blocks (4", 6", 8")', description: 'High-density 400×200mm hydro-pressed concrete blocks mist-cured for 72 hours for heavy load-bearing walls and low water absorption.', img: '/assets/4-inch-aac-bg.png', href: '/products?category=blocks' },
+    { num: '03', title: 'AGGREGATES', subtitle: 'VSI Crushed Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces uniform cubical stone aggregates for dense concrete packing.', img: '/assets/agg-20mm.jpg', href: '/products?category=aggregates' },
     { num: '04', title: 'WASHED SAND', subtitle: 'Crusher-Processed M-Sand, P-Sand & C-Sand', description: 'Crushed from granite at our plant and hydro-cyclone washed for <2% silt content and IS 383 Zone II & Zone IV grading.', img: '/assets/sand-crusher.jpg', href: '/products?category=sand' },
   ];
 
   const processItems = [
     { title: 'The Quarry & Crushing', content: 'Our aggregates are quarried from hard granite reserves. Multi-stage crushing and VSI screens produce clean cubical stone shapes for concrete interlocking.' },
     { title: 'M-Sand Washing Process', content: 'Raw crushed sand passes through hydro-cyclone washing plants — removing clay silt and balancing fine particles for concrete workability.' },
-    { title: 'Vibro-Compacted Block Molding', content: 'Our solid cement blocks are pressed under high-frequency vibration compaction using graded granite aggregates and OPC cement — eliminating air voids for 10+ N/mm² strength.' },
-    { title: 'Mist-Curing Solid Bricks', content: 'Controlled 90%+ humidity mist chambers for 72 hours. Full cement hydration, fewer drying cracks, and compressive strength beyond 10 N/mm².' },
+    { title: 'Hydraulic Press Molding', content: 'Our solid cement bricks and solid cement blocks are hydro-pressed under high-tonnage hydraulic pressure using graded aggregates and OPC cement — eliminating internal air voids for 10+ N/mm² strength.' },
+    { title: 'Mist-Curing Bricks & Blocks', content: 'Controlled 90%+ humidity mist chambers for 72 hours. Full cement hydration, fewer drying cracks, and compressive strength beyond 10 N/mm².' },
   ];
 
   return (
     <div className="bg-[#080808] text-white font-body overflow-clip">
       <Helmet>
         <title>Home | Jelly Briicks by Marutii Rocks</title>
-        <meta name="description" content="Discover Jelly Briicks, the direct construction material line of Marutii Rocks. We supply solid cement bricks, solid cement blocks, and crushed granite aggregates." />
+        <meta name="description" content="Discover Jelly Briicks, the direct construction material line of Marutii Rocks. We supply hydro-pressed solid cement bricks, solid cement blocks, aggregates, and washed sand." />
       </Helmet>
 
       {/* ── Hero ──────────────────────────────────────────────── */}
@@ -366,7 +366,7 @@ export default function Home({ ready = true }) {
               <span className="text-jelly-rust">◆</span>
               <span>72h Mist-Cured Solid Cement Blocks</span>
               <span className="text-jelly-rust">◆</span>
-              <span>VSI Cubical Granite Aggregates</span>
+              <span>VSI Cubical Aggregates</span>
               <span className="text-jelly-rust">◆</span>
               <span>Hydro-Cyclone Washed M-Sand</span>
               <span className="text-jelly-rust">◆</span>

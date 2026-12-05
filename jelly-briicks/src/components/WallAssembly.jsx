@@ -10,7 +10,7 @@ const layers = [
     name: '1. Structure',
     material: '20mm / 40mm Aggregates & M-Sand',
     thickness: 'RCC + REBAR',
-    desc: 'Load-bearing RCC plinth, column, and lintel frame cast with cubical VSI granite aggregates and Zone II washed M-Sand.',
+    desc: 'Load-bearing RCC plinth, column, and lintel frame cast with cubical VSI aggregates and Zone II washed M-Sand.',
   },
   {
     id: 'masonry',

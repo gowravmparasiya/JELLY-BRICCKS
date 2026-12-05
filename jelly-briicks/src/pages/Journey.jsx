@@ -80,11 +80,11 @@ export default function JourneyMap() {
     <div className="bg-jelly-dark text-stone font-body flex flex-col" style={{ height: '100dvh', paddingTop: '96px' }}>
 
       {/* Top Header */}
-      <div className="w-full px-12 py-5 flex justify-between items-center border-b border-white/5 shrink-0 bg-jelly-dark z-20">
+      <div className="w-full px-6 md:px-12 py-5 flex justify-between items-center border-b border-white/5 shrink-0 bg-jelly-dark z-20">
         <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase">
           02 &mdash; THE JOURNEY
         </div>
-        <div className="text-xs tracking-[0.2em] text-white/60 font-bold flex gap-6">
+        <div className="text-xs tracking-[0.2em] text-white/60 font-bold flex gap-4 sm:gap-6">
           {journeyData.map((_, idx) => (
             <button
               key={idx}
@@ -169,7 +169,7 @@ export default function JourneyMap() {
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
-          className="w-full lg:w-1/2 overflow-y-auto px-6 md:px-16 relative z-10 no-scrollbar"
+          className="w-full lg:w-1/2 overflow-y-auto overflow-x-hidden px-6 md:px-16 relative z-10 no-scrollbar"
           data-lenis-prevent="true"
         >
           {/* Text Sections */}
@@ -180,17 +180,17 @@ export default function JourneyMap() {
               className="min-h-[85vh] flex flex-col justify-center py-16"
             >
               <motion.div
-                initial={{ opacity: 0.15, x: 30 }}
-                animate={activeIndex === idx ? { opacity: 1, x: 0 } : { opacity: 0.15, x: 30 }}
+                initial={{ opacity: 0.15, y: 16 }}
+                animate={activeIndex === idx ? { opacity: 1, y: 0 } : { opacity: 0.15, y: 16 }}
                 transition={{ duration: 0.6, ease: 'easeOut' }}
               >
-                <h2 className={`font-display text-[8rem] md:text-[10rem] leading-none mb-2 transition-colors duration-700 ${activeIndex === idx ? 'text-jelly-rust' : 'text-white/10'}`}>
+                <h2 className={`font-display text-6xl sm:text-8xl md:text-[10rem] leading-none mb-2 transition-colors duration-700 ${activeIndex === idx ? 'text-jelly-rust' : 'text-white/10'}`}>
                   {node.year}
                 </h2>
-                <div className="text-xs tracking-[0.3em] text-white/60 font-bold mb-10 uppercase">
+                <div className="text-xs tracking-[0.3em] text-white/60 font-bold mb-8 md:mb-10 uppercase">
                   {node.location}
                 </div>
-                <h3 className="font-display text-5xl md:text-6xl text-white mb-6">
+                <h3 className="font-display text-4xl sm:text-5xl md:text-6xl text-white mb-6">
                   {node.title}
                 </h3>
                 <p className="font-display italic text-2xl text-stone/70 mb-3">

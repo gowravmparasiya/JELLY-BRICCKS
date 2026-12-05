@@ -41,8 +41,8 @@ const PROJECT_SCALES = [
 
 const MATERIAL_OPTIONS = [
   { id: 'Solid Cement Bricks', note: '4" · 6" · 8"' },
-  { id: 'Solid Cement Blocks', note: '4" · 6" · 8" Concrete Blocks' },
-  { id: 'Granite Aggregates', note: '6mm · 12mm · 20mm · 40mm' },
+  { id: 'Solid Cement Blocks', note: '4" · 6" · 8" Hydro-Pressed' },
+  { id: 'Aggregates', note: '6mm · 12mm · 20mm · 40mm' },
   { id: 'Washed & Crushed Sand', note: 'M-Sand · P-Sand · C-Sand' },
 ];
 

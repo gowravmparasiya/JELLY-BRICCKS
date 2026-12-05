@@ -44,7 +44,7 @@ export const articlesData = [
     excerpt:
       'Comparing compressive load capacity, water absorption, and plastering speed on residential and commercial construction sites.',
     content: `
-      <p>Across Bengaluru and wider Karnataka, builders have shifted decisively from uneven hand-molded clay bricks to vibro-compacted solid cement blocks in 4", 6", and 8" thicknesses (400 × 200 mm face dimensions).</p>
+      <p>Across Bengaluru and wider Karnataka, builders have shifted decisively from uneven hand-molded clay bricks to hydro-pressed solid cement blocks in 4", 6", and 8" thicknesses (400 × 200 mm face dimensions).</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">Dimensional Uniformity &amp; Faster Walling</h3>
       <p>Because each 400 × 200 mm concrete block covers the wall area of multiple standard bricks with straight, square edges, masons lay vertical plumb walls faster while using noticeably less mortar and plaster thickness.</p>

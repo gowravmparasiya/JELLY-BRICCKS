@@ -41,7 +41,7 @@ export default function Applications() {
         <title>Structural Applications | Jelly Briicks by Marutii Rocks</title>
         <meta
           name="description"
-          content="Explore where Jelly Briicks solid cement bricks, solid cement blocks, VSI granite aggregates, and washed M-Sand perform across residential, commercial, and infrastructure projects."
+          content="Explore where Jelly Briicks solid cement bricks, solid cement blocks, aggregates, and washed M-Sand perform across residential, commercial, and infrastructure projects."
         />
       </Helmet>
 

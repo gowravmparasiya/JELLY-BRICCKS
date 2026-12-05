@@ -44,9 +44,9 @@ export default function Sustainability() {
               </p>
             </div>
             <div className="border-l-2 border-jelly-rust pl-6">
-              <h3 className="text-white text-2xl font-display mb-3">Cold-Compacted Blocks Without Kiln Firing</h3>
+              <h3 className="text-white text-2xl font-display mb-3">Cold-Pressed Blocks Without Kiln Firing</h3>
               <p className="text-sm leading-relaxed">
-                Our solid cement bricks and solid cement blocks are vibro-compacted from crushed granite and mist-cured in humidity chambers, avoiding clay topsoil excavation and coal kiln emissions.
+                Our solid cement bricks and solid cement blocks are hydro-pressed from crushed aggregate and mist-cured in humidity chambers, avoiding clay topsoil excavation and coal kiln emissions.
               </p>
             </div>
           </div>

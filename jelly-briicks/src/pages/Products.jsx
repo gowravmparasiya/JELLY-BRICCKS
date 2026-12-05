@@ -25,7 +25,7 @@ export default function Products() {
         <title>Material Catalog | Jelly Briicks</title>
         <meta
           name="description"
-          content="Browse our complete range of crushed granite aggregates, solid cement bricks, solid cement blocks, and washed sand with full technical briefings."
+          content="Browse our complete range of aggregates, solid cement bricks, solid cement blocks, and washed sand with full technical briefings."
         />
       </Helmet>
 

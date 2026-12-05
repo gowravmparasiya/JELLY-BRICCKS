@@ -12,7 +12,7 @@ const ecoData = [
     title: 'ZERO KILN FIRING',
     metric: '0%',
     metricLabel: 'TOPSOIL OR COAL KILNS',
-    description: 'Unlike fired clay bricks that strip fertile topsoil and burn coal in open kilns, our solid cement bricks and blocks are vibro-compacted from quarry aggregates and mist-cured.'
+    description: 'Unlike fired clay bricks that strip fertile topsoil and burn coal in open kilns, our solid cement bricks and blocks are hydro-pressed from quarry aggregates and mist-cured.'
   },
   {
     title: 'WATER PRESERVATION',

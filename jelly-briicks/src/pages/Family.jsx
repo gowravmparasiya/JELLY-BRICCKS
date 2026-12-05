@@ -38,13 +38,13 @@ const familyData = [
 
 export default function Family() {
   return (
-    <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-20">
+    <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-20 overflow-x-clip">
       {/* Intro Section */}
-      <section className="px-8 md:px-12 py-24 w-full border-b border-white/[0.06]">
-        <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase mb-16">
+      <section className="px-6 md:px-12 py-20 md:py-24 w-full border-b border-white/[0.06]">
+        <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase mb-12 md:mb-16">
           03 &mdash; THE FAMILY
         </div>
-        <h1 className="font-display text-5xl sm:text-7xl md:text-8xl text-white leading-[1.1] mb-12">
+        <h1 className="font-display text-4xl sm:text-7xl md:text-8xl text-white leading-[1.1] mb-10 md:mb-12">
           <SplitText>Before the material,</SplitText>
           <br />
           <SplitText delay={0.12}>there was a family</SplitText>

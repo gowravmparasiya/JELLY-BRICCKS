@@ -9,7 +9,7 @@ export default function TechnicalSpecs() {
         <title>Technical Specifications | Jelly Briicks by Marutii Rocks</title>
         <meta
           name="description"
-          content="Test specifications and IS benchmarks for Jelly Briicks solid cement bricks, solid cement blocks, VSI granite aggregates, and washed M-Sand."
+          content="Test specifications and IS benchmarks for Jelly Briicks solid cement bricks, solid cement blocks, aggregates, and washed M-Sand."
         />
       </Helmet>
 
@@ -35,25 +35,10 @@ export default function TechnicalSpecs() {
               <h3 className="text-white text-xl font-display mb-4">Solid Cement Bricks</h3>
               <ul className="space-y-4 text-sm">
                 <li className="flex justify-between border-b border-white/10 pb-2">
+                  <span>Forming Method</span> <span className="text-white">Hydro-Pressed (Hydraulic)</span>
+                </li>
+                <li className="flex justify-between border-b border-white/10 pb-2">
                   <span>Compressive Strength</span> <span className="text-white">10+ N/mm²</span>
-                </li>
-                <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Water Absorption</span> <span className="text-white">&lt; 10%</span>
-                </li>
-                <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Dry Density</span> <span className="text-white">1,800 kg/m³</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="glass p-8 rounded-2xl">
-              <h3 className="text-white text-xl font-display mb-4">Solid Cement Blocks</h3>
-              <ul className="space-y-4 text-sm">
-                <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Standard Sizes</span> <span className="text-white">400×200×100 / 150 / 200 mm</span>
-                </li>
-                <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Compressive Strength</span> <span className="text-white">7.5 – 12 N/mm²</span>
                 </li>
                 <li className="flex justify-between border-b border-white/10 pb-2">
                   <span>Water Absorption</span> <span className="text-white">&lt; 10% (72h Mist-Cured)</span>
@@ -62,7 +47,22 @@ export default function TechnicalSpecs() {
             </div>
 
             <div className="glass p-8 rounded-2xl">
-              <h3 className="text-white text-xl font-display mb-4">VSI Granite Aggregates</h3>
+              <h3 className="text-white text-xl font-display mb-4">Solid Cement Blocks</h3>
+              <ul className="space-y-4 text-sm">
+                <li className="flex justify-between border-b border-white/10 pb-2">
+                  <span>Forming Method</span> <span className="text-white">Hydro-Pressed (Hydraulic)</span>
+                </li>
+                <li className="flex justify-between border-b border-white/10 pb-2">
+                  <span>Standard Sizes</span> <span className="text-white">400×200×100 / 150 / 200 mm</span>
+                </li>
+                <li className="flex justify-between border-b border-white/10 pb-2">
+                  <span>Compressive Strength</span> <span className="text-white">7.5 – 12 N/mm²</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="glass p-8 rounded-2xl">
+              <h3 className="text-white text-xl font-display mb-4">Aggregates</h3>
               <ul className="space-y-4 text-sm">
                 <li className="flex justify-between border-b border-white/10 pb-2">
                   <span>Available Fractions</span> <span className="text-white">6mm, 12mm, 20mm, 40mm</span>

@@ -11,7 +11,7 @@ export default function Footer() {
           <div>
             <img src="/assets/logo.png" alt="Jelly Briicks" className="h-12 w-auto opacity-85 mb-8" />
             <p className="text-sm text-white/60 leading-relaxed max-w-xs">
-              Quality construction aggregates, solid bricks, AAC blocks, and washed sand built for long-term durability.
+              Quality construction aggregates, solid cement bricks, solid cement blocks, and washed sand built for long-term durability.
             </p>
             <div className="mt-6">
               <Magnetic>

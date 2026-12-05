@@ -16,8 +16,8 @@ const layers = [
     id: 'masonry',
     step: '02',
     name: '2. Masonry',
-    material: 'Solid Cement Bricks & AAC Blocks',
-    thickness: '150–200 MM',
+    material: 'Solid Cement Bricks & Solid Blocks',
+    thickness: '100–200 MM',
     desc: 'Interlocking running-bond masonry course built for compressive strength and true-plumb wall alignment.',
   },
   {

@@ -5,12 +5,13 @@ import WallAssembly from '../components/WallAssembly';
 import { Helmet } from 'react-helmet-async';
 import { productsData, categoryBriefings } from '../data/products';
 
-const filters = ['all', 'bricks', 'aac', 'aggregates', 'sand'];
+const filters = ['all', 'bricks', 'blocks', 'aggregates', 'sand'];
 
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
   const categoryParam = searchParams.get('category');
-  const active = filters.includes(categoryParam) ? categoryParam : 'bricks';
+  const normalizedParam = categoryParam === 'aac' ? 'blocks' : categoryParam;
+  const active = filters.includes(normalizedParam) ? normalizedParam : 'bricks';
   const filtered = active === 'all' ? productsData : productsData.filter((p) => p.category === active);
   const briefing = categoryBriefings[active] || categoryBriefings.all;
 
@@ -24,7 +25,7 @@ export default function Products() {
         <title>Material Catalog | Jelly Briicks</title>
         <meta
           name="description"
-          content="Browse our complete range of aggregates, solid cement bricks, AAC blocks, and manufactured sand with full technical briefings."
+          content="Browse our complete range of crushed granite aggregates, solid cement bricks, solid cement blocks, and washed sand with full technical briefings."
         />
       </Helmet>
 
@@ -68,7 +69,7 @@ export default function Products() {
                   active === f ? 'text-jelly-rust' : 'text-white/50 hover:text-white'
                 }`}
               >
-                {f === 'aac' ? 'AAC Blocks' : f === 'all' ? 'All Products' : f === 'sand' ? 'Sand' : f}
+                {f === 'blocks' ? 'Solid Blocks' : f === 'bricks' ? 'Solid Bricks' : f === 'all' ? 'All Products' : f === 'sand' ? 'Sand' : f}
                 {active === f && (
                   <motion.div
                     layoutId="catalog-filter-underline"

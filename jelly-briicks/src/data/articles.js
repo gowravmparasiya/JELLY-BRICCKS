@@ -37,19 +37,19 @@ export const articlesData = [
   },
   {
     id: 3,
-    title: 'AAC Blocks: Thermal Insulation in High-Rise Architecture',
+    title: 'Solid Cement Blocks vs. Red Clay Bricks: What Holds Up Better',
     category: 'CASE STUDY',
     date: 'SEP 15',
     image: '/assets/4-inch-aac-bg.png',
     excerpt:
-      'How aerated concrete drastically reduces dead load and HVAC cooling demand in modern commercial and residential towers.',
+      'Comparing compressive load capacity, water absorption, and plastering speed on residential and commercial construction sites.',
     content: `
-      <p>Autoclaved Aerated Concrete (AAC) has become the preferred infill masonry unit for multi-storey residential and commercial developments. Weighing roughly one-third as much as conventional concrete masonry, AAC significantly reduces dead load on structural columns and footings.</p>
+      <p>Across Bengaluru and wider Karnataka, builders have shifted decisively from uneven hand-molded clay bricks to vibro-compacted solid cement blocks in 4", 6", and 8" thicknesses (400 × 200 mm face dimensions).</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">Thermal Performance &amp; Fire Safety</h3>
-      <p>High-pressure steam autoclaving locks millions of microscopic closed air cells into a stable tobermorite crystalline matrix, achieving a low thermal conductivity of 0.16 W/mK.</p>
+      <h3 class="text-2xl font-display text-white my-6">Dimensional Uniformity &amp; Faster Walling</h3>
+      <p>Because each 400 × 200 mm concrete block covers the wall area of multiple standard bricks with straight, square edges, masons lay vertical plumb walls faster while using noticeably less mortar and plaster thickness.</p>
       <br/>
-      <p>Buildings constructed with AAC perimeter walls reduce peak heat transfer — lowering HVAC operational demand by up to 30% while delivering up to 4 hours of fire resistance.</p>
+      <p>With mist-cured compressive strengths ranging from 7.5 to 12 N/mm² and water absorption below 10%, solid cement blocks resist monsoon dampness and support heavy wall fixtures without crumbling.</p>
     `,
   },
   {

@@ -9,7 +9,7 @@ export default function TechnicalSpecs() {
         <title>Technical Specifications | Jelly Briicks by Marutii Rocks</title>
         <meta
           name="description"
-          content="Engineering specifications and IS test benchmarks for Jelly Briicks solid cement bricks, AAC blocks, VSI granite aggregates, and washed M-Sand."
+          content="Test specifications and IS benchmarks for Jelly Briicks solid cement bricks, solid cement blocks, VSI granite aggregates, and washed M-Sand."
         />
       </Helmet>
 
@@ -27,7 +27,7 @@ export default function TechnicalSpecs() {
           className="prose prose-invert prose-lg max-w-none text-white/65 font-light"
         >
           <p className="text-xl mb-8">
-            Detailed engineering specifications and testing benchmarks for our aggregates, solid cement bricks, AAC blocks, and washed sand.
+            Detailed test specifications and quality benchmarks for our aggregates, solid cement bricks, solid cement blocks, and washed sand.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14">
@@ -47,16 +47,16 @@ export default function TechnicalSpecs() {
             </div>
 
             <div className="glass p-8 rounded-2xl">
-              <h3 className="text-white text-xl font-display mb-4">AAC Blocks</h3>
+              <h3 className="text-white text-xl font-display mb-4">Solid Cement Blocks</h3>
               <ul className="space-y-4 text-sm">
                 <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Dry Density</span> <span className="text-white">550–650 kg/m³</span>
+                  <span>Standard Sizes</span> <span className="text-white">400×200×100 / 150 / 200 mm</span>
                 </li>
                 <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Thermal Conductivity (k)</span> <span className="text-white">0.16 W/mK</span>
+                  <span>Compressive Strength</span> <span className="text-white">7.5 – 12 N/mm²</span>
                 </li>
                 <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Fire Resistance</span> <span className="text-white">Up to 4 hours</span>
+                  <span>Water Absorption</span> <span className="text-white">&lt; 10% (72h Mist-Cured)</span>
                 </li>
               </ul>
             </div>

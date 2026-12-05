@@ -59,7 +59,7 @@ const HorizontalScroll = () => {
 
   const featured = [
     { title: 'SOLID BRICK', sub: 'Load-bearing masonry', img: '/assets/4-inch-bg.png', href: '/products/solid-cement-bricks/4-inch' },
-    { title: 'PREMIUM AAC', sub: 'Lightweight masonry', img: '/assets/6-inch-bg.png', href: '/products/aac-blocks/6-inch' },
+    { title: '6" SOLID BLOCK', sub: 'Load-bearing concrete masonry', img: '/assets/6-inch-bg.png', href: '/products/solid-cement-blocks/6-inch' },
     { title: 'M-SAND', sub: 'Zero-silt washed sand', img: '/assets/sand-1.jpg', href: '/products/sand/m-sand' },
     { title: '20mm Aggregate', sub: 'Structural grade', img: '/assets/agg-20mm.jpg', href: '/products/aggregates/20mm' },
     { title: '6mm Aggregate', sub: 'Fine concrete mix', img: '/assets/agg-6mm.jpg', href: '/products/aggregates/6mm' },
@@ -167,10 +167,10 @@ const MaterialFilter = () => {
       { name: '6" SOLID BRICK', image: '/assets/6-inch-solid-blocks.jpg', desc: 'Load-bearing exterior wall block.', href: '/products/solid-cement-bricks/6-inch' },
       { name: '8" SOLID BRICK', image: '/assets/8-inch-bg.png', desc: 'Heavy-duty structural brick.', href: '/products/solid-cement-bricks/8-inch' },
     ],
-    aac: [
-      { name: '4" AAC BLOCK', image: '/assets/4-inch-aac-bg.png', desc: 'Lightweight internal partition block.', href: '/products/aac-blocks/4-inch' },
-      { name: '6" AAC BLOCK', image: '/assets/6-inch-bg.png', desc: 'Thermal insulated exterior block.', href: '/products/aac-blocks/6-inch' },
-      { name: '8" AAC BLOCK', image: '/assets/8-inch-bg.png', desc: 'Maximum insulation and fire resistance.', href: '/products/aac-blocks/8-inch' },
+    blocks: [
+      { name: '4" SOLID BLOCK', image: '/assets/4-inch-aac-bg.png', desc: 'Dense internal partition block.', href: '/products/solid-cement-blocks/4-inch' },
+      { name: '6" SOLID BLOCK', image: '/assets/6-inch-bg.png', desc: 'Load-bearing exterior wall block.', href: '/products/solid-cement-blocks/6-inch' },
+      { name: '8" SOLID BLOCK', image: '/assets/8-inch-bg.png', desc: 'Heavy-duty perimeter & plinth block.', href: '/products/solid-cement-blocks/8-inch' },
     ],
     aggregates: [
       { name: '6mm Aggregate', image: '/assets/agg-6mm.jpg', desc: 'Cleanly screened for fine concrete work.', href: '/products/aggregates/6mm' },
@@ -193,7 +193,7 @@ const MaterialFilter = () => {
         
         {/* Category Tabs */}
         <div className="flex items-center md:justify-center gap-6 md:gap-12 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap mb-16 py-2 px-1">
-          {['bricks', 'aac', 'aggregates', 'sand'].map((cat) => (
+          {['bricks', 'blocks', 'aggregates', 'sand'].map((cat) => (
             <button
               key={cat}
               onClick={() => setActive(cat)}
@@ -201,7 +201,7 @@ const MaterialFilter = () => {
                 active === cat ? 'text-jelly-rust' : 'text-white/50 hover:text-white'
               }`}
             >
-              {cat === 'aac' ? 'AAC Blocks' : cat}
+              {cat === 'blocks' ? 'Solid Blocks' : cat === 'bricks' ? 'Solid Bricks' : cat}
               {active === cat && (
                 <motion.div
                   layoutId="home-grade-underline"
@@ -257,13 +257,13 @@ export default function Home({ ready = true }) {
   const stats = [
     { value: '50', suffix: '+', label: 'Years of Legacy', sub: 'Est. 1975, Bhuj Kutch' },
     { value: '3', suffix: '', label: 'Generations', sub: 'Family craftsmanship' },
-    { value: '4', suffix: '', label: 'Material Lines', sub: 'Bricks · AAC · Aggregates · Sand' },
+    { value: '4', suffix: '', label: 'Material Lines', sub: 'Bricks · Blocks · Aggregates · Sand' },
     { value: '100', suffix: 'K+', label: 'Tonnes Delivered', sub: 'Across Karnataka & beyond' },
   ];
 
   const materials = [
     { num: '01', title: 'SOLID BRICKS', subtitle: 'High-Density Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" blocks mist-cured for 72 hours for low water absorption and clean masonry courses.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
-    { num: '02', title: 'AAC BLOCKS', subtitle: 'Wire-Cut Autoclaved Aerated Concrete Blocks', description: 'Lightweight 550–650 kg/m³ blocks offering up to 30% HVAC energy savings and a 4-hour fire rating.', img: '/assets/4-inch-aac-bg.png', href: '/products?category=aac' },
+    { num: '02', title: 'SOLID BLOCKS', subtitle: 'Vibro-Compacted Solid Cement Blocks (4", 6", 8")', description: 'High-density 400×200mm solid concrete blocks mist-cured for 72 hours for heavy load-bearing walls and low water absorption.', img: '/assets/4-inch-aac-bg.png', href: '/products?category=blocks' },
     { num: '03', title: 'AGGREGATES', subtitle: 'VSI-Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces uniform cubical granite for dense concrete packing.', img: '/assets/aggregates.png', href: '/products?category=aggregates' },
     { num: '04', title: 'WASHED SAND', subtitle: 'Hydro-Cyclone Washed M-Sand, P-Sand & C-Sand', description: 'Zero riverbed sand, <2% silt content, and consistent IS 383 Zone II & Zone IV gradation.', img: '/assets/sand-1.jpg', href: '/products?category=sand' },
   ];
@@ -271,7 +271,7 @@ export default function Home({ ready = true }) {
   const processItems = [
     { title: 'The Quarry & Crushing', content: 'Our aggregates are quarried from hard granite reserves. Multi-stage crushing and VSI screens produce clean cubical stone shapes for concrete interlocking.' },
     { title: 'M-Sand Washing Process', content: 'Raw crushed sand passes through hydro-cyclone washing plants — removing clay silt and balancing fine particles for concrete workability.' },
-    { title: 'High-Pressure Autoclaving', content: 'Our AAC blocks undergo 12 hours of high-pressure steam curing — forming the tobermorite crystalline structure that gives reliable strength at a third of the weight.' },
+    { title: 'Vibro-Compacted Block Molding', content: 'Our solid cement blocks are pressed under high-frequency vibration compaction using graded granite aggregates and OPC cement — eliminating air voids for 10+ N/mm² strength.' },
     { title: 'Mist-Curing Solid Bricks', content: 'Controlled 90%+ humidity mist chambers for 72 hours. Full cement hydration, fewer drying cracks, and compressive strength beyond 10 N/mm².' },
   ];
 
@@ -279,7 +279,7 @@ export default function Home({ ready = true }) {
     <div className="bg-[#080808] text-white font-body overflow-clip">
       <Helmet>
         <title>Home | Jelly Briicks by Marutii Rocks</title>
-        <meta name="description" content="Jelly Briicks is the direct construction material line from Marutii Rocks — supplying solid cement bricks, AAC blocks, crushed granite aggregates, and washed M-Sand." />
+        <meta name="description" content="Discover Jelly Briicks, the direct construction material line of Marutii Rocks. We supply solid cement bricks, solid cement blocks, and crushed granite aggregates." />
       </Helmet>
 
       {/* ── Hero ──────────────────────────────────────────────── */}
@@ -364,7 +364,7 @@ export default function Home({ ready = true }) {
             <div key={dup} className="flex items-center gap-12 pr-12 text-[10px] tracking-[0.3em] font-bold uppercase text-white/45 whitespace-nowrap">
               <span>10+ N/mm² Solid Cement Bricks</span>
               <span className="text-jelly-rust">◆</span>
-              <span>4-Hr Fire Rated AAC Blocks</span>
+              <span>72h Mist-Cured Solid Cement Blocks</span>
               <span className="text-jelly-rust">◆</span>
               <span>VSI Cubical Granite Aggregates</span>
               <span className="text-jelly-rust">◆</span>

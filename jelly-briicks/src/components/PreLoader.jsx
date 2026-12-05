@@ -145,8 +145,8 @@ export default function PreLoader({ onComplete }) {
 
         {/* Bottom Baseline Bar */}
         <div className="flex items-center justify-between text-[9px] tracking-[0.3em] uppercase text-white/45 font-bold">
-          <span>Solid Bricks · AAC · Aggregates · Sand</span>
-          <span className="text-jelly-rust">Precision Masonry</span>
+          <span>Solid Bricks · Solid Blocks · Aggregates · Sand</span>
+          <span className="text-jelly-rust">Built For Strength</span>
         </div>
       </motion.div>
     </motion.div>

@@ -20,10 +20,10 @@ const applications = [
   },
   {
     code: '03',
-    title: 'Multi-Storey Thermal Envelopes',
-    materials: '4", 6" & 8" AAC Blocks',
-    desc: 'Lightweight autoclaved blocks reduce structural dead load on high-rise frames while delivering up to 30% HVAC cooling savings and 4-hour fire resistance.',
-    img: '/assets/4-inch-aac-bg.png',
+    title: 'Compound & High-Acoustic Walls',
+    materials: '4", 6" & 8" Solid Cement Blocks',
+    desc: 'High-density 400×200mm solid concrete blocks deliver impact resistance, low water absorption, and strong sound damping for commercial partitions and perimeter enclosures.',
+    img: '/assets/8-inch-bg.png',
   },
   {
     code: '04',
@@ -41,7 +41,7 @@ export default function Applications() {
         <title>Structural Applications | Jelly Briicks by Marutii Rocks</title>
         <meta
           name="description"
-          content="Explore where Jelly Briicks bricks, AAC blocks, VSI granite aggregates, and washed M-Sand perform across residential, commercial, and infrastructure projects."
+          content="Explore where Jelly Briicks solid cement bricks, solid cement blocks, VSI granite aggregates, and washed M-Sand perform across residential, commercial, and infrastructure projects."
         />
       </Helmet>
 

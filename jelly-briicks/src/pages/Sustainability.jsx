@@ -9,7 +9,7 @@ export default function Sustainability() {
         <title>Sustainability | Jelly Briicks by Marutii Rocks</title>
         <meta
           name="description"
-          content="Closed-loop water recycling, zero river sand depletion, and low-energy AAC manufacturing at Jelly Briicks by Marutii Rocks."
+          content="Closed-loop water recycling, zero river sand depletion, and mist-cured solid cement masonry at Jelly Briicks by Marutii Rocks."
         />
       </Helmet>
 
@@ -44,9 +44,9 @@ export default function Sustainability() {
               </p>
             </div>
             <div className="border-l-2 border-jelly-rust pl-6">
-              <h3 className="text-white text-2xl font-display mb-3">Thermal Efficiency &amp; Fly Ash Reuse</h3>
+              <h3 className="text-white text-2xl font-display mb-3">Cold-Compacted Blocks Without Kiln Firing</h3>
               <p className="text-sm leading-relaxed">
-                Our AAC blocks incorporate industrial fly ash and trap microscopic insulating air pockets, cutting building HVAC energy consumption by up to 30%.
+                Our solid cement bricks and solid cement blocks are vibro-compacted from crushed granite and mist-cured in humidity chambers, avoiding clay topsoil excavation and coal kiln emissions.
               </p>
             </div>
           </div>

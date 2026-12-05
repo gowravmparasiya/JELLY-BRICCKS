@@ -9,10 +9,10 @@ const ecoData = [
     description: 'Our M-Sand and C-Sand are 100% produced using closed-loop hydro-cyclone washing. By crushing and washing granite, we eliminate river sand dredging and keep local riverbeds intact.'
   },
   {
-    title: 'ENERGY EFFICIENCY',
-    metric: '30%',
-    metricLabel: 'HVAC ENERGY SAVINGS',
-    description: 'Millions of closed air pores inside our AAC Blocks provide strong thermal insulation. Buildings framed with AAC hold indoor temperatures better, cutting ongoing cooling costs.'
+    title: 'ZERO KILN FIRING',
+    metric: '0%',
+    metricLabel: 'TOPSOIL OR COAL KILNS',
+    description: 'Unlike fired clay bricks that strip fertile topsoil and burn coal in open kilns, our solid cement bricks and blocks are vibro-compacted from quarry aggregates and mist-cured.'
   },
   {
     title: 'WATER PRESERVATION',

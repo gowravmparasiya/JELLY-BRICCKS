@@ -212,9 +212,8 @@ const MaterialFilter = () => {
 /* ─── Main Home ───────────────────────────────────────────────── */
 export default function Home({ ready = true }) {
   const { scrollY } = useScroll();
-  const heroY = useTransform(scrollY, [0, 1000], [0, 300]);
+  const heroY = useTransform(scrollY, [0, 900], [0, 220]);
   const heroOpacity = useTransform(scrollY, [0, 600], [1, 0]);
-  const heroScale = useTransform(scrollY, [0, 600], [1, 0.95]);
 
   const stats = [
     { value: '50', suffix: '+', label: 'Years of Legacy', sub: 'Est. 1975, Bhuj Kutch' },
@@ -245,22 +244,21 @@ export default function Home({ ready = true }) {
 
       {/* ── Hero ──────────────────────────────────────────────── */}
       <section className="relative w-full min-h-[100dvh] flex items-center justify-center overflow-hidden">
-        {/* Background with parallax */}
+        {/* Background with lightweight GPU parallax */}
         <motion.div
-          initial={{ scale: 1.15 }} animate={{ scale: 1 }}
-          transition={{ duration: 3, ease: 'easeOut' }}
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url(/assets/hero_bg.jpg)', filter: 'brightness(0.3)', y: heroY }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.3 }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+          className="absolute inset-0 bg-cover bg-center will-change-transform pointer-events-none"
+          style={{ backgroundImage: 'url(/assets/hero_bg.jpg)', y: heroY }}
         />
         {/* Rust orb */}
         <div className="absolute inset-0 bg-orb-rust-top pointer-events-none" />
-        {/* Grain overlay */}
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\'/%3E%3C/svg%3E")' }} />
 
         {/* Content */}
         <motion.div 
           className="relative z-10 text-center px-6 max-w-6xl mx-auto pt-24 pb-24"
-          style={{ opacity: heroOpacity, scale: heroScale }}
+          style={{ opacity: heroOpacity }}
         >
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.7, delay: 0.05 }}
             className="text-[10px] tracking-[0.5em] font-bold text-jelly-rust uppercase mb-10"
@@ -296,7 +294,7 @@ export default function Home({ ready = true }) {
               </Link>
             </Magnetic>
             <Magnetic>
-              <Link to="/contact" className="px-10 py-4 border border-white/20 text-white/70 text-[11px] font-bold tracking-[0.2em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300 backdrop-blur-sm inline-block">
+              <Link to="/contact" className="px-10 py-4 border border-white/20 text-white/75 text-[11px] font-bold tracking-[0.2em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300 bg-black/30 inline-block">
                 GET IN TOUCH
               </Link>
             </Magnetic>

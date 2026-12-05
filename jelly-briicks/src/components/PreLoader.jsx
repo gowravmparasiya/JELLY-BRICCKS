@@ -29,7 +29,7 @@ export default function PreLoader({ onComplete }) {
     <motion.div
       key="preloader"
       exit={{ y: '-100dvh', transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
-      className="fixed inset-0 z-[100] bg-[#050505] flex flex-col justify-between p-8 md:p-16 text-white overflow-hidden"
+      className={`fixed inset-0 z-[100] bg-[#050505] flex flex-col justify-between p-8 md:p-16 text-white overflow-hidden ${progress >= 100 ? 'pointer-events-none' : ''}`}
     >
       {/* Subtle background glow */}
       <div className="absolute inset-0 bg-orb-rust opacity-20 pointer-events-none" />

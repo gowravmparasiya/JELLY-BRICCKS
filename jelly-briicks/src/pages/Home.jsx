@@ -58,11 +58,11 @@ const HorizontalScroll = () => {
   const isSectionInView = useInView(stickyRef, { once: true, amount: 'some' });
 
   const featured = [
-    { title: 'SOLID BRICK', sub: 'Load-bearing excellence', img: '/assets/4-inch-bg.png' },
-    { title: 'PREMIUM AAC', sub: 'Lightweight masonry', img: '/assets/6-inch-bg.png' },
-    { title: 'M-SAND', sub: 'Zero-silt washed sand', img: '/assets/sand-1.jpg' },
-    { title: '20mm Aggregate', sub: 'Structural grade', img: '/assets/agg-20mm.jpg' },
-    { title: '6mm Aggregate', sub: 'Fine concrete mix', img: '/assets/agg-6mm.jpg' },
+    { title: 'SOLID BRICK', sub: 'Load-bearing excellence', img: '/assets/4-inch-bg.png', href: '/products/solid-cement-bricks/4-inch' },
+    { title: 'PREMIUM AAC', sub: 'Lightweight masonry', img: '/assets/6-inch-bg.png', href: '/products/aac-blocks/6-inch' },
+    { title: 'M-SAND', sub: 'Zero-silt washed sand', img: '/assets/sand-1.jpg', href: '/products/sand/m-sand' },
+    { title: '20mm Aggregate', sub: 'Structural grade', img: '/assets/agg-20mm.jpg', href: '/products/aggregates/20mm' },
+    { title: '6mm Aggregate', sub: 'Fine concrete mix', img: '/assets/agg-6mm.jpg', href: '/products/aggregates/6mm' },
   ];
 
   useEffect(() => {
@@ -130,7 +130,7 @@ const HorizontalScroll = () => {
         >
           {featured.map((item, idx) => (
             <Link
-              to="/products"
+              to={item.href}
               key={idx}
               className="w-[72vw] sm:w-[290px] md:w-[340px] aspect-[3/4] relative group overflow-hidden rounded-2xl glass cursor-pointer shrink-0 block"
             >
@@ -163,24 +163,25 @@ const MaterialFilter = () => {
   const [active, setActive] = useState('bricks');
   const categories = {
     bricks: [
-      { name: '4" SOLID BRICK', image: '/assets/4-inch-bg.png', desc: 'Standard partition wall block.' },
-      { name: '6" SOLID BRICK', image: '/assets/6-inch-bg.png', desc: 'Load-bearing exterior wall block.' },
-      { name: '8" SOLID BRICK', image: '/assets/8-inch-bg.png', desc: 'Heavy-duty structural brick.' },
+      { name: '4" SOLID BRICK', image: '/assets/4-inch-bg.png', desc: 'Standard partition wall block.', href: '/products/solid-cement-bricks/4-inch' },
+      { name: '6" SOLID BRICK', image: '/assets/6-inch-bg.png', desc: 'Load-bearing exterior wall block.', href: '/products/solid-cement-bricks/6-inch' },
+      { name: '8" SOLID BRICK', image: '/assets/8-inch-bg.png', desc: 'Heavy-duty structural brick.', href: '/products/solid-cement-bricks/8-inch' },
     ],
     aac: [
-      { name: '4" AAC BLOCK', image: '/assets/4-inch-aac-bg.png', desc: 'Lightweight internal partition block.' },
-      { name: '6" AAC BLOCK', image: '/assets/6-inch-bg.png', desc: 'Thermal insulated exterior block.' },
-      { name: '8" AAC BLOCK', image: '/assets/8-inch-bg.png', desc: 'Maximum insulation and fire resistance.' },
+      { name: '4" AAC BLOCK', image: '/assets/4-inch-aac-bg.png', desc: 'Lightweight internal partition block.', href: '/products/aac-blocks/4-inch' },
+      { name: '6" AAC BLOCK', image: '/assets/6-inch-bg.png', desc: 'Thermal insulated exterior block.', href: '/products/aac-blocks/6-inch' },
+      { name: '8" AAC BLOCK', image: '/assets/8-inch-bg.png', desc: 'Maximum insulation and fire resistance.', href: '/products/aac-blocks/8-inch' },
     ],
     aggregates: [
-      { name: '6mm Aggregate', image: '/assets/agg-6mm.jpg', desc: 'Precision crushed for fine concrete work.' },
-      { name: '12mm Aggregate', image: '/assets/agg-12mm.jpg', desc: 'Optimal interlocking for structural slabs.' },
-      { name: '20mm Aggregate', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation material.' },
-      { name: '40mm Aggregate', image: '/assets/agg-40mm.jpg', desc: 'Heavy grade mass concrete material.' },
+      { name: '6mm Aggregate', image: '/assets/agg-6mm.jpg', desc: 'Precision crushed for fine concrete work.', href: '/products/aggregates/6mm' },
+      { name: '12mm Aggregate', image: '/assets/agg-12mm.jpg', desc: 'Optimal interlocking for structural slabs.', href: '/products/aggregates/12mm' },
+      { name: '20mm Aggregate', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation material.', href: '/products/aggregates/20mm' },
+      { name: '40mm Aggregate', image: '/assets/agg-40mm.jpg', desc: 'Heavy grade mass concrete material.', href: '/products/aggregates/40mm' },
     ],
     sand: [
-      { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.' },
-      { name: 'C-SAND', image: '/assets/c-sand.jpg', desc: 'Premium crushed plastering sand.' },
+      { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.', href: '/products/sand/m-sand' },
+      { name: 'P-SAND', image: '/assets/sand-2.jpg', desc: 'Fine Zone IV plastering sand.', href: '/products/sand/p-sand' },
+      { name: 'C-SAND', image: '/assets/c-sand.jpg', desc: 'Premium crushed plastering & concrete sand.', href: '/products/sand/c-sand' },
     ]
   };
 
@@ -219,14 +220,17 @@ const MaterialFilter = () => {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           {categories[active].map((item, idx) => (
-            <Link to="/products" key={idx} className="group glass glass-hover rounded-2xl overflow-hidden block relative">
+            <Link to={item.href} key={idx} className="group glass glass-hover rounded-2xl overflow-hidden block relative">
               <div className="aspect-square overflow-hidden">
                 <img src={item.image} alt={item.name} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
               </div>
               <div className="p-5">
                 <h4 className="font-display text-xl text-white mb-1 group-hover:text-jelly-rust transition-colors">{item.name}</h4>
                 <p className="text-xs text-white/60 font-light">{item.desc}</p>
-                <div className="h-[1px] w-0 bg-jelly-rust mt-4 group-hover:w-12 transition-all duration-500" />
+                <div className="mt-3 text-[9px] tracking-[0.2em] font-bold uppercase text-jelly-rust/80 group-hover:text-jelly-rust">
+                  VIEW BRIEFING →
+                </div>
+                <div className="h-[1px] w-0 bg-jelly-rust mt-3 group-hover:w-12 transition-all duration-500" />
               </div>
             </Link>
           ))}
@@ -258,9 +262,10 @@ export default function Home({ ready = true }) {
   ];
 
   const materials = [
-    { num: '01', title: 'SOLID BRICKS', subtitle: 'High-Density Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" blocks mist-cured for 72 hours for low water absorption and crisp masonry alignment.', img: '/assets/4-inch-bg.png' },
-    { num: '02', title: 'AAC BLOCKS', subtitle: 'Precision-Cut Autoclaved Aerated Concrete Blocks', description: 'Lightweight 550–650 kg/m³ blocks delivering up to 30% HVAC energy savings and a 4-hour fire rating.', img: '/assets/4-inch-aac-bg.png' },
-    { num: '03', title: 'AGGREGATES', subtitle: 'VSI-Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces cubical particle geometry for superior concrete interlocking.', img: '/assets/aggregates.png' },
+    { num: '01', title: 'SOLID BRICKS', subtitle: 'High-Density Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" blocks mist-cured for 72 hours for low water absorption and crisp masonry alignment.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
+    { num: '02', title: 'AAC BLOCKS', subtitle: 'Precision-Cut Autoclaved Aerated Concrete Blocks', description: 'Lightweight 550–650 kg/m³ blocks delivering up to 30% HVAC energy savings and a 4-hour fire rating.', img: '/assets/4-inch-aac-bg.png', href: '/products?category=aac' },
+    { num: '03', title: 'AGGREGATES', subtitle: 'VSI-Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces cubical particle geometry for superior concrete interlocking.', img: '/assets/aggregates.png', href: '/products?category=aggregates' },
+    { num: '04', title: 'ENGINEERED SAND', subtitle: 'Hydro-Cyclone Washed M-Sand, P-Sand & C-Sand', description: 'Zero riverbed depletion, <2% silt content, and consistent IS 383 Zone II & Zone IV gradation.', img: '/assets/sand-1.jpg', href: '/products?category=sand' },
   ];
 
   const processItems = [
@@ -412,29 +417,31 @@ export default function Home({ ready = true }) {
 
       {/* ── Materials Grid (with ImageReveal) ────────────────────── */}
       <section className="border-b border-white/[0.06]">
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.06]">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/[0.06]">
           {materials.map((m, idx) => (
-            <motion.div key={m.num} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, delay: idx * 0.1 }}
-              className="group bg-[#080808] hover:bg-[#0f0f0f] transition-colors duration-500"
+            <motion.div key={m.num} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, delay: idx * 0.08 }}
+              className="group bg-[#080808] hover:bg-[#0f0f0f] transition-colors duration-500 flex flex-col"
             >
               <div className="aspect-[4/3] overflow-hidden relative">
                 <ImageReveal
                   src={m.img}
                   alt={m.title}
                   className="w-full h-full"
-                  direction={idx === 0 ? 'left' : idx === 1 ? 'up' : 'right'}
-                  delay={idx * 0.1}
+                  direction={idx % 2 === 0 ? 'left' : 'up'}
+                  delay={idx * 0.08}
                 />
               </div>
-              <div className="p-10">
-                <div className="flex justify-between mb-6">
-                  <h3 className="font-display text-4xl text-white uppercase group-hover:text-jelly-rust transition-colors">{m.title}</h3>
-                  <span className="text-xs text-white/40 font-bold">{m.num}</span>
+              <div className="p-8 xl:p-9 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between items-baseline mb-5">
+                    <h3 className="font-display text-3xl text-white uppercase group-hover:text-jelly-rust transition-colors">{m.title}</h3>
+                    <span className="text-xs text-white/40 font-bold">{m.num}</span>
+                  </div>
+                  <p className="font-display italic text-lg text-white/65 mb-3">{m.subtitle}</p>
+                  <p className="text-sm text-white/50 leading-relaxed font-light">{m.description}</p>
                 </div>
-                <p className="font-display italic text-xl text-white/60 mb-4">{m.subtitle}</p>
-                <p className="text-sm text-white/50 leading-relaxed font-light">{m.description}</p>
-                <Link to="/products" className="mt-8 inline-flex items-center gap-2 text-[10px] tracking-[0.2em] font-bold uppercase text-white/60 group-hover:text-jelly-rust transition-colors border-b border-white/10 group-hover:border-jelly-rust pb-1">
-                  EXPLORE MATERIAL <span>↗</span>
+                <Link to={m.href} className="mt-8 w-max inline-flex items-center gap-2 text-[10px] tracking-[0.2em] font-bold uppercase text-white/65 group-hover:text-jelly-rust transition-colors border-b border-white/15 group-hover:border-jelly-rust pb-1">
+                  EXPLORE LINE <span>↗</span>
                 </Link>
               </div>
             </motion.div>

@@ -1,177 +1,144 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-
-const productDatabase = {
-  'solid-cement-bricks': {
-    name: 'Solid Cement Bricks',
-    description:
-      'High-density solid cement bricks engineered for load-bearing walls and plinths. Controlled 72-hour mist-curing delivers 10+ N/mm² compressive strength and under 10% water absorption.',
-    imageMap: {
-      '4-inch': '/assets/4-inch-bg.png',
-      '6-inch': '/assets/6-inch-bg.png',
-      '8-inch': '/assets/8-inch-bg.png',
-    },
-    specs: [
-      { label: 'Compressive Strength', value: '10+ N/mm²' },
-      { label: 'Water Absorption', value: '< 10%' },
-      { label: 'Dry Density', value: '1,800 kg/m³' },
-      { label: 'Application', value: 'Load-Bearing Walls & Foundations' },
-    ],
-  },
-  'aac-blocks': {
-    name: 'AAC Blocks',
-    description:
-      'Precision-cut Autoclaved Aerated Concrete blocks. Lightweight, thermally insulating, and fire-rated for multi-storey residential and commercial builds.',
-    imageMap: {
-      '4-inch': '/assets/4-inch-aac-bg.png',
-      '6-inch': '/assets/6-inch-bg.png',
-      '8-inch': '/assets/8-inch-bg.png',
-    },
-    specs: [
-      { label: 'Density', value: '550–650 kg/m³' },
-      { label: 'Thermal Conductivity', value: '0.16 W/mK' },
-      { label: 'Fire Resistance', value: 'Up to 4 Hours' },
-      { label: 'Application', value: 'High-Rise & Partition Walls' },
-    ],
-  },
-  aggregates: {
-    name: 'Crushed Aggregates',
-    description:
-      'VSI-crushed granite aggregates graded across 6mm, 12mm, 20mm, and 40mm fractions for structural RCC slabs, columns, footings, and road bases.',
-    imageMap: {
-      default: '/assets/agg-20mm.jpg',
-      '6mm': '/assets/agg-6mm.jpg',
-      '12mm': '/assets/agg-12mm.jpg',
-      '20mm': '/assets/agg-20mm.jpg',
-      '30mm': '/assets/agg-30mm.jpg',
-      '40mm': '/assets/agg-40mm.jpg',
-    },
-    specs: [
-      { label: 'Particle Shape', value: 'Cubical VSI' },
-      { label: 'Grading', value: 'IS 383 Compliant' },
-      { label: 'Application', value: 'RCC Concrete, Slabs & Road Base' },
-    ],
-  },
-  sand: {
-    name: 'Engineered Sand',
-    description:
-      'Hydro-cyclone washed M-Sand (Zone II), P-Sand (Zone IV), and C-Sand graded to consistent fineness modulus with zero organic impurities.',
-    imageMap: {
-      default: '/assets/sand-1.jpg',
-      'm-sand': '/assets/sand-1.jpg',
-      'p-sand': '/assets/sand-2.jpg',
-      'c-sand': '/assets/c-sand.jpg',
-    },
-    specs: [
-      { label: 'Silt Content', value: '< 2%' },
-      { label: 'Gradation', value: 'Zone II / Zone IV' },
-      { label: 'Application', value: 'Structural Concrete & Plastering' },
-    ],
-  },
-};
+import { findProduct, productsData } from '../data/products';
 
 export default function ProductDetail() {
-  const { category = 'aggregates', id = 'default' } = useParams();
+  const { category = 'solid-cement-bricks', id = '6-inch' } = useParams();
+  const product = findProduct(category, id) || productsData[1];
+  const relatedProducts = productsData.filter(
+    (p) => p.category === product.category && p.id !== product.id
+  );
 
-  const productInfo = productDatabase[category] || {
-    name: category.replace(/-/g, ' ').toUpperCase(),
-    description: 'IS-grade building material engineered for structural consistency and long-term durability.',
-    imageMap: { default: '/assets/agg-20mm.jpg' },
-    specs: [
-      { label: 'Quality', value: 'IS Specification Grade' },
-      { label: 'Supply', value: 'Direct from Quarry' },
-    ],
-  };
-
-  const formattedId = id.replace(/-/g, ' ').toUpperCase();
-  const imageSrc =
-    productInfo.imageMap[id] ||
-    productInfo.imageMap.default ||
-    productInfo.imageMap[Object.keys(productInfo.imageMap)[0]];
+  const quoteHref = `/contact?material=${encodeURIComponent(product.quoteMaterial)}&item=${encodeURIComponent(product.name)}`;
 
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-24">
       <Helmet>
-        <title>{`${formattedId} — ${productInfo.name} | Jelly Briicks`}</title>
-        <meta name="description" content={productInfo.description} />
+        <title>{`${product.name} — ${product.categoryLabel} | Jelly Briicks`}</title>
+        <meta name="description" content={product.overview} />
       </Helmet>
 
       {/* Breadcrumb Navigation */}
-      <div className="px-8 md:px-12 py-8 border-b border-white/[0.06] flex flex-wrap items-center gap-3 text-xs font-bold tracking-[0.2em] uppercase text-white/60">
+      <div className="px-8 md:px-20 py-7 border-b border-white/[0.06] flex flex-wrap items-center gap-3 text-[11px] font-bold tracking-[0.2em] uppercase text-white/55">
         <Link to="/products" className="hover:text-jelly-rust transition-colors">
           MATERIAL CATALOG
         </Link>
         <span>/</span>
-        <span className="text-white">{productInfo.name}</span>
+        <Link
+          to={`/products?category=${product.category}`}
+          className="hover:text-jelly-rust transition-colors"
+        >
+          {product.categoryLabel}
+        </Link>
         <span>/</span>
-        <span className="text-jelly-rust">{formattedId}</span>
+        <span className="text-jelly-rust">{product.name}</span>
       </div>
 
-      <div className="flex flex-col lg:flex-row min-h-[calc(100vh-140px)]">
+      {/* Main Split Briefing */}
+      <div className="flex flex-col lg:flex-row border-b border-white/[0.06]">
         {/* Left: Product Image Showcase */}
-        <div className="w-full lg:w-1/2 bg-white/[0.02] border-b lg:border-b-0 lg:border-r border-white/[0.06] p-10 lg:p-20 flex items-center justify-center relative overflow-hidden group">
+        <div className="w-full lg:w-5/12 bg-white/[0.02] border-b lg:border-b-0 lg:border-r border-white/[0.06] p-10 md:p-16 flex flex-col items-center justify-center relative overflow-hidden group">
+          <div className="w-full flex justify-between items-center text-[10px] font-bold tracking-[0.25em] text-white/35 uppercase mb-8">
+            <span>CODE: {product.category.slice(0, 3).toUpperCase()}-{product.slug.toUpperCase()}</span>
+            <span className="text-jelly-rust">{product.grade}</span>
+          </div>
+
           <motion.img
+            key={product.img}
             initial={{ scale: 0.94, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            src={imageSrc}
-            alt={`${formattedId} ${productInfo.name}`}
-            className="w-full h-auto max-h-[65vh] object-contain drop-shadow-2xl z-10 group-hover:scale-105 transition-transform duration-700"
+            transition={{ duration: 0.55 }}
+            src={product.img}
+            alt={product.name}
+            className="w-full max-w-md aspect-[4/3] object-cover rounded-2xl border border-white/10 drop-shadow-2xl group-hover:scale-[1.03] transition-transform duration-700"
           />
 
-          <div className="absolute top-10 left-10 text-[10px] font-bold tracking-[0.3em] text-white/30 rotate-90 origin-left">
-            ITEM CODE: {category.substring(0, 3).toUpperCase()}-{id.split('-')[0].toUpperCase()}
+          <div className="w-full mt-8 pt-6 border-t border-white/[0.06] flex flex-wrap justify-between gap-4 text-xs text-white/50 font-light">
+            <span>Direct Quarry &amp; Plant Supply</span>
+            <span>Bengaluru · Karnataka</span>
           </div>
         </div>
 
-        {/* Right: Product Details & Specs */}
-        <div className="w-full lg:w-1/2 p-8 md:p-16 lg:p-20 flex flex-col justify-center">
+        {/* Right: Product Briefing & Specs */}
+        <div className="w-full lg:w-7/12 p-8 md:p-16 lg:p-20">
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            key={product.slug + product.category}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
           >
-            <div className="text-jelly-rust text-xl font-display italic mb-4">
-              {productInfo.name}
+            <div className="text-jelly-rust text-xl font-display italic mb-3">
+              {product.categoryLabel}
             </div>
 
-            <h1 className="font-display text-5xl md:text-7xl text-white leading-none mb-10 uppercase tracking-tighter">
-              {formattedId}
+            <h1 className="font-display text-5xl md:text-7xl text-white leading-none mb-8 tracking-tight">
+              {product.name}
             </h1>
 
-            <p className="text-lg text-white/70 leading-relaxed font-light mb-14 max-w-xl">
-              {productInfo.description}
+            <p className="text-base md:text-lg text-white/70 leading-relaxed font-light mb-12 max-w-2xl">
+              {product.overview}
             </p>
 
-            {/* Specs Grid */}
-            <div className="border-t border-white/[0.08] pt-10 mb-14">
-              <h3 className="text-xs tracking-[0.2em] font-bold text-white/60 uppercase mb-8">
+            {/* Technical Specifications */}
+            <div className="border-t border-white/[0.08] pt-10 mb-12">
+              <h2 className="text-[11px] tracking-[0.25em] font-bold text-white/50 uppercase mb-6">
                 TECHNICAL SPECIFICATIONS
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12">
-                {productInfo.specs.map((spec, index) => (
-                  <div key={index} className="border-b border-white/[0.06] pb-4">
-                    <div className="text-[10px] tracking-[0.15em] font-bold text-white/50 uppercase mb-1">
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
+                {product.technicalSpecs.map((spec, index) => (
+                  <div key={index} className="border-b border-white/[0.06] pb-3.5">
+                    <div className="text-[10px] tracking-[0.18em] font-bold text-white/45 uppercase mb-1">
                       {spec.label}
                     </div>
-                    <div className="text-lg font-bold text-white">{spec.value}</div>
+                    <div className="text-base font-semibold text-white">{spec.value}</div>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* Applications & Key Advantages */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-white/[0.08] pt-10 mb-12">
+              <div>
+                <h2 className="text-[11px] tracking-[0.25em] font-bold text-jelly-rust uppercase mb-5">
+                  IDEAL APPLICATIONS
+                </h2>
+                <ul className="space-y-3">
+                  {product.idealApplications.map((app, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm text-white/70 font-light leading-relaxed">
+                      <span className="w-1.5 h-1.5 rounded-full bg-jelly-rust mt-2 shrink-0" />
+                      <span>{app}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h2 className="text-[11px] tracking-[0.25em] font-bold text-jelly-rust uppercase mb-5">
+                  SITE ADVANTAGES
+                </h2>
+                <ul className="space-y-3">
+                  {product.advantages.map((adv, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm text-white/70 font-light leading-relaxed">
+                      <span className="text-jelly-rust text-xs mt-0.5 shrink-0">✓</span>
+                      <span>{adv}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
-                to="/contact"
-                className="bg-jelly-rust text-white text-center text-[11px] font-bold tracking-[0.2em] uppercase py-5 px-10 hover:bg-white hover:text-black transition-colors glow-rust"
+                to={quoteHref}
+                className="bg-jelly-rust text-white text-center text-[11px] font-bold tracking-[0.2em] uppercase py-5 px-10 hover:bg-white hover:text-black transition-colors glow-rust rounded-xl"
               >
-                REQUEST QUOTE FOR {formattedId}
+                REQUEST QUOTE FOR {product.name} →
               </Link>
               <Link
-                to="/products"
-                className="border border-white/15 text-white/80 text-center text-[11px] font-bold tracking-[0.2em] uppercase py-5 px-10 hover:border-jelly-rust hover:text-jelly-rust transition-colors"
+                to={`/products?category=${product.category}`}
+                className="border border-white/15 text-white/80 text-center text-[11px] font-bold tracking-[0.2em] uppercase py-5 px-10 hover:border-jelly-rust hover:text-jelly-rust transition-colors rounded-xl"
               >
                 BACK TO CATALOG
               </Link>
@@ -179,6 +146,44 @@ export default function ProductDetail() {
           </motion.div>
         </div>
       </div>
+
+      {/* Compare Related Sizes / Grades */}
+      {relatedProducts.length > 0 && (
+        <section className="px-8 md:px-20 py-20">
+          <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-3">
+            EXPLORE MORE IN {product.categoryLabel.toUpperCase()}
+          </div>
+          <h2 className="font-display text-3xl md:text-4xl text-white mb-10">
+            Compare Other Grades &amp; Sizes<span className="text-jelly-rust">.</span>
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {relatedProducts.map((rel) => (
+              <Link
+                key={rel.id}
+                to={`/products/${rel.categorySlug}/${rel.slug}`}
+                className="group glass glass-hover rounded-2xl overflow-hidden flex items-center gap-5 p-4"
+              >
+                <img
+                  src={rel.img}
+                  alt={rel.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-24 h-20 object-cover rounded-xl opacity-80 group-hover:opacity-100 transition-opacity shrink-0"
+                />
+                <div>
+                  <div className="text-[9px] tracking-[0.25em] text-jelly-rust font-bold uppercase mb-1">
+                    {rel.grade}
+                  </div>
+                  <div className="font-display text-2xl text-white group-hover:text-jelly-rust transition-colors">
+                    {rel.name}
+                  </div>
+                  <div className="text-[11px] text-white/50 font-light mt-1">{rel.specs[0]}</div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

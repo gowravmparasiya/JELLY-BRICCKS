@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Magnetic from './Magnetic';
 
@@ -114,6 +115,13 @@ function ProjectIllustration({ id, selected }) {
 }
 
 export default function GuidedQuoteForm() {
+  const [searchParams] = useSearchParams();
+  const initialMaterial = searchParams.get('material');
+  const initialItem = searchParams.get('item');
+  const validInitialMaterial = MATERIAL_OPTIONS.some((m) => m.id === initialMaterial)
+    ? [initialMaterial]
+    : [];
+
   const [step, setStep] = useState(1);
   const [status, setStatus] = useState('idle'); // 'idle' | 'success'
   const [focused, setFocused] = useState('');
@@ -121,14 +129,14 @@ export default function GuidedQuoteForm() {
   const [formData, setFormData] = useState({
     projectType: '',
     projectScale: '',
-    materials: [],
+    materials: validInitialMaterial,
     quantity: '',
     location: '',
     name: '',
     phone: '',
     company: '',
     email: '',
-    notes: '',
+    notes: initialItem ? `Enquiry regarding: ${initialItem}` : '',
   });
 
   const selectedProjectObj = PROJECT_TYPES.find((p) => p.id === formData.projectType);

@@ -181,7 +181,7 @@ const MaterialFilter = () => {
     sand: [
       { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.', href: '/products/sand/m-sand' },
       { name: 'P-SAND', image: '/assets/sand-2.jpg', desc: 'Fine Zone IV plastering sand.', href: '/products/sand/p-sand' },
-      { name: 'C-SAND', image: '/assets/c-sand.jpg', desc: 'Premium crushed plastering & concrete sand.', href: '/products/sand/c-sand' },
+      { name: 'C-SAND', image: '/assets/shiv-shakthi-crusher.jpg', desc: 'Stone-crushed sand made at our crusher plant.', href: '/products/sand/c-sand' },
     ]
   };
 
@@ -265,7 +265,7 @@ export default function Home({ ready = true }) {
     { num: '01', title: 'SOLID BRICKS', subtitle: 'High-Density Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" blocks mist-cured for 72 hours for low water absorption and clean masonry courses.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
     { num: '02', title: 'SOLID BLOCKS', subtitle: 'Vibro-Compacted Solid Cement Blocks (4", 6", 8")', description: 'High-density 400×200mm solid concrete blocks mist-cured for 72 hours for heavy load-bearing walls and low water absorption.', img: '/assets/4-inch-aac-bg.png', href: '/products?category=blocks' },
     { num: '03', title: 'AGGREGATES', subtitle: 'VSI-Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces uniform cubical granite for dense concrete packing.', img: '/assets/aggregates.png', href: '/products?category=aggregates' },
-    { num: '04', title: 'WASHED SAND', subtitle: 'Hydro-Cyclone Washed M-Sand, P-Sand & C-Sand', description: 'Zero riverbed sand, <2% silt content, and consistent IS 383 Zone II & Zone IV gradation.', img: '/assets/sand-1.jpg', href: '/products?category=sand' },
+    { num: '04', title: 'WASHED SAND', subtitle: 'Crusher-Processed M-Sand, P-Sand & C-Sand', description: 'Crushed from granite at our plant and hydro-cyclone washed for <2% silt content and IS 383 Zone II & Zone IV grading.', img: '/assets/shiv-shakthi-crusher.jpg', href: '/products?category=sand' },
   ];
 
   const processItems = [
@@ -284,13 +284,13 @@ export default function Home({ ready = true }) {
 
       {/* ── Hero ──────────────────────────────────────────────── */}
       <section className="relative w-full min-h-[100dvh] flex items-center justify-center overflow-hidden">
-        {/* Background with lightweight GPU parallax */}
+        {/* Background with lightweight GPU parallax — Quarry mining origin */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.3 }}
+          animate={{ opacity: 0.34 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
           className="absolute inset-0 bg-cover bg-center will-change-transform pointer-events-none"
-          style={{ backgroundImage: 'url(/assets/hero_bg.jpg)', y: heroY }}
+          style={{ backgroundImage: 'url(/assets/archival-quarry.jpg)', y: heroY }}
         />
         {/* Rust orb */}
         <div className="absolute inset-0 bg-orb-rust-top pointer-events-none" />
@@ -379,17 +379,17 @@ export default function Home({ ready = true }) {
 
       {/* ── Intro ─────────────────────────────────────────────── */}
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">
-        <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-16">01 — THE MATERIAL</div>
+        <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-16">01 — QUARRY ORIGIN</div>
         <div className="flex flex-col lg:flex-row justify-between items-end gap-16">
           <h2 className="font-display text-5xl md:text-7xl text-white leading-[1.1] lg:w-1/2">
-            <SplitText delay={0}>Every structure</SplitText>
+            <SplitText delay={0}>Sourced straight from</SplitText>
             <br />
-            <SplitText delay={0.15}>begins with material</SplitText><span className="text-jelly-rust">.</span>
+            <SplitText delay={0.15}>our granite quarry</SplitText><span className="text-jelly-rust">.</span>
           </h2>
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7, delay: 0.15 }}
             className="text-xl text-white/60 leading-relaxed font-light lg:w-1/3"
           >
-            Every load-bearing wall, slab, and plinth relies on consistent material grading. From VSI granite crushing to mist-cured masonry blocks, Marutii Rocks maintains strict batch control.
+            Our Nelamangala granite quarry is the raw origin behind everything we supply — crushed aggregates, crusher-washed sand, and mist-cured bricks and blocks controlled from pit to site.
           </motion.p>
         </div>
       </section>
@@ -465,12 +465,17 @@ export default function Home({ ready = true }) {
             <p className="text-white/60 font-light leading-relaxed mb-12 max-w-md">
               From raw granite to mist-curing chambers — every batch is checked for reliable site strength.
             </p>
-            <ImageReveal
-              src="/assets/archival-quarry.jpg"
-              alt="Marutii Rocks granite stone quarry and aggregate loading operation"
-              className="aspect-[4/3] rounded-2xl"
-              direction="up"
-            />
+            <div className="relative">
+              <ImageReveal
+                src="/assets/archival-quarry.jpg"
+                alt="Marutii Rocks granite stone quarry — primary mining origin"
+                className="aspect-[4/3] rounded-2xl"
+                direction="up"
+              />
+              <span className="absolute bottom-4 left-4 z-30 text-[9px] tracking-[0.22em] font-bold uppercase px-3 py-1.5 rounded bg-black/80 border border-white/10 text-jelly-rust">
+                MINING ORIGIN · NELAMANGALA GRANITE QUARRY
+              </span>
+            </div>
           </div>
           <div className="lg:w-1/2 flex flex-col justify-center">
             {processItems.map((item, idx) => (

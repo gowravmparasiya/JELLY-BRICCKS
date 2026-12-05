@@ -93,28 +93,48 @@ export default function Products() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="glass rounded-2xl p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+          className="glass rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12"
         >
-          <div className="max-w-2xl">
-            <div className="text-[10px] tracking-[0.25em] text-jelly-rust font-bold uppercase mb-3">
-              {briefing.eyebrow}
+          {briefing.img && (
+            <div className="lg:col-span-4 relative aspect-[16/10] lg:aspect-auto min-h-[210px] overflow-hidden border-b lg:border-b-0 lg:border-r border-white/[0.06]">
+              <img
+                src={briefing.img}
+                alt={briefing.imgAlt || briefing.title}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover opacity-85"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              {briefing.imgBadge && (
+                <span className="absolute bottom-3.5 left-4 text-[9px] tracking-[0.22em] font-bold uppercase px-3 py-1 rounded bg-black/80 border border-white/10 text-jelly-rust">
+                  {briefing.imgBadge}
+                </span>
+              )}
             </div>
-            <h2 className="font-display text-3xl md:text-4xl text-white mb-3">
-              {briefing.title}
-            </h2>
-            <p className="text-sm text-white/60 font-light leading-relaxed">
-              {briefing.summary}
-            </p>
-          </div>
-          <div className="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
-            {briefing.highlights.map((h) => (
-              <span
-                key={h}
-                className="text-[10px] tracking-[0.18em] font-bold uppercase px-4 py-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white/80"
-              >
-                {h}
-              </span>
-            ))}
+          )}
+
+          <div className="lg:col-span-8 p-8 md:p-10 flex flex-col xl:flex-row xl:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <div className="text-[10px] tracking-[0.25em] text-jelly-rust font-bold uppercase mb-3">
+                {briefing.eyebrow}
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl text-white mb-3">
+                {briefing.title}
+              </h2>
+              <p className="text-sm text-white/60 font-light leading-relaxed">
+                {briefing.summary}
+              </p>
+            </div>
+            <div className="flex flex-wrap xl:flex-col gap-2.5 shrink-0">
+              {briefing.highlights.map((h) => (
+                <span
+                  key={h}
+                  className="text-[10px] tracking-[0.18em] font-bold uppercase px-4 py-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white/80"
+                >
+                  {h}
+                </span>
+              ))}
+            </div>
           </div>
         </motion.div>
       </section>

@@ -27,10 +27,10 @@ const applications = [
   },
   {
     code: '04',
-    title: 'Structural Concrete & Plastering',
-    materials: '6mm & 12mm Aggregates · M-Sand · P-Sand · C-Sand',
-    desc: 'Hydro-cyclone washed sand with <2% silt and cubical VSI crushed stone ensure smooth pumpability, zero honeycombing, and crack-resistant plastering.',
-    img: '/assets/sand-1.jpg',
+    title: 'Concrete Batching & Plastering',
+    materials: 'Crusher-Processed M-Sand · P-Sand · C-Sand · 6mm & 12mm Aggregates',
+    desc: 'Granite stone crushed and hydro-cyclone washed at our plant keeps silt under 2% for clean RCC concrete pumpability and smooth wall plastering.',
+    img: '/assets/shiv-shakthi-crusher.jpg',
   },
 ];
 

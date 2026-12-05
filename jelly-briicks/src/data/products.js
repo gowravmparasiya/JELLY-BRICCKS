@@ -1,38 +1,53 @@
 export const categoryBriefings = {
   all: {
-    eyebrow: 'COMPLETE PORTFOLIO',
+    eyebrow: 'COMPLETE PORTFOLIO · QUARRY ORIGIN',
     title: 'Four Structural Material Lines',
     summary:
-      'Every material supplied by Jelly Briicks by Marutii Rocks is manufactured or graded under controlled plant standards in Nelamangala, Bengaluru — suited for residential plots, multi-storey developments, and infrastructure works.',
-    highlights: ['IS Specification Grade', 'Direct-From-Quarry Supply', 'Batch-Tested Consistency'],
+      'Every material supplied by Jelly Briicks by Marutii Rocks begins at our granite quarry reserve in Nelamangala, Bengaluru — mined, crushed, washed, and cured under controlled plant standards for residential, commercial, and infrastructure work.',
+    highlights: ['Granite Quarry Origin', 'IS Specification Grade', 'Batch-Tested Consistency'],
+    img: '/assets/archival-quarry.jpg',
+    imgAlt: 'Marutii Rocks granite quarry mining reserve',
+    imgBadge: 'MINING ORIGIN · GRANITE QUARRY',
   },
   bricks: {
     eyebrow: 'LINE 01 · SOLID CEMENT BRICKS',
     title: 'High-Density Load-Bearing Masonry',
     summary:
-      'Pressed from graded granite aggregates and OPC cement, then cured for 72 hours inside 90%+ humidity mist chambers. Built for uniform joint thickness, low water absorption (<10%), and reliable compressive strength.',
+      'Pressed from graded granite aggregates and OPC cement sourced from our quarry, then cured for 72 hours inside 90%+ humidity mist chambers. Built for uniform joint thickness, low water absorption (<10%), and reliable compressive strength.',
     highlights: ['7.5 to 12 N/mm² Strength', '72h Mist-Curing', '<10% Water Absorption'],
+    img: '/assets/6-inch-solid-blocks.jpg',
+    imgAlt: 'High-density solid cement bricks',
+    imgBadge: '72H MIST-CURED MASONRY',
   },
   blocks: {
     eyebrow: 'LINE 02 · SOLID CEMENT BLOCKS',
     title: 'Vibro-Compacted Concrete Masonry Blocks',
     summary:
-      'High-density solid cement blocks pressed from graded granite aggregates and OPC cement, then mist-cured for 72 hours. Built in standard 400×200mm profiles for high load-bearing strength, low water absorption (<10%), and sound damping.',
+      'High-density solid cement blocks pressed from graded quarry aggregates and OPC cement, then mist-cured for 72 hours. Built in standard 400×200mm profiles for high load-bearing strength, low water absorption (<10%), and sound damping.',
     highlights: ['400×200×100 / 150 / 200mm', '7.5 to 12 N/mm² Strength', '72h Mist-Cured'],
+    img: '/assets/8-inch-bg.png',
+    imgAlt: 'Stacked solid cement concrete blocks',
+    imgBadge: 'VIBRO-COMPACTED BLOCKS',
   },
   aggregates: {
     eyebrow: 'LINE 03 · VSI GRANITE AGGREGATES',
     title: 'Uniform Cubical Crushed Stone',
     summary:
-      'Processed through multi-stage cone crushers and Vertical Shaft Impactors (VSI) to produce cubical granite stones with low flakiness — improving concrete pumpability, density, and load transfer.',
+      'Mined directly from our granite quarry and processed through multi-stage cone crushers and Vertical Shaft Impactors (VSI) to produce cubical granite stones with low flakiness — improving concrete pumpability, density, and load transfer.',
     highlights: ['6mm · 12mm · 20mm · 40mm', 'Cubical VSI Shape', 'IS 383 Graded'],
+    img: '/assets/archival-quarry.jpg',
+    imgAlt: 'Open granite quarry mining reserve supplying crushed aggregates',
+    imgBadge: 'QUARRY SOURCE · GRANITE RESERVE',
   },
   sand: {
     eyebrow: 'LINE 04 · WASHED & CRUSHED SAND',
-    title: 'Hydro-Cyclone Washed Fine Aggregates',
+    title: 'Stone-Crushed & Hydro-Cyclone Washed Sand',
     summary:
-      'Manufactured concrete sand (M-Sand), plastering sand (P-Sand), and C-Sand graded to Zone II and Zone IV — washed clean of clay, dust, and organic silt without disturbing riverbeds.',
-    highlights: ['<2% Silt Content (M-Sand)', 'Zone II & Zone IV Graded', 'Hydro-Cyclone Washed'],
+      'Manufactured directly from crushed hard granite at our crushing plant and washed via hydro-cyclones into Zone II concrete sand (M-Sand), Zone IV plastering sand (P-Sand), and C-Sand — zero riverbed sand mining.',
+    highlights: ['Crushed Granite Source', '<2% Silt Content (M-Sand)', 'Zone II & Zone IV Graded'],
+    img: '/assets/shiv-shakthi-crusher.jpg',
+    imgAlt: 'Stone crusher plant producing manufactured M-Sand, P-Sand, and C-Sand',
+    imgBadge: 'CRUSHER PLANT · SAND PRODUCTION',
   },
 };
 
@@ -434,7 +449,7 @@ export const productsData = [
     quoteMaterial: 'Washed & Crushed Sand',
     name: 'C-Sand (Crushed Sand)',
     grade: 'Fine Finish · Multi-Use Sand',
-    img: '/assets/c-sand.jpg',
+    img: '/assets/shiv-shakthi-crusher.jpg',
     specs: ['Zero organic impurities', 'Hydro-cyclone washed', 'Use: High-grade mixes & masonry'],
     overview:
       'Clean crushed and washed fine aggregate made for dense concrete finishes, brick-laying mortar, and smooth wall plaster coats with zero clay or silt.',

@@ -21,7 +21,7 @@ const TechnicalSpecs = lazy(() => import('./pages/TechnicalSpecs'));
 const Sustainability = lazy(() => import('./pages/Sustainability'));
 const Terms = lazy(() => import('./pages/Terms'));
 
-/* ── Hydraulic Stone Crusher Transition (no transform on content wrapper so sticky works) ── */
+/* ── Staggered Masonry Course Route Transition (no transform on content wrapper so sticky works) ── */
 const PageWrapper = ({ children }) => {
   return (
     <>
@@ -35,27 +35,32 @@ const PageWrapper = ({ children }) => {
         {children}
       </motion.div>
 
-      {/* Top Crusher Plate */}
+      {/* Course 1 — Top Masonry Band */}
       <motion.div
-        initial={{ y: '0%' }}
-        animate={{ y: '-100%' }}
-        exit={{ y: '0%' }}
-        transition={{ duration: 0.45, ease: [0.85, 0, 0.15, 1] }}
-        className="fixed top-0 left-0 right-0 h-1/2 bg-[#0a0a0a] z-[100] pointer-events-none border-b-[6px] border-jelly-rust flex items-end justify-center overflow-hidden"
-      >
-        <div className="absolute bottom-0 w-full h-24 bg-gradient-to-t from-black/80 to-transparent" />
-      </motion.div>
+        initial={{ x: '0%' }}
+        animate={{ x: '100%' }}
+        exit={{ x: '0%' }}
+        transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
+        className="fixed top-0 left-0 right-0 h-1/3 bg-[#080808] z-[100] pointer-events-none border-b border-white/[0.08]"
+      />
 
-      {/* Bottom Crusher Plate */}
+      {/* Course 2 — Middle Accent Masonry Band */}
       <motion.div
-        initial={{ y: '0%' }}
-        animate={{ y: '100%' }}
-        exit={{ y: '0%' }}
-        transition={{ duration: 0.45, ease: [0.85, 0, 0.15, 1] }}
-        className="fixed bottom-0 left-0 right-0 h-1/2 bg-[#0a0a0a] z-[100] pointer-events-none border-t-[6px] border-jelly-rust flex items-start justify-center overflow-hidden"
-      >
-        <div className="absolute top-0 w-full h-24 bg-gradient-to-b from-black/80 to-transparent" />
-      </motion.div>
+        initial={{ x: '0%' }}
+        animate={{ x: '-100%' }}
+        exit={{ x: '0%' }}
+        transition={{ duration: 0.42, delay: 0.04, ease: [0.76, 0, 0.24, 1] }}
+        className="fixed top-1/3 left-0 right-0 h-1/3 bg-[#0c0c0c] z-[100] pointer-events-none border-y border-jelly-rust/40"
+      />
+
+      {/* Course 3 — Bottom Masonry Band */}
+      <motion.div
+        initial={{ x: '0%' }}
+        animate={{ x: '100%' }}
+        exit={{ x: '0%' }}
+        transition={{ duration: 0.4, delay: 0.08, ease: [0.76, 0, 0.24, 1] }}
+        className="fixed bottom-0 left-0 right-0 h-1/3 bg-[#080808] z-[100] pointer-events-none border-t border-white/[0.08]"
+      />
     </>
   );
 };
@@ -128,20 +133,9 @@ function AnimatedRoutes({ ready }) {
 }
 
 function App() {
-  const [showPreloader, setShowPreloader] = useState(() => {
-    try {
-      return !sessionStorage.getItem('jb_preloaded');
-    } catch {
-      return true;
-    }
-  });
+  const [showPreloader, setShowPreloader] = useState(true);
 
   const handlePreloaderComplete = () => {
-    try {
-      sessionStorage.setItem('jb_preloaded', '1');
-    } catch {
-      // ignore storage failures
-    }
     setShowPreloader(false);
   };
 

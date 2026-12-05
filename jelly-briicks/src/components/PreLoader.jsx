@@ -1,88 +1,154 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
+// Running-bond masonry stack: 3 base blocks -> 2 interlock blocks -> 1 rust keystone
+const BLOCKS = [
+  // Row 1 (Foundation) — bottom center y = 104
+  { id: 'b1', x: 16, y: 104, w: 68, h: 30, delay: 0.04, fill: '#1c1c1c', stroke: 'rgba(255,255,255,0.18)' },
+  { id: 'b2', x: 90, y: 104, w: 68, h: 30, delay: 0.12, fill: '#222222', stroke: 'rgba(255,255,255,0.22)' },
+  { id: 'b3', x: 164, y: 104, w: 68, h: 30, delay: 0.2, fill: '#1a1a1a', stroke: 'rgba(255,255,255,0.18)' },
+  // Row 2 (Interlock) — middle y = 68
+  { id: 'b4', x: 53, y: 68, w: 68, h: 30, delay: 0.3, fill: '#262626', stroke: 'rgba(255,255,255,0.26)' },
+  { id: 'b5', x: 127, y: 68, w: 68, h: 30, delay: 0.38, fill: '#2b2b2b', stroke: 'rgba(255,255,255,0.28)' },
+  // Row 3 (Keystone) — crown y = 32
+  { id: 'b6', x: 90, y: 32, w: 68, h: 30, delay: 0.48, fill: '#c87a5d', stroke: '#e8a287', keystone: true },
+];
+
 export default function PreLoader({ onComplete }) {
-  const [progress, setProgress] = useState(0);
-
   useEffect(() => {
-    const duration = 650;
-    const start = performance.now();
-    let rafId;
-
-    const step = (now) => {
-      const elapsed = Math.max(0, now - start);
-      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
-      setProgress(pct);
-
-      if (pct < 100) {
-        rafId = requestAnimationFrame(step);
-      } else {
-        setTimeout(onComplete, 180);
-      }
-    };
-
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
+    const timer = setTimeout(onComplete, 1150);
+    return () => clearTimeout(timer);
   }, [onComplete]);
 
   return (
     <motion.div
       key="preloader"
-      exit={{ y: '-100dvh', transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
-      className={`fixed inset-0 z-[100] bg-[#050505] flex flex-col justify-between p-8 md:p-16 text-white overflow-hidden ${progress >= 100 ? 'pointer-events-none' : ''}`}
+      className="fixed inset-0 z-[100] flex flex-col justify-between text-white overflow-hidden pointer-events-auto"
+      exit={{ pointerEvents: 'none', transition: { duration: 0.55 } }}
     >
-      {/* Subtle background glow */}
-      <div className="absolute inset-0 bg-orb-rust opacity-20 pointer-events-none" />
+      {/* Split Architectural Exit Curtains (Left & Right interlocking halves) */}
+      <motion.div
+        initial={{ x: '0%' }}
+        exit={{ x: '-100%', transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
+        className="absolute top-0 bottom-0 left-0 w-1/2 bg-[#050505] border-r border-white/[0.06] pointer-events-none"
+      />
+      <motion.div
+        initial={{ x: '0%' }}
+        exit={{ x: '100%', transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
+        className="absolute top-0 bottom-0 right-0 w-1/2 bg-[#050505] border-l border-white/[0.06] pointer-events-none"
+      />
 
-      {/* Top Info */}
-      <div className="relative z-10 flex justify-between items-start text-[9px] md:text-[10px] tracking-[0.3em] font-bold uppercase text-white/60">
-        <div>
-          Jelly Briicks
-          <br />
-          <span className="text-white/40">Jelly Briicks by Marutii Rocks</span>
-        </div>
-        <div className="text-right">
-          Bengaluru, India
-          <br />
-          <span className="text-white/40">Est. 1975</span>
-        </div>
-      </div>
+      {/* Subtle central rust hairline that flashes before splitting */}
+      <motion.div
+        initial={{ scaleY: 0, opacity: 0 }}
+        animate={{ scaleY: 1, opacity: [0, 0.7, 0.25] }}
+        exit={{ opacity: 0, transition: { duration: 0.2 } }}
+        transition={{ duration: 0.7, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-jelly-rust/40 pointer-events-none"
+      />
 
-      {/* Center Branding */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center">
-        <div className="overflow-hidden mb-6">
+      {/* Foreground Content */}
+      <motion.div
+        exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.25, ease: 'easeOut' } }}
+        className="relative z-10 flex flex-col justify-between h-full p-8 md:p-16"
+      >
+        {/* Top Metadata */}
+        <div className="flex justify-between items-start text-[9px] md:text-[10px] tracking-[0.3em] font-bold uppercase text-white/60">
+          <div>
+            Jelly Briicks
+            <br />
+            <span className="text-white/40">By Marutii Rocks</span>
+          </div>
+          <div className="text-right">
+            Bengaluru, India
+            <br />
+            <span className="text-white/40">Est. 1975</span>
+          </div>
+        </div>
+
+        {/* Center Geometric Stone / Masonry Block Stacking Animation */}
+        <div className="flex-1 flex flex-col items-center justify-center">
+          <div className="relative mb-6">
+            <svg
+              viewBox="0 0 248 152"
+              className="w-56 md:w-64 h-auto overflow-visible"
+              aria-hidden="true"
+            >
+              {/* Base ground datum line */}
+              <motion.line
+                x1="8"
+                y1="140"
+                x2="240"
+                y2="140"
+                stroke="rgba(200,122,93,0.45)"
+                strokeWidth="1.2"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              />
+
+              {/* Stacked Masonry Blocks */}
+              {BLOCKS.map((b) => (
+                <motion.g
+                  key={b.id}
+                  initial={{ y: -44, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    duration: 0.34,
+                    delay: b.delay,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <rect
+                    x={b.x}
+                    y={b.y}
+                    width={b.w}
+                    height={b.h}
+                    rx="2"
+                    fill={b.fill}
+                    stroke={b.stroke}
+                    strokeWidth={b.keystone ? '1.4' : '1'}
+                  />
+                  {/* Subtle chamfer / mortar bevel line inside each block */}
+                  <line
+                    x1={b.x + 8}
+                    y1={b.y + 8}
+                    x2={b.x + b.w - 8}
+                    y2={b.y + 8}
+                    stroke={b.keystone ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.08)'}
+                    strokeWidth="1"
+                  />
+                </motion.g>
+              ))}
+            </svg>
+          </div>
+
+          {/* Brand Lockup Reveal */}
           <motion.img
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.45, ease: [0.33, 1, 0.68, 1] }}
             src="/assets/logo.png"
             alt="Jelly Briicks"
-            className="h-16 md:h-20 w-auto"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="h-12 md:h-14 w-auto mb-4"
           />
-        </div>
-        <div className="text-[10px] tracking-[0.5em] font-bold uppercase text-jelly-rust glow-rust">
-          Engineering Strength
-        </div>
-      </div>
 
-      {/* Bottom Counter & Bar */}
-      <div className="relative z-10 flex flex-col gap-5">
-        <div className="flex justify-between items-end">
-          <span className="text-[9px] tracking-[0.3em] uppercase text-white/50">
-            Loading System
-          </span>
-          <span className="font-display text-6xl md:text-8xl text-white inline-block tabular-nums">
-            {progress}%
-          </span>
+          <motion.div
+            initial={{ opacity: 0, letterSpacing: '0.25em' }}
+            animate={{ opacity: 1, letterSpacing: '0.45em' }}
+            transition={{ duration: 0.5, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[10px] font-bold uppercase text-jelly-rust"
+          >
+            Built Course By Course
+          </motion.div>
         </div>
 
-        <div className="w-full h-[2px] bg-white/5 relative overflow-hidden rounded-full">
-          <div
-            className="absolute top-0 left-0 h-full bg-jelly-rust shadow-[0_0_15px_rgba(200,122,93,0.8)] transition-none"
-            style={{ width: `${progress}%` }}
-          />
+        {/* Bottom Baseline Bar */}
+        <div className="flex items-center justify-between text-[9px] tracking-[0.3em] uppercase text-white/45 font-bold">
+          <span>Solid Bricks · AAC · Aggregates · Sand</span>
+          <span className="text-jelly-rust">Precision Masonry</span>
         </div>
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

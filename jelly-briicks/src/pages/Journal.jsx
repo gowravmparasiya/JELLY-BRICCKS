@@ -10,10 +10,10 @@ export default function Journal() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24">
       <Helmet>
-        <title>Journal | Material Intelligence by Jelly Briicks</title>
+        <title>Journal | Field Notes by Jelly Briicks</title>
         <meta
           name="description"
-          content="Engineering guides, IS specification insights, and quarry stories from Jelly Briicks by Marutii Rocks."
+          content="Technical guides, IS specification notes, and quarry updates from Jelly Briicks by Marutii Rocks."
         />
       </Helmet>
 
@@ -21,11 +21,11 @@ export default function Journal() {
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">
         <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-8">THE JOURNAL</div>
         <h1 className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6">
-          <SplitText>Material Intelligence</SplitText>
+          <SplitText>Material Notes</SplitText>
           <span className="text-jelly-rust">.</span>
         </h1>
         <p className="text-white/60 font-light max-w-xl leading-relaxed">
-          Insights, case studies, and technical deep-dives from the material engineers at Jelly Briicks.
+          Practical guides, test notes, and quarry updates from the production team at Jelly Briicks.
         </p>
       </section>
 

@@ -40,7 +40,7 @@ export default function Sustainability() {
             <div className="border-l-2 border-jelly-rust pl-6">
               <h3 className="text-white text-2xl font-display mb-3">0% Riverbed Depletion</h3>
               <p className="text-sm leading-relaxed">
-                Precision-washed manufactured sand replaces scarce river sand across both structural RCC concrete and exterior plastering without ecological damage to riverbanks.
+                Hydro-cyclone washed manufactured sand replaces river sand across both structural RCC concrete and exterior plastering without disturbing riverbanks.
               </p>
             </div>
             <div className="border-l-2 border-jelly-rust pl-6">

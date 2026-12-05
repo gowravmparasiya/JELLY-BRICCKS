@@ -6,19 +6,19 @@ const ecoData = [
     title: 'RIVER CONSERVATION',
     metric: '0%',
     metricLabel: 'RIVER SAND USED',
-    description: 'Our M-Sand and C-Sand are 100% manufactured using advanced hydro-cyclone washing technology. By crushing and washing granite, we completely eliminate the need for river dredging, protecting delicate aquatic ecosystems.'
+    description: 'Our M-Sand and C-Sand are 100% produced using closed-loop hydro-cyclone washing. By crushing and washing granite, we eliminate river sand dredging and keep local riverbeds intact.'
   },
   {
     title: 'ENERGY EFFICIENCY',
     metric: '30%',
     metricLabel: 'HVAC ENERGY SAVINGS',
-    description: 'The millions of microscopic air pores in our AAC Blocks provide exceptional thermal insulation. Buildings constructed with our blocks maintain internal temperatures far better, drastically reducing lifecycle cooling costs.'
+    description: 'Millions of closed air pores inside our AAC Blocks provide strong thermal insulation. Buildings framed with AAC hold indoor temperatures better, cutting ongoing cooling costs.'
   },
   {
     title: 'WATER PRESERVATION',
     metric: '72h',
     metricLabel: 'MIST-CURING CHAMBERS',
-    description: 'Traditional brick curing wastes thousands of liters of water. Our solid bricks are cured in controlled 90%+ humidity mist chambers, maximizing cement hydration while utilizing a fraction of the water.'
+    description: 'Open-yard brick watering wastes thousands of liters a day. Our solid bricks cure for 72 hours inside 90%+ humidity mist chambers, giving full strength with a fraction of the water.'
   }
 ];
 
@@ -37,9 +37,9 @@ export default function Sustainability() {
         </div>
         
         <h2 className="font-display text-5xl md:text-7xl text-white text-center leading-[1.1] mb-20">
-          <SplitText>Engineered for</SplitText><br />
+          <SplitText>Quarried with</SplitText><br />
           <span className="italic text-green-400">
-            <SplitText delay={0.15}>the Earth.</SplitText>
+            <SplitText delay={0.15}>Care.</SplitText>
           </span>
         </h2>
 

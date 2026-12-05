@@ -3,7 +3,7 @@ export const categoryBriefings = {
     eyebrow: 'COMPLETE PORTFOLIO',
     title: 'Four Structural Material Lines',
     summary:
-      'Every material supplied by Jelly Briicks by Marutii Rocks is manufactured or processed under controlled grading and curing standards in Nelamangala, Bengaluru — engineered for residential plots, multi-storey developments, and infrastructure works.',
+      'Every material supplied by Jelly Briicks by Marutii Rocks is manufactured or graded under controlled plant standards in Nelamangala, Bengaluru — suited for residential plots, multi-storey developments, and infrastructure works.',
     highlights: ['IS Specification Grade', 'Direct-From-Quarry Supply', 'Batch-Tested Consistency'],
   },
   bricks: {
@@ -22,16 +22,16 @@ export const categoryBriefings = {
   },
   aggregates: {
     eyebrow: 'LINE 03 · VSI GRANITE AGGREGATES',
-    title: 'Precision-Crushed Cubical Stone',
+    title: 'Uniform Cubical Crushed Stone',
     summary:
-      'Processed through multi-stage cone crushers and Vertical Shaft Impactors (VSI) to produce cubical granite particles with low flakiness — maximizing concrete pumpability, density, and structural interlock.',
-    highlights: ['6mm · 12mm · 20mm · 40mm', 'Cubical VSI Geometry', 'IS 383 Graded'],
+      'Processed through multi-stage cone crushers and Vertical Shaft Impactors (VSI) to produce cubical granite stones with low flakiness — improving concrete pumpability, density, and load transfer.',
+    highlights: ['6mm · 12mm · 20mm · 40mm', 'Cubical VSI Shape', 'IS 383 Graded'],
   },
   sand: {
-    eyebrow: 'LINE 04 · ENGINEERED SAND',
+    eyebrow: 'LINE 04 · WASHED & CRUSHED SAND',
     title: 'Hydro-Cyclone Washed Fine Aggregates',
     summary:
-      'Zero-riverbed-depletion manufactured sands separated into Zone II concrete grade (M-Sand), Zone IV plastering grade (P-Sand), and precision C-Sand — washed to remove clay, dust, and organic impurities.',
+      'Manufactured concrete sand (M-Sand), plastering sand (P-Sand), and C-Sand graded to Zone II and Zone IV — washed clean of clay, dust, and organic silt without disturbing riverbeds.',
     highlights: ['<2% Silt Content (M-Sand)', 'Zone II & Zone IV Graded', 'Hydro-Cyclone Washed'],
   },
 };
@@ -50,7 +50,7 @@ export const productsData = [
     img: '/assets/4-inch-bg.png',
     specs: ['Size: 400×200×100mm', 'Strength: 7.5 N/mm²', 'Use: Internal partition walls'],
     overview:
-      'Our 4-inch solid cement brick is calibrated for crisp internal partitions, room dividers, and non-load-bearing masonry where dimensional precision saves plastering thickness and speeds up site execution.',
+      'Our 4-inch solid cement brick is sized for neat internal partitions, room dividers, and non-load-bearing masonry where uniform dimensions cut plaster thickness and speed up site work.',
     technicalSpecs: [
       { label: 'Nominal Dimensions', value: '400 × 200 × 100 mm' },
       { label: 'Compressive Strength', value: '7.5 N/mm²' },
@@ -83,7 +83,7 @@ export const productsData = [
     img: '/assets/6-inch-solid-blocks.jpg',
     specs: ['Size: 400×200×150mm', 'Strength: 10+ N/mm²', 'Use: Load-bearing walls'],
     overview:
-      'Engineered as our core workhorse masonry unit for Karnataka residential and commercial builds. Delivering 10+ N/mm² compressive strength, the 6-inch solid brick balances robust structural load capacity with clean carpet-area efficiency.',
+      'Our core workhorse masonry unit for Karnataka residential and commercial builds. Delivering 10+ N/mm² compressive strength, the 6-inch solid brick balances heavy load capacity with practical carpet-area efficiency.',
     technicalSpecs: [
       { label: 'Nominal Dimensions', value: '400 × 200 × 150 mm' },
       { label: 'Compressive Strength', value: '10+ N/mm²' },
@@ -151,7 +151,7 @@ export const productsData = [
     img: '/assets/4-inch-aac-bg.png',
     specs: ['Size: 600×200×100mm', 'Density: 550–650 kg/m³', 'Use: Internal partitions'],
     overview:
-      'Precision wire-cut Autoclaved Aerated Concrete block tailored for fast internal room partitioning in apartments, offices, and villas. Easy to chase for electrical and plumbing conduits with minimal breakage.',
+      'Wire-cut Autoclaved Aerated Concrete block tailored for fast internal room partitioning in apartments, offices, and villas. Easy to chase for electrical and plumbing conduits with minimal breakage.',
     technicalSpecs: [
       { label: 'Nominal Dimensions', value: '600 × 200 × 100 mm' },
       { label: 'Oven-Dry Density', value: '550–650 kg/m³' },
@@ -168,7 +168,7 @@ export const productsData = [
     advantages: [
       '1/3rd the weight of clay/concrete masonry reduces structural steel demand',
       '600mm block length covers wall area roughly 3× faster than standard bricks',
-      'Precision flat faces work seamlessly with 3mm thin-bed adhesive mortar',
+      'Flat block faces work smoothly with 3mm thin-bed adhesive mortar',
     ],
   },
   {
@@ -215,7 +215,7 @@ export const productsData = [
     img: '/assets/8-inch-bg.png',
     specs: ['Size: 600×200×200mm', 'Fire: 4-hour rated', 'Use: High-thermal exterior walls'],
     overview:
-      'Full 200mm-thick Autoclaved Aerated Concrete block engineered for maximum thermal buffering, acoustic privacy, and heavy fire-compartment walls in commercial towers, hospitals, and luxury homes.',
+      'Full 200mm-thick Autoclaved Aerated Concrete block made for thermal insulation, acoustic privacy, and fire-rated partition walls in commercial towers, hospitals, and residential builds.',
     technicalSpecs: [
       { label: 'Nominal Dimensions', value: '600 × 200 × 200 mm' },
       { label: 'Oven-Dry Density', value: '550–650 kg/m³' },
@@ -280,7 +280,7 @@ export const productsData = [
     img: '/assets/agg-12mm.jpg',
     specs: ['Size: 10–14mm', 'Shape: Cubical VSI', 'Use: RCC slabs, beams & columns'],
     overview:
-      'Precision-screened 12mm granite aggregate engineered to blend seamlessly with 20mm stone in ready-mix and site-batched concrete — filling intermediate voids around congested steel rebar without segregation.',
+      'Cleanly screened 12mm granite aggregate made to mix evenly with 20mm stone in ready-mix and site-batched concrete — filling spaces around steel rebar without segregation.',
     technicalSpecs: [
       { label: 'Particle Size Range', value: '10 – 14 mm' },
       { label: 'Particle Shape', value: 'Cubical VSI Crushed' },
@@ -368,14 +368,14 @@ export const productsData = [
     slug: 'm-sand',
     category: 'sand',
     categorySlug: 'sand',
-    categoryLabel: 'Engineered Sand',
-    quoteMaterial: 'Engineered Sand',
+    categoryLabel: 'Washed & Crushed Sand',
+    quoteMaterial: 'Washed & Crushed Sand',
     name: 'M-Sand (Concrete)',
     grade: 'Zone II — Concrete Grade',
     img: '/assets/sand-1.jpg',
     specs: ['Fineness Modulus: 2.6–3.0', 'Silt Content: <2%', 'Use: Structural concrete & RCC'],
     overview:
-      'Hydro-cyclone washed Manufactured Sand graded strictly to IS 383 Zone II for structural RCC concrete. Completely free of river clay, shells, and organic silt — yielding higher compressive strength than unwashed river sand.',
+      'Hydro-cyclone washed Manufactured Sand graded strictly to IS 383 Zone II for structural RCC concrete. Free of river clay, shells, and organic silt — yielding higher compressive strength than unwashed river sand.',
     technicalSpecs: [
       { label: 'Gradation Zone', value: 'IS 383 Zone II' },
       { label: 'Fineness Modulus', value: '2.6 – 3.0' },
@@ -390,8 +390,8 @@ export const productsData = [
     ],
     advantages: [
       'Consistent particle curve reduces water demand and shrinkage cracks',
-      'Hydro-cyclone washing strips deleterious micro-dust below 2%',
-      '100% river-conservation alternative with year-round availability',
+      'Hydro-cyclone washing strips fine clay dust below 2%',
+      'Replaces river-bed mining with reliable year-round supply',
     ],
   },
   {
@@ -399,14 +399,14 @@ export const productsData = [
     slug: 'p-sand',
     category: 'sand',
     categorySlug: 'sand',
-    categoryLabel: 'Engineered Sand',
-    quoteMaterial: 'Engineered Sand',
+    categoryLabel: 'Washed & Crushed Sand',
+    quoteMaterial: 'Washed & Crushed Sand',
     name: 'P-Sand (Plastering)',
     grade: 'Zone IV — Plaster Grade',
     img: '/assets/sand-2.jpg',
     specs: ['Fineness Modulus: 1.5–2.5', 'Silt Content: <3%', 'Use: Internal & external plastering'],
     overview:
-      'Fine-fraction hydro-cyclone washed Plastering Sand screened specifically to IS 383 Zone IV. Gives masons butter-smooth troweling workability and crisp wall finishes without coarse stone pop-outs or shrinkage crazing.',
+      'Fine-fraction hydro-cyclone washed Plastering Sand screened to IS 383 Zone IV. Gives masons smooth troweling workability and clean wall finishes without coarse stone pop-outs or surface crazing.',
     technicalSpecs: [
       { label: 'Gradation Zone', value: 'IS 383 Zone IV' },
       { label: 'Fineness Modulus', value: '1.5 – 2.5' },
@@ -421,7 +421,7 @@ export const productsData = [
     ],
     advantages: [
       'Eliminates on-site river sand sieving labor and material wastage',
-      'Balanced fine gradation minimizes rebound loss during overhead plastering',
+      'Balanced fine gradation reduces rebound loss during overhead plastering',
       'Low silt content prevents peeling and dampness patches beneath paint',
     ],
   },
@@ -430,14 +430,14 @@ export const productsData = [
     slug: 'c-sand',
     category: 'sand',
     categorySlug: 'sand',
-    categoryLabel: 'Engineered Sand',
-    quoteMaterial: 'Engineered Sand',
+    categoryLabel: 'Washed & Crushed Sand',
+    quoteMaterial: 'Washed & Crushed Sand',
     name: 'C-Sand (Crushed Sand)',
-    grade: 'Premium Finish · Multi-Use Fine',
+    grade: 'Fine Finish · Multi-Use Sand',
     img: '/assets/c-sand.jpg',
     specs: ['Zero organic impurities', 'Hydro-cyclone washed', 'Use: High-grade mixes & masonry'],
     overview:
-      'Precision-crushed and washed fine aggregate engineered for dense concrete finishes, brick-laying mortar, and smooth architectural plaster substrates with zero deleterious clay or silt.',
+      'Clean crushed and washed fine aggregate made for dense concrete finishes, brick-laying mortar, and smooth wall plaster coats with zero clay or silt.',
     technicalSpecs: [
       { label: 'Processing', value: 'VSI Crushed & Hydro-Cyclone Washed' },
       { label: 'Organic Impurities', value: '0%' },
@@ -446,7 +446,7 @@ export const productsData = [
       { label: 'Dispatch Format', value: 'Bulk Tipper / Metric Tonne' },
     ],
     idealApplications: [
-      'High-grade architectural concrete and exposed fair-faced pours',
+      'High-grade exposed concrete and fair-faced structural pours',
       'High-bond masonry mortar for solid cement bricks',
       'Base coat plastering and screed leveling layers',
     ],

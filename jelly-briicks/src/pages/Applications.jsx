@@ -8,7 +8,7 @@ const applications = [
     code: '01',
     title: 'Foundations & Plinths',
     materials: '20mm & 40mm Aggregates · M-Sand · 8" Solid Bricks',
-    desc: 'High-density structural mixes engineered for footings, retaining walls, and heavy ground-bearing slabs across residential and commercial plots.',
+    desc: 'High-density structural mixes made for footings, retaining walls, and heavy ground-bearing slabs across residential and commercial plots.',
     img: '/assets/agg-20mm.jpg',
   },
   {

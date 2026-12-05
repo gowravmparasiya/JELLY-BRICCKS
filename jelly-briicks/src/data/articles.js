@@ -8,9 +8,9 @@ export const articlesData = [
     excerpt:
       'As river sand extraction becomes heavily regulated, manufactured sand (M-Sand) emerges as the sustainable, high-strength alternative.',
     content: `
-      <p>For decades, river sand was the standard fine aggregate across Indian construction. However, ecological depletion of riverbeds and strict mining regulations have accelerated the shift toward engineered Manufactured Sand (M-Sand) and Crushed Sand (C-Sand).</p>
+      <p>For decades, river sand was the standard fine aggregate across Indian construction. However, riverbed depletion and mining restrictions have pushed builders toward Manufactured Sand (M-Sand) and Crushed Sand (C-Sand).</p>
       <br/>
-      <p>M-Sand is produced by crushing hard granite stone into fine, cubical particles. Unlike unwashed river sand — which frequently carries organic impurities, clay, and variable silt — engineered M-Sand is processed under strict gradation controls to maintain a consistent fineness modulus.</p>
+      <p>M-Sand is produced by crushing hard granite stone into fine, cubical particles. Unlike unwashed river sand — which frequently carries organic clay and variable silt — washed M-Sand is processed under controlled gradation to hold a steady fineness modulus.</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">Why M-Sand Outperforms</h3>
       <p>Cubical particle geometry and clean fracture surfaces create superior mechanical interlocking within concrete mixes, raising compressive strength and workability. Eliminating organic silt also allows tighter water-to-cement ratios, reducing shrinkage cracking over the life of a slab or column.</p>
@@ -25,7 +25,7 @@ export const articlesData = [
     date: 'SEP 28',
     image: '/assets/6-inch-solid-blocks.jpg',
     excerpt:
-      'A deep dive into load-bearing capacities and why controlled mist-curing yields superior structural integrity.',
+      'How load-bearing capacities and 72-hour mist-curing shape wall strength in solid cement bricks.',
     content: `
       <p>The structural capacity of a load-bearing masonry wall depends directly on the compressive strength and dimensional consistency of each block. While traditional clay bricks typically test around 3.5 N/mm², high-density solid cement bricks consistently exceed 10 N/mm².</p>
       <br/>
@@ -63,7 +63,7 @@ export const articlesData = [
     content: `
       <p>Coarse aggregate accounts for nearly 70% of concrete volume, yet flakiness and elongation index are often overlooked on site. Flat or needle-shaped stones created by single-stage jaw crushers trap air pockets and bridge poorly around dense reinforcement steel.</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">Precision VSI Crushing</h3>
+      <h3 class="text-2xl font-display text-white my-6">Cubical VSI Crushing</h3>
       <p>Multi-stage cone and Vertical Shaft Impactor (VSI) crushing breaks granite along natural grain planes into uniform cubical particles across 6mm, 12mm, 20mm, and 40mm fractions.</p>
       <br/>
       <p>Cubical aggregates pack tighter with lower void ratios, improving concrete pumpability, minimizing segregation, and delivering predictable M20 to M40+ structural strength without excess cement paste.</p>
@@ -80,7 +80,7 @@ export const articlesData = [
     content: `
       <p>Every legacy has a foundation. Our family's journey in construction materials began in 1975 in Bhuj, Kutch under Late Shri Dhanji Lal Parasiya, expanded through sawmill operations in Vijayawada in 1986 under Late Shri Jayanthi Lal Dhanji Lal Parasiya, and took root in Nelamangala, Bengaluru in 1990 with Shiv Shakthi Stone Crusher.</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">From Manual Loading to Automated Batching</h3>
+      <h3 class="text-2xl font-display text-white my-6">From Hand-Loaded Tippers to Batching Plants</h3>
       <p>Archival photographs from our early Nelamangala quarry and crusher sheds show hand-selected granite loaded directly into tipper trucks for Bengaluru's early expansion. Over three decades later, Marutii Rocks operates high-capacity VSI crushing plants, hydro-cyclone sand washers, and mist-cured brick lines.</p>
       <br/>
       <p>Through Jelly Briicks, that direct-from-quarry discipline now serves builders, architects, and infrastructure contractors across Karnataka with dependable grade consistency.</p>

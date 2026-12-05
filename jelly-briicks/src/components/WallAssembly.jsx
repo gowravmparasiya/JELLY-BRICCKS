@@ -18,7 +18,7 @@ const layers = [
     name: '2. Masonry',
     material: 'Solid Cement Bricks & AAC Blocks',
     thickness: '150–200 MM',
-    desc: 'Interlocking running-bond masonry course engineered for high compressive strength and true-plumb wall alignment.',
+    desc: 'Interlocking running-bond masonry course built for compressive strength and true-plumb wall alignment.',
   },
   {
     id: 'plaster',

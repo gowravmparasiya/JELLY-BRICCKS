@@ -58,7 +58,7 @@ const HorizontalScroll = () => {
   const isSectionInView = useInView(stickyRef, { once: true, amount: 'some' });
 
   const featured = [
-    { title: 'SOLID BRICK', sub: 'Load-bearing excellence', img: '/assets/4-inch-bg.png', href: '/products/solid-cement-bricks/4-inch' },
+    { title: 'SOLID BRICK', sub: 'Load-bearing masonry', img: '/assets/4-inch-bg.png', href: '/products/solid-cement-bricks/4-inch' },
     { title: 'PREMIUM AAC', sub: 'Lightweight masonry', img: '/assets/6-inch-bg.png', href: '/products/aac-blocks/6-inch' },
     { title: 'M-SAND', sub: 'Zero-silt washed sand', img: '/assets/sand-1.jpg', href: '/products/sand/m-sand' },
     { title: '20mm Aggregate', sub: 'Structural grade', img: '/assets/agg-20mm.jpg', href: '/products/aggregates/20mm' },
@@ -109,7 +109,7 @@ const HorizontalScroll = () => {
               FEATURED STRUCTURAL MATERIALS
             </div>
             <h2 className="font-display text-4xl md:text-5xl text-white">
-              <SplitText>Engineered Additions</SplitText>
+              <SplitText>Featured Materials</SplitText>
               <span className="text-jelly-rust">.</span>
             </h2>
           </div>
@@ -173,10 +173,10 @@ const MaterialFilter = () => {
       { name: '8" AAC BLOCK', image: '/assets/8-inch-bg.png', desc: 'Maximum insulation and fire resistance.', href: '/products/aac-blocks/8-inch' },
     ],
     aggregates: [
-      { name: '6mm Aggregate', image: '/assets/agg-6mm.jpg', desc: 'Precision crushed for fine concrete work.', href: '/products/aggregates/6mm' },
-      { name: '12mm Aggregate', image: '/assets/agg-12mm.jpg', desc: 'Optimal interlocking for structural slabs.', href: '/products/aggregates/12mm' },
-      { name: '20mm Aggregate', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation material.', href: '/products/aggregates/20mm' },
-      { name: '40mm Aggregate', image: '/assets/agg-40mm.jpg', desc: 'Heavy grade mass concrete material.', href: '/products/aggregates/40mm' },
+      { name: '6mm Aggregate', image: '/assets/agg-6mm.jpg', desc: 'Cleanly screened for fine concrete work.', href: '/products/aggregates/6mm' },
+      { name: '12mm Aggregate', image: '/assets/agg-12mm.jpg', desc: 'Uniform interlocking for structural slabs.', href: '/products/aggregates/12mm' },
+      { name: '20mm Aggregate', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation stone.', href: '/products/aggregates/20mm' },
+      { name: '40mm Aggregate', image: '/assets/agg-40mm.jpg', desc: 'Heavy grade mass concrete stone.', href: '/products/aggregates/40mm' },
     ],
     sand: [
       { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.', href: '/products/sand/m-sand' },
@@ -262,24 +262,24 @@ export default function Home({ ready = true }) {
   ];
 
   const materials = [
-    { num: '01', title: 'SOLID BRICKS', subtitle: 'High-Density Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" blocks mist-cured for 72 hours for low water absorption and crisp masonry alignment.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
-    { num: '02', title: 'AAC BLOCKS', subtitle: 'Precision-Cut Autoclaved Aerated Concrete Blocks', description: 'Lightweight 550–650 kg/m³ blocks delivering up to 30% HVAC energy savings and a 4-hour fire rating.', img: '/assets/4-inch-aac-bg.png', href: '/products?category=aac' },
-    { num: '03', title: 'AGGREGATES', subtitle: 'VSI-Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces cubical particle geometry for superior concrete interlocking.', img: '/assets/aggregates.png', href: '/products?category=aggregates' },
-    { num: '04', title: 'ENGINEERED SAND', subtitle: 'Hydro-Cyclone Washed M-Sand, P-Sand & C-Sand', description: 'Zero riverbed depletion, <2% silt content, and consistent IS 383 Zone II & Zone IV gradation.', img: '/assets/sand-1.jpg', href: '/products?category=sand' },
+    { num: '01', title: 'SOLID BRICKS', subtitle: 'High-Density Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" blocks mist-cured for 72 hours for low water absorption and clean masonry courses.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
+    { num: '02', title: 'AAC BLOCKS', subtitle: 'Wire-Cut Autoclaved Aerated Concrete Blocks', description: 'Lightweight 550–650 kg/m³ blocks offering up to 30% HVAC energy savings and a 4-hour fire rating.', img: '/assets/4-inch-aac-bg.png', href: '/products?category=aac' },
+    { num: '03', title: 'AGGREGATES', subtitle: 'VSI-Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces uniform cubical granite for dense concrete packing.', img: '/assets/aggregates.png', href: '/products?category=aggregates' },
+    { num: '04', title: 'WASHED SAND', subtitle: 'Hydro-Cyclone Washed M-Sand, P-Sand & C-Sand', description: 'Zero riverbed sand, <2% silt content, and consistent IS 383 Zone II & Zone IV gradation.', img: '/assets/sand-1.jpg', href: '/products?category=sand' },
   ];
 
   const processItems = [
-    { title: 'The Quarry & Crushing', content: 'Our aggregates are sourced from prime granite reserves. Multi-stage crushing and VSI technology ensure perfectly cubical particle shapes for concrete interlocking.' },
-    { title: 'M-Sand Washing Process', content: 'Raw crushed sand passes through state-of-the-art hydro-cyclone washing plants — removing deleterious silt and balancing micro-fines to outperform river sand.' },
-    { title: 'High-Pressure Autoclaving', content: 'Our AAC blocks undergo 12 hours of high-pressure steam curing — forming the tobermorite crystalline structure that gives exceptional strength at a fraction of the weight.' },
-    { title: 'Mist-Curing Solid Bricks', content: 'Controlled 90%+ humidity mist chambers for 72 hours. Maximum cement hydration, zero shrinkage cracks, and compressive strength beyond 10 N/mm².' },
+    { title: 'The Quarry & Crushing', content: 'Our aggregates are quarried from hard granite reserves. Multi-stage crushing and VSI screens produce clean cubical stone shapes for concrete interlocking.' },
+    { title: 'M-Sand Washing Process', content: 'Raw crushed sand passes through hydro-cyclone washing plants — removing clay silt and balancing fine particles for concrete workability.' },
+    { title: 'High-Pressure Autoclaving', content: 'Our AAC blocks undergo 12 hours of high-pressure steam curing — forming the tobermorite crystalline structure that gives reliable strength at a third of the weight.' },
+    { title: 'Mist-Curing Solid Bricks', content: 'Controlled 90%+ humidity mist chambers for 72 hours. Full cement hydration, fewer drying cracks, and compressive strength beyond 10 N/mm².' },
   ];
 
   return (
     <div className="bg-[#080808] text-white font-body overflow-clip">
       <Helmet>
         <title>Home | Jelly Briicks by Marutii Rocks</title>
-        <meta name="description" content="Discover Jelly Briicks, the premium consumer line of Marutii Rocks. We engineer solid bricks, AAC blocks, and aggregates for structures that outlive us." />
+        <meta name="description" content="Jelly Briicks is the direct construction material line from Marutii Rocks — supplying solid cement bricks, AAC blocks, crushed granite aggregates, and washed M-Sand." />
       </Helmet>
 
       {/* ── Hero ──────────────────────────────────────────────── */}
@@ -314,7 +314,7 @@ export default function Home({ ready = true }) {
             </span>
             <span className="block overflow-hidden">
               <motion.span className="block italic text-jelly-rust text-glow-rust" initial={{ y: '100%' }} animate={ready ? { y: 0 } : { y: '100%' }} transition={{ duration: 0.75, delay: 0.28, ease: [0.33, 1, 0.68, 1] }}>
-                Precision Aggregates.
+                Crushed Aggregates.
               </motion.span>
             </span>
           </h1>
@@ -322,7 +322,7 @@ export default function Home({ ready = true }) {
           <motion.p initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.8, delay: 0.4 }}
             className="text-base md:text-lg text-white/55 font-light max-w-2xl mx-auto mb-14 leading-relaxed"
           >
-            Direct-from-quarry materials engineered to IS specifications. Supplying builders, contractors, and infrastructure projects across Karnataka.
+            Direct-from-quarry materials graded to IS specifications. Supplying builders, contractors, and infrastructure projects across Karnataka.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.8, delay: 0.55 }}
@@ -463,7 +463,7 @@ export default function Home({ ready = true }) {
               <SplitText delay={0.1}>of Strength</SplitText><span className="text-jelly-rust">.</span>
             </h2>
             <p className="text-white/60 font-light leading-relaxed mb-12 max-w-md">
-              From raw granite to mist-curing chambers — every process engineered to maximise structural integrity.
+              From raw granite to mist-curing chambers — every batch is checked for reliable site strength.
             </p>
             <ImageReveal
               src="/assets/archival-quarry.jpg"

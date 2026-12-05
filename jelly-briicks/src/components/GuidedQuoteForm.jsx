@@ -43,7 +43,7 @@ const MATERIAL_OPTIONS = [
   { id: 'Solid Cement Bricks', note: '4" · 6" · 8"' },
   { id: 'AAC Blocks', note: 'Lightweight & Thermal' },
   { id: 'Granite Aggregates', note: '6mm · 12mm · 20mm · 40mm' },
-  { id: 'Engineered Sand', note: 'M-Sand · P-Sand · C-Sand' },
+  { id: 'Washed & Crushed Sand', note: 'M-Sand · P-Sand · C-Sand' },
 ];
 
 const STEPS = [

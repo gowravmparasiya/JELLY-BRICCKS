@@ -77,7 +77,7 @@ export default function TechnicalSpecs() {
             </div>
 
             <div className="glass p-8 rounded-2xl">
-              <h3 className="text-white text-xl font-display mb-4">Engineered Sand</h3>
+              <h3 className="text-white text-xl font-display mb-4">Washed &amp; Crushed Sand</h3>
               <ul className="space-y-4 text-sm">
                 <li className="flex justify-between border-b border-white/10 pb-2">
                   <span>M-Sand Fineness Modulus</span> <span className="text-white">2.6–3.0 (Zone II)</span>

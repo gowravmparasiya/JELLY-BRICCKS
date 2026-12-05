@@ -181,7 +181,7 @@ const MaterialFilter = () => {
     sand: [
       { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.', href: '/products/sand/m-sand' },
       { name: 'P-SAND', image: '/assets/sand-2.jpg', desc: 'Fine Zone IV plastering sand.', href: '/products/sand/p-sand' },
-      { name: 'C-SAND', image: '/assets/shiv-shakthi-crusher.jpg', desc: 'Stone-crushed sand made at our crusher plant.', href: '/products/sand/c-sand' },
+      { name: 'C-SAND', image: '/assets/sand-crusher.jpg', desc: 'Stone-crushed sand made at our crusher plant.', href: '/products/sand/c-sand' },
     ]
   };
 
@@ -265,7 +265,7 @@ export default function Home({ ready = true }) {
     { num: '01', title: 'SOLID BRICKS', subtitle: 'High-Density Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" blocks mist-cured for 72 hours for low water absorption and clean masonry courses.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
     { num: '02', title: 'SOLID BLOCKS', subtitle: 'Vibro-Compacted Solid Cement Blocks (4", 6", 8")', description: 'High-density 400×200mm solid concrete blocks mist-cured for 72 hours for heavy load-bearing walls and low water absorption.', img: '/assets/4-inch-aac-bg.png', href: '/products?category=blocks' },
     { num: '03', title: 'AGGREGATES', subtitle: 'VSI-Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces uniform cubical granite for dense concrete packing.', img: '/assets/aggregates.png', href: '/products?category=aggregates' },
-    { num: '04', title: 'WASHED SAND', subtitle: 'Crusher-Processed M-Sand, P-Sand & C-Sand', description: 'Crushed from granite at our plant and hydro-cyclone washed for <2% silt content and IS 383 Zone II & Zone IV grading.', img: '/assets/shiv-shakthi-crusher.jpg', href: '/products?category=sand' },
+    { num: '04', title: 'WASHED SAND', subtitle: 'Crusher-Processed M-Sand, P-Sand & C-Sand', description: 'Crushed from granite at our plant and hydro-cyclone washed for <2% silt content and IS 383 Zone II & Zone IV grading.', img: '/assets/sand-crusher.jpg', href: '/products?category=sand' },
   ];
 
   const processItems = [

@@ -4,7 +4,7 @@ export const articlesData = [
     title: 'The Shift to Manufactured Sand in Modern Construction',
     category: 'INDUSTRY INSIGHTS',
     date: 'OCT 12',
-    image: '/assets/shiv-shakthi-crusher.jpg',
+    image: '/assets/sand-crusher.jpg',
     excerpt:
       'As river sand extraction becomes heavily regulated, manufactured sand (M-Sand) emerges as the sustainable, high-strength alternative.',
     content: `

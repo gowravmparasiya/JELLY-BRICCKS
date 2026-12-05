@@ -30,7 +30,7 @@ const applications = [
     title: 'Concrete Batching & Plastering',
     materials: 'Crusher-Processed M-Sand · P-Sand · C-Sand · 6mm & 12mm Aggregates',
     desc: 'Granite stone crushed and hydro-cyclone washed at our plant keeps silt under 2% for clean RCC concrete pumpability and smooth wall plastering.',
-    img: '/assets/shiv-shakthi-crusher.jpg',
+    img: '/assets/sand-crusher.jpg',
   },
 ];
 

@@ -45,8 +45,8 @@ export const categoryBriefings = {
     summary:
       'Manufactured directly from crushed hard granite at our crushing plant and washed via hydro-cyclones into Zone II concrete sand (M-Sand), Zone IV plastering sand (P-Sand), and C-Sand — zero riverbed sand mining.',
     highlights: ['Crushed Granite Source', '<2% Silt Content (M-Sand)', 'Zone II & Zone IV Graded'],
-    img: '/assets/shiv-shakthi-crusher.jpg',
-    imgAlt: 'Stone crusher plant producing manufactured M-Sand, P-Sand, and C-Sand',
+    img: '/assets/sand-crusher.jpg',
+    imgAlt: 'Modern stone crusher plant producing M-Sand and P-Sand',
     imgBadge: 'CRUSHER PLANT · SAND PRODUCTION',
   },
 };
@@ -449,7 +449,7 @@ export const productsData = [
     quoteMaterial: 'Washed & Crushed Sand',
     name: 'C-Sand (Crushed Sand)',
     grade: 'Fine Finish · Multi-Use Sand',
-    img: '/assets/shiv-shakthi-crusher.jpg',
+    img: '/assets/sand-crusher.jpg',
     specs: ['Zero organic impurities', 'Hydro-cyclone washed', 'Use: High-grade mixes & masonry'],
     overview:
       'Clean crushed and washed fine aggregate made for dense concrete finishes, brick-laying mortar, and smooth wall plaster coats with zero clay or silt.',

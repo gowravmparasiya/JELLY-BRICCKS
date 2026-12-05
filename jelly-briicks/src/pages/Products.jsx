@@ -160,7 +160,7 @@ export default function Products() {
                     alt={p.name}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                    className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                   />
                 </Link>
                 <div className="p-8 flex-1 flex flex-col justify-between">

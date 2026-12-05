@@ -30,7 +30,14 @@ export default function SmoothScroll({ children }) {
     });
     ro.observe(document.body);
 
+    const handleScrollLock = (e) => {
+      if (e.detail) lenis.stop();
+      else lenis.start();
+    };
+    window.addEventListener('jelly:scroll-lock', handleScrollLock);
+
     return () => {
+      window.removeEventListener('jelly:scroll-lock', handleScrollLock);
       ro.disconnect();
       cancelAnimationFrame(rafId);
       lenis.destroy();

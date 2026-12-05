@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const journeyData = [
@@ -26,14 +26,15 @@ const journeyData = [
   },
   {
     id: 'bengaluru1',
-    year: '1990',
+    year: '1998',
     location: 'BENGALURU / NELAMANGALA',
-    title: 'NEW HORIZONS',
+    title: 'STONE CRUSHING HERITAGE',
     name: 'Shiv Shakthi Stone Crusher',
-    type: 'STONE CRUSHER',
-    description: 'The family moved to Bengaluru and started Shiv Shakthi Stone Crusher, returning to stone and aggregate supply for a rapidly growing city.',
+    type: 'ESTABLISHED BY JAYANTHILAL',
+    description: 'Founded and established in 1998 by Jayanthilal in Nelamangala, Bengaluru — laying the raw-material quality and stone crushing foundation behind Marutii Rocks.',
     top: '84%',
     left: '31%',
+    hasModal: true,
   },
   {
     id: 'bengaluru2',
@@ -45,27 +46,44 @@ const journeyData = [
     description: 'Shiv Shakthi Stone Crusher grew into Marutii Rocks, forming the base for our present-day quarrying, crushing, and brick manufacturing operations.',
     top: '86%',
     left: '33%',
-  }
+  },
 ];
 
-export default function JourneyMap() {
+export default function JourneyMap({ onOpenHeritage }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const scrollContainerRef = useRef(null);
   const sectionEls = useRef([]);
 
-  // Scroll the right panel to a specific section
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // Scroll the right panel (desktop) or window (mobile) to a specific milestone
   const scrollToSection = (index) => {
     const el = sectionEls.current[index];
-    const container = scrollContainerRef.current;
-    if (!el || !container) return;
-    container.scrollTo({
-      top: el.offsetTop - container.offsetTop - 80,
-      behavior: 'smooth',
-    });
+    if (!el) return;
+    if (isDesktop && scrollContainerRef.current) {
+      const container = scrollContainerRef.current;
+      container.scrollTo({
+        top: el.offsetTop - container.offsetTop - 80,
+        behavior: 'smooth',
+      });
+    } else {
+      const targetY = el.getBoundingClientRect().top + window.scrollY - 110;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      setActiveIndex(index);
+    }
   };
 
-  // Detect which section is in view as the right panel scrolls
+  // Detect active milestone in desktop split panel
   const handleScroll = useCallback(() => {
+    if (!isDesktop) return;
     const container = scrollContainerRef.current;
     if (!container) return;
     const midpoint = container.scrollTop + container.clientHeight * 0.4;
@@ -74,11 +92,25 @@ export default function JourneyMap() {
       if (el && el.offsetTop <= midpoint) closest = idx;
     });
     setActiveIndex(closest);
-  }, []);
+  }, [isDesktop]);
+
+  // Update active milestone cleanly on mobile window scroll without trapping touch events
+  useEffect(() => {
+    if (isDesktop) return undefined;
+    const onWindowScroll = () => {
+      const midY = window.innerHeight * 0.45;
+      let closest = 0;
+      sectionEls.current.forEach((el, idx) => {
+        if (el && el.getBoundingClientRect().top <= midY) closest = idx;
+      });
+      setActiveIndex(closest);
+    };
+    window.addEventListener('scroll', onWindowScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onWindowScroll);
+  }, [isDesktop]);
 
   return (
-    <div className="bg-jelly-dark text-stone font-body flex flex-col" style={{ height: '100dvh', paddingTop: '96px' }}>
-
+    <div className="bg-jelly-dark text-stone font-body flex flex-col pt-24 lg:h-[100dvh] lg:overflow-hidden overflow-x-clip">
       {/* Top Header */}
       <div className="w-full px-6 md:px-12 py-5 flex justify-between items-center border-b border-white/5 shrink-0 bg-jelly-dark z-20">
         <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase">
@@ -88,8 +120,11 @@ export default function JourneyMap() {
           {journeyData.map((_, idx) => (
             <button
               key={idx}
+              type="button"
               onClick={() => scrollToSection(idx)}
-              className={`hover:text-jelly-rust transition-colors ${activeIndex === idx ? 'text-jelly-rust' : ''}`}
+              className={`hover:text-jelly-rust transition-colors cursor-pointer ${
+                activeIndex === idx ? 'text-jelly-rust' : ''
+              }`}
             >
               0{idx + 1}
             </button>
@@ -97,13 +132,11 @@ export default function JourneyMap() {
         </div>
       </div>
 
-      {/* Split Screen Body */}
-      <div className="relative flex flex-1 overflow-hidden">
-
-        {/* LEFT — Map Watermark (Absolute on Mobile, Side-by-Side on Desktop) */}
-        <div className="absolute lg:relative inset-0 w-full lg:w-1/2 flex shrink-0 items-center justify-center overflow-hidden pointer-events-none lg:pointer-events-auto z-0 opacity-40 lg:opacity-100">
-          <div className="relative w-full max-w-[580px] aspect-square mx-auto px-6 md:px-12">
-
+      {/* Split Screen Body (Natural vertical flow on mobile, pinned split-screen on desktop) */}
+      <div className="relative flex flex-col lg:flex-row flex-1 lg:overflow-hidden">
+        {/* LEFT — Interactive Map */}
+        <div className="relative w-full lg:w-1/2 py-8 lg:py-0 px-4 lg:px-0 flex shrink-0 items-center justify-center overflow-hidden border-b border-white/[0.06] lg:border-b-0 z-0 opacity-85 lg:opacity-100">
+          <div className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[580px] aspect-square mx-auto px-4 md:px-12">
             {/* India map watermark */}
             <img
               src="/assets/india_map.svg"
@@ -149,13 +182,27 @@ export default function JourneyMap() {
               return (
                 <button
                   key={node.id}
+                  type="button"
                   onClick={() => scrollToSection(idx)}
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center group pointer-events-auto"
+                  aria-label={`${node.year} ${node.location}`}
+                  className="absolute transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center group pointer-events-auto cursor-pointer"
                   style={{ top: node.top, left: node.left }}
                 >
-                  <div className={`absolute w-12 md:w-16 h-12 md:h-16 rounded-full border transition-all duration-700 ${isActive ? 'border-jelly-rust opacity-40 scale-100' : 'border-white/10 opacity-0 scale-50 group-hover:opacity-20 group-hover:scale-75'}`} />
-                  <div className={`w-3 md:w-4 h-3 md:h-4 rounded-full transition-all duration-500 ${isActive ? 'bg-jelly-rust shadow-[0_0_20px_rgba(200,122,93,0.8)]' : 'bg-white/20 group-hover:bg-white/60'}`} />
-                  <div className={`absolute left-6 md:left-8 whitespace-nowrap transition-all duration-500 hidden md:block ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 group-hover:opacity-40 group-hover:translate-x-0'}`}>
+                  <div
+                    className={`absolute w-12 md:w-16 h-12 md:h-16 rounded-full border transition-all duration-700 ${
+                      isActive ? 'border-jelly-rust opacity-40 scale-100' : 'border-white/10 opacity-0 scale-50 group-hover:opacity-20 group-hover:scale-75'
+                    }`}
+                  />
+                  <div
+                    className={`w-3 md:w-4 h-3 md:h-4 rounded-full transition-all duration-500 ${
+                      isActive ? 'bg-jelly-rust shadow-[0_0_20px_rgba(200,122,93,0.8)]' : 'bg-white/20 group-hover:bg-white/60'
+                    }`}
+                  />
+                  <div
+                    className={`absolute left-6 md:left-8 whitespace-nowrap transition-all duration-500 hidden md:block ${
+                      isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 group-hover:opacity-40 group-hover:translate-x-0'
+                    }`}
+                  >
                     <div className="text-white text-xs font-bold tracking-[0.2em]">{node.location}</div>
                     <div className="text-jelly-rust text-xs font-bold tracking-widest mt-1">{node.year}</div>
                   </div>
@@ -165,60 +212,88 @@ export default function JourneyMap() {
           </div>
         </div>
 
-        {/* RIGHT — Scrollable Text Panel */}
+        {/* RIGHT — Scrollable Text Panel (flows naturally with page on mobile, independently scrollable on desktop) */}
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
-          className="w-full lg:w-1/2 overflow-y-auto overflow-x-hidden px-6 md:px-16 relative z-10 no-scrollbar"
-          data-lenis-prevent="true"
+          className="w-full lg:w-1/2 lg:overflow-y-auto overflow-x-hidden px-6 md:px-16 relative z-10 no-scrollbar"
+          data-lenis-prevent={isDesktop ? 'true' : undefined}
         >
-          {/* Text Sections */}
           {journeyData.map((node, idx) => (
             <div
               key={node.id}
-              ref={(el) => { sectionEls.current[idx] = el; }}
-              className="min-h-[85vh] flex flex-col justify-center py-16"
+              ref={(el) => {
+                sectionEls.current[idx] = el;
+              }}
+              className="py-12 md:py-16 lg:min-h-[85vh] flex flex-col justify-center border-b border-white/[0.04] lg:border-b-0"
             >
               <motion.div
-                initial={{ opacity: 0.15, y: 16 }}
-                animate={activeIndex === idx ? { opacity: 1, y: 0 } : { opacity: 0.15, y: 16 }}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
+                initial={false}
+                animate={
+                  !isDesktop || activeIndex === idx
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0.2, y: 12 }
+                }
+                transition={{ duration: 0.45, ease: 'easeOut' }}
               >
-                <h2 className={`font-display text-6xl sm:text-8xl md:text-[10rem] leading-none mb-2 transition-colors duration-700 ${activeIndex === idx ? 'text-jelly-rust' : 'text-white/10'}`}>
+                <h2
+                  className={`font-display text-6xl sm:text-8xl md:text-[10rem] leading-none mb-2 transition-colors duration-700 ${
+                    !isDesktop || activeIndex === idx ? 'text-jelly-rust' : 'text-white/15'
+                  }`}
+                >
                   {node.year}
                 </h2>
-                <div className="text-xs tracking-[0.3em] text-white/60 font-bold mb-8 md:mb-10 uppercase">
+                <div className="text-xs tracking-[0.3em] text-white/60 font-bold mb-6 md:mb-10 uppercase">
                   {node.location}
                 </div>
-                <h3 className="font-display text-4xl sm:text-5xl md:text-6xl text-white mb-6">
+                <h3 className="font-display text-3xl sm:text-5xl md:text-6xl text-white mb-4 md:mb-6">
                   {node.title}
                 </h3>
-                <p className="font-display italic text-2xl text-stone/70 mb-3">
+                <p className="font-display italic text-xl md:text-2xl text-stone/75 mb-3">
                   {node.name}
                 </p>
-                <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold mb-10 uppercase">
+                <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold mb-6 md:mb-10 uppercase">
                   {node.type}
                 </div>
-                <p className="font-body text-lg text-white/55 max-w-lg leading-relaxed font-light">
+                <p className="font-body text-base md:text-lg text-white/65 max-w-lg leading-relaxed font-light">
                   {node.description}
                 </p>
+
+                {node.hasModal && onOpenHeritage && (
+                  <button
+                    type="button"
+                    onClick={onOpenHeritage}
+                    className="mt-7 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-jelly-rust/40 bg-jelly-rust/10 text-[10px] tracking-[0.2em] font-bold uppercase text-jelly-rust hover:bg-jelly-rust hover:text-white transition-all duration-300 cursor-pointer"
+                  >
+                    View Heritage Details <span>↗</span>
+                  </button>
+                )}
               </motion.div>
             </div>
           ))}
         </div>
 
-        {/* Vertical sidebar nav dots (scoped strictly inside Journey split-screen) */}
+        {/* Vertical sidebar nav dots (desktop) */}
         <div className="hidden lg:flex flex-col gap-8 absolute right-10 top-1/2 -translate-y-1/2 z-40">
           {journeyData.map((node, idx) => (
             <button
               key={`nav-${idx}`}
+              type="button"
               onClick={() => scrollToSection(idx)}
               className="flex items-center justify-end gap-3 group cursor-pointer"
             >
-              <span className={`text-[10px] tracking-widest font-bold uppercase transition-all duration-300 ${activeIndex === idx ? 'text-jelly-rust opacity-100' : 'text-white/50 opacity-0 group-hover:opacity-100'}`}>
+              <span
+                className={`text-[10px] tracking-widest font-bold uppercase transition-all duration-300 ${
+                  activeIndex === idx ? 'text-jelly-rust opacity-100' : 'text-white/50 opacity-0 group-hover:opacity-100'
+                }`}
+              >
                 {node.year}
               </span>
-              <div className={`w-[2px] transition-all duration-300 ${activeIndex === idx ? 'h-8 bg-jelly-rust' : 'h-3 bg-white/20 group-hover:bg-white/50'}`} />
+              <div
+                className={`w-[2px] transition-all duration-300 ${
+                  activeIndex === idx ? 'h-8 bg-jelly-rust' : 'h-3 bg-white/20 group-hover:bg-white/50'
+                }`}
+              />
             </button>
           ))}
         </div>

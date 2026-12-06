@@ -187,6 +187,8 @@ export const productsData = [
     grade: 'SKU: AAC-06 · Multi-Storey Walling',
     specs: ['Nominal Size: 600 × 200 × 150 mm', 'Thermal & Sound Insulation', '600 × 200 mm Large Face'],
     img: '/assets/aac-6inch.png',
+    siteImg: '/assets/site-6inch-aac-blocks.jpg',
+    siteCaption: 'Actual Site Delivery — Stacked 6-Inch AAC Blocks (Jelly Briicks Branded Batch)',
     overview:
       'Versatile 150 mm white AAC block combining lightweight handling with strong thermal insulation — covering larger wall area per unit to speed up RCC frame infill schedules.',
     idealApplications: [

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 import Magnetic from '../components/Magnetic';
 
@@ -63,13 +63,40 @@ export default function Manufacturing() {
 
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
-      <Helmet>
-        <title>Hydraulic Cement Block Manufacturing &amp; Quality | Jelly Briicks</title>
-        <meta
-          name="description"
-          content="Explore the 7-stage automatic hydraulic-press manufacturing process, 15–21 day water curing, quality verification, and FAQs at Jelly Briicks by Marutii Rocks."
-        />
-      </Helmet>
+      <SeoHead
+        title="Hydraulic Cement Block Manufacturing & Water Curing | Jelly Briicks Bengaluru"
+        description="Explore the 7-stage automatic hydraulic-press manufacturing process, 15–21 day normal open water curing, verification records, and FAQs at Jelly Briicks by Marutii Rocks in Nelamangala, Bengaluru."
+        keywords={[
+          'hydraulic cement block manufacturing Bengaluru',
+          'automatic hydraulic press solid blocks',
+          'normal open water curing 15-21 days',
+          'solid cement block manufacturing Nelamangala',
+          'IS 2185 Part 1 solid concrete blocks',
+          'IS 383 crushed granite aggregate grading',
+          'Jelly Briicks manufacturing quality',
+        ]}
+        path="/manufacturing"
+        schema={[
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Manufacturing & Quality', item: `${SITE_URL}/manufacturing` },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: FAQS.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.a,
+              },
+            })),
+          },
+        ]}
+      />
 
       {/* Hero */}
       <section className="px-6 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">

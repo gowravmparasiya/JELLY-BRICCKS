@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 import { articlesData } from '../data/articles';
 
@@ -9,13 +9,42 @@ export default function Journal() {
 
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24">
-      <Helmet>
-        <title>Journal | Field Notes by Jelly Briicks</title>
-        <meta
-          name="description"
-          content="Technical guides, IS specification notes, and quarry updates from Jelly Briicks by Marutii Rocks."
-        />
-      </Helmet>
+      <SeoHead
+        title="Material Notes & Technical Guides | Jelly Briicks Journal"
+        description="Field notes, M-Sand grading comparisons, 15–21 day water curing insights, AAC vs solid cement block engineering guides from Jelly Briicks by Marutii Rocks in Bengaluru."
+        keywords={[
+          'Jelly Briicks Journal',
+          'M-Sand vs river sand Bengaluru',
+          'solid cement block curing guide',
+          'AAC blocks vs solid cement blocks India',
+          'crushed aggregate gradation IS 383',
+        ]}
+        path="/journal"
+        schema={[
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE_URL}/journal` },
+            ],
+          },
+          {
+            '@type': 'CollectionPage',
+            name: 'Material Notes — Jelly Briicks Journal',
+            url: `${SITE_URL}/journal`,
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: articlesData.length,
+              itemListElement: articlesData.map((a, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: a.title,
+                url: `${SITE_URL}/journal/${a.id}`,
+              })),
+            },
+          },
+        ]}
+      />
 
       {/* Hero */}
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">

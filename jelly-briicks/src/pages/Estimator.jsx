@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 import Magnetic from '../components/Magnetic';
 import { trackEvent } from '../utils/analytics';
@@ -314,13 +314,44 @@ export default function Estimator() {
 
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
-      <Helmet>
-        <title>JELLY ESTIMATE — Solid &amp; AAC Block &amp; Aggregate Calculator | Jelly Briicks</title>
-        <meta
-          name="description"
-          content="Calculate hydro-pressed solid cement block, AAC block, and aggregate quantities using wall dimensions, openings deduction, joint allowance, and editable bulk densities."
-        />
-      </Helmet>
+      <SeoHead
+        title="JELLY ESTIMATE — Solid & AAC Block & Aggregate Calculator | Jelly Briicks"
+        description="Calculate hydro-pressed 4, 6 & 8 inch solid cement blocks, AAC blocks, dry mortar requirements, and M-Sand/aggregate tonnage using wall dimensions, openings deduction, and editable bulk densities."
+        keywords={[
+          'solid cement block calculator',
+          'AAC block calculator Bengaluru',
+          'wall block quantity estimator India',
+          '4 inch 6 inch 8 inch block calculator',
+          'construction aggregate tonnage calculator',
+          'M-Sand volume to weight calculator',
+          'JELLY ESTIMATE Jelly Briicks',
+        ]}
+        path="/estimator"
+        schema={[
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'JELLY ESTIMATE Calculator', item: `${SITE_URL}/estimator` },
+            ],
+          },
+          {
+            '@type': 'WebApplication',
+            name: 'JELLY ESTIMATE — Block & Aggregate Material Calculator',
+            url: `${SITE_URL}/estimator`,
+            applicationCategory: 'UtilitiesApplication',
+            operatingSystem: 'All',
+            description:
+              'Interactive construction calculator for estimating Solid Cement Block counts (4", 6", 8"), AAC Block counts, mortar allowances, and crushed granite aggregate or M-Sand tonnage.',
+            provider: { '@id': `${SITE_URL}/#localbusiness` },
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR',
+            },
+          },
+        ]}
+      />
 
       {/* Hero */}
       <section className="px-6 md:px-20 py-20 border-b border-white/[0.06] relative overflow-hidden">

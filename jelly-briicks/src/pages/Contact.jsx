@@ -1,15 +1,38 @@
 import { motion } from 'framer-motion';
 import SplitText from '../components/SplitText';
 import GuidedQuoteForm from '../components/GuidedQuoteForm';
-import { Helmet } from 'react-helmet-async';
+import SeoHead, { SITE_URL } from '../components/SeoHead';
 
 export default function Contact() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body">
-      <Helmet>
-        <title>Contact Us | Jelly Briicks</title>
-        <meta name="description" content="Get in touch with the Marutii Rocks team in Bengaluru for project inquiries, aggregate orders, and product details." />
-      </Helmet>
+      <SeoHead
+        title="Contact & Request a Quote — Solid Blocks, AAC & Aggregates Bengaluru | Jelly Briicks"
+        description="Request project-specific quotes for hydro-pressed solid cement blocks, AAC blocks, 6mm/12mm/20mm/40mm granite aggregates, M-Sand, P-Sand, and C-Sand from Marutii Rocks in Nelamangala, Bengaluru."
+        keywords={[
+          'Jelly Briicks contact Nelamangala',
+          'Marutii Rocks quote Bengaluru',
+          'buy solid cement blocks Bengaluru',
+          'order AAC blocks Nelamangala',
+          'granite aggregates bulk order Bengaluru',
+        ]}
+        path="/contact"
+        schema={[
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Contact & Quote', item: `${SITE_URL}/contact` },
+            ],
+          },
+          {
+            '@type': 'ContactPage',
+            name: 'Contact Jelly Briicks by Marutii Rocks',
+            url: `${SITE_URL}/contact`,
+            mainEntity: { '@id': `${SITE_URL}/#localbusiness` },
+          },
+        ]}
+      />
 
       {/* Hero */}
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">

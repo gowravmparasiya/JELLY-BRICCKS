@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 
 const applications = [
@@ -37,13 +37,25 @@ const applications = [
 export default function Applications() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body">
-      <Helmet>
-        <title>Structural Applications | Jelly Briicks by Marutii Rocks</title>
-        <meta
-          name="description"
-          content="Explore where Jelly Briicks hydro-pressed solid cement blocks, AAC blocks, aggregates, and M-Sand perform across residential, commercial, and infrastructure projects."
-        />
-      </Helmet>
+      <SeoHead
+        title="Structural Construction Applications in Bengaluru | Jelly Briicks by Marutii Rocks"
+        description="Explore structural walling, foundations, plastering, and partition applications using Jelly Briicks hydro-pressed solid cement blocks, AAC blocks, crushed granite aggregates, and M-Sand in Bengaluru."
+        keywords={[
+          'solid cement block structural walling Bengaluru',
+          'foundation aggregates 20mm 40mm Bengaluru',
+          'AAC partition walling Bengaluru',
+          'plastering P-Sand construction applications',
+          'Marutii Rocks structural materials',
+        ]}
+        path="/applications"
+        schema={{
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Applications', item: `${SITE_URL}/applications` },
+          ],
+        }}
+      />
 
       {/* Hero */}
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">

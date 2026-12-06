@@ -1,17 +1,15 @@
 import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import SeoHead from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 
 export default function Terms() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-32 pb-24 px-8 md:px-20">
-      <Helmet>
-        <title>Terms of Service | Jelly Briicks by Marutii Rocks</title>
-        <meta
-          name="description"
-          content="Terms of service, product specification notices, and commercial enquiry terms for Jelly Briicks by Marutii Rocks."
-        />
-      </Helmet>
+      <SeoHead
+        title="Terms of Service | Jelly Briicks by Marutii Rocks"
+        description="Terms of service, product specification notices, and commercial enquiry terms for Jelly Briicks by Marutii Rocks."
+        path="/terms"
+      />
 
       <div className="max-w-4xl mx-auto">
         <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-12">

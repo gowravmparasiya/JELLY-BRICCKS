@@ -1,17 +1,28 @@
 import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 
 export default function Sustainability() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-32 pb-24 px-8 md:px-20">
-      <Helmet>
-        <title>Sustainability | Jelly Briicks by Marutii Rocks</title>
-        <meta
-          name="description"
-          content="Zero river dredging, extended 15–21 day water-cured solid cement blocks, and cold hydraulic-press manufacturing at Jelly Briicks by Marutii Rocks."
-        />
-      </Helmet>
+      <SeoHead
+        title="Sustainable Quarrying & Water-Cured Manufacturing | Jelly Briicks by Marutii Rocks"
+        description="Zero river sand dredging via manufactured M-Sand, cold hydraulic-press solid block forming, and natural 15–21 day open water curing at Marutii Rocks, Nelamangala."
+        keywords={[
+          'sustainable construction materials Bengaluru',
+          'zero river dredging M-Sand Karnataka',
+          'cold hydraulic press cement blocks',
+          'water cured solid concrete blocks Nelamangala',
+        ]}
+        path="/sustainability"
+        schema={{
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Sustainability', item: `${SITE_URL}/sustainability` },
+          ],
+        }}
+      />
 
       <div className="max-w-4xl mx-auto">
         <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-12">

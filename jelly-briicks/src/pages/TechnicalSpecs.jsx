@@ -1,17 +1,29 @@
 import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 
 export default function TechnicalSpecs() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-32 pb-24 px-8 md:px-20">
-      <Helmet>
-        <title>Technical Specifications | Jelly Briicks by Marutii Rocks</title>
-        <meta
-          name="description"
-          content="Nominal specifications and verification records for Jelly Briicks hydro-pressed solid cement blocks, AAC blocks, aggregates, and construction sands."
-        />
-      </Helmet>
+      <SeoHead
+        title="Technical Specifications & Nominal Sizing | Jelly Briicks Bengaluru"
+        description="Nominal commercial dimensions (400×200×100/150/200 mm Solid Cement Blocks ~6 N/mm² approx., 600×200 mm AAC Blocks), aggregate sieve fractions, and sand grades from Marutii Rocks."
+        keywords={[
+          'solid cement block dimensions mm',
+          '400x200x150 solid cement block specs',
+          'AAC block sizes 600x200 mm',
+          'crushed aggregate sieve sizes 6mm 12mm 20mm 40mm',
+          'M-Sand P-Sand C-Sand nominal specifications',
+        ]}
+        path="/technical-specs"
+        schema={{
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Technical Specifications', item: `${SITE_URL}/technical-specs` },
+          ],
+        }}
+      />
 
       <div className="max-w-4xl mx-auto">
         <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-12">

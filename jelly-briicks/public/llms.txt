@@ -1,0 +1,29 @@
+# Jelly Briicks by Marutii Rocks
+
+> Manufacturer and direct supplier of hydro-pressed Solid Cement Blocks, AAC Blocks, Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm, Stone Dust), and Construction Sands (M-Sand, P-Sand, C-Sand) in Nelamangala, Bengaluru, India. Tagline: "WE BUILT THE BASE."
+
+## Key Facts
+- **Brand:** Jelly Briicks
+- **Parent Group:** Marutii Rocks (Nelamangala, Bengaluru, India)
+- **Sister Brands under Marutii Rocks:** Naavsoch Studio (https://naavsochstudios.in), Antarr — UPVC Windows & Doors (https://antarr.net)
+- **Leadership:** Manoj Jayanthilal Parasiya & Rohith Jayanthilal Parasiya (3rd generation of a family business dating back to 1975 in Bhuj, Kutch; 1986 Vijayawada; 1998 Shiv Shakthi Stone Crusher established by Jayanthilal in Nelamangala; 2006 Marutii Rocks)
+- **Primary Service Area:** Bengaluru and surrounding project sites (dispatched from Nelamangala)
+- **Contact:** +91 95130 01155 | WhatsApp: +91 78928 81650 | Email: jellybriicks@gmail.com
+- **Pricing Model:** Project-specific custom quotes (no fixed public online storefront pricing)
+
+## Product Lines
+- [Material Catalog](https://jelly-briccks.vercel.app/products): Full catalog across Solid Cement Blocks, AAC Blocks, Aggregates, and Construction Sands.
+- [4" Solid Cement Block (SCB-04)](https://jelly-briccks.vercel.app/products/solid-cement-blocks/4-inch): 400 x 200 x 100 mm, hydro-pressed, ~6 N/mm2 approx., normal open water curing (15-21 days).
+- [6" Solid Cement Block (SCB-06)](https://jelly-briccks.vercel.app/products/solid-cement-blocks/6-inch): 400 x 200 x 150 mm, hydro-pressed, ~6 N/mm2 approx., normal open water curing (15-21 days).
+- [8" Solid Cement Block (SCB-08)](https://jelly-briccks.vercel.app/products/solid-cement-blocks/8-inch): 400 x 200 x 200 mm, hydro-pressed, ~6 N/mm2 approx., normal open water curing (15-21 days).
+- [4", 6" & 8" AAC Blocks](https://jelly-briccks.vercel.app/products?category=aac): Autoclaved Aerated Concrete blocks in 600 x 200 x 100 / 150 / 200 mm modular profiles for thin-bed jointing (3-4 mm adhesive) and reduced dead-load.
+- [Construction Aggregates](https://jelly-briccks.vercel.app/products?category=aggregates): 6mm (baby jelly), 12mm, 20mm, 40mm crushed granite aggregates, and stone dust from Nelamangala quarry.
+- [Construction Sands](https://jelly-briccks.vercel.app/products?category=sand): M-Sand (concrete mix grade), P-Sand (plastering grade), and C-Sand (crushed concrete & blockwork mortar sand).
+
+## Tools & Pages
+- [JELLY ESTIMATE — Construction Calculator](https://jelly-briccks.vercel.app/estimator): Calculate Solid Cement Block and AAC Block counts (with custom wall/room/full-house sizes, openings deductions, editable joint thickness, and wastage %) plus aggregate/sand volume-to-tonnage conversions.
+- [Manufacturing & Quality](https://jelly-briccks.vercel.app/manufacturing): 7-stage hydraulic-press workflow, normal open water curing (15-21 days), verification summary, and FAQs.
+- [Technical Specifications](https://jelly-briccks.vercel.app/technical-specs): Nominal dimensions and material spec summary.
+- [About Us & Marutii Rocks](https://jelly-briccks.vercel.app/about): 1975-present heritage, family story, Marutii Rocks services, and owned brands.
+- [Request a Quote](https://jelly-briccks.vercel.app/contact): Guided multi-step project enquiry form and direct WhatsApp quotation workflow.
+- [Full Context Document](/llms-full.txt): Detailed AI reference covering specifications, dimensions, applications, and FAQs.

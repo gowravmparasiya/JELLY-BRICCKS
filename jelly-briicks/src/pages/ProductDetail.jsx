@@ -1,7 +1,14 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import SeoHead, { SITE_URL } from '../components/SeoHead';
 import { findProduct, productsData } from '../data/products';
+
+const CATEGORY_KEYWORDS = {
+  blocks: ['solid cement blocks Bengaluru', 'solid cement bricks Nelamangala', 'hydro-pressed cement blocks', '~6 N/mm2 cement block'],
+  aac: ['AAC blocks Bengaluru', 'Autoclaved Aerated Concrete blocks Nelamangala', 'lightweight wall blocks Karnataka'],
+  aggregates: ['crushed granite aggregates Bengaluru', 'granite jelly Nelamangala', 'concrete coarse aggregate'],
+  sand: ['M-Sand Bengaluru', 'P-Sand C-Sand Nelamangala', 'manufactured construction sand Karnataka'],
+};
 
 export default function ProductDetail() {
   const { category = 'solid-cement-blocks', id = '6-inch' } = useParams();
@@ -22,13 +29,59 @@ export default function ProductDetail() {
       : 'AGG';
 
   const quoteHref = `/contact?material=${encodeURIComponent(product.quoteMaterial)}&item=${encodeURIComponent(product.name)}`;
+  const productUrl = `/products/${product.categorySlug}/${product.slug}`;
+  const skuCode = `${codePrefix}-${String(product.id).padStart(2, '0')}`;
 
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-24">
-      <Helmet>
-        <title>{`${product.name} — ${product.categoryLabel} | Jelly Briicks`}</title>
-        <meta name="description" content={product.overview} />
-      </Helmet>
+      <SeoHead
+        title={`${product.name} — ${product.categoryLabel} in Bengaluru | Jelly Briicks`}
+        description={`${product.overview} Manufactured & supplied across Bengaluru from Nelamangala by Marutii Rocks.`}
+        keywords={[
+          product.name,
+          `${product.name} Bengaluru`,
+          `${product.name} Nelamangala`,
+          product.categoryLabel,
+          'Jelly Briicks',
+          'Marutii Rocks',
+          ...(CATEGORY_KEYWORDS[product.category] || []),
+        ]}
+        path={productUrl}
+        image={product.img}
+        type="product"
+        schema={[
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
+              { '@type': 'ListItem', position: 3, name: product.categoryLabel, item: `${SITE_URL}/products?category=${product.category}` },
+              { '@type': 'ListItem', position: 4, name: product.name, item: `${SITE_URL}${productUrl}` },
+            ],
+          },
+          {
+            '@type': 'Product',
+            name: product.name,
+            description: product.overview,
+            image: `${SITE_URL}${product.img}`,
+            sku: skuCode,
+            category: product.categoryLabel,
+            url: `${SITE_URL}${productUrl}`,
+            brand: {
+              '@type': 'Brand',
+              name: 'Jelly Briicks',
+            },
+            manufacturer: {
+              '@id': `${SITE_URL}/#organization`,
+            },
+            additionalProperty: techSpecs.map((spec) => ({
+              '@type': 'PropertyValue',
+              name: spec.label,
+              value: spec.value,
+            })),
+          },
+        ]}
+      />
 
       {/* Breadcrumb Navigation */}
       <div className="px-8 md:px-20 py-7 border-b border-white/[0.06] flex flex-wrap items-center gap-3 text-[11px] font-bold tracking-[0.2em] uppercase text-white/55">

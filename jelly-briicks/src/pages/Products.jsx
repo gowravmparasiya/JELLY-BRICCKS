@@ -2,10 +2,76 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SplitText from '../components/SplitText';
 import WallAssembly from '../components/WallAssembly';
-import { Helmet } from 'react-helmet-async';
+import SeoHead, { SITE_URL } from '../components/SeoHead';
 import { productsData, categoryBriefings } from '../data/products';
 
 const filters = ['all', 'blocks', 'aac', 'aggregates', 'sand'];
+
+const CATEGORY_SEO = {
+  all: {
+    title: 'Material Catalog — Solid Cement Blocks, AAC Blocks, Aggregates & Sands | Jelly Briicks',
+    description:
+      'Browse the complete Jelly Briicks catalog: 4", 6" & 8" hydro-pressed solid cement blocks, AAC blocks, crushed granite aggregates (6mm, 12mm, 20mm, 40mm, stone dust), M-Sand, P-Sand, and C-Sand in Bengaluru.',
+    keywords: [
+      'Jelly Briicks material catalog',
+      'solid cement blocks Bengaluru',
+      'AAC blocks Bengaluru',
+      'crushed granite aggregates Bengaluru',
+      'M-Sand P-Sand C-Sand Nelamangala',
+    ],
+  },
+  blocks: {
+    title: '4", 6" & 8" Hydro-Pressed Solid Cement Blocks in Bengaluru | Jelly Briicks',
+    description:
+      'Explore hydro-pressed 4-inch, 6-inch, and 8-inch solid cement blocks (~6 N/mm² approx., 400×200 mm face, 15–21 day open water curing) manufactured by Jelly Briicks in Nelamangala, Bengaluru.',
+    keywords: [
+      'solid cement blocks Bengaluru',
+      '4 inch solid cement block',
+      '6 inch solid cement block',
+      '8 inch solid cement block',
+      'solid cement bricks Nelamangala',
+      'hydro-pressed solid concrete blocks',
+    ],
+  },
+  aac: {
+    title: '4", 6" & 8" Lightweight AAC Blocks in Bengaluru | Jelly Briicks',
+    description:
+      'Precision wire-cut Autoclaved Aerated Concrete (AAC) blocks in 600×200 mm modular 4", 6" & 8" thicknesses for thin-bed adhesive walling across Bengaluru.',
+    keywords: [
+      'AAC blocks Bengaluru',
+      '4 inch AAC block',
+      '6 inch AAC block',
+      '8 inch AAC block',
+      'Autoclaved Aerated Concrete blocks Nelamangala',
+      'lightweight thermal insulation blocks Karnataka',
+    ],
+  },
+  aggregates: {
+    title: 'Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm & Dust) Bengaluru | Jelly Briicks',
+    description:
+      'Angular cubical crushed granite aggregates in 6mm baby jelly, 12mm, 20mm, 40mm ballast, and quarry stone dust dispatched from Nelamangala across Bengaluru.',
+    keywords: [
+      'crushed granite aggregates Bengaluru',
+      '6mm baby jelly Bengaluru',
+      '12mm aggregate Nelamangala',
+      '20mm aggregate Bengaluru',
+      '40mm aggregate ballast',
+      'stone dust Bengaluru',
+    ],
+  },
+  sand: {
+    title: 'M-Sand, P-Sand & C-Sand Manufacturer & Supplier in Bengaluru | Jelly Briicks',
+    description:
+      'Graded Manufactured Sand (M-Sand), Plastering Sand (P-Sand), and Crushed Concrete Sand (C-Sand) supplied across Bengaluru from Marutii Rocks, Nelamangala.',
+    keywords: [
+      'M-Sand Bengaluru',
+      'P-Sand plastering sand Bengaluru',
+      'C-Sand Bengaluru',
+      'manufactured sand Nelamangala',
+      'washed stone sand concrete grade Karnataka',
+    ],
+  },
+};
 
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -14,6 +80,8 @@ export default function Products() {
   const active = filters.includes(normalizedParam) ? normalizedParam : 'blocks';
   const filtered = active === 'all' ? productsData : productsData.filter((p) => p.category === active);
   const briefing = categoryBriefings[active] || categoryBriefings.all;
+  const seoMeta = CATEGORY_SEO[active] || CATEGORY_SEO.all;
+  const seoPath = active === 'blocks' ? '/products' : `/products?category=${active}`;
 
   const handleSelectFilter = (f) => {
     setSearchParams(f === 'blocks' ? {} : { category: f }, { replace: true });
@@ -21,13 +89,38 @@ export default function Products() {
 
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24">
-      <Helmet>
-        <title>Material Catalog | Jelly Briicks</title>
-        <meta
-          name="description"
-          content="Browse our complete range of hydro-pressed solid cement blocks, AAC blocks, aggregates, and construction sands with full technical briefings."
-        />
-      </Helmet>
+      <SeoHead
+        title={seoMeta.title}
+        description={seoMeta.description}
+        keywords={seoMeta.keywords}
+        path={seoPath}
+        image={briefing.img}
+        schema={[
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Material Catalog', item: `${SITE_URL}${seoPath}` },
+            ],
+          },
+          {
+            '@type': 'CollectionPage',
+            name: seoMeta.title,
+            description: seoMeta.description,
+            url: `${SITE_URL}${seoPath}`,
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: filtered.length,
+              itemListElement: filtered.map((item, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: item.name,
+                url: `${SITE_URL}/products/${item.categorySlug}/${item.slug}`,
+              })),
+            },
+          },
+        ]}
+      />
 
       {/* Hero */}
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">

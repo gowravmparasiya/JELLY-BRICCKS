@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import SeoHead, { SITE_URL } from '../components/SeoHead';
 import { articlesById } from '../data/articles';
 
 export default function Article() {
@@ -9,9 +9,12 @@ export default function Article() {
   if (!article) {
     return (
       <div className="bg-[#080808] text-white pt-32 pb-24 px-6 text-center min-h-[100dvh] flex flex-col items-center justify-center gap-6">
-        <Helmet>
-          <title>Article Not Found | Jelly Briicks</title>
-        </Helmet>
+        <SeoHead
+          title="Article Not Found | Jelly Briicks"
+          description="The requested Jelly Briicks field note could not be found."
+          path={`/journal/${id}`}
+          noindex
+        />
         <p className="font-display text-3xl text-white">Article not found.</p>
         <Link
           to="/journal"
@@ -23,12 +26,48 @@ export default function Article() {
     );
   }
 
+  const articlePath = `/journal/${article.id}`;
+
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-24">
-      <Helmet>
-        <title>{article.title} | Jelly Briicks Journal</title>
-        <meta name="description" content={article.excerpt} />
-      </Helmet>
+      <SeoHead
+        title={`${article.title} | Jelly Briicks Journal`}
+        description={article.excerpt}
+        keywords={[
+          article.title,
+          article.category,
+          'Jelly Briicks Journal',
+          'Marutii Rocks Bengaluru',
+          'construction materials Nelamangala',
+        ]}
+        path={articlePath}
+        image={article.image}
+        type="article"
+        schema={[
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE_URL}/journal` },
+              { '@type': 'ListItem', position: 3, name: article.title, item: `${SITE_URL}${articlePath}` },
+            ],
+          },
+          {
+            '@type': 'Article',
+            headline: article.title,
+            description: article.excerpt,
+            image: `${SITE_URL}${article.image}`,
+            articleSection: article.category,
+            url: `${SITE_URL}${articlePath}`,
+            author: { '@id': `${SITE_URL}/#organization` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+            mainEntityOfPage: {
+              '@type': 'WebPage',
+              '@id': `${SITE_URL}${articlePath}`,
+            },
+          },
+        ]}
+      />
 
       {/* Hero Image */}
       <div className="w-full h-[50vh] md:h-[65vh] bg-black relative overflow-hidden border-b border-white/[0.06]">

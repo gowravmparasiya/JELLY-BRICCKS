@@ -6,7 +6,7 @@ import ImageReveal from '../components/ImageReveal';
 import CountUp from '../components/CountUp';
 import Magnetic from '../components/Magnetic';
 import Sustainability from '../components/Sustainability';
-import { Helmet } from 'react-helmet-async';
+import SeoHead, { SITE_URL } from '../components/SeoHead';
 
 /* ─── Accordion ──────────────────────────────────────────────── */
 const AccordionItem = ({ title, content, idx }) => {
@@ -278,10 +278,42 @@ export default function Home({ ready = true }) {
 
   return (
     <div className="bg-[#080808] text-white font-body overflow-clip">
-      <Helmet>
-        <title>JELLY BRIICKS — Construction Materials Manufacturer &amp; Supplier</title>
-        <meta name="description" content="WE BUILT THE BASE. JELLY BRIICKS by MARUTII ROCKS manufactures hydro-pressed solid cement blocks & AAC blocks and supplies aggregates, M-Sand, P-Sand, and C-Sand in Nelamangala, Bengaluru." />
-      </Helmet>
+      <SeoHead
+        title="JELLY BRIICKS — Hydro-Pressed Solid Cement Blocks, AAC Blocks & Aggregates | Bengaluru"
+        description="WE BUILT THE BASE. JELLY BRIICKS by MARUTII ROCKS manufactures hydro-pressed solid cement blocks & AAC blocks and supplies crushed granite aggregates, M-Sand, P-Sand, and C-Sand in Nelamangala, Bengaluru."
+        keywords={[
+          'Jelly Briicks',
+          'Marutii Rocks',
+          'solid cement blocks Bengaluru',
+          'solid cement blocks Nelamangala',
+          'solid cement bricks Bengaluru',
+          '4 inch solid cement block',
+          '6 inch solid cement block',
+          '8 inch solid cement block',
+          'AAC blocks Bengaluru',
+          '4 inch AAC block',
+          '6 inch AAC block',
+          '8 inch AAC block',
+          'crushed granite aggregates Bengaluru',
+          '6mm baby jelly',
+          '12mm 20mm 40mm aggregate',
+          'stone dust Nelamangala',
+          'M-Sand Bengaluru',
+          'P-Sand plastering sand',
+          'C-Sand Bengaluru',
+        ]}
+        path="/"
+        schema={{
+          '@type': 'WebPage',
+          '@id': `${SITE_URL}/#webpage`,
+          url: `${SITE_URL}/`,
+          name: 'JELLY BRIICKS — Hydro-Pressed Solid Cement Blocks, AAC Blocks & Aggregates',
+          description:
+            'Manufacturer and direct supplier of hydro-pressed solid cement blocks, AAC blocks, crushed granite aggregates, M-Sand, P-Sand, and C-Sand serving Bengaluru from Nelamangala.',
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+          about: { '@id': `${SITE_URL}/#localbusiness` },
+        }}
+      />
 
       {/* ── Hero ──────────────────────────────────────────────── */}
       <section className="relative w-full min-h-[100dvh] flex flex-col justify-between pb-0 overflow-hidden">

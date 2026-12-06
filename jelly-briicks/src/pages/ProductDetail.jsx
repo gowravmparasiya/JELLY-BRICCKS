@@ -39,6 +39,10 @@ export default function ProductDetail() {
       ? Math.min(activeGallery.idx, gallery.length - 1)
       : 0;
   const activeImage = gallery[currentIdx];
+  const siteShowcases = [
+    ...(product.siteImg ? [{ src: product.siteImg, caption: product.siteCaption }] : []),
+    ...(product.extraShowcases || []),
+  ];
 
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-24">
@@ -163,24 +167,24 @@ export default function ProductDetail() {
             </div>
           )}
 
-          {product.siteImg && (
-            <div className="w-full max-w-md mt-6 rounded-xl overflow-hidden border border-white/10 bg-black/50">
+          {siteShowcases.map((showcase) => (
+            <div key={showcase.src} className="w-full max-w-md mt-6 rounded-xl overflow-hidden border border-white/10 bg-black/50">
               <div className="aspect-[16/9] overflow-hidden">
                 <img
-                  src={product.siteImg}
-                  alt={product.siteCaption || `${product.name} site application`}
+                  src={showcase.src}
+                  alt={showcase.caption || `${product.name} site application`}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
-              {product.siteCaption && (
+              {showcase.caption && (
                 <div className="px-4 py-2.5 text-[10px] tracking-[0.16em] uppercase font-bold text-jelly-rust">
-                  {product.siteCaption}
+                  {showcase.caption}
                 </div>
               )}
             </div>
-          )}
+          ))}
 
           <div className="w-full mt-8 pt-6 border-t border-white/[0.06] flex flex-wrap justify-between gap-4 text-xs text-white/50 font-light">
             <span>Direct Quarry &amp; Plant Supply</span>

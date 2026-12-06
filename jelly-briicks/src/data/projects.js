@@ -26,6 +26,30 @@ export const projectsData = [
     specsNote: 'Approx. ~6 N/mm² strength · 15–21 days open water curing before site dispatch',
   },
   {
+    id: 'long-distance-6inch-aac-dispatch',
+    featured: false,
+    category: 'Container Dispatch',
+    location: 'Container Freight Dispatch · Outstation Project',
+    title: 'Long-Distance Container Dispatch — 6" AAC Blocks',
+    materials: [
+      '6" Modular Wire-Cut AAC Blocks (600 × 200 × 150 mm)',
+      'Enclosed Container Load Protection',
+    ],
+    summary:
+      'Branded Jelly Briicks 6-inch AAC blocks neatly stacked inside an enclosed steel container truck for protected long-distance transit to outstation project sites.',
+    images: [
+      {
+        src: '/assets/dispatch-6inch-aac-container.jpg',
+        label: 'Enclosed Container Truck Loading',
+      },
+      {
+        src: '/assets/site-6inch-aac-blocks.jpg',
+        label: 'Site Unloaded 6" AAC Batch',
+      },
+    ],
+    specsNote: 'AAC-06 · Weather-shielded enclosed container transport for zero transit chipping',
+  },
+  {
     id: 'industrial-shed-nelamangala',
     featured: false,
     category: 'Industrial',

@@ -191,6 +191,12 @@ export const productsData = [
     img: '/assets/aac-6inch.png',
     siteImg: '/assets/site-6inch-aac-blocks.jpg',
     siteCaption: 'Actual Site Delivery — Stacked 6-Inch AAC Blocks (Jelly Briicks Branded Batch)',
+    extraShowcases: [
+      {
+        src: '/assets/dispatch-6inch-aac-container.jpg',
+        caption: 'Long-Distance Container Dispatch — 6-Inch AAC Block Shipment Loaded for Project Delivery',
+      },
+    ],
     overview:
       'Versatile 150 mm white AAC block combining lightweight handling with strong thermal insulation — covering larger wall area per unit to speed up RCC frame infill schedules.',
     idealApplications: [

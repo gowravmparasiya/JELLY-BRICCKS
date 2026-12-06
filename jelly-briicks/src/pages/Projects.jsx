@@ -5,7 +5,7 @@ import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 import { projectsData } from '../data/projects';
 
-const CATEGORY_TABS = ['All Projects', 'Sports & Commercial', 'Industrial', 'Residential'];
+const CATEGORY_TABS = ['All Projects', 'Sports & Commercial', 'Container Dispatch', 'Industrial', 'Residential'];
 
 function ProjectCard({ project, idx }) {
   const [imgIdx, setImgIdx] = useState(0);
@@ -18,7 +18,7 @@ function ProjectCard({ project, idx }) {
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.18) }}
       className={`glass rounded-2xl overflow-hidden border border-white/[0.08] flex flex-col ${
-        project.featured ? 'lg:col-span-2' : ''
+        project.featured ? 'lg:col-span-3' : ''
       }`}
     >
       <div className={project.featured ? 'grid grid-cols-1 lg:grid-cols-12' : 'flex flex-col flex-1'}>
@@ -229,7 +229,7 @@ export default function Projects() {
 
       {/* Projects Grid */}
       <section className="px-6 md:px-20 pt-14">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {visibleProjects.map((project, idx) => (
             <ProjectCard key={project.id} project={project} idx={idx} />
           ))}

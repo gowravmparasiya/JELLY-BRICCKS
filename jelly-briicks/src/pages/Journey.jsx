@@ -71,7 +71,7 @@ export default function JourneyMap({ onOpenHeritage }) {
   const scrollToSection = (index) => {
     const el = sectionEls.current[index];
     if (!el) return;
-    const targetY = el.getBoundingClientRect().top + window.scrollY - (isDesktop ? 104 : 110);
+    const targetY = el.getBoundingClientRect().top + window.scrollY - (isDesktop ? 104 : 136);
     window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
     setActiveIndex(index);
   };
@@ -92,11 +92,12 @@ export default function JourneyMap({ onOpenHeritage }) {
   }, []);
 
   return (
-    <div className="bg-jelly-dark text-stone font-body flex flex-col pt-24 overflow-x-clip border-b border-white/[0.06]">
-      {/* Top Header */}
-      <div className="w-full px-6 md:px-12 py-5 flex justify-between items-center border-b border-white/5 shrink-0 bg-jelly-dark z-20">
-        <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase">
-          02 &mdash; THE JOURNEY
+    <div className="bg-jelly-dark text-stone font-body flex flex-col pt-20 md:pt-24 overflow-x-clip border-b border-white/[0.06]">
+      {/* Sticky Section Header — positioned cleanly below the fixed top navigation bar */}
+      <div className="sticky top-20 md:top-24 w-full px-5 sm:px-6 md:px-12 py-4 md:py-5 flex justify-between items-center border-b border-white/5 shrink-0 bg-jelly-dark/95 backdrop-blur-md z-20">
+        <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase whitespace-nowrap">
+          <span>02</span>
+          <span className="hidden sm:inline"> &mdash; THE JOURNEY</span>
         </div>
         <div className="text-xs tracking-[0.2em] text-white/60 font-bold flex gap-4 sm:gap-6">
           {journeyData.map((_, idx) => (
@@ -117,8 +118,8 @@ export default function JourneyMap({ onOpenHeritage }) {
       {/* Split Screen Body (Natural vertical flow everywhere + sticky map column on desktop so scrolling after the map is never blocked) */}
       <div className="relative flex flex-col lg:flex-row items-start">
         {/* LEFT — Sticky Interactive Map */}
-        <div className="relative w-full lg:w-1/2 lg:sticky lg:top-24 lg:h-[calc(100dvh-6rem)] py-8 lg:py-4 px-4 lg:px-8 flex flex-col shrink-0 items-center justify-center border-b border-white/[0.06] lg:border-b-0 z-10">
-          <div className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[540px] aspect-square mx-auto">
+        <div className="relative w-full lg:w-1/2 lg:sticky lg:top-36 lg:h-[calc(100dvh-9rem)] py-8 lg:py-4 px-4 lg:px-8 flex flex-col shrink-0 items-center justify-center border-b border-white/[0.06] lg:border-b-0 z-10">
+          <div className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[500px] aspect-square mx-auto">
             {/* India map with fully colored GJ, AP & KA states */}
             <img
               src="/assets/india_map.svg"

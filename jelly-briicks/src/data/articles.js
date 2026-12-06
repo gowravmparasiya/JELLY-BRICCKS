@@ -82,7 +82,9 @@ export const articlesData = [
     title: 'Hydraulic Pressing & Extended Water Curing in Solid Cement Blocks',
     category: 'TECHNICAL SERIES',
     date: 'SEP 28',
-    image: '/assets/6-inch-solid-blocks.jpg',
+    image: '/assets/journal-delivery-truck.jpg',
+    secondaryImage: '/assets/6-inch-solid-blocks.jpg',
+    secondaryCaption: 'Yard-cured hydro-pressed solid cement block stack prior to dispatch.',
     excerpt:
       'How controlled automatic hydraulic compaction and 15–21 day extended water curing shape solid cement block consistency.',
     content: `
@@ -99,7 +101,9 @@ export const articlesData = [
     title: 'Hydro-Pressed Solid Cement Blocks vs. Traditional Wall Units: Site Guide',
     category: 'CASE STUDY',
     date: 'SEP 15',
-    image: '/assets/4-inch-block-bg.png',
+    image: '/assets/journal-residential-build.jpg',
+    secondaryImage: '/assets/4-inch-block-bg.png',
+    secondaryCaption: 'Nominal 400 × 200 × 100 mm hydro-pressed solid cement block profile.',
     excerpt:
       'Comparing nominal sizing, walling speed, and normal water curing practices across residential and commercial construction sites.',
     content: `

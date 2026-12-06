@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const journeyData = [
@@ -58,7 +58,6 @@ export default function JourneyMap({ onOpenHeritage }) {
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
   );
-  const scrollContainerRef = useRef(null);
   const sectionEls = useRef([]);
 
   useEffect(() => {
@@ -68,39 +67,17 @@ export default function JourneyMap({ onOpenHeritage }) {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Scroll the right panel (desktop) or window (mobile) to a specific milestone
+  // Scroll the main document smoothly to a specific milestone without trapping window scroll
   const scrollToSection = (index) => {
     const el = sectionEls.current[index];
     if (!el) return;
-    if (isDesktop && scrollContainerRef.current) {
-      const container = scrollContainerRef.current;
-      container.scrollTo({
-        top: el.offsetTop - container.offsetTop - 80,
-        behavior: 'smooth',
-      });
-    } else {
-      const targetY = el.getBoundingClientRect().top + window.scrollY - 110;
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-      setActiveIndex(index);
-    }
+    const targetY = el.getBoundingClientRect().top + window.scrollY - (isDesktop ? 104 : 110);
+    window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+    setActiveIndex(index);
   };
 
-  // Detect active milestone in desktop split panel
-  const handleScroll = useCallback(() => {
-    if (!isDesktop) return;
-    const container = scrollContainerRef.current;
-    if (!container) return;
-    const midpoint = container.scrollTop + container.clientHeight * 0.4;
-    let closest = 0;
-    sectionEls.current.forEach((el, idx) => {
-      if (el && el.offsetTop <= midpoint) closest = idx;
-    });
-    setActiveIndex(closest);
-  }, [isDesktop]);
-
-  // Update active milestone cleanly on mobile window scroll without trapping touch events
+  // Sync active milestone with natural window scroll (no nested overflow container so page always scrolls freely past the map)
   useEffect(() => {
-    if (isDesktop) return undefined;
     const onWindowScroll = () => {
       const midY = window.innerHeight * 0.45;
       let closest = 0;
@@ -109,12 +86,13 @@ export default function JourneyMap({ onOpenHeritage }) {
       });
       setActiveIndex(closest);
     };
+    onWindowScroll();
     window.addEventListener('scroll', onWindowScroll, { passive: true });
     return () => window.removeEventListener('scroll', onWindowScroll);
-  }, [isDesktop]);
+  }, []);
 
   return (
-    <div className="bg-jelly-dark text-stone font-body flex flex-col pt-24 lg:h-[100dvh] lg:overflow-hidden overflow-x-clip">
+    <div className="bg-jelly-dark text-stone font-body flex flex-col pt-24 overflow-x-clip border-b border-white/[0.06]">
       {/* Top Header */}
       <div className="w-full px-6 md:px-12 py-5 flex justify-between items-center border-b border-white/5 shrink-0 bg-jelly-dark z-20">
         <div className="text-xs tracking-[0.2em] text-white/60 font-bold uppercase">
@@ -136,16 +114,16 @@ export default function JourneyMap({ onOpenHeritage }) {
         </div>
       </div>
 
-      {/* Split Screen Body (Natural vertical flow on mobile, pinned split-screen on desktop) */}
-      <div className="relative flex flex-col lg:flex-row flex-1 lg:overflow-hidden">
-        {/* LEFT — Interactive Map */}
-        <div className="relative w-full lg:w-1/2 py-8 lg:py-0 px-4 lg:px-8 flex flex-col shrink-0 items-center justify-center overflow-hidden border-b border-white/[0.06] lg:border-b-0 z-0 opacity-95 lg:opacity-100">
-          <div className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[560px] aspect-square mx-auto">
-            {/* India map watermark with highlighted GJ, AP & KA state borders */}
+      {/* Split Screen Body (Natural vertical flow everywhere + sticky map column on desktop so scrolling after the map is never blocked) */}
+      <div className="relative flex flex-col lg:flex-row items-start">
+        {/* LEFT — Sticky Interactive Map */}
+        <div className="relative w-full lg:w-1/2 lg:sticky lg:top-24 lg:h-[calc(100dvh-6rem)] py-8 lg:py-4 px-4 lg:px-8 flex flex-col shrink-0 items-center justify-center border-b border-white/[0.06] lg:border-b-0 z-10">
+          <div className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[540px] aspect-square mx-auto">
+            {/* India map with fully colored GJ, AP & KA states */}
             <img
               src="/assets/india_map.svg"
               alt="India Map highlighting Gujarat, Andhra Pradesh, and Karnataka"
-              className="absolute inset-0 w-full h-full object-contain opacity-95 pointer-events-none"
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none"
             />
 
             {/* Grid overlay */}
@@ -159,8 +137,8 @@ export default function JourneyMap({ onOpenHeritage }) {
                     L ${parseFloat(journeyData[2].left)} ${parseFloat(journeyData[2].top)}
                     L ${parseFloat(journeyData[3].left)} ${parseFloat(journeyData[3].top)}`}
                 fill="none"
-                stroke="rgba(255,255,255,0.16)"
-                strokeWidth="0.45"
+                stroke="rgba(255,255,255,0.35)"
+                strokeWidth="0.5"
                 strokeDasharray="1.8 1.8"
               />
               {journeyData.slice(0, -1).map((node, idx) => {
@@ -169,12 +147,12 @@ export default function JourneyMap({ onOpenHeritage }) {
                   <motion.path
                     key={`seg-${idx}`}
                     d={`M ${parseFloat(node.left)} ${parseFloat(node.top)} L ${parseFloat(next.left)} ${parseFloat(next.top)}`}
-                    stroke="#c87a5d"
-                    strokeWidth="0.55"
+                    stroke="#ffffff"
+                    strokeWidth="0.65"
                     fill="none"
                     initial={{ pathLength: 0 }}
                     animate={{ pathLength: activeIndex > idx ? 1 : 0 }}
-                    transition={{ duration: 1, ease: 'easeInOut' }}
+                    transition={{ duration: 0.9, ease: 'easeInOut' }}
                   />
                 );
               })}
@@ -196,22 +174,22 @@ export default function JourneyMap({ onOpenHeritage }) {
                   style={{ top: node.top, left: node.left }}
                 >
                   <div
-                    className={`absolute w-10 md:w-14 h-10 md:h-14 rounded-full border transition-all duration-700 pointer-events-none ${
-                      isActive ? 'border-jelly-rust opacity-50 scale-100' : 'border-white/10 opacity-0 scale-50 group-hover:opacity-25 group-hover:scale-75'
+                    className={`absolute w-10 md:w-12 h-10 md:h-12 rounded-full border transition-all duration-700 pointer-events-none ${
+                      isActive ? 'border-white opacity-60 scale-100' : 'border-white/20 opacity-0 scale-50 group-hover:opacity-40 group-hover:scale-75'
                     }`}
                   />
                   <div
-                    className={`w-2.5 md:w-3.5 h-2.5 md:h-3.5 rounded-full transition-all duration-500 ${
+                    className={`w-3 md:w-3.5 h-3 md:h-3.5 rounded-full transition-all duration-500 ${
                       isActive
-                        ? 'bg-jelly-rust ring-2 ring-white/80 shadow-[0_0_20px_rgba(200,122,93,0.9)]'
-                        : 'bg-white/40 group-hover:bg-white/80'
+                        ? 'bg-[#080808] border-2 border-white ring-2 ring-[#080808]/80 shadow-[0_0_16px_rgba(255,255,255,0.85)]'
+                        : 'bg-white border border-[#080808] shadow-[0_0_8px_rgba(0,0,0,0.9)] group-hover:scale-125'
                     }`}
                   />
                   <div
-                    className={`absolute whitespace-nowrap transition-all duration-500 pointer-events-none px-2 py-1 rounded bg-black/75 backdrop-blur-sm border border-white/10 ${
+                    className={`absolute whitespace-nowrap transition-all duration-500 pointer-events-none px-2 py-1 rounded bg-black/85 backdrop-blur-sm border border-white/15 shadow-xl ${
                       isLeftLabel ? 'right-6 md:right-7 text-right' : 'left-6 md:left-7 text-left'
                     } ${
-                      isActive ? 'opacity-100 translate-x-0' : 'hidden md:block opacity-0 group-hover:opacity-60'
+                      isActive ? 'opacity-100 translate-x-0' : 'hidden md:block opacity-0 group-hover:opacity-75'
                     }`}
                   >
                     <div className="text-white text-[9px] md:text-[11px] font-bold tracking-[0.18em] leading-none">
@@ -226,18 +204,18 @@ export default function JourneyMap({ onOpenHeritage }) {
             })}
           </div>
 
-          {/* State Boundary Color Key (placed cleanly below map silhouette so it never overlaps on mobile) */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[9px] tracking-[0.18em] uppercase font-bold text-white/75 pointer-events-none">
+          {/* State Fill Color Key (below map silhouette) */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[9px] tracking-[0.18em] uppercase font-bold text-white/80 pointer-events-none">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm border-2 border-[#FF9933] bg-[#FF9933]/20" />
+              <span className="w-3 h-3 rounded-sm bg-[#FF8C1A] border border-white/30" />
               GJ · Kesari
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm border-2 border-[#4F46E5] bg-[#4F46E5]/20" />
+              <span className="w-3 h-3 rounded-sm bg-[#3730A3] border border-white/30" />
               AP · Indigo
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm overflow-hidden flex flex-col border border-white/25">
+              <span className="w-3 h-3 rounded-sm overflow-hidden flex flex-col border border-white/30">
                 <span className="flex-1 bg-[#FACC15]" />
                 <span className="flex-1 bg-[#DC2626]" />
               </span>
@@ -246,33 +224,28 @@ export default function JourneyMap({ onOpenHeritage }) {
           </div>
         </div>
 
-        {/* RIGHT — Scrollable Text Panel (flows naturally with page on mobile, independently scrollable on desktop) */}
-        <div
-          ref={scrollContainerRef}
-          onScroll={handleScroll}
-          className="w-full lg:w-1/2 lg:overflow-y-auto overflow-x-hidden px-6 md:px-16 relative z-10 no-scrollbar"
-          data-lenis-prevent={isDesktop ? 'true' : undefined}
-        >
+        {/* RIGHT — Milestone Timeline (scrolls naturally with the document) */}
+        <div className="w-full lg:w-1/2 px-6 md:px-16 relative z-10">
           {journeyData.map((node, idx) => (
             <div
               key={node.id}
               ref={(el) => {
                 sectionEls.current[idx] = el;
               }}
-              className="py-12 md:py-16 lg:min-h-[85vh] flex flex-col justify-center border-b border-white/[0.04] lg:border-b-0"
+              className="py-12 md:py-16 lg:min-h-[75vh] flex flex-col justify-center border-b border-white/[0.04] lg:border-b-0"
             >
               <motion.div
                 initial={false}
                 animate={
                   !isDesktop || activeIndex === idx
                     ? { opacity: 1, y: 0 }
-                    : { opacity: 0.2, y: 12 }
+                    : { opacity: 0.35, y: 10 }
                 }
-                transition={{ duration: 0.45, ease: 'easeOut' }}
+                transition={{ duration: 0.4, ease: 'easeOut' }}
               >
                 <h2
-                  className={`font-display text-6xl sm:text-8xl md:text-[10rem] leading-none mb-2 transition-colors duration-700 ${
-                    !isDesktop || activeIndex === idx ? 'text-jelly-rust' : 'text-white/15'
+                  className={`font-display text-6xl sm:text-8xl md:text-[10rem] leading-none mb-2 transition-colors duration-500 ${
+                    !isDesktop || activeIndex === idx ? 'text-jelly-rust' : 'text-white/20'
                   }`}
                 >
                   {node.year}
@@ -304,31 +277,6 @@ export default function JourneyMap({ onOpenHeritage }) {
                 )}
               </motion.div>
             </div>
-          ))}
-        </div>
-
-        {/* Vertical sidebar nav dots (desktop) */}
-        <div className="hidden lg:flex flex-col gap-8 absolute right-10 top-1/2 -translate-y-1/2 z-40">
-          {journeyData.map((node, idx) => (
-            <button
-              key={`nav-${idx}`}
-              type="button"
-              onClick={() => scrollToSection(idx)}
-              className="flex items-center justify-end gap-3 group cursor-pointer"
-            >
-              <span
-                className={`text-[10px] tracking-widest font-bold uppercase transition-all duration-300 ${
-                  activeIndex === idx ? 'text-jelly-rust opacity-100' : 'text-white/50 opacity-0 group-hover:opacity-100'
-                }`}
-              >
-                {node.year}
-              </span>
-              <div
-                className={`w-[2px] transition-all duration-300 ${
-                  activeIndex === idx ? 'h-8 bg-jelly-rust' : 'h-3 bg-white/20 group-hover:bg-white/50'
-                }`}
-              />
-            </button>
           ))}
         </div>
       </div>

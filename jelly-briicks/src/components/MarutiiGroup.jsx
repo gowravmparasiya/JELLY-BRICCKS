@@ -29,15 +29,18 @@ const OWNED_BRANDS = [
     logoSrc: '/assets/logo.png',
     ctaLabel: 'Explore Materials',
     ctaHref: '/products',
+    external: false,
   },
   {
     name: 'Naavsoch',
-    category: 'Building Solutions · Marutii Rocks Group',
+    category: 'Digital Marketing · Web Design · Branding',
     description:
-      'Dedicated vertical within the Marutii Rocks group extending the family commitment to dependable site materials, trade supply, and modern construction support.',
-    logoType: 'monogram',
-    ctaLabel: 'Connect With Us',
-    ctaHref: '/contact',
+      'NaavSoch Studio — Bengaluru digital marketing, web design, SEO, and branding agency helping modern brands build performance growth systems.',
+    logoType: 'image-dark',
+    logoSrc: '/assets/naavsoch-logo-horiz.png',
+    ctaLabel: 'Visit naavsochstudios.in',
+    ctaHref: 'https://naavsochstudios.in',
+    external: true,
   },
   {
     name: 'Antarr',
@@ -46,8 +49,9 @@ const OWNED_BRANDS = [
       'Architectural UPVC window and door systems engineered for acoustic insulation, weather sealing, and clean contemporary framing across residential and commercial builds.',
     logoType: 'image-light',
     logoSrc: '/assets/antarr-logo.png',
-    ctaLabel: 'Enquire via Group',
-    ctaHref: '/contact?notes=Antarr%20UPVC%20Windows%20%26%20Doors',
+    ctaLabel: 'Visit antarr.net',
+    ctaHref: 'https://antarr.net',
+    external: true,
   },
 ];
 
@@ -71,7 +75,7 @@ export default function MarutiiGroup() {
             </div>
             <div className="lg:col-span-5">
               <p className="text-white/65 font-light text-base md:text-lg leading-relaxed">
-                Headquartered in Nelamangala, Bengaluru, Marutii Rocks integrates hard-rock quarrying, multi-stage crushing, construction sands, hydro-pressed solid cement blocks, AAC blocks, and allied building lines under one accountable group.
+                Headquartered in Nelamangala, Bengaluru, Marutii Rocks integrates hard-rock quarrying, multi-stage crushing, construction sands, hydro-pressed solid cement blocks, AAC blocks, and allied architectural &amp; creative ventures under one accountable group.
               </p>
             </div>
           </div>
@@ -110,7 +114,7 @@ export default function MarutiiGroup() {
               </h3>
             </div>
             <p className="text-xs md:text-sm text-white/50 font-light max-w-md">
-              Specialized construction and architectural product lines operating under the Marutii Rocks banner.
+              Building materials, architectural fenestration, and creative studio ventures operating under the Marutii Rocks banner.
             </p>
           </div>
 
@@ -147,21 +151,6 @@ export default function MarutiiGroup() {
                         />
                       </div>
                     )}
-                    {brand.logoType === 'monogram' && (
-                      <div className="flex items-center gap-3.5">
-                        <div className="w-11 h-11 rounded-lg border border-jelly-rust/40 bg-jelly-rust/10 flex items-center justify-center">
-                          <span className="font-display text-2xl text-jelly-rust leading-none">N</span>
-                        </div>
-                        <div className="text-left">
-                          <div className="font-display text-2xl tracking-[0.14em] text-white uppercase leading-none">
-                            Naavsoch
-                          </div>
-                          <div className="text-[9px] tracking-[0.26em] text-white/45 font-bold uppercase mt-1.5">
-                            By Marutii Rocks
-                          </div>
-                        </div>
-                      </div>
-                    )}
                   </div>
 
                   <div className="text-[10px] tracking-[0.22em] text-jelly-rust font-bold uppercase mb-2">
@@ -173,12 +162,23 @@ export default function MarutiiGroup() {
                   </p>
                 </div>
 
-                <Link
-                  to={brand.ctaHref}
-                  className="inline-flex items-center gap-2 text-[10px] tracking-[0.22em] font-bold uppercase text-white/75 hover:text-jelly-rust transition-colors pt-4 border-t border-white/[0.06]"
-                >
-                  {brand.ctaLabel} <span>&rarr;</span>
-                </Link>
+                {brand.external ? (
+                  <a
+                    href={brand.ctaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[10px] tracking-[0.22em] font-bold uppercase text-white/75 hover:text-jelly-rust transition-colors pt-4 border-t border-white/[0.06]"
+                  >
+                    {brand.ctaLabel} <span>&#8599;</span>
+                  </a>
+                ) : (
+                  <Link
+                    to={brand.ctaHref}
+                    className="inline-flex items-center gap-2 text-[10px] tracking-[0.22em] font-bold uppercase text-white/75 hover:text-jelly-rust transition-colors pt-4 border-t border-white/[0.06]"
+                  >
+                    {brand.ctaLabel} <span>&rarr;</span>
+                  </Link>
+                )}
               </motion.div>
             ))}
           </div>

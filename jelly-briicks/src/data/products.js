@@ -96,7 +96,7 @@ export const productsData = [
     slug: '6-inch',
     grade: 'SKU: SCB-06 · Primary Structural Walling',
     specs: ['Nominal Size: 400 × 200 × 150 mm', 'Approx. Strength: ~6 N/mm²', 'Normal Water Curing: 15–21 Days'],
-    img: '/assets/6-inch-solid-blocks.jpg',
+    img: '/assets/6-inch-solid-main.png',
     siteImg: '/assets/house-solid-blocks.jpg',
     siteCaption: 'Actual Site Showcase — 6-Inch Hydro-Pressed Solid Cement Blocks In Residential Construction',
     overview:

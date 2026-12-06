@@ -3,7 +3,7 @@ import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-
 
 const Wall3DScene = lazy(() => import('./Wall3DScene'));
 
-const layers = [
+const getLayers = (blockType) => [
   {
     id: 'structure',
     step: '01',
@@ -12,19 +12,28 @@ const layers = [
     thickness: 'RCC + REBAR',
     desc: 'RCC plinth, column, and lintel frame cast using selected aggregates and concrete-grade sand per engineering design.',
   },
-  {
-    id: 'blockwork',
-    step: '02',
-    name: '2. Blockwork',
-    material: 'Solid Cement Blocks & AAC Blocks',
-    thickness: '100–200 MM',
-    desc: 'Running-bond solid walling in nominal 4", 6", or 8" thickness — hydro-pressed solid cement blocks (water-cured 15–21 days) or lightweight AAC blocks.',
-  },
+  blockType === 'aac'
+    ? {
+        id: 'blockwork',
+        step: '02',
+        name: '2. Blockwork (AAC)',
+        material: 'Wire-Cut Modular AAC Blocks',
+        thickness: '600×200 · 3 MM JOINT',
+        desc: 'Larger modular precision wire-cut white AAC blocks (600 × 200 mm in 4", 6", or 8") laid with thin-bed adhesive for reduced structural dead-load and insulation.',
+      }
+    : {
+        id: 'blockwork',
+        step: '02',
+        name: '2. Blockwork (SCB)',
+        material: 'Hydro-Pressed Solid Cement Blocks',
+        thickness: '400×200 · 100–200 MM',
+        desc: 'Running-bond solid walling in nominal 4", 6", or 8" thickness — hydro-pressed solid cement blocks (~6 N/mm² approx., water-cured 15–21 days).',
+      },
   {
     id: 'plaster',
     step: '03',
     name: '3. Plaster',
-    material: 'P-Sand / C-Sand Render',
+    material: 'P-Sand / C-Sand Cement Render',
     thickness: '12–15 MM',
     desc: 'Trowel-finished cement plaster render mixed with fine construction sand (P-Sand) for clean wall bonding and surface uniformity.',
   },
@@ -38,12 +47,21 @@ const layers = [
   },
 ];
 
-export default function WallAssembly() {
+export default function WallAssembly({ blockType, onBlockTypeChange }) {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
+
+  const [internalBlockType, setInternalBlockType] = useState('scb');
+  const activeBlockType = blockType ?? internalBlockType;
+  const layers = getLayers(activeBlockType);
+
+  const handleSelectBlockType = (nextType) => {
+    setInternalBlockType(nextType);
+    if (onBlockTypeChange) onBlockTypeChange(nextType);
+  };
 
   const [activeLayer, setActiveLayer] = useState(3);
   const [scrollVal, setScrollVal] = useState(0);
@@ -116,7 +134,7 @@ export default function WallAssembly() {
               </div>
             }
           >
-            <Wall3DScene scrollProgress={scrollVal} activeLayer={activeLayer} />
+            <Wall3DScene scrollProgress={scrollVal} activeLayer={activeLayer} blockType={activeBlockType} />
           </Suspense>
 
           {/* Bottom HUD: Animated Course Telemetry Bar (replaces removed option pills) */}
@@ -202,10 +220,34 @@ export default function WallAssembly() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-white/55 font-light leading-relaxed mb-6 max-w-lg text-sm"
+            className="text-white/55 font-light leading-relaxed mb-5 max-w-lg text-sm"
           >
             Drag to orbit the 3D structural wall in 360°, or scroll to animate and peel back every course from exterior finish down to reinforced RCC.
           </motion.p>
+
+          {/* Blockwork Mode Switcher (SCB vs AAC) */}
+          <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-white/[0.04] border border-white/10 mb-5 w-fit">
+            {[
+              { id: 'scb', label: 'Solid Blocks (SCB)' },
+              { id: 'aac', label: 'AAC Blocks' },
+            ].map((opt) => {
+              const isSelected = activeBlockType === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => handleSelectBlockType(opt.id)}
+                  className={`px-3.5 py-1.5 rounded-lg text-[10px] tracking-[0.16em] font-bold uppercase transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-jelly-rust text-white shadow-sm'
+                      : 'text-white/55 hover:text-white'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
 
           {/* Layer Selector Stack */}
           <div className="flex flex-col gap-2 max-w-md">

@@ -184,9 +184,19 @@ export default function Products() {
   const briefing = categoryBriefings[active] || categoryBriefings.all;
   const seoMeta = CATEGORY_SEO[active] || CATEGORY_SEO.all;
   const seoPath = active === 'blocks' ? '/products' : `/products?category=${active}`;
+  const [customWallType, setCustomWallType] = useState(null);
+  const wallBlockType = customWallType ?? (active === 'aac' ? 'aac' : 'scb');
 
   const handleSelectFilter = (f) => {
+    setCustomWallType(null);
     setSearchParams(f === 'blocks' ? {} : { category: f }, { replace: true });
+  };
+
+  const handleWallBlockTypeChange = (nextType) => {
+    setCustomWallType(nextType);
+    if (active === 'blocks' || active === 'aac') {
+      setSearchParams(nextType === 'aac' ? { category: 'aac' } : {}, { replace: true });
+    }
   };
 
   return (
@@ -250,7 +260,7 @@ export default function Products() {
       </section>
 
       {/* ── Interactive Wall Assembly ── */}
-      <WallAssembly />
+      <WallAssembly blockType={wallBlockType} onBlockTypeChange={handleWallBlockTypeChange} />
 
       {/* Filter Tabs */}
       <section className="px-6 md:px-20 py-6 md:py-8 border-b border-white/[0.06] overflow-hidden">

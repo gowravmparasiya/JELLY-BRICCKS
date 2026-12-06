@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 import Magnetic from '../components/Magnetic';
+import WallAssembly from '../components/WallAssembly';
 import { trackEvent } from '../utils/analytics';
 import {
   BLOCK_VARIANTS,
@@ -994,6 +995,26 @@ export default function Estimator() {
           </div>
         </div>
       </section>
+
+      {/* Interactive 3D Wall Assembly synced to selected SCB / AAC block type */}
+      <div className="mt-16 border-t border-white/[0.06]">
+        <WallAssembly
+          blockType={
+            mode === 'full-house'
+              ? houseSegments[0]?.variantId?.startsWith('aac-')
+                ? 'aac'
+                : 'scb'
+              : variantId.startsWith('aac-')
+              ? 'aac'
+              : 'scb'
+          }
+          onBlockTypeChange={(nextType) => {
+            const targetId = nextType === 'aac' ? 'aac-6-inch' : '6-inch';
+            setVariantId(targetId);
+            setJointMm(nextType === 'aac' ? 3 : 10);
+          }}
+        />
+      </div>
     </div>
   );
 }

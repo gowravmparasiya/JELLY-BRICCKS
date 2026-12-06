@@ -56,21 +56,21 @@ function easeOutCubic(v) {
   return 1 - Math.pow(1 - x, 3);
 }
 
-export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
+export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3, blockType = 'scb' }) {
   const mountRef = useRef(null);
   const [webglFailed, setWebglFailed] = useState(false);
 
   // Sync React props to animation loop safely via effect
-  const liveRef = useRef({ scrollProgress, activeLayer });
+  const liveRef = useRef({ scrollProgress, activeLayer, blockType });
   const pulseTimerRef = useRef({ layer: activeLayer, pulse: 0 });
 
   useEffect(() => {
     const prevLayer = liveRef.current.activeLayer;
-    liveRef.current = { scrollProgress, activeLayer };
+    liveRef.current = { scrollProgress, activeLayer, blockType };
     if (prevLayer !== activeLayer) {
       pulseTimerRef.current = { layer: activeLayer, pulse: 1 };
     }
-  }, [scrollProgress, activeLayer]);
+  }, [scrollProgress, activeLayer, blockType]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -184,6 +184,7 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
     // Procedural Material Textures
     const concreteTex = createGranularTexture('#3a3b3d', '#6e7175', '#1d1e20', 2200);
     const brickTex = createGranularTexture('#6e7378', '#8d9399', '#4a4e52', 1800);
+    const aacTex = createGranularTexture('#d8dcd8', '#ecefeb', '#bcc1bd', 1500);
     const plasterTex = createGranularTexture('#52565b', '#6c7076', '#383b3f', 1600);
     const finishTex = createGranularTexture('#c87a5d', '#df967b', '#9c563d', 1100);
 
@@ -323,9 +324,14 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
       structureGroup.add(rod);
     });
 
-    // ── LAYER 2: SOLID BLOCKWORK (21 Individual 3D Interlocking Running-Bond Solid Blocks) ──
+    // ── LAYER 2: BLOCKWORK (SCB Hydro-Pressed Concrete Blocks & AAC Wire-Cut Modular Blocks) ──
     const masonryGroup = new THREE.Group();
     wallRoot.add(masonryGroup);
+
+    const scbSubGroup = new THREE.Group();
+    const aacSubGroup = new THREE.Group();
+    masonryGroup.add(scbSubGroup);
+    masonryGroup.add(aacSubGroup);
 
     const masonryMat = trackMat(
       new THREE.MeshStandardMaterial({
@@ -350,7 +356,7 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
       mortarMat
     );
     mortarBed.position.set(0.18, -0.15, -0.06);
-    masonryGroup.add(mortarBed);
+    scbSubGroup.add(mortarBed);
 
     const fullBrickGeo = trackGeo(new RoundedBoxGeometry(0.73, 0.37, 0.34, 2, 0.022));
     const halfBrickGeo = trackGeo(new RoundedBoxGeometry(0.35, 0.37, 0.34, 2, 0.022));
@@ -391,10 +397,75 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
         };
         brick.castShadow = true;
         brick.receiveShadow = true;
-        masonryGroup.add(brick);
+        scbSubGroup.add(brick);
         brickMeshes.push(brick);
       });
     }
+
+    // AAC Modular Wire-Cut Light-Grey/White Blocks (600x200mm scale + 3mm thin-bed adhesive)
+    const aacMat = trackMat(
+      new THREE.MeshStandardMaterial({
+        map: aacTex,
+        color: '#e5e9e6',
+        roughness: 0.9,
+        metalness: 0.01,
+        emissive: new THREE.Color('#c8d0ca'),
+        emissiveIntensity: 0,
+      })
+    );
+
+    const aacAdhesiveMat = trackMat(
+      new THREE.MeshStandardMaterial({
+        color: '#a3a8a4',
+        roughness: 0.94,
+      })
+    );
+
+    const aacAdhesiveBed = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(3.04, 1.98, 0.25)),
+      aacAdhesiveMat
+    );
+    aacAdhesiveBed.position.set(0.18, -0.15, -0.06);
+    aacSubGroup.add(aacAdhesiveBed);
+
+    const fullAacGeo = trackGeo(new RoundedBoxGeometry(1.0, 0.385, 0.34, 2, 0.008));
+    const halfAacGeo = trackGeo(new RoundedBoxGeometry(0.495, 0.385, 0.34, 2, 0.008));
+
+    const aacMeshes = [];
+    for (let r = 0; r < rows; r++) {
+      const y = startY + r * rowStepY;
+      const isStaggered = r % 2 === 1;
+      const rowSpecs = isStaggered
+        ? [
+            { x: -1.0875, geo: halfAacGeo },
+            { x: -0.3275, geo: fullAacGeo },
+            { x: 0.6875, geo: fullAacGeo },
+            { x: 1.4475, geo: halfAacGeo },
+          ]
+        : [
+            { x: -0.835, geo: fullAacGeo },
+            { x: 0.18, geo: fullAacGeo },
+            { x: 1.195, geo: fullAacGeo },
+          ];
+
+      rowSpecs.forEach((spec, cIdx) => {
+        const block = new THREE.Mesh(spec.geo, aacMat);
+        block.position.set(spec.x, y, -0.06);
+        block.userData = {
+          baseX: spec.x,
+          baseY: y,
+          baseZ: -0.06,
+          rowIdx: r,
+          colIdx: cIdx,
+          waveDelay: r * 0.1 + cIdx * 0.08,
+        };
+        block.castShadow = true;
+        block.receiveShadow = true;
+        aacSubGroup.add(block);
+        aacMeshes.push(block);
+      });
+    }
+    aacSubGroup.visible = false;
 
     // ── LAYER 3: PLASTER (3D Stepped Cutaway Render Coat) ──
     const plasterGroup = new THREE.Group();
@@ -502,7 +573,8 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
     const animate = () => {
       rafId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
-      const { scrollProgress: sp, activeLayer: curLayer } = liveRef.current;
+      const { scrollProgress: sp, activeLayer: curLayer, blockType: curBlockType } = liveRef.current;
+      const isAacMode = curBlockType === 'aac';
 
       // Decay active layer highlight pulse
       if (pulseTimerRef.current.pulse > 0.001) {
@@ -563,20 +635,29 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
       finishGroup.position.set(cur.finishX, cur.finishY, cur.finishZ);
       finishGroup.rotation.y = cur.finishRotY;
 
-      setGroupOpacity(masonryGroup, cur.masonryOp);
+      masonryGroup.visible = cur.masonryOp > 0.02;
+      if (isAacMode) {
+        scbSubGroup.visible = false;
+        setGroupOpacity(aacSubGroup, cur.masonryOp);
+      } else {
+        aacSubGroup.visible = false;
+        setGroupOpacity(scbSubGroup, cur.masonryOp);
+      }
       setGroupOpacity(plasterGroup, cur.plasterOp);
       setGroupOpacity(finishGroup, cur.finishOp);
 
       // Subtle emissive highlight pulse on newly focused layer
       concreteMat.emissiveIntensity = curLayer === 0 ? activePulse * 0.35 + 0.03 : 0;
-      masonryMat.emissiveIntensity = curLayer === 1 ? activePulse * 0.24 + 0.04 : 0;
+      masonryMat.emissiveIntensity = curLayer === 1 && !isAacMode ? activePulse * 0.24 + 0.04 : 0;
+      aacMat.emissiveIntensity = curLayer === 1 && isAacMode ? activePulse * 0.22 + 0.04 : 0;
       plasterMat.emissiveIntensity = curLayer === 2 ? activePulse * 0.3 + 0.02 : 0;
       finishMat.emissiveIntensity = curLayer === 3 ? activePulse * 0.25 + 0.02 : 0;
 
-      // Animated individual 3D brick entrance cascade + peel ripple
+      // Animated individual 3D block entrance cascade + peel ripple
       const staggerAmount = Math.max(0, 1 - cur.masonryOp) * 0.6;
       const idleBrickPulse = curLayer === 1 ? Math.sin(t * 2.1) * 0.016 : 0;
-      brickMeshes.forEach((b) => {
+      const activeMeshes = isAacMode ? aacMeshes : brickMeshes;
+      activeMeshes.forEach((b) => {
         const { baseX, baseY, baseZ, rowIdx, colIdx, waveDelay } = b.userData;
         const brickIntro = easeOutCubic((t - (rowIdx * 0.09 + colIdx * 0.04)) / 0.55);
         const dropY = (1 - brickIntro) * 0.85;
@@ -634,7 +715,7 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
       controls.dispose();
       trackedGeometries.forEach((g) => g.dispose());
       trackedMaterials.forEach((m) => m.dispose());
-      [concreteTex, brickTex, plasterTex, finishTex].forEach((tex) => tex.dispose());
+      [concreteTex, brickTex, aacTex, plasterTex, finishTex].forEach((tex) => tex.dispose());
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);

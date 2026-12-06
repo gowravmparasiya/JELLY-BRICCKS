@@ -351,7 +351,7 @@ export const productsData = [
     slug: 'stone-dust',
     grade: 'Screened Fines · Filling & Bedding',
     specs: ['Crushed Granite Fines', 'Block Mix & Paver Bedding', 'Bulk Tipper Dispatch'],
-    img: '/assets/agg-30mm.jpg',
+    img: '/assets/quarry-dust.jpg',
     overview:
       'Fine granite screening derivative used in solid block production, paver block interlocking beds, pipeline trench cushioning, and engineered sub-grade compaction.',
     idealApplications: [

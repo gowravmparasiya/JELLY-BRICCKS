@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 import Magnetic from '../components/Magnetic';
+import ManufacturingJourney from '../components/ManufacturingJourney';
 
 const STAGES = [
   { step: '01', name: 'Material Selection', desc: 'Selected 6 mm aggregates, stone dust, and cement batched by weight.' },
@@ -117,6 +118,9 @@ export default function Manufacturing() {
           </p>
         </div>
       </section>
+
+      {/* Interactive Scroll-Driven 3D Production Lifecycle */}
+      <ManufacturingJourney />
 
       {/* 7-Stage Manufacturing Process */}
       <section className="px-6 md:px-20 py-20 border-b border-white/[0.06]">

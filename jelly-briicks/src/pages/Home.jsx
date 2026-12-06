@@ -170,7 +170,7 @@ const MaterialFilter = () => {
     ],
     aac: [
       { name: '4" AAC BLOCK', image: '/assets/aac-4inch.jpg', desc: '600×200×100 mm lightweight internal partition unit.', href: '/products/aac-blocks/4-inch' },
-      { name: '6" AAC BLOCK', image: '/assets/aac-6inch.jpg', desc: '600×200×150 mm multi-storey & villa walling.', href: '/products/aac-blocks/6-inch' },
+      { name: '6" AAC BLOCK', image: '/assets/aac-6inch.png', desc: '600×200×150 mm multi-storey & villa walling.', href: '/products/aac-blocks/6-inch' },
       { name: '8" AAC BLOCK', image: '/assets/aac-8inch.jpg', desc: '600×200×200 mm high-insulation exterior block.', href: '/products/aac-blocks/8-inch' },
     ],
     aggregates: [

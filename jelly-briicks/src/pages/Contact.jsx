@@ -74,8 +74,8 @@ export default function Contact() {
                 Nelamangala, Bengaluru Rural<br />
                 Bengaluru, India
               </p>
-              <a href="mailto:jellybriicks@gmail.com" className="block mt-6 text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors uppercase">
-                jellybriicks@gmail.com
+              <a href="mailto:office.jellybriicks@gmail.com" className="block mt-6 text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors uppercase">
+                office.jellybriicks@gmail.com
               </a>
               <a href="tel:+919513001155" className="block mt-2 text-xs tracking-[0.15em] font-bold text-white/50 hover:text-jelly-rust transition-colors">
                 +91 95130 01155

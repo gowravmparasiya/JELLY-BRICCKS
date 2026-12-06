@@ -7,13 +7,13 @@ import Magnetic from '../components/Magnetic';
 import ManufacturingJourney from '../components/ManufacturingJourney';
 
 const STAGES = [
-  { step: '01', name: 'Material Selection', desc: 'Selected 6 mm aggregates, stone dust, and cement batched by weight.' },
-  { step: '02', name: 'Mixing', desc: 'Dry raw materials and stone dust are proportioned and mixed uniformly with water.' },
-  { step: '03', name: 'Hydraulic Pressing', desc: 'Controlled moulding and compaction inside automatic hydraulic-press systems.' },
-  { step: '04', name: 'Formation', desc: 'Formed in nominal 4-inch, 6-inch, and 8-inch thickness variants (SCB-04, SCB-06, SCB-08).' },
-  { step: '05', name: 'Mechanical Handling', desc: 'Forklifts and block grabbers move fresh stacks systematically without manual chipping.' },
-  { step: '06', name: 'Extended Water Curing', desc: 'Cured generally for 15 days — extended up to 21 days depending on site and weather conditions.' },
-  { step: '07', name: 'Dispatch', desc: 'Organized loading and tipper/flatbed delivery coordinated to project site schedules.' },
+  { step: '01', name: 'Truck Arrival & Unloading', desc: 'Raw 6 mm aggregates, stone dust, and cement arrive by tipper truck and unload into dedicated yard bays.' },
+  { step: '02', name: 'JCB Weigh Batching', desc: 'Loaded via JCB into the multi-compartment batching bin for accurate weight-based measurement.' },
+  { step: '03', name: 'Mixer Transfer & Blending', desc: 'Measured batches transfer cleanly into the planetary mixer with cement and water for uniform mixing.' },
+  { step: '04', name: 'Hydro-Press Forming', desc: 'Fed into the automatic hydraulic-press machine to compact dense 4", 6", and 8" solid cement blocks.' },
+  { step: '05', name: 'Forklift Pallet Stacking', desc: 'Freshly formed green blocks are stacked systematically onto curing pallets using a forklift.' },
+  { step: '06', name: 'Water Curing Yard', desc: 'Moved to open water curing generally for 15 days — extended up to 21 days depending on site conditions.' },
+  { step: '07', name: 'Ready for Dispatch', desc: 'Cured structural blocks staged and loaded onto tippers/flatbeds ready for Bengaluru site delivery.' },
 ];
 
 const COMPARISON_ROWS = [

@@ -55,8 +55,8 @@ export default function PrivacyPolicy() {
             <h2 className="text-white font-display text-2xl mb-3">4. Contact &amp; Data Requests</h2>
             <p>
               To update or request deletion of an enquiry record, email us at{' '}
-              <a href="mailto:jellybriicks@gmail.com" className="text-jelly-rust hover:underline">
-                jellybriicks@gmail.com
+              <a href="mailto:office.jellybriicks@gmail.com" className="text-jelly-rust hover:underline">
+                office.jellybriicks@gmail.com
               </a>{' '}
               or review our{' '}
               <Link to="/terms" className="text-jelly-rust hover:underline">

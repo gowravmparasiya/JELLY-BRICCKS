@@ -19,10 +19,10 @@ export default function Footer() {
             <div className="mt-6">
               <Magnetic>
                 <a
-                  href="mailto:jellybriicks@gmail.com"
+                  href="mailto:office.jellybriicks@gmail.com"
                   className="text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors inline-block"
                 >
-                  JELLYBRIICKS@GMAIL.COM
+                  OFFICE.JELLYBRIICKS@GMAIL.COM
                 </a>
               </Magnetic>
             </div>

@@ -279,7 +279,7 @@ export default function Estimator() {
       'Actual material requirements may vary depending on construction drawings, block dimensions, joint thickness,',
       'workmanship, structural elements, site conditions, and wastage. Estimates do not provide structural design approval,',
       'engineering certification, or a binding material quotation.',
-      'Enquiries: jellybriicks@gmail.com | +91 95130 01155 | Nelamangala, Bengaluru'
+      'Enquiries: office.jellybriicks@gmail.com | +91 95130 01155 | Nelamangala, Bengaluru'
     );
 
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });

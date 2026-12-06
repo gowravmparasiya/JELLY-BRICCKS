@@ -154,8 +154,8 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
     rearFillLight.position.set(3, 2, -6);
     scene.add(rearFillLight);
 
-    const fillLight = new THREE.DirectionalLight('#a8c4db', 0.65);
-    fillLight.position.set(-4, 1, 5);
+    const fillLight = new THREE.DirectionalLight('#dbe4ee', 0.95);
+    fillLight.position.set(-4, 2, 5);
     scene.add(fillLight);
 
     // Subtle Blueprint Floor Grid
@@ -183,7 +183,7 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
 
     // Procedural Material Textures
     const concreteTex = createGranularTexture('#3a3b3d', '#6e7175', '#1d1e20', 2200);
-    const brickTex = createGranularTexture('#484542', '#6b6661', '#262422', 1800);
+    const brickTex = createGranularTexture('#6e7378', '#8d9399', '#4a4e52', 1800);
     const plasterTex = createGranularTexture('#8f8a82', '#b5afa6', '#69645e', 1600);
     const finishTex = createGranularTexture('#c87a5d', '#df967b', '#9c563d', 1100);
 
@@ -323,24 +323,24 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
       structureGroup.add(rod);
     });
 
-    // ── LAYER 2: MASONRY (21 Individual 3D Interlocking Running-Bond Bricks) ──
+    // ── LAYER 2: SOLID BLOCKWORK (21 Individual 3D Interlocking Running-Bond Solid Blocks) ──
     const masonryGroup = new THREE.Group();
     wallRoot.add(masonryGroup);
 
     const masonryMat = trackMat(
       new THREE.MeshStandardMaterial({
         map: brickTex,
-        color: '#6b6863',
-        roughness: 0.82,
-        metalness: 0.04,
-        emissive: new THREE.Color('#c87a5d'),
+        color: '#9aa0a6',
+        roughness: 0.84,
+        metalness: 0.03,
+        emissive: new THREE.Color('#8c939c'),
         emissiveIntensity: 0,
       })
     );
 
     const mortarMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#282624',
+        color: '#34373b',
         roughness: 0.95,
       })
     );
@@ -569,7 +569,7 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
 
       // Subtle emissive highlight pulse on newly focused layer
       concreteMat.emissiveIntensity = curLayer === 0 ? activePulse * 0.35 + 0.03 : 0;
-      masonryMat.emissiveIntensity = curLayer === 1 ? activePulse * 0.35 + 0.03 : 0;
+      masonryMat.emissiveIntensity = curLayer === 1 ? activePulse * 0.24 + 0.04 : 0;
       plasterMat.emissiveIntensity = curLayer === 2 ? activePulse * 0.3 + 0.02 : 0;
       finishMat.emissiveIntensity = curLayer === 3 ? activePulse * 0.25 + 0.02 : 0;
 

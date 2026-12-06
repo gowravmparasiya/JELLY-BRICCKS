@@ -203,25 +203,6 @@ export default function JourneyMap({ onOpenHeritage }) {
               );
             })}
           </div>
-
-          {/* State Fill Color Key (below map silhouette) */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[9px] tracking-[0.18em] uppercase font-bold text-white/80 pointer-events-none">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-sm bg-[#FF8C1A] border border-white/30" />
-              GJ · Kesari
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-sm bg-[#3730A3] border border-white/30" />
-              AP · Indigo
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-sm overflow-hidden flex flex-col border border-white/30">
-                <span className="flex-1 bg-[#FACC15]" />
-                <span className="flex-1 bg-[#DC2626]" />
-              </span>
-              KA · State Flag
-            </span>
-          </div>
         </div>
 
         {/* RIGHT — Milestone Timeline (scrolls naturally with the document) */}

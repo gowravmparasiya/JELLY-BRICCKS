@@ -59,6 +59,45 @@ export const articlesData = [
     `,
   },
   {
+    id: 8,
+    title: 'Local 6-Inch AAC Block Supply & Covered Truck Logistics Across Bengaluru',
+    category: 'LOGISTICS & SUPPLY',
+    date: 'DEC 06',
+    readTime: '4 MIN READ',
+    image: '/assets/journal-aac-local-truck.jpg',
+    secondaryImage: '/assets/journal-aac-container-ka25.jpg',
+    secondaryCaption: 'Closed-container local dispatch (KA25AA3636) stacked floor-to-sidewall with 6-inch light-grey AAC blocks ready for unloading.',
+    excerpt:
+      'How covered freight carriers, tight floor stacking, and local transport coordination keep 6-inch (600 × 200 × 150 mm) AAC blocks dry, square-edged, and ready for thin-bed walling.',
+    content: `
+      <p>Getting 6-inch Autoclaved Aerated Concrete (AAC) blocks from yard to site in clean shape requires a completely different transport setup than moving solid cement blocks or crushed granite. Solid concrete blocks handle tipper unloading; wire-cut AAC blocks do not. Because each nominal 600 × 200 × 150 mm block is light, cellular, and precision-cut for 3–4 mm thin-bed adhesive joints, corner chips or soaked blocks slow down masons the moment unloading starts.</p>
+      <br/>
+      <h3 class="text-2xl font-display text-white my-6">Why Covered Container &amp; Tarpaulin Carriers Matter Locally</h3>
+      <p>Across Bengaluru, Nelamangala, Peenya, and Outer Ring Road corridors, sudden rain showers and long stops at uneven speed breakers can ruin an open-bed load. Even when driving a short local run, dispatching 6-inch AAC blocks inside closed metal containers or tarpaulin-roofed freight bodies protects every course from road spray, dust, and rainwater.</p>
+      <br/>
+      <p>Inside the truck bed, loaders pack blocks tightly edge-to-edge against the timber or steel sidewalls with zero loose gaps across tiers. Keeping every row snug prevents stacks from shifting when a lorry brakes through city traffic or reverses up a steep basement ramp.</p>
+      <br/>
+      <h3 class="text-2xl font-display text-white my-6">Coordinating Local Supply &amp; Dedicated Truck Rentals</h3>
+      <p>Different plots around Bengaluru come with very different gate clearances and storage space. A wide commercial apartment layout can take full container loads directly beside the hoist, while tight residential lanes often need smaller covered goods carriers timed around early-morning entry windows.</p>
+      <br/>
+      <ul class="list-disc pl-6 space-y-2 my-4 text-white/75">
+        <li><strong>Matched fleet sizing:</strong> Depending on street width and overhead cables near the plot, loads move either in full enclosed container trucks or agile covered freight lorries booked specifically for local site runs.</li>
+        <li><strong>Direct plant supply or transport hire flexibility:</strong> Contractors who need scheduled multi-floor drops can arrange plant-coordinated loads directly, or pair material dispatch with dedicated local freight vehicle rentals when hauling mixed batches between yard and project sites.</li>
+        <li><strong>Clean manual hand-unloading:</strong> Unlike aggregate tippers that dump material in one heap, neat layered stacking lets site labour pass blocks two at a time onto raised wooden battens or dry basement slabs without cracking outer faces.</li>
+      </ul>
+      <br/>
+      <h3 class="text-2xl font-display text-white my-6">On-Site Handling After Delivery</h3>
+      <p>Once a covered load pulls up at the gate, a few quick habits protect block accuracy until the walling crew finishes lifting the floor:</p>
+      <ul class="list-disc pl-6 space-y-2 my-4 text-white/75">
+        <li><strong>Stack off wet soil:</strong> Set first courses on wooden planks, pallets, or clean concrete aprons rather than bare mud so capillary moisture does not wick into the bottom tier.</li>
+        <li><strong>Keep thin-bed surfaces crisp:</strong> Avoid dumping blocks carelessly near steel-cutting zones; clean square edges let masons run 3–4 mm block-joining adhesive cleanly with minimal plaster coat later.</li>
+        <li><strong>Stage by floor requirement:</strong> Because 6-inch AAC blocks cover larger wall face per unit at lower dead weight than dense masonry, splitting deliveries floor by floor keeps corridors uncluttered while structural curing finishes above.</li>
+      </ul>
+      <br/>
+      <p>Need 6-inch AAC blocks scheduled for a Nelamangala or Bengaluru site, or coordinating closed-body lorry loads for phased floor drops? Check rough wall quantities first in <strong>JELLY ESTIMATE</strong> or reach out to our dispatch desk on <strong>9513001155</strong> to plan truck size and delivery timing around your gate schedule.</p>
+    `,
+  },
+  {
     id: 1,
     title: 'The Shift to Manufactured Sand in Modern Construction',
     category: 'INDUSTRY INSIGHTS',

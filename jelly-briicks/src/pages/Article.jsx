@@ -85,11 +85,6 @@ export default function Article() {
             <span className="text-xs tracking-[0.2em] font-bold text-white/70 uppercase">
               {article.date}
             </span>
-            {article.readTime && (
-              <span className="text-[10px] tracking-[0.2em] font-bold text-jelly-rust uppercase border border-jelly-rust/40 bg-black/60 px-3 py-1">
-                {article.readTime}
-              </span>
-            )}
           </div>
           <h1 className="font-display text-4xl md:text-6xl lg:text-7xl text-white max-w-4xl leading-[1.08]">
             {article.title}

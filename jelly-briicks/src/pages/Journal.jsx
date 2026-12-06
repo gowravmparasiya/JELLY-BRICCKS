@@ -70,7 +70,7 @@ export default function Journal() {
           </div>
           <div className="lg:w-1/2 flex flex-col justify-center">
             <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-4">
-              {featured.category} — {featured.date}{featured.readTime ? ` · ${featured.readTime}` : ''}
+              {featured.category} — {featured.date}
             </div>
             <h2 className="font-display text-4xl md:text-5xl text-white group-hover:text-jelly-rust transition-colors leading-tight mb-6">
               {featured.title}

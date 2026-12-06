@@ -82,9 +82,9 @@ export const articlesData = [
     title: 'Hydraulic Pressing & Extended Water Curing in Solid Cement Blocks',
     category: 'TECHNICAL SERIES',
     date: 'SEP 28',
-    image: '/assets/journal-delivery-truck.jpg',
-    secondaryImage: '/assets/6-inch-solid-blocks.jpg',
-    secondaryCaption: 'Yard-cured hydro-pressed solid cement block stack prior to dispatch.',
+    image: '/assets/journal-forklift-loading.jpg',
+    secondaryImage: '/assets/journal-delivery-truck.jpg',
+    secondaryCaption: 'Jelly Briicks (9513001155) branded hydro-pressed solid cement blocks unloaded directly on site beside the tipper trailer.',
     excerpt:
       'How controlled automatic hydraulic compaction and 15–21 day extended water curing shape solid cement block consistency.',
     content: `

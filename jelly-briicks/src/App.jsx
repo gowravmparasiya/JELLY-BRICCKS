@@ -1,6 +1,6 @@
 import { useState, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import SmoothScroll from './components/SmoothScroll';
 import PreLoader from './components/PreLoader';
 import Navigation from './components/Navigation';
@@ -24,7 +24,7 @@ const Manufacturing = lazy(() => import('./pages/Manufacturing'));
 const Estimator = lazy(() => import('./pages/Estimator'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 
-/* ── Staggered Solid Block Course Route Transition (no transform on content wrapper so sticky works) ── */
+/* ── Lightweight Editorial Route Transition (opacity-only wrapper preserves position:sticky) ── */
 const PageWrapper = ({ children }) => {
   return (
     <>
@@ -32,37 +32,20 @@ const PageWrapper = ({ children }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         className="w-full h-full"
       >
         {children}
       </motion.div>
 
-      {/* Course 1 — Top Block Band */}
+      {/* Subtle non-blocking top concrete-grey route transition hairline */}
       <motion.div
-        initial={{ x: '0%' }}
-        animate={{ x: '100%' }}
-        exit={{ x: '0%' }}
-        transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-        className="fixed top-0 left-0 right-0 h-1/3 bg-[#080808] z-[100] pointer-events-none border-b border-white/[0.08]"
-      />
-
-      {/* Course 2 — Middle Concrete Block Band */}
-      <motion.div
-        initial={{ x: '0%' }}
-        animate={{ x: '-100%' }}
-        exit={{ x: '0%' }}
-        transition={{ duration: 0.42, delay: 0.04, ease: [0.76, 0, 0.24, 1] }}
-        className="fixed top-1/3 left-0 right-0 h-1/3 bg-[#0c0c0c] z-[100] pointer-events-none border-y border-white/15"
-      />
-
-      {/* Course 3 — Bottom Block Band */}
-      <motion.div
-        initial={{ x: '0%' }}
-        animate={{ x: '100%' }}
-        exit={{ x: '0%' }}
-        transition={{ duration: 0.4, delay: 0.08, ease: [0.76, 0, 0.24, 1] }}
-        className="fixed bottom-0 left-0 right-0 h-1/3 bg-[#080808] z-[100] pointer-events-none border-t border-white/[0.08]"
+        initial={{ scaleX: 0, opacity: 0.9 }}
+        animate={{ scaleX: 1, opacity: 0 }}
+        exit={{ scaleX: 0, opacity: 0.45 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        style={{ originX: 0 }}
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#9ca3af] via-white/80 to-transparent z-[100] pointer-events-none"
       />
     </>
   );
@@ -149,28 +132,30 @@ function App() {
   };
 
   return (
-    <Router>
-      <SmoothScroll>
-        <ScrollToTop />
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <SmoothScroll>
+          <ScrollToTop />
 
-        <AnimatePresence>
-          {showPreloader && <PreLoader onComplete={handlePreloaderComplete} />}
-        </AnimatePresence>
+          <AnimatePresence>
+            {showPreloader && <PreLoader onComplete={handlePreloaderComplete} />}
+          </AnimatePresence>
 
-        {/* Main content wrapper — footer peeks from behind */}
-        <div className="relative z-10 bg-[#080808]">
-          <div className="min-h-[100dvh] flex flex-col overflow-clip">
-            <Navigation />
-            <main className="flex-grow">
-              <AnimatedRoutes ready={!showPreloader} />
-            </main>
+          {/* Main content wrapper — footer peeks from behind */}
+          <div className="relative z-10 bg-[#080808]">
+            <div className="min-h-[100dvh] flex flex-col overflow-clip">
+              <Navigation />
+              <main className="flex-grow">
+                <AnimatedRoutes ready={!showPreloader} />
+              </main>
+            </div>
           </div>
-        </div>
 
-        {/* Footer */}
-        <Footer />
-      </SmoothScroll>
-    </Router>
+          {/* Footer */}
+          <Footer />
+        </SmoothScroll>
+      </Router>
+    </MotionConfig>
   );
 }
 

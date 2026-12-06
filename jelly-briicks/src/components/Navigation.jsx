@@ -110,11 +110,11 @@ export default function Navigation() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-[60] bg-black/98 backdrop-blur-2xl flex flex-col"
           >
             {/* Close Button */}
-            <div className="h-24 flex items-center justify-end px-8">
+            <div className="h-20 md:h-24 flex items-center justify-end px-5 sm:px-8">
               <button
                 onClick={() => setMenuOpen(false)}
                 className="text-white/60 hover:text-white transition-colors p-2"
@@ -134,9 +134,9 @@ export default function Navigation() {
                 {navLinks.map((link, i) => (
                   <motion.div
                     key={link.name}
-                    initial={{ opacity: 0, x: -30 }}
+                    initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4, delay: (i + 1) * 0.05 }}
+                    transition={{ duration: 0.28, delay: i * 0.035, ease: [0.22, 1, 0.36, 1] }}
                     className="flex flex-col gap-3"
                   >
                     <Link

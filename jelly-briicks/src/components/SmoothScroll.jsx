@@ -8,11 +8,16 @@ export default function SmoothScroll({ children }) {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      return undefined;
+    }
+
     const lenis = new Lenis({
-      lerp: 0.1,
+      lerp: 0.12,
       smoothWheel: true,
       wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.4,
     });
 
     lenisRef.current = lenis;
@@ -24,9 +29,14 @@ export default function SmoothScroll({ children }) {
     };
     rafId = requestAnimationFrame(raf);
 
-    // Keep Lenis scroll limits synced as lazy routes or sticky sections resize
+    // Coalesce ResizeObserver updates cleanly onto animation frames
+    let resizeFrame = 0;
     const ro = new ResizeObserver(() => {
-      lenis.resize();
+      if (resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        lenis.resize();
+      });
     });
     ro.observe(document.body);
 
@@ -38,6 +48,7 @@ export default function SmoothScroll({ children }) {
 
     return () => {
       window.removeEventListener('jelly:scroll-lock', handleScrollLock);
+      if (resizeFrame) cancelAnimationFrame(resizeFrame);
       ro.disconnect();
       cancelAnimationFrame(rafId);
       lenis.destroy();
@@ -45,10 +56,12 @@ export default function SmoothScroll({ children }) {
     };
   }, []);
 
-  // Reset Lenis internal scroll target cleanly on route change
+  // Reset scroll cleanly on route change whether Lenis is active or bypassed
   useEffect(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
   }, [pathname]);
 

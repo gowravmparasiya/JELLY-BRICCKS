@@ -1,41 +1,43 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 // Running-bond solid block stack: 3 base blocks -> 2 interlock blocks -> 1 crown solid block (all concrete grey)
 const BLOCKS = [
   // Row 1 (Foundation) — bottom center y = 104
-  { id: 'b1', x: 16, y: 104, w: 68, h: 30, delay: 0.04, fill: '#525860', stroke: 'rgba(255,255,255,0.28)' },
-  { id: 'b2', x: 90, y: 104, w: 68, h: 30, delay: 0.12, fill: '#606770', stroke: 'rgba(255,255,255,0.32)' },
-  { id: 'b3', x: 164, y: 104, w: 68, h: 30, delay: 0.2, fill: '#575d66', stroke: 'rgba(255,255,255,0.28)' },
+  { id: 'b1', x: 16, y: 104, w: 68, h: 30, delay: 0.03, fill: '#525860', stroke: 'rgba(255,255,255,0.28)' },
+  { id: 'b2', x: 90, y: 104, w: 68, h: 30, delay: 0.09, fill: '#606770', stroke: 'rgba(255,255,255,0.32)' },
+  { id: 'b3', x: 164, y: 104, w: 68, h: 30, delay: 0.15, fill: '#575d66', stroke: 'rgba(255,255,255,0.28)' },
   // Row 2 (Interlock) — middle y = 68
-  { id: 'b4', x: 53, y: 68, w: 68, h: 30, delay: 0.3, fill: '#6e7580', stroke: 'rgba(255,255,255,0.36)' },
-  { id: 'b5', x: 127, y: 68, w: 68, h: 30, delay: 0.38, fill: '#7a828e', stroke: 'rgba(255,255,255,0.38)' },
+  { id: 'b4', x: 53, y: 68, w: 68, h: 30, delay: 0.22, fill: '#6e7580', stroke: 'rgba(255,255,255,0.36)' },
+  { id: 'b5', x: 127, y: 68, w: 68, h: 30, delay: 0.28, fill: '#7a828e', stroke: 'rgba(255,255,255,0.38)' },
   // Row 3 (Crown Block) — crown y = 32 (Concrete grey matching Solid Cement Blocks)
-  { id: 'b6', x: 90, y: 32, w: 68, h: 30, delay: 0.48, fill: '#8e96a3', stroke: 'rgba(229,231,235,0.75)', keystone: true },
+  { id: 'b6', x: 90, y: 32, w: 68, h: 30, delay: 0.35, fill: '#8e96a3', stroke: 'rgba(229,231,235,0.75)', keystone: true },
 ];
 
 export default function PreLoader({ onComplete }) {
+  const prefersReducedMotion = useReducedMotion();
+
   useEffect(() => {
-    const timer = setTimeout(onComplete, 1150);
+    const timer = setTimeout(onComplete, prefersReducedMotion ? 220 : 900);
     return () => clearTimeout(timer);
-  }, [onComplete]);
+  }, [onComplete, prefersReducedMotion]);
 
   return (
     <motion.div
       key="preloader"
       className="fixed inset-0 z-[100] flex flex-col justify-between text-white overflow-hidden pointer-events-auto"
-      exit={{ pointerEvents: 'none', transition: { duration: 0.55 } }}
+      exit={{ pointerEvents: 'none', transition: { duration: 0.42 } }}
     >
       {/* Split Architectural Exit Curtains (Left & Right interlocking halves) */}
       <motion.div
         initial={{ x: '0%' }}
-        exit={{ x: '-100%', transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
-        className="absolute top-0 bottom-0 left-0 w-1/2 bg-[#050505] border-r border-white/[0.06] pointer-events-none"
+        exit={{ x: '-100%', transition: { duration: 0.44, ease: [0.65, 0, 0.35, 1] } }}
+        className="absolute top-0 bottom-0 left-0 w-1/2 bg-[#050505] border-r border-white/[0.06] pointer-events-none will-change-transform"
       />
       <motion.div
         initial={{ x: '0%' }}
-        exit={{ x: '100%', transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
-        className="absolute top-0 bottom-0 right-0 w-1/2 bg-[#050505] border-l border-white/[0.06] pointer-events-none"
+        exit={{ x: '100%', transition: { duration: 0.44, ease: [0.65, 0, 0.35, 1] } }}
+        className="absolute top-0 bottom-0 right-0 w-1/2 bg-[#050505] border-l border-white/[0.06] pointer-events-none will-change-transform"
       />
 
       {/* Subtle central concrete hairline that flashes before splitting */}

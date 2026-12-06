@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export default function ImageReveal({
   src,
@@ -7,10 +7,26 @@ export default function ImageReveal({
   imgClassName = '',
   direction = 'left', // 'left' | 'right' | 'up' | 'down'
   delay = 0,
-  duration = 0.65,
+  duration = 0.5,
   once = true,
   animateNow, // optional boolean: when provided, drives animation state directly instead of whileInView
 }) {
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return (
+      <div className={`relative overflow-hidden ${className}`}>
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className={`w-full h-full object-cover ${imgClassName}`}
+        />
+      </div>
+    );
+  }
+
   const curtainVariants = {
     left: { hidden: { x: '0%' }, visible: { x: '101%' } },
     right: { hidden: { x: '0%' }, visible: { x: '-101%' } },
@@ -34,25 +50,25 @@ export default function ImageReveal({
 
   return (
     <motion.div className={`relative overflow-hidden ${className}`} {...containerProps}>
-      {/* The image underneath — starts zoomed in, scales to normal */}
+      {/* The image underneath — subtle GPU scale settle */}
       <motion.img
         src={src}
         alt={alt}
         loading="lazy"
         decoding="async"
-        className={`w-full h-full object-cover ${imgClassName}`}
+        className={`w-full h-full object-cover will-change-transform ${imgClassName}`}
         variants={{
-          hidden: { scale: 1.18, opacity: 0 },
+          hidden: { scale: 1.08, opacity: 0 },
           visible: { scale: 1, opacity: 1 },
         }}
-        transition={{ duration: duration * 1.25, delay: delay + 0.05, ease: [0.33, 1, 0.68, 1] }}
+        transition={{ duration: duration * 1.15, delay: delay + 0.04, ease: [0.22, 1, 0.36, 1] }}
       />
 
-      {/* The curtain overlay */}
+      {/* Sleek obsidian-stone reveal curtain */}
       <motion.div
-        className="absolute inset-0 bg-jelly-rust z-10 pointer-events-none"
+        className="absolute inset-0 bg-[#121212] border border-white/10 z-10 pointer-events-none will-change-transform"
         variants={curtainVar}
-        transition={{ duration, delay, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration, delay, ease: [0.65, 0, 0.35, 1] }}
       />
     </motion.div>
   );

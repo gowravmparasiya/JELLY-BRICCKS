@@ -305,38 +305,38 @@ export default function Home({ ready = true }) {
         {/* Rust orb */}
         <div className="absolute inset-0 bg-orb-rust-top pointer-events-none" />
 
-        {/* Content — scales smoothly with viewport height so Headline, CTAs & Marquee always fit above the fold */}
+        {/* Content — larger architectural desktop headline (~20% larger) with tight rhythm so full Hero+CTAs+marquee stay above the fold */}
         <motion.div 
-          className="relative z-10 text-center px-6 max-w-6xl mx-auto my-auto py-3 sm:py-5"
+          className="relative z-10 text-center px-6 max-w-6xl mx-auto my-auto py-2 sm:py-3"
           style={{ opacity: heroOpacity }}
         >
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.7, delay: 0.05 }}
-            className="text-[10px] tracking-[0.42em] sm:tracking-[0.5em] font-bold text-jelly-rust uppercase mb-3 sm:mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+            className="text-[10px] tracking-[0.42em] sm:tracking-[0.5em] font-bold text-jelly-rust uppercase mb-2 sm:mb-3 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
           >
             JELLY BRIICKS BY MARUTII ROCKS · WE BUILT THE BASE.
           </motion.div>
 
-          <h1 className="font-display text-[clamp(2.25rem,min(9.5vw,8.5vh),6.25rem)] text-white leading-[1.12] mb-3 sm:mb-4 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+          <h1 className="font-display text-[clamp(2.25rem,9.5vw,3.5rem)] md:text-[clamp(3.5rem,min(7.6vw,10.4vh),6.5rem)] text-white leading-[1.08] mb-2.5 sm:mb-3 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
             <span className="block overflow-hidden pb-1">
-              <motion.span className="block" initial={{ y: '100%' }} animate={ready ? { y: 0 } : { y: '100%' }} transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}>
+              <motion.span className="block md:whitespace-nowrap" initial={{ y: '100%' }} animate={ready ? { y: 0 } : { y: '100%' }} transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}>
                 We Built The Base.
               </motion.span>
             </span>
             <span className="block overflow-hidden pb-2 -mt-1">
-              <motion.span className="block italic text-jelly-rust text-glow-rust" initial={{ y: '100%' }} animate={ready ? { y: 0 } : { y: '100%' }} transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}>
+              <motion.span className="block italic text-jelly-rust text-glow-rust md:whitespace-nowrap" initial={{ y: '100%' }} animate={ready ? { y: 0 } : { y: '100%' }} transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}>
                 Blocks &amp; Aggregates.
               </motion.span>
             </span>
           </h1>
 
           <motion.p initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.75, delay: 0.34 }}
-            className="text-sm sm:text-base md:text-lg text-white/80 font-light max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
+            className="text-sm sm:text-base md:text-lg text-white/80 font-light max-w-2xl mx-auto leading-snug sm:leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
           >
             Hydro-pressed solid cement &amp; AAC blocks alongside aggregates, M-Sand, P-Sand, and C-Sand — serving Bengaluru from Nelamangala.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.75, delay: 0.44 }}
-            className="mt-5 sm:mt-6 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5"
+            className="mt-4 sm:mt-5 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5"
           >
             <Magnetic>
               <Link

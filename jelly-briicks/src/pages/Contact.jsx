@@ -71,8 +71,8 @@ export default function Contact() {
               <h3 className="font-display text-3xl text-white mb-4">Corporate Studio<span className="text-jelly-rust">.</span></h3>
               <p className="text-white/60 font-light leading-loose text-sm">
                 Jelly Briicks — Marutii Rocks<br />
-                Nelamangala, Bengaluru Rural<br />
-                Bengaluru, India
+                Kunigal Bypass Rd, Visveswarapura<br />
+                Nelamangala Town, Karnataka 562123
               </p>
               <a href="mailto:office.jellybriicks@gmail.com" className="block mt-6 text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors uppercase">
                 office.jellybriicks@gmail.com
@@ -105,7 +105,7 @@ export default function Contact() {
                 <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-white/[0.06] group-hover:border-jelly-rust/40 transition-colors mb-3">
                   <iframe
                     title="Marutii Rocks (Jelly Briicks) Google Business Location"
-                    src="https://maps.google.com/maps?q=MARUTII+ROCKS+(JELLY+BRIICKS),+Nelamangala,+Karnataka&ll=13.0994004,77.3849762&z=16&ie=UTF8&iwloc=&output=embed"
+                    src="https://www.google.com/maps?cid=16655880860491447083&output=embed"
                     width="100%"
                     height="100%"
                     className="pointer-events-none opacity-65 group-hover:opacity-95 transition-opacity"

@@ -139,7 +139,7 @@ export default function Footer() {
               <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-white/[0.06] group-hover:border-jelly-rust/40 transition-colors mb-3">
                 <iframe
                   title="Marutii Rocks (Jelly Briicks) Google Business Location"
-                  src="https://maps.google.com/maps?q=MARUTII+ROCKS+(JELLY+BRIICKS),+Nelamangala,+Karnataka&ll=13.0994004,77.3849762&z=16&ie=UTF8&iwloc=&output=embed"
+                  src="https://www.google.com/maps?cid=16655880860491447083&output=embed"
                   width="100%"
                   height="100%"
                   className="pointer-events-none opacity-65 group-hover:opacity-95 transition-opacity grayscale"
@@ -156,7 +156,9 @@ export default function Footer() {
             <p className="text-xs text-white/55 font-light leading-relaxed">
               Marutii Rocks (Jelly Briicks)
               <br />
-              Nelamangala, Bengaluru Rural, India
+              Kunigal Bypass Rd, Visveswarapura
+              <br />
+              Nelamangala, Bengaluru 562123
             </p>
           </div>
         </div>

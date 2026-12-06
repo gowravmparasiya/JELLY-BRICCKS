@@ -129,33 +129,34 @@ export default function Footer() {
               Find Us
             </h4>
             <a
-              href="https://maps.app.goo.gl/qWEMxWeKxUnFuATQ6"
+              href="https://www.google.com/maps/place/MARUTII+ROCKS+(JELLY+BRIICKS)/@13.0994004,77.3849762,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae254a52de1757:0xe72593655ed1fb2b!8m2!3d13.0994004!4d77.3849762!16s%2Fg%2F11t27zjt3q"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Open Marutii Rocks (Jelly Briicks) Google Business Profile in Google Maps"
               className="block group"
             >
               {/* Map Preview iframe */}
               <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-white/[0.06] group-hover:border-jelly-rust/40 transition-colors mb-3">
                 <iframe
-                  title="Jelly Briicks Location"
-                  src="https://maps.google.com/maps?q=Nelamangala,Bengaluru&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                  title="Marutii Rocks (Jelly Briicks) Google Business Location"
+                  src="https://maps.google.com/maps?q=MARUTII+ROCKS+(JELLY+BRIICKS),+Nelamangala,+Karnataka&ll=13.0994004,77.3849762&z=16&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="100%"
-                  className="opacity-60 group-hover:opacity-90 transition-opacity grayscale"
+                  className="pointer-events-none opacity-65 group-hover:opacity-95 transition-opacity grayscale"
                   style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg)' }}
                   loading="lazy"
                   allowFullScreen
                 />
-                <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-3 left-3 text-[9px] tracking-[0.2em] font-bold text-white/70 uppercase">
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                <div className="absolute bottom-3 left-3 text-[9px] tracking-[0.2em] font-bold text-white/85 group-hover:text-jelly-rust transition-colors uppercase">
                   Open in Maps ↗
                 </div>
               </div>
             </a>
-            <p className="text-xs text-white/45 font-light leading-relaxed">
-              Nelamangala, Bengaluru Rural
+            <p className="text-xs text-white/55 font-light leading-relaxed">
+              Marutii Rocks (Jelly Briicks)
               <br />
-              Bengaluru, India
+              Nelamangala, Bengaluru Rural, India
             </p>
           </div>
         </div>

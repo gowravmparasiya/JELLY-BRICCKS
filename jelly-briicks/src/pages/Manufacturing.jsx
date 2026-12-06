@@ -7,14 +7,13 @@ import Magnetic from '../components/Magnetic';
 import ManufacturingJourney from '../components/ManufacturingJourney';
 
 const STAGES = [
-  { step: '01', name: 'Truck Arrival & Unloading', desc: 'Raw 6 mm aggregates, stone dust, and cement arrive by tipper truck and unload into dedicated yard bays.' },
-  { step: '02', name: 'Batching Plant (JCB Weigh-Bin)', desc: 'Loaded via JCB into the multi-compartment batching bin for accurate weight-based measurement.' },
-  { step: '03', name: 'Conveyor Belt Transfer', desc: 'Proportioned raw materials travel smoothly up an inclined conveyor directly into the mixer chute.' },
-  { step: '04', name: 'Planetary Concrete Mixer', desc: 'Aggregates, stone dust, cement, and controlled water blend uniformly inside our planetary mixer.' },
-  { step: '05', name: 'Main Machine Pressing', desc: 'Automatic hydraulic-press rams punch and compact uniform 4", 6", and 8" solid cement blocks.' },
-  { step: '06', name: 'Forklift Pallet Stacking', desc: 'Freshly formed green blocks are lifted and stacked systematically onto curing pallets via forklift.' },
-  { step: '07', name: 'Water Curing Yard', desc: 'Moved to open water curing generally for 15 days — extended up to 21 days depending on site conditions.' },
-  { step: '08', name: 'Ready for Dispatch', desc: 'Cured structural blocks staged and loaded onto tippers/flatbeds ready for Bengaluru site delivery.' },
+  { step: '01', name: 'Batching Plant', desc: 'Raw 6 mm aggregates, stone dust, and cement are loaded by JCB into multi-compartment weigh-bins for accurate batch measurement.' },
+  { step: '02', name: 'Conveyor Transfer', desc: 'Measured raw materials travel smoothly up an inclined belt conveyor directly into the mixer charging chute.' },
+  { step: '03', name: 'Planetary Concrete Mixer', desc: 'Aggregates, stone dust, cement, and controlled water blend uniformly inside our planetary mixer.' },
+  { step: '04', name: 'Main Machine Hydraulic Press', desc: 'Automatic hydraulic-press rams punch and compact uniform 4", 6", and 8" solid cement blocks inside steel molds.' },
+  { step: '05', name: 'Forklift Transport to Curing', desc: 'Freshly formed green block pallets are picked up by forklift and transported smoothly to the water curing zone.' },
+  { step: '06', name: 'Water Curing Yard', desc: 'Blocks undergo normal open water curing — generally 15 days and extended up to 21 days depending on site conditions.' },
+  { step: '07', name: 'Final Dispatch Stacking', desc: 'Cured blocks are shifted to the dispatch side by forklift and arranged into tight, neat dispatch-ready cube bundles.' },
 ];
 
 const COMPARISON_ROWS = [
@@ -67,7 +66,7 @@ export default function Manufacturing() {
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
       <SeoHead
         title="Hydraulic Cement Block Manufacturing & Water Curing | Jelly Briicks Bengaluru"
-        description="Explore the 8-stage automated plant workflow from batching plant, conveyor, planetary mixer, and hydraulic pressing to forklift stacking, 15–21 day water curing, and dispatch at Jelly Briicks by Marutii Rocks in Nelamangala, Bengaluru."
+        description="Explore the 7-stage automated plant workflow from batching plant, conveyor, planetary mixer, and hydraulic press to forklift curing transfer, 15–21 day water curing, and final dispatch cube stacking at Jelly Briicks by Marutii Rocks in Nelamangala, Bengaluru."
         keywords={[
           'hydraulic cement block manufacturing Bengaluru',
           'automatic hydraulic press solid blocks',
@@ -123,10 +122,10 @@ export default function Manufacturing() {
       {/* Interactive Scroll-Driven 3D Production Lifecycle */}
       <ManufacturingJourney />
 
-      {/* 8-Stage Manufacturing Process */}
+      {/* 7-Stage Manufacturing Process */}
       <section className="px-6 md:px-20 py-20 border-b border-white/[0.06]">
         <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-4">
-          01 — EIGHT-STAGE PLANT WORKFLOW
+          01 — SEVEN-STAGE PLANT WORKFLOW
         </div>
         <h2 className="font-display text-4xl md:text-5xl text-white mb-12">
           Quality begins with the process<span className="text-jelly-rust">.</span>

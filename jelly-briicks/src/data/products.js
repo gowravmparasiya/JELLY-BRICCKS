@@ -169,6 +169,11 @@ export const productsData = [
     grade: 'SKU: AAC-04 · Lightweight Partition',
     specs: ['Nominal Size: 600 × 200 × 100 mm', 'Low Structural Dead-Load', 'Precision Wire-Cut Finish'],
     img: '/assets/aac-4inch.jpg',
+    gallery: [
+      { src: '/assets/aac-4inch.jpg', label: '4" Cut Profile' },
+      { src: '/assets/aac-4inch-stack.jpg', label: 'Stacked 4" Course' },
+      { src: '/assets/site-4inch-aac-blocks.jpg', label: 'On-Site 4" Batch' },
+    ],
     siteImg: '/assets/site-4inch-aac-blocks.jpg',
     siteCaption: 'Actual Site Delivery — Stacked 4-Inch AAC Blocks (Jelly Briicks Branded Batch)',
     overview:
@@ -199,6 +204,11 @@ export const productsData = [
     grade: 'SKU: AAC-06 · Multi-Storey Walling',
     specs: ['Nominal Size: 600 × 200 × 150 mm', 'Thermal & Sound Insulation', '600 × 200 mm Large Face'],
     img: '/assets/aac-6inch.png',
+    gallery: [
+      { src: '/assets/aac-6inch.png', label: '6" Block Trio' },
+      { src: '/assets/aac-6inch.jpg', label: 'Stacked 6" Course' },
+      { src: '/assets/site-6inch-aac-blocks.jpg', label: 'On-Site 6" Batch' },
+    ],
     siteImg: '/assets/site-6inch-aac-blocks.jpg',
     siteCaption: 'Actual Site Delivery — Stacked 6-Inch AAC Blocks (Jelly Briicks Branded Batch)',
     extraShowcases: [
@@ -236,9 +246,9 @@ export const productsData = [
     specs: ['Nominal Size: 600 × 200 × 200 mm', 'Enhanced Acoustic Buffer', 'Lightweight 200 mm Profile'],
     img: '/assets/aac-8inch.jpg',
     gallery: [
-      { src: '/assets/aac-8inch.jpg', label: 'Stacked Profile' },
-      { src: '/assets/aac-8inch-angle.jpg', label: 'Close-Up Profile' },
-      { src: '/assets/aac-8inch.png', label: 'Side & Edge View' },
+      { src: '/assets/aac-8inch.jpg', label: 'Stacked 8" Profile' },
+      { src: '/assets/aac-8inch-stack.jpg', label: '200mm Wide Course' },
+      { src: '/assets/aac-8inch-single.jpg', label: 'Single 8" Block' },
     ],
     overview:
       'Thick 200 mm white wire-cut AAC block tailored for exterior elevations, fire-rated corridors, and acoustic separation walls where a full 8-inch section is needed without excessive dead weight.',

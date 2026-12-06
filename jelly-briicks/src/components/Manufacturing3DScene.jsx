@@ -100,7 +100,7 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.58;
+    renderer.toneMappingExposure = 1.72;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -138,13 +138,13 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     controls.addEventListener('end', onControlEnd);
 
     // High-clarity Industrial Studio Lighting Rig (bright key + front fill + lifted ground bounce + overhead spotlight)
-    const hemi = new THREE.HemisphereLight('#ffffff', '#525760', 1.7);
+    const hemi = new THREE.HemisphereLight('#ffffff', '#686e78', 2.05);
     scene.add(hemi);
 
-    const ambient = new THREE.AmbientLight('#ffffff', 0.92);
+    const ambient = new THREE.AmbientLight('#ffffff', 1.15);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight('#fff8ef', 3.0);
+    const keyLight = new THREE.DirectionalLight('#fff8ef', 3.4);
     keyLight.position.set(4.5, 9, 6.5);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -157,20 +157,20 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const frontFill = new THREE.DirectionalLight('#e8f2fc', 2.1);
-    frontFill.position.set(-3.2, 4.2, 7.2);
+    const frontFill = new THREE.DirectionalLight('#eef6ff', 2.55);
+    frontFill.position.set(-3.2, 4.4, 7.6);
     scene.add(frontFill);
 
-    const rimLight = new THREE.DirectionalLight('#ffb496', 1.85);
+    const rimLight = new THREE.DirectionalLight('#ffb496', 1.95);
     rimLight.position.set(-5.5, 4.5, -5.0);
     scene.add(rimLight);
 
-    const rightRim = new THREE.DirectionalLight('#d8e6f5', 1.5);
+    const rightRim = new THREE.DirectionalLight('#dceaf8', 1.65);
     rightRim.position.set(5.5, 3.5, -4.5);
     scene.add(rightRim);
 
-    const centerWorkLight = new THREE.PointLight('#fff4e4', 3.5, 14, 1.4);
-    centerWorkLight.position.set(0.2, 3.1, 2.4);
+    const centerWorkLight = new THREE.PointLight('#fff6ea', 4.6, 16, 1.3);
+    centerWorkLight.position.set(0.2, 3.2, 2.8);
     scene.add(centerWorkLight);
 
     // Floor Grid & Shadow Plane
@@ -208,25 +208,25 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
       return m;
     };
 
-    const steelTex = createSurfaceTexture('#666d78', '#87909c', '#454a52', 1200);
-    const mixTex = createSurfaceTexture('#81868e', '#aaafb8', '#555a60', 2200);
-    const greenBlockTex = createSurfaceTexture('#7f868f', '#9da4ad', '#5e646c', 1700);
-    const curedBlockTex = createSurfaceTexture('#9ea4ac', '#bec4cc', '#777c84', 1800);
+    const steelTex = createSurfaceTexture('#6d7480', '#929ba8', '#4c525b', 1200);
+    const mixTex = createSurfaceTexture('#878d96', '#b2b7c0', '#5c6168', 2200);
+    const greenBlockTex = createSurfaceTexture('#8f96a0', '#b2b8c2', '#6c727a', 1700);
+    const curedBlockTex = createSurfaceTexture('#aeb4bc', '#cfd5dd', '#848a92', 1800);
 
     const frameSteelMat = trackMat(
       new THREE.MeshStandardMaterial({
         map: steelTex,
-        color: '#8e96a2',
-        roughness: 0.48,
-        metalness: 0.45,
+        color: '#969eaa',
+        roughness: 0.46,
+        metalness: 0.44,
       })
     );
     const moldSteelMat = trackMat(
       new THREE.MeshStandardMaterial({
         map: steelTex,
-        color: '#a2aab6',
-        roughness: 0.36,
-        metalness: 0.55,
+        color: '#b0b8c4',
+        roughness: 0.34,
+        metalness: 0.52,
       })
     );
     const chromeSteelMat = trackMat(
@@ -283,16 +283,16 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     const greenBlockMat = trackMat(
       new THREE.MeshStandardMaterial({
         map: greenBlockTex,
-        color: '#9fa6af',
-        roughness: 0.85,
+        color: '#b2bac4',
+        roughness: 0.82,
         metalness: 0.02,
       })
     );
     const curedBlockMat = trackMat(
       new THREE.MeshStandardMaterial({
         map: curedBlockTex,
-        color: '#bcc2ca',
-        roughness: 0.8,
+        color: '#c8ced6',
+        roughness: 0.78,
         metalness: 0.03,
       })
     );
@@ -321,86 +321,7 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
       parent.add(hub);
     };
 
-    // ── STAGE 01: TRUCK ARRIVAL & RAW MATERIAL UNLOADING ──────────────────────────
-    const stage0Group = new THREE.Group();
-    lineRoot.add(stage0Group);
-
-    const unloadPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(3.8, 0.18, 2.0, 2, 0.02)), frameSteelMat);
-    unloadPad.position.set(0, -1.25, 0);
-    unloadPad.receiveShadow = true;
-    stage0Group.add(unloadPad);
-
-    const mound1 = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.95, 0.78, 24)), wetMixMat);
-    mound1.position.set(1.05, -0.78, 0.12);
-    mound1.castShadow = true;
-    stage0Group.add(mound1);
-
-    const mound2 = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.68, 0.56, 20)), curedBlockMat);
-    mound2.position.set(1.38, -0.9, -0.45);
-    mound2.castShadow = true;
-    stage0Group.add(mound2);
-
-    const truckChassis = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(2.05, 0.16, 0.88, 2, 0.02)), cabBodyMat);
-    truckChassis.position.set(-0.62, -0.92, 0);
-    truckChassis.castShadow = true;
-    stage0Group.add(truckChassis);
-
-    const truckCab = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(0.64, 0.66, 0.84, 2, 0.04)), accentRustMat);
-    truckCab.position.set(-1.32, -0.51, 0);
-    truckCab.castShadow = true;
-    stage0Group.add(truckCab);
-
-    const truckGlass = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.06, 0.28, 0.72)), windshieldMat);
-    truckGlass.position.set(-1.62, -0.4, 0);
-    stage0Group.add(truckGlass);
-
-    [
-      [-1.32, -1.04, 0.44],
-      [-1.32, -1.04, -0.44],
-      [-0.25, -1.04, 0.44],
-      [-0.25, -1.04, -0.44],
-      [0.2, -1.04, 0.44],
-      [0.2, -1.04, -0.44],
-    ].forEach(([wx, wy, wz]) => addWheel(stage0Group, wx, wy, wz));
-
-    const tipperBedPivot = new THREE.Group();
-    tipperBedPivot.position.set(0.28, -0.82, 0);
-    stage0Group.add(tipperBedPivot);
-
-    const dumperBox = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.32, 0.52, 0.86, 2, 0.025)), chromeSteelMat);
-    dumperBox.position.set(-0.66, 0.28, 0);
-    dumperBox.castShadow = true;
-    tipperBedPivot.add(dumperBox);
-
-    const dumperLoad = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(1.18, 0.18, 0.74)), wetMixMat);
-    dumperLoad.position.set(-0.66, 0.5, 0);
-    tipperBedPivot.add(dumperLoad);
-
-    const unloadCount = 80;
-    const unloadPos = new Float32Array(unloadCount * 3);
-    const unloadSpeeds = [];
-    for (let i = 0; i < unloadCount; i++) {
-      unloadPos[i * 3] = 0.42 + Math.random() * 0.6;
-      unloadPos[i * 3 + 1] = -0.95 + Math.random() * 0.72;
-      unloadPos[i * 3 + 2] = (Math.random() - 0.5) * 0.55;
-      unloadSpeeds.push(0.016 + Math.random() * 0.014);
-    }
-    const unloadGeo = trackGeo(new THREE.BufferGeometry());
-    unloadGeo.setAttribute('position', new THREE.BufferAttribute(unloadPos, 3));
-    const unloadMat = trackMat(
-      new THREE.PointsMaterial({
-        color: '#e6eaef',
-        size: 0.06,
-        transparent: true,
-        opacity: 0.88,
-        depthWrite: false,
-      })
-    );
-    unloadMat.userData = { baseOpacity: 0.88 };
-    const unloadStream = new THREE.Points(unloadGeo, unloadMat);
-    stage0Group.add(unloadStream);
-
-    // ── STAGE 02: BATCHING PLANT (JCB LOADER & WEIGH-BATCHING BINS) ───────────────
+    // ── STAGE 01: BATCHING PLANT (JCB LOADER & WEIGH-BATCHING BINS) ───────────────
     const stage1Group = new THREE.Group();
     lineRoot.add(stage1Group);
 
@@ -625,9 +546,13 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     waterChute.position.set(-0.55, 0.82, -0.15);
     stage3Group.add(waterChute);
 
-    // ── STAGE 05: MAIN MACHINE PRESSING (BRIGHT HIGH-STROKE HYDRAULIC PUNCHING) ────
+    // ── STAGE 04: MAIN MACHINE HYDRAULIC PRESS (BRIGHT HIGH-STROKE PUNCHING) ──────
     const stage4Group = new THREE.Group();
     lineRoot.add(stage4Group);
+
+    const pressCavityLight = new THREE.PointLight('#fff9ee', 3.4, 7.5, 1.15);
+    pressCavityLight.position.set(0, 0.25, 1.45);
+    stage4Group.add(pressCavityLight);
 
     const pressBed = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(2.8, 0.28, 1.8, 2, 0.03)), moldSteelMat);
     pressBed.position.set(0, -1.18, 0);
@@ -711,57 +636,67 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
       ramHeadGroup.add(rod);
     });
 
-    // ── STAGE 06: FORKLIFT STACKING PRESSED BLOCKS ────────────────────────────────
+    // ── STAGE 05: FORKLIFT TRANSPORT TO WATER CURING ZONE ─────────────────────────
     const stage5Group = new THREE.Group();
     lineRoot.add(stage5Group);
 
-    const stackPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(3.8, 0.18, 2.0, 2, 0.02)), frameSteelMat);
+    const stackPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(4.1, 0.18, 2.0, 2, 0.02)), frameSteelMat);
     stackPad.position.set(0, -1.25, 0);
     stackPad.receiveShadow = true;
     stage5Group.add(stackPad);
 
     const forkStackBlockGeo = trackGeo(new RoundedBoxGeometry(0.42, 0.28, 0.36, 2, 0.015));
+
+    // Destination Water Curing Zone Bay marker & resting cured stack (Right side)
+    const curingZoneBay = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.45, 0.06, 1.35, 2, 0.01)), moldSteelMat);
+    curingZoneBay.position.set(1.18, -1.14, 0);
+    stage5Group.add(curingZoneBay);
+
     const yardPallet = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.1, 0.08, 0.96, 2, 0.01)), palletMat);
-    yardPallet.position.set(1.05, -1.11, 0);
+    yardPallet.position.set(1.22, -1.07, 0);
     stage5Group.add(yardPallet);
 
     for (let r = 0; r < 2; r++) {
       for (let c = 0; c < 2; c++) {
         for (let d = 0; d < 2; d++) {
           const blk = new THREE.Mesh(forkStackBlockGeo, greenBlockMat);
-          blk.position.set(0.82 + c * 0.45, -0.92 + r * 0.3, -0.2 + d * 0.4);
+          blk.position.set(0.99 + c * 0.45, -0.88 + r * 0.3, -0.2 + d * 0.4);
           blk.castShadow = true;
           stage5Group.add(blk);
         }
       }
     }
 
-    const forkBody = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.18, 0.56, 0.82, 2, 0.04)), jcbAmberMat);
+    // Animated Forklift Vehicle picking up stacked pallet & moving toward curing zone
+    const forkVehicleGroup = new THREE.Group();
+    stage5Group.add(forkVehicleGroup);
+
+    const forkBody = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.14, 0.54, 0.8, 2, 0.04)), jcbAmberMat);
     forkBody.position.set(-0.98, -0.68, 0);
     forkBody.castShadow = true;
-    stage5Group.add(forkBody);
+    forkVehicleGroup.add(forkBody);
 
-    const forkCabFrame = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.76, 0.66, 0.68)), cabBodyMat);
-    forkCabFrame.position.set(-0.96, -0.08, 0);
-    stage5Group.add(forkCabFrame);
+    const forkCabFrame = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.74, 0.64, 0.66)), cabBodyMat);
+    forkCabFrame.position.set(-0.96, -0.09, 0);
+    forkVehicleGroup.add(forkCabFrame);
 
     [
-      [-1.36, -1.04, 0.42],
-      [-1.36, -1.04, -0.42],
+      [-1.34, -1.04, 0.42],
+      [-1.34, -1.04, -0.42],
       [-0.58, -1.04, 0.42],
       [-0.58, -1.04, -0.42],
-    ].forEach(([wx, wy, wz]) => addWheel(stage5Group, wx, wy, wz));
+    ].forEach(([wx, wy, wz]) => addWheel(forkVehicleGroup, wx, wy, wz));
 
     const mastGeo = trackGeo(new THREE.BoxGeometry(0.08, 1.95, 0.09));
     [-0.24, 0.24].forEach((mz) => {
       const rail = new THREE.Mesh(mastGeo, chromeSteelMat);
       rail.position.set(-0.34, -0.18, mz);
       rail.castShadow = true;
-      stage5Group.add(rail);
+      forkVehicleGroup.add(rail);
     });
 
     const forkCarriage = new THREE.Group();
-    stage5Group.add(forkCarriage);
+    forkVehicleGroup.add(forkCarriage);
 
     const carriageBackplate = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.08, 0.48, 0.68)), accentRustMat);
     carriageBackplate.position.set(-0.26, 0, 0);
@@ -778,12 +713,14 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     carriedPallet.position.set(0.32, -0.13, 0);
     forkCarriage.add(carriedPallet);
 
-    for (let c = 0; c < 2; c++) {
-      for (let d = 0; d < 2; d++) {
-        const blk = new THREE.Mesh(forkStackBlockGeo, greenBlockMat);
-        blk.position.set(0.08 + c * 0.46, 0.06, -0.2 + d * 0.4);
-        blk.castShadow = true;
-        forkCarriage.add(blk);
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < 2; c++) {
+        for (let d = 0; d < 2; d++) {
+          const blk = new THREE.Mesh(forkStackBlockGeo, greenBlockMat);
+          blk.position.set(0.08 + c * 0.46, 0.06 + r * 0.3, -0.2 + d * 0.4);
+          blk.castShadow = true;
+          forkCarriage.add(blk);
+        }
       }
     }
 
@@ -853,64 +790,100 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     waterMat.userData = { baseOpacity: 0.8 };
     stage6Group.add(new THREE.Points(waterGeo, waterMat));
 
-    // ── STAGE 08: READY FOR DISPATCH (FLATBED LOADING) ────────────────────────────
+    // ── STAGE 07: FINAL DISPATCH STACKING (FORKLIFT ARRANGING TIGHT CUBE BUNDLE) ───
     const stage7Group = new THREE.Group();
     lineRoot.add(stage7Group);
 
-    const dispatchPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(4.0, 0.18, 2.0, 2, 0.02)), frameSteelMat);
+    const dispatchPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(4.2, 0.18, 2.2, 2, 0.02)), frameSteelMat);
     dispatchPad.position.set(0, -1.25, 0);
     dispatchPad.receiveShadow = true;
     stage7Group.add(dispatchPad);
 
-    const flatbedTruckGroup = new THREE.Group();
-    stage7Group.add(flatbedTruckGroup);
+    // Dispatch Zone Base Plinth & Tight Interlocking 6" Solid Block Cube Bundle (Right Side, matching 6-inch-solid-blocks.jpg)
+    const dispatchCubeBase = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.65, 0.08, 1.5, 2, 0.015)), moldSteelMat);
+    dispatchCubeBase.position.set(0.84, -1.12, 0);
+    stage7Group.add(dispatchCubeBase);
 
-    const dispatchCab = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(0.72, 0.74, 0.96, 2, 0.04)), accentRustMat);
-    dispatchCab.position.set(1.22, -0.45, 0);
-    dispatchCab.castShadow = true;
-    flatbedTruckGroup.add(dispatchCab);
+    const bundleBlockA = trackGeo(new RoundedBoxGeometry(0.46, 0.29, 0.29, 2, 0.012));
+    const bundleBlockB = trackGeo(new RoundedBoxGeometry(0.29, 0.29, 0.46, 2, 0.012));
 
-    const dispatchGlass = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.06, 0.3, 0.8)), windshieldMat);
-    dispatchGlass.position.set(1.56, -0.34, 0);
-    flatbedTruckGroup.add(dispatchGlass);
-
-    const flatbedDeck = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(2.55, 0.16, 1.04, 2, 0.02)), moldSteelMat);
-    flatbedDeck.position.set(-0.46, -0.78, 0);
-    flatbedDeck.castShadow = true;
-    flatbedTruckGroup.add(flatbedDeck);
-
-    [
-      [1.22, -1.04, 0.48],
-      [1.22, -1.04, -0.48],
-      [-0.1, -1.04, 0.48],
-      [-0.1, -1.04, -0.48],
-      [-1.15, -1.04, 0.48],
-      [-1.15, -1.04, -0.48],
-    ].forEach(([wx, wy, wz]) => addWheel(flatbedTruckGroup, wx, wy, wz));
-
-    [-1.05, 0.08].forEach((px) => {
-      const p = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(0.95, 0.08, 0.9, 2, 0.01)), palletMat);
-      p.position.set(px, -0.66, 0);
-      flatbedTruckGroup.add(p);
-
-      const strap = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.96, 0.64, 0.04)), accentRustMat);
-      strap.position.set(px, -0.32, 0);
-      flatbedTruckGroup.add(strap);
-
-      for (let r = 0; r < 2; r++) {
-        for (let c = 0; c < 2; c++) {
-          for (let d = 0; d < 2; d++) {
-            const blk = new THREE.Mesh(forkStackBlockGeo, curedBlockMat);
-            blk.position.set(px - 0.22 + c * 0.44, -0.47 + r * 0.3, -0.2 + d * 0.4);
+    // Neat, tightly packed cross-bonded 4-course cube stack (matches real 6" Solid Block yard bundle)
+    for (let row = 0; row < 4; row++) {
+      const y = -0.92 + row * 0.295;
+      if (row % 2 === 0) {
+        for (let c = 0; c < 3; c++) {
+          for (let d = 0; d < 4; d++) {
+            // Leave top-left corner blocks to be placed or keep crisp tight stack
+            if (row === 3 && c === 0 && d >= 1 && d <= 2) continue;
+            const blk = new THREE.Mesh(bundleBlockA, (c + d + row) % 3 === 0 ? greenBlockMat : curedBlockMat);
+            blk.position.set(0.38 + c * 0.468, y, -0.44 + d * 0.295);
             blk.castShadow = true;
-            flatbedTruckGroup.add(blk);
+            stage7Group.add(blk);
+          }
+        }
+      } else {
+        for (let c = 0; c < 4; c++) {
+          for (let d = 0; d < 3; d++) {
+            const blk = new THREE.Mesh(bundleBlockB, (c + d + row) % 2 === 0 ? curedBlockMat : greenBlockMat);
+            blk.position.set(0.32 + c * 0.296, y, -0.46 + d * 0.468);
+            blk.castShadow = true;
+            stage7Group.add(blk);
           }
         }
       }
+    }
+
+    // Forklift on Left moving cured blocks sideways & placing into the dispatch cube bundle
+    const dispatchForkGroup = new THREE.Group();
+    stage7Group.add(dispatchForkGroup);
+
+    const dForkBody = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.12, 0.52, 0.78, 2, 0.04)), jcbAmberMat);
+    dForkBody.position.set(-1.12, -0.68, 0);
+    dForkBody.castShadow = true;
+    dispatchForkGroup.add(dForkBody);
+
+    const dForkCab = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.7, 0.62, 0.64)), cabBodyMat);
+    dForkCab.position.set(-1.12, -0.1, 0);
+    dispatchForkGroup.add(dForkCab);
+
+    [
+      [-1.46, -1.04, 0.4],
+      [-1.46, -1.04, -0.4],
+      [-0.74, -1.04, 0.4],
+      [-0.74, -1.04, -0.4],
+    ].forEach(([wx, wy, wz]) => addWheel(dispatchForkGroup, wx, wy, wz));
+
+    [-0.22, 0.22].forEach((mz) => {
+      const rail = new THREE.Mesh(mastGeo, chromeSteelMat);
+      rail.position.set(-0.48, -0.18, mz);
+      rail.castShadow = true;
+      dispatchForkGroup.add(rail);
     });
 
+    const dispatchCarriage = new THREE.Group();
+    dispatchForkGroup.add(dispatchCarriage);
+
+    const dBackplate = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.08, 0.46, 0.66)), accentRustMat);
+    dBackplate.position.set(-0.4, 0, 0);
+    dispatchCarriage.add(dBackplate);
+
+    [-0.2, 0.2].forEach((tz) => {
+      const tine = new THREE.Mesh(tineGeo, chromeSteelMat);
+      tine.position.set(0.08, -0.2, tz);
+      dispatchCarriage.add(tine);
+    });
+
+    // Cured sub-bundle carried by forklift to stack cleanly beside/atop the dispatch cube
+    for (let r = 0; r < 2; r++) {
+      for (let d = 0; d < 2; d++) {
+        const blk = new THREE.Mesh(bundleBlockA, curedBlockMat);
+        blk.position.set(0.14, -0.02 + r * 0.295, -0.15 + d * 0.3);
+        blk.castShadow = true;
+        dispatchCarriage.add(blk);
+      }
+    }
+
     const stages = [
-      stage0Group,
       stage1Group,
       stage2Group,
       stage3Group,
@@ -931,7 +904,7 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
       const t = clock.getElapsedTime();
       const targetStage = liveRef.current.activeStage ?? 0;
 
-      // Smooth dolly transition across all 8 stages
+      // Smooth dolly transition across all 7 stages
       focusVal = lerpVal(focusVal, targetStage, 0.1);
 
       stages.forEach((grp, idx) => {
@@ -941,23 +914,12 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
         setGroupOpacity(grp, op);
       });
 
-      // Stage 01: Tipper Truck tilts smoothly up to unload aggregates
-      const dumpCycle = (Math.sin(t * 1.45) + 1) * 0.5;
-      tipperBedPivot.rotation.z = -dumpCycle * 0.55;
-      const uPos = unloadGeo.getAttribute('position');
-      for (let i = 0; i < unloadCount; i++) {
-        let py = uPos.getY(i) - unloadSpeeds[i];
-        if (py < -0.96) py = -0.22;
-        uPos.setY(i, py);
-      }
-      uPos.needsUpdate = true;
-
-      // Stage 02: JCB Boom scoops & lifts aggregate into weigh-batching plant bin
+      // Stage 01: Batching Plant — JCB Boom scoops & lifts aggregate into weigh-batching bin
       const jcbCycle = (Math.sin(t * 1.25) + 1) * 0.5;
       jcbBoomPivot.rotation.z = -0.28 + jcbCycle * 0.92;
       jcbBucketPivot.rotation.z = jcbCycle > 0.72 ? -0.65 : 0.25;
 
-      // Stage 03: Conveyor granules climb the belt and discharge cleanly into mixer chute
+      // Stage 02: Conveyor granules climb the belt and discharge cleanly into mixer chute
       beltChunks.forEach((chunk) => {
         const p = (chunk.userData.phase + t * 0.32) % 1;
         chunk.position.set(-1.38 + p * 2.86, -0.58 + p * 1.06, 0);
@@ -970,12 +932,12 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
       }
       cPos.needsUpdate = true;
 
-      // Stage 04: Planetary Mixer blades spin briskly in wet mix
+      // Stage 03: Planetary Mixer blades spin briskly in wet mix
       mixerRotor.rotation.y = t * 1.65;
 
-      // Stage 05: High-stroke Hydraulic Punching / Pressing into 4 block cavities
+      // Stage 04: Brightly Lit High-Stroke Hydraulic Punching into 4 block cavities
       const rawSin = Math.sin(t * 2.1);
-      const punchCycle = Math.pow((rawSin + 1) * 0.5, 1.6); // crisp punch downward stroke
+      const punchCycle = Math.pow((rawSin + 1) * 0.5, 1.6);
       ramHeadGroup.position.y = -0.35 + punchCycle * 0.85;
       const isImpact = punchCycle < 0.16;
       vibPlate.position.x = isImpact ? Math.sin(t * 60) * 0.018 : 0;
@@ -983,11 +945,12 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
         b.scale.y = isImpact ? 0.92 : 1;
       });
 
-      // Stage 06: Forklift lifts pallet of freshly formed green blocks onto yard stack
-      const liftCycle = (Math.sin(t * 1.3) + 1) * 0.5;
-      forkCarriage.position.y = -0.82 + liftCycle * 0.95;
+      // Stage 05: Forklift lifts pallet of stacked blocks and transports smoothly toward curing zone
+      const carryPhase = (Math.sin(t * 1.05) + 1) * 0.5;
+      forkVehicleGroup.position.x = -0.22 + carryPhase * 0.62;
+      forkCarriage.position.y = -0.78 + Math.sin(carryPhase * Math.PI) * 0.68;
 
-      // Stage 07: Overhead water curing droplets over stacked blocks
+      // Stage 06: Overhead water curing droplets over stacked blocks
       const wPos = waterGeo.getAttribute('position');
       for (let i = 0; i < waterCount; i++) {
         let wy = wPos.getY(i) - waterSpeeds[i];
@@ -996,8 +959,10 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
       }
       wPos.needsUpdate = true;
 
-      // Stage 08: Loaded flatbed dispatch truck ready to roll out
-      flatbedTruckGroup.position.x = Math.sin(t * 0.9) * 0.14;
+      // Stage 07: Forklift moves cured blocks to the dispatch side and places onto tight cube stack
+      const stackPhase = (Math.sin(t * 1.1) + 1) * 0.5;
+      dispatchForkGroup.position.x = -0.24 + stackPhase * 0.46;
+      dispatchCarriage.position.y = -0.74 + Math.sin(stackPhase * Math.PI) * 0.64;
 
       // Ambient idle turntable showcase sway
       const idleActive = !isDragging && t - lastInteractionTime > 1.8;
@@ -1051,7 +1016,7 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     <div
       ref={mountRef}
       className="w-full h-full cursor-grab active:cursor-grabbing touch-pan-y"
-      aria-label="Interactive 3D 8-Stage Block Manufacturing Workflow Model"
+      aria-label="Interactive 3D 7-Stage Block Manufacturing Workflow Model"
     />
   );
 }

@@ -126,7 +126,7 @@ export const productsData = [
     slug: '8-inch',
     grade: 'SKU: SCB-08 · Heavy-Duty Structural',
     specs: ['Nominal Size: 400 × 200 × 200 mm', 'Approx. Strength: ~6 N/mm²', 'Normal Water Curing: 15–21 Days'],
-    img: '/assets/8-inch-bg.png',
+    img: '/assets/8-inch-solid-blocks.jpg',
     overview:
       'Full 8-inch solid concrete walling unit compacted on automatic hydraulic presses from selected 6 mm aggregates, stone dust, and cement — built for thick exterior, compound, and substructure walls.',
     applications: [

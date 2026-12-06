@@ -166,7 +166,7 @@ const MaterialFilter = () => {
     blocks: [
       { name: '4" SOLID BLOCK', image: '/assets/4-inch-block-bg.png', desc: '400×200×100 mm hydro-pressed block (~6 N/mm²).', href: '/products/solid-cement-blocks/4-inch' },
       { name: '6" SOLID BLOCK', image: '/assets/6-inch-solid-blocks.jpg', desc: '400×200×150 mm structural walling block.', href: '/products/solid-cement-blocks/6-inch' },
-      { name: '8" SOLID BLOCK', image: '/assets/8-inch-bg.png', desc: '400×200×200 mm heavy perimeter & plinth block.', href: '/products/solid-cement-blocks/8-inch' },
+      { name: '8" SOLID BLOCK', image: '/assets/8-inch-solid-blocks.jpg', desc: '400×200×200 mm heavy perimeter & plinth block.', href: '/products/solid-cement-blocks/8-inch' },
     ],
     aac: [
       { name: '4" AAC BLOCK', image: '/assets/aac-4inch.jpg', desc: '600×200×100 mm lightweight internal partition unit.', href: '/products/aac-blocks/4-inch' },

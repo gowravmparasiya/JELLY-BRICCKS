@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { findProduct, productsData } from '../data/products';
 
 export default function ProductDetail() {
-  const { category = 'solid-cement-bricks', id = '6-inch' } = useParams();
+  const { category = 'solid-cement-blocks', id = '6-inch' } = useParams();
   const product = findProduct(category, id) || productsData[1];
   const relatedProducts = productsData.filter(
     (p) => p.category === product.category && p.id !== product.id
@@ -75,7 +75,7 @@ export default function ProductDetail() {
 
           <div className="w-full mt-8 pt-6 border-t border-white/[0.06] flex flex-wrap justify-between gap-4 text-xs text-white/50 font-light">
             <span>Direct Quarry &amp; Plant Supply</span>
-            <span>Bengaluru · Karnataka</span>
+            <span>Bengaluru Service</span>
           </div>
         </div>
 

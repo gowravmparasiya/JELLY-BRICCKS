@@ -7,22 +7,22 @@ const applications = [
   {
     code: '01',
     title: 'Foundations & Plinths',
-    materials: '20mm & 40mm Aggregates · M-Sand · 8" Solid Bricks',
+    materials: '20mm & 40mm Aggregates · M-Sand · 8" Solid Cement Blocks',
     desc: 'High-density structural mixes made for footings, retaining walls, and heavy ground-bearing slabs across residential and commercial plots.',
     img: '/assets/agg-20mm.jpg',
   },
   {
     code: '02',
-    title: 'Masonry & Boundary Walls',
-    materials: '4", 6" & 8" Solid Cement Bricks (SCB-04 · 06 · 08)',
-    desc: 'Hydraulic-pressed solid cement bricks water-cured for 15–21 days, providing controlled nominal dimensions for neat mortar joints across residential and compound walls.',
+    title: 'Structural & Boundary Walls',
+    materials: '4", 6" & 8" Hydro-Pressed Solid Cement Blocks (~6 N/mm²)',
+    desc: 'Hydro-pressed solid cement blocks naturally water-cured for 15–21 days, providing controlled nominal dimensions for neat joints across residential and compound walls.',
     img: '/assets/6-inch-solid-blocks.jpg',
   },
   {
     code: '03',
-    title: 'Residential & Multi-Storey Walls',
-    materials: '6" & 8" Solid Cement Blocks',
-    desc: '6-inch and 8-inch solid cement blocks in actual residential construction use — formed in 400×200mm profiles for clean plumb lines subject to structural design.',
+    title: 'Lightweight High-Rise & Framed Infill',
+    materials: '4", 6" & 8" AAC Blocks · 6" Solid Cement Blocks',
+    desc: 'Precision wire-cut AAC blocks for reduced structural dead-load and 6-inch solid cement blocks in actual residential construction across Bengaluru.',
     img: '/assets/house-solid-blocks.jpg',
   },
   {
@@ -30,7 +30,7 @@ const applications = [
     title: 'Concrete Batching & Plastering',
     materials: 'M-Sand · P-Sand · C-Sand · 6mm & 12mm Aggregates',
     desc: 'Crushed stone aggregates and construction sands prepared to support concrete mix workability and wall plaster finishes per site grading specifications.',
-    img: '/assets/sand-crusher.jpg',
+    img: '/assets/sand-2.jpg',
   },
 ];
 
@@ -41,7 +41,7 @@ export default function Applications() {
         <title>Structural Applications | Jelly Briicks by Marutii Rocks</title>
         <meta
           name="description"
-          content="Explore where Jelly Briicks solid cement bricks, solid cement blocks, aggregates, and washed M-Sand perform across residential, commercial, and infrastructure projects."
+          content="Explore where Jelly Briicks hydro-pressed solid cement blocks, AAC blocks, aggregates, and M-Sand perform across residential, commercial, and infrastructure projects."
         />
       </Helmet>
 
@@ -60,7 +60,7 @@ export default function Applications() {
             </span>
           </h1>
           <p className="text-lg text-white/60 font-light leading-relaxed">
-            Matching each material line to its structural job across foundations, masonry envelopes, and concrete batching.
+            Matching each material line to its structural job across foundations, walling envelopes, and concrete batching.
           </p>
         </div>
       </section>

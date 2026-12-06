@@ -257,7 +257,7 @@ export default function Estimator() {
         `Mode: ${MODES.find((m) => m.id === mode)?.label}`,
         `Gross Wall Area: ${blockResult.grossSqFt.toFixed(1)} sq ft (${blockResult.grossSqM.toFixed(2)} m²)`,
         `Total Deductions: ${blockResult.deductionSqFt.toFixed(1)} sq ft (${blockResult.deductionSqM.toFixed(2)} m²)`,
-        `Net Masonry Area: ${blockResult.netSqFt.toFixed(1)} sq ft (${blockResult.netSqM.toFixed(2)} m²)`,
+        `Net Wall Area: ${blockResult.netSqFt.toFixed(1)} sq ft (${blockResult.netSqM.toFixed(2)} m²)`,
         `Joint Allowance: ${blockResult.jointMm} mm | Wastage Allowance: ${blockResult.wastagePct}%`,
         `Blocks Before Wastage: ${blockResult.rawBlocks} units`,
         `Total Estimated Blocks: ${blockResult.estimatedBlocks} units`
@@ -293,6 +293,9 @@ export default function Estimator() {
     trackEvent('estimate_download', { estimator_mode: mode });
   };
 
+  const isAacVariant = variantId.startsWith('aac-');
+  const sizeInches = variantId.includes('4-inch') ? '4"' : variantId.includes('8-inch') ? '8"' : '6"';
+
   const transferUrl =
     mode === 'aggregates' && aggResult
       ? `/contact?material=${encodeURIComponent(
@@ -301,8 +304,8 @@ export default function Estimator() {
           `${aggResult.metricTonnes.toFixed(2)} Tonnes (${aggResult.cubicMeters.toFixed(2)} m³)`
         )}`
       : blockResult
-      ? `/contact?material=${encodeURIComponent('Solid Cement Blocks')}&size=${encodeURIComponent(
-          variantId === '4-inch' ? '4"' : variantId === '8-inch' ? '8"' : '6"'
+      ? `/contact?material=${encodeURIComponent(isAacVariant ? 'AAC Blocks' : 'Solid Cement Blocks')}&size=${encodeURIComponent(
+          sizeInches
         )}&qty=${encodeURIComponent(`${blockResult.estimatedBlocks} Blocks (JELLY ESTIMATE)`)}`
       : '/contact';
 
@@ -312,10 +315,10 @@ export default function Estimator() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
       <Helmet>
-        <title>JELLY ESTIMATE — Solid Cement Block &amp; Aggregate Calculator | Jelly Briicks</title>
+        <title>JELLY ESTIMATE — Solid &amp; AAC Block &amp; Aggregate Calculator | Jelly Briicks</title>
         <meta
           name="description"
-          content="Calculate solid cement block and aggregate quantities using wall dimensions, openings deduction, mortar joint allowance, and editable bulk densities."
+          content="Calculate hydro-pressed solid cement block, AAC block, and aggregate quantities using wall dimensions, openings deduction, joint allowance, and editable bulk densities."
         />
       </Helmet>
 
@@ -334,7 +337,7 @@ export default function Estimator() {
             </span>
           </h1>
           <p className="text-base md:text-lg text-white/65 font-light max-w-2xl leading-relaxed">
-            Preliminary planning calculator for 4&quot;, 6&quot;, and 8&quot; solid cement blocks/bricks, aggregate volumes, and crushed sands — with editable joints, deductions, and zero unverified guesswork.
+            Preliminary planning calculator for 4&quot;, 6&quot;, and 8&quot; hydro-pressed solid cement blocks, AAC blocks, aggregate volumes, and construction sands — with editable joints, deductions, and zero unverified guesswork.
           </p>
         </div>
       </section>
@@ -401,18 +404,19 @@ export default function Estimator() {
                   {mode !== 'full-house' && (
                     <div>
                       <label className="block text-[10px] tracking-[0.22em] font-bold uppercase text-white/50 mb-3">
-                        Solid Cement Block / Brick Size
+                        Block Type &amp; Thickness
                       </label>
-                      <div className="grid grid-cols-3 gap-2">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {BLOCK_VARIANTS.map((b) => (
                           <button
                             key={b.id}
                             type="button"
                             onClick={() => {
                               setVariantId(b.id);
+                              setJointMm(String(b.defaultJointMm));
                               trackEvent('select_block_size', { block_size: b.sku });
                             }}
-                            className={`py-2.5 px-2 rounded-xl text-[11px] font-bold border transition-colors cursor-pointer ${
+                            className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition-colors cursor-pointer ${
                               variantId === b.id
                                 ? 'border-jelly-rust bg-jelly-rust/15 text-white'
                                 : 'border-white/10 text-white/60 hover:text-white'
@@ -899,7 +903,7 @@ export default function Estimator() {
                       </span>
                     </div>
                     <div className="flex justify-between gap-4">
-                      <span className="text-white/55">Net Masonry Area</span>
+                      <span className="text-white/55">Net Wall Area</span>
                       <span className="text-white font-semibold">
                         {blockResult.netSqFt.toFixed(1)} ft² ({blockResult.netSqM.toFixed(2)} m²)
                       </span>

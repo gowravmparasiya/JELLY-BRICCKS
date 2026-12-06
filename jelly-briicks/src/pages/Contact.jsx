@@ -49,7 +49,7 @@ export default function Contact() {
               <p className="text-white/60 font-light leading-loose text-sm">
                 Jelly Briicks — Marutii Rocks<br />
                 Nelamangala, Bengaluru Rural<br />
-                Karnataka, India
+                Bengaluru, India
               </p>
               <a href="mailto:jellybriicks@gmail.com" className="block mt-6 text-xs tracking-[0.15em] font-bold text-jelly-rust hover:text-white transition-colors uppercase">
                 jellybriicks@gmail.com

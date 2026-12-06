@@ -9,7 +9,7 @@ export default function TechnicalSpecs() {
         <title>Technical Specifications | Jelly Briicks by Marutii Rocks</title>
         <meta
           name="description"
-          content="Nominal specifications and verification records for Jelly Briicks solid cement bricks, solid cement blocks, aggregates, and construction sands."
+          content="Nominal specifications and verification records for Jelly Briicks hydro-pressed solid cement blocks, AAC blocks, aggregates, and construction sands."
         />
       </Helmet>
 
@@ -27,25 +27,10 @@ export default function TechnicalSpecs() {
           className="prose prose-invert prose-lg max-w-none text-white/65 font-light"
         >
           <p className="text-xl mb-8">
-            Nominal commercial dimensions and manufacturing process records for our hydraulic-pressed solid cement bricks, solid cement blocks, aggregates, and sands. Batch test reports are available on request.
+            Nominal commercial dimensions and manufacturing process records for our hydro-pressed solid cement blocks, AAC blocks, aggregates, and sands. Batch test reports are available on request.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14">
-            <div className="glass p-8 rounded-2xl">
-              <h3 className="text-white text-xl font-display mb-4">Solid Cement Bricks</h3>
-              <ul className="space-y-4 text-sm">
-                <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Forming Method</span> <span className="text-white">Automatic Hydraulic Press</span>
-                </li>
-                <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Main Aggregate</span> <span className="text-white">Selected 6 mm &amp; Stone Dust</span>
-                </li>
-                <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Water Curing</span> <span className="text-white">15–21 Days (Conditions Dependent)</span>
-                </li>
-              </ul>
-            </div>
-
             <div className="glass p-8 rounded-2xl">
               <h3 className="text-white text-xl font-display mb-4">Solid Cement Blocks</h3>
               <ul className="space-y-4 text-sm">
@@ -56,7 +41,28 @@ export default function TechnicalSpecs() {
                   <span>Nominal Sizes</span> <span className="text-white">400×200×100 / 150 / 200 mm</span>
                 </li>
                 <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Water Curing</span> <span className="text-white">15–21 Days (Conditions Dependent)</span>
+                  <span>Compressive Strength</span> <span className="text-white">~6 N/mm² (Approx.)</span>
+                </li>
+                <li className="flex justify-between border-b border-white/10 pb-2">
+                  <span>Curing Protocol</span> <span className="text-white">Normal Open Water Curing (15–21 Days)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="glass p-8 rounded-2xl">
+              <h3 className="text-white text-xl font-display mb-4">AAC Blocks</h3>
+              <ul className="space-y-4 text-sm">
+                <li className="flex justify-between border-b border-white/10 pb-2">
+                  <span>Block Type</span> <span className="text-white">Autoclaved Aerated Concrete</span>
+                </li>
+                <li className="flex justify-between border-b border-white/10 pb-2">
+                  <span>Nominal Sizes</span> <span className="text-white">600×200×100 / 150 / 200 mm</span>
+                </li>
+                <li className="flex justify-between border-b border-white/10 pb-2">
+                  <span>Recommended Joint</span> <span className="text-white">3–4 mm Block Adhesive</span>
+                </li>
+                <li className="flex justify-between border-b border-white/10 pb-2">
+                  <span>Key Advantage</span> <span className="text-white">Low Dead-Load &amp; Insulation</span>
                 </li>
               </ul>
             </div>
@@ -86,7 +92,7 @@ export default function TechnicalSpecs() {
                   <span>P-Sand</span> <span className="text-white">Plastering Workability Grade</span>
                 </li>
                 <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>C-Sand</span> <span className="text-white">Concrete &amp; Masonry Grade</span>
+                  <span>C-Sand</span> <span className="text-white">Concrete &amp; Bedding Grade</span>
                 </li>
               </ul>
             </div>

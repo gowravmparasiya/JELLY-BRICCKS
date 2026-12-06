@@ -9,7 +9,7 @@ export default function Sustainability() {
         <title>Sustainability | Jelly Briicks by Marutii Rocks</title>
         <meta
           name="description"
-          content="Zero river dredging, extended 15–21 day water-cured solid cement masonry, and cold hydraulic-press manufacturing at Jelly Briicks by Marutii Rocks."
+          content="Zero river dredging, extended 15–21 day water-cured solid cement blocks, and cold hydraulic-press manufacturing at Jelly Briicks by Marutii Rocks."
         />
       </Helmet>
 
@@ -40,7 +40,7 @@ export default function Sustainability() {
             <div className="border-l-2 border-jelly-rust pl-6">
               <h3 className="text-white text-2xl font-display mb-3">Cold-Pressed Blocks Without Kiln Firing</h3>
               <p className="text-sm leading-relaxed">
-                Our solid cement bricks and solid cement blocks are formed on automatic hydraulic presses from 6 mm aggregates, stone dust, cement, and water — avoiding topsoil excavation and kiln coal emissions, followed by extended 15–21 day water curing.
+                Our hydro-pressed solid cement blocks are formed on automatic hydraulic presses from 6 mm aggregates, stone dust, cement, and water — avoiding topsoil excavation and kiln coal emissions, followed by normal open water curing (15–21 days).
               </p>
             </div>
           </div>

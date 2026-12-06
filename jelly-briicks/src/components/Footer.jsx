@@ -14,7 +14,7 @@ export default function Footer() {
               WE BUILT THE BASE.
             </div>
             <p className="text-sm text-white/60 leading-relaxed max-w-xs">
-              Manufacturers and suppliers of hydro-pressed solid cement bricks, solid cement blocks, aggregates, and construction sands.
+              Manufacturers and suppliers of hydro-pressed solid cement blocks, AAC blocks, aggregates, and construction sands.
             </p>
             <div className="mt-6">
               <Magnetic>
@@ -154,7 +154,7 @@ export default function Footer() {
             <p className="text-xs text-white/45 font-light leading-relaxed">
               Nelamangala, Bengaluru Rural
               <br />
-              Karnataka, India
+              Bengaluru, India
             </p>
           </div>
         </div>

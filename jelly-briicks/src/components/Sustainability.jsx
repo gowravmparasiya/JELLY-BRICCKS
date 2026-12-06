@@ -12,13 +12,13 @@ const ecoData = [
     title: 'ZERO KILN FIRING',
     metric: '0%',
     metricLabel: 'TOPSOIL OR COAL KILNS',
-    description: 'Unlike fired clay bricks that strip fertile topsoil and burn coal in open kilns, our solid cement bricks and blocks are hydraulic-pressed from aggregates, stone dust, and cement.'
+    description: 'Unlike traditional kiln-fired clay units that strip fertile topsoil and burn coal, our hydro-pressed solid cement blocks are compacted cold from aggregates, stone dust, and cement.'
   },
   {
     title: 'WATER CURING DISCIPLINE',
     metric: '15–21d',
-    metricLabel: 'EXTENDED WATER CURING',
-    description: 'Every batch of hydraulic-pressed solid cement blocks undergoes extended water curing — generally 15 days and up to 21 days depending on site conditions — for reliable curing before dispatch.'
+    metricLabel: 'NORMAL WATER CURING',
+    description: 'Every batch of hydro-pressed solid cement blocks undergoes normal extended water curing — generally 15 days and up to 21 days depending on site conditions — for reliable strength before dispatch.'
   }
 ];
 

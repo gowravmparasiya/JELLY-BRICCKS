@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Journey from './Journey';
 import Family from './Family';
+import MarutiiGroup from '../components/MarutiiGroup';
 import ShivShakthiModal from '../components/ShivShakthiModal';
 import { Helmet } from 'react-helmet-async';
 
@@ -19,6 +20,9 @@ export default function About() {
 
       {/* Family timeline section */}
       <Family onOpenHeritage={() => setHeritageModalOpen(true)} />
+
+      {/* Marutii Rocks overview & owned brands */}
+      <MarutiiGroup />
 
       {/* Shiv Shakthi Stone Crusher (Est. 1998) Interactive Modal */}
       <ShivShakthiModal isOpen={heritageModalOpen} onClose={() => setHeritageModalOpen(false)} />

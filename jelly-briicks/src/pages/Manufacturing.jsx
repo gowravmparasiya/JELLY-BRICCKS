@@ -34,7 +34,7 @@ const QUALITY_VERIFICATION = [
 const FAQS = [
   {
     q: 'What products do you manufacture and supply?',
-    a: 'We manufacture automatic hydraulic-pressed solid cement blocks/bricks (4", 6", and 8") and supply construction aggregates including 6mm, 12mm, 20mm, 40mm stones, stone dust, M-Sand, P-Sand, and C-Sand.',
+    a: 'We manufacture automatic hydraulic-pressed solid cement blocks (4", 6", and 8") and supply AAC blocks alongside construction aggregates including 6mm, 12mm, 20mm, 40mm stones, stone dust, M-Sand, P-Sand, and C-Sand.',
   },
   {
     q: 'How are your solid cement blocks manufactured?',
@@ -42,19 +42,19 @@ const FAQS = [
   },
   {
     q: 'What block sizes are available?',
-    a: 'Nominal 16 × 8 inch face (400 × 200 mm) in 4-inch (SCB-04), 6-inch (SCB-06), and 8-inch (SCB-08) thicknesses. Actual tolerances vary within standard masonry allowances.',
+    a: 'Nominal 16 × 8 inch face (400 × 200 mm) in 4-inch (SCB-04), 6-inch (SCB-06), and 8-inch (SCB-08) thicknesses (~6 N/mm² approx.), plus lightweight AAC blocks in 600 × 200 mm profiles. Actual tolerances vary within standard allowances.',
   },
   {
     q: 'How long are the blocks water-cured?',
-    a: 'Blocks undergo extended water curing — generally 15 days and up to 21 days depending on batch schedules and ambient curing conditions.',
+    a: 'Blocks undergo normal open water curing — generally 15 days and up to 21 days depending on batch schedules and ambient site conditions.',
   },
   {
     q: 'Can I estimate required block or aggregate quantities online?',
     a: 'Yes — JELLY ESTIMATE lets you calculate preliminary block, mortar joint, and aggregate quantities by wall, room, full house, or volume, and transfer those counts straight into a quote request.',
   },
   {
-    q: 'Do you list public prices or deliver outside Nelamangala?',
-    a: 'We issue project-specific quotations with no fixed public storefront pricing. Dispatch is coordinated from Nelamangala across Bengaluru and wider Karnataka subject to availability, site access, and transport confirmation.',
+    q: 'Do you list public prices or deliver across Bengaluru?',
+    a: 'We issue project-specific quotations with no fixed public storefront pricing. Dispatch is coordinated from Nelamangala exclusively across Bengaluru and surrounding sites subject to availability, site access, and transport confirmation.',
   },
 ];
 

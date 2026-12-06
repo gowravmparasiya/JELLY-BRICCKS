@@ -29,7 +29,7 @@ export default function PrivacyPolicy() {
           className="space-y-8 text-sm md:text-base text-white/65 font-light leading-relaxed"
         >
           <p>
-            Jelly Briicks (by Marutii Rocks), operating in Nelamangala, Bengaluru, Karnataka, respects your privacy. This policy explains what information we collect when you request a material quotation or use JELLY ESTIMATE, and how it is handled.
+            Jelly Briicks (by Marutii Rocks), operating in Nelamangala, Bengaluru, respects your privacy. This policy explains what information we collect when you request a material quotation or use JELLY ESTIMATE, and how it is handled.
           </p>
 
           <section className="border-t border-white/[0.08] pt-6">

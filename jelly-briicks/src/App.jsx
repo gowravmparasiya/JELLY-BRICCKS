@@ -24,7 +24,7 @@ const Manufacturing = lazy(() => import('./pages/Manufacturing'));
 const Estimator = lazy(() => import('./pages/Estimator'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 
-/* ── Staggered Masonry Course Route Transition (no transform on content wrapper so sticky works) ── */
+/* ── Staggered Solid Block Course Route Transition (no transform on content wrapper so sticky works) ── */
 const PageWrapper = ({ children }) => {
   return (
     <>
@@ -38,7 +38,7 @@ const PageWrapper = ({ children }) => {
         {children}
       </motion.div>
 
-      {/* Course 1 — Top Masonry Band */}
+      {/* Course 1 — Top Block Band */}
       <motion.div
         initial={{ x: '0%' }}
         animate={{ x: '100%' }}
@@ -47,7 +47,7 @@ const PageWrapper = ({ children }) => {
         className="fixed top-0 left-0 right-0 h-1/3 bg-[#080808] z-[100] pointer-events-none border-b border-white/[0.08]"
       />
 
-      {/* Course 2 — Middle Accent Masonry Band */}
+      {/* Course 2 — Middle Accent Block Band */}
       <motion.div
         initial={{ x: '0%' }}
         animate={{ x: '-100%' }}
@@ -56,7 +56,7 @@ const PageWrapper = ({ children }) => {
         className="fixed top-1/3 left-0 right-0 h-1/3 bg-[#0c0c0c] z-[100] pointer-events-none border-y border-jelly-rust/40"
       />
 
-      {/* Course 3 — Bottom Masonry Band */}
+      {/* Course 3 — Bottom Block Band */}
       <motion.div
         initial={{ x: '0%' }}
         animate={{ x: '100%' }}

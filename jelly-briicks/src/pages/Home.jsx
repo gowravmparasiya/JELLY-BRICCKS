@@ -58,9 +58,10 @@ const HorizontalScroll = () => {
   const isSectionInView = useInView(stickyRef, { once: true, amount: 'some' });
 
   const featured = [
-    { title: 'SOLID BRICK', sub: 'Load-bearing masonry', img: '/assets/4-inch-bg.png', href: '/products/solid-cement-bricks/4-inch' },
+    { title: '4" SOLID BLOCK', sub: 'Partition walling', img: '/assets/4-inch-block-bg.png', href: '/products/solid-cement-blocks/4-inch' },
     { title: '6" SOLID BLOCK', sub: 'In active residential builds', img: '/assets/house-solid-blocks.jpg', href: '/products/solid-cement-blocks/6-inch' },
-    { title: 'M-SAND', sub: 'Zero-silt washed sand', img: '/assets/sand-1.jpg', href: '/products/sand/m-sand' },
+    { title: '6" AAC BLOCK', sub: 'Lightweight wire-cut unit', img: '/assets/aac-6inch.jpg', href: '/products/aac-blocks/6-inch' },
+    { title: 'M-SAND', sub: 'Graded concrete sand', img: '/assets/sand-2.jpg', href: '/products/sand/m-sand' },
     { title: '20mm Aggregate', sub: 'Structural grade', img: '/assets/agg-20mm.jpg', href: '/products/aggregates/20mm' },
     { title: '6mm Aggregate', sub: 'Fine concrete mix', img: '/assets/agg-6mm.jpg', href: '/products/aggregates/6mm' },
   ];
@@ -160,29 +161,29 @@ const HorizontalScroll = () => {
 
 /* ─── Material Filter ─────────────────────────────────────────── */
 const MaterialFilter = () => {
-  const [active, setActive] = useState('bricks');
+  const [active, setActive] = useState('blocks');
   const categories = {
-    bricks: [
-      { name: '4" SOLID BRICK', image: '/assets/4-inch-bg.png', desc: 'Standard partition wall block.', href: '/products/solid-cement-bricks/4-inch' },
-      { name: '6" SOLID BRICK', image: '/assets/6-inch-solid-blocks.jpg', desc: 'Load-bearing exterior wall block.', href: '/products/solid-cement-bricks/6-inch' },
-      { name: '8" SOLID BRICK', image: '/assets/8-inch-bg.png', desc: 'Heavy-duty structural brick.', href: '/products/solid-cement-bricks/8-inch' },
-    ],
     blocks: [
-      { name: '4" SOLID BLOCK', image: '/assets/4-inch-block-bg.png', desc: 'Dense internal partition block.', href: '/products/solid-cement-blocks/4-inch' },
-      { name: '6" SOLID BLOCK', image: '/assets/6-inch-bg.png', desc: 'Load-bearing exterior wall block.', href: '/products/solid-cement-blocks/6-inch' },
-      { name: '8" SOLID BLOCK', image: '/assets/8-inch-bg.png', desc: 'Heavy-duty perimeter & plinth block.', href: '/products/solid-cement-blocks/8-inch' },
+      { name: '4" SOLID BLOCK', image: '/assets/4-inch-block-bg.png', desc: '400×200×100 mm hydro-pressed block (~6 N/mm²).', href: '/products/solid-cement-blocks/4-inch' },
+      { name: '6" SOLID BLOCK', image: '/assets/6-inch-solid-blocks.jpg', desc: '400×200×150 mm structural walling block.', href: '/products/solid-cement-blocks/6-inch' },
+      { name: '8" SOLID BLOCK', image: '/assets/8-inch-bg.png', desc: '400×200×200 mm heavy perimeter & plinth block.', href: '/products/solid-cement-blocks/8-inch' },
+    ],
+    aac: [
+      { name: '4" AAC BLOCK', image: '/assets/aac-4inch.jpg', desc: '600×200×100 mm lightweight internal partition unit.', href: '/products/aac-blocks/4-inch' },
+      { name: '6" AAC BLOCK', image: '/assets/aac-6inch.jpg', desc: '600×200×150 mm multi-storey & villa walling.', href: '/products/aac-blocks/6-inch' },
+      { name: '8" AAC BLOCK', image: '/assets/aac-8inch.jpg', desc: '600×200×200 mm high-insulation exterior block.', href: '/products/aac-blocks/8-inch' },
     ],
     aggregates: [
-      { name: '6mm Aggregate', image: '/assets/agg-6mm.jpg', desc: 'Cleanly screened for fine concrete work.', href: '/products/aggregates/6mm' },
+      { name: '6mm Aggregate', image: '/assets/agg-6mm.jpg', desc: 'Cleanly screened for fine concrete & block mix.', href: '/products/aggregates/6mm' },
       { name: '12mm Aggregate', image: '/assets/agg-12mm.jpg', desc: 'Uniform interlocking for structural slabs.', href: '/products/aggregates/12mm' },
       { name: '20mm Aggregate', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation stone.', href: '/products/aggregates/20mm' },
       { name: '40mm Aggregate', image: '/assets/agg-40mm.jpg', desc: 'Heavy grade mass concrete stone.', href: '/products/aggregates/40mm' },
     ],
     sand: [
-      { name: 'M-SAND', image: '/assets/sand-1.jpg', desc: 'Hydro-cyclone washed concrete sand.', href: '/products/sand/m-sand' },
-      { name: 'P-SAND', image: '/assets/sand-2.jpg', desc: 'Fine Zone IV plastering sand.', href: '/products/sand/p-sand' },
-      { name: 'C-SAND', image: '/assets/sand-crusher.jpg', desc: 'Stone-crushed sand made at our crusher plant.', href: '/products/sand/c-sand' },
-    ]
+      { name: 'M-SAND', image: '/assets/sand-2.jpg', desc: 'Crushed concrete-grade fine aggregate.', href: '/products/sand/m-sand' },
+      { name: 'P-SAND', image: '/assets/sand-1.jpg', desc: 'Fine sieved plastering sand for smooth finishes.', href: '/products/sand/p-sand' },
+      { name: 'C-SAND', image: '/assets/c-sand.jpg', desc: 'Coarse-graded concrete & blockwork mortar sand.', href: '/products/sand/c-sand' },
+    ],
   };
 
   return (
@@ -193,7 +194,7 @@ const MaterialFilter = () => {
         
         {/* Category Tabs */}
         <div className="flex items-center justify-start sm:justify-center gap-6 md:gap-12 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap mb-14 md:mb-16 py-2 px-1">
-          {['bricks', 'blocks', 'aggregates', 'sand'].map((cat) => (
+          {['blocks', 'aac', 'aggregates', 'sand'].map((cat) => (
             <button
               key={cat}
               onClick={() => setActive(cat)}
@@ -201,7 +202,7 @@ const MaterialFilter = () => {
                 active === cat ? 'text-jelly-rust' : 'text-white/50 hover:text-white'
               }`}
             >
-              {cat === 'blocks' ? 'Solid Blocks' : cat === 'bricks' ? 'Solid Bricks' : cat}
+              {cat === 'blocks' ? 'Solid Blocks' : cat === 'aac' ? 'AAC Blocks' : cat === 'sand' ? 'Sands' : 'Aggregates'}
               {active === cat && (
                 <motion.div
                   layoutId="home-grade-underline"
@@ -257,29 +258,29 @@ export default function Home({ ready = true }) {
   const stats = [
     { value: '50', suffix: '+', label: 'Years of Legacy', sub: 'Est. 1975, Bhuj Kutch' },
     { value: '3', suffix: '', label: 'Generations', sub: 'Family craftsmanship' },
-    { value: '4', suffix: '', label: 'Material Lines', sub: 'Bricks · Blocks · Aggregates · Sand' },
-    { value: '100', suffix: 'K+', label: 'Tonnes Delivered', sub: 'Across Karnataka & beyond' },
+    { value: '4', suffix: '', label: 'Material Lines', sub: 'Solid Blocks · AAC · Aggregates · Sands' },
+    { value: '100', suffix: 'K+', label: 'Tonnes Delivered', sub: 'Bengaluru Service Coverage' },
   ];
 
   const materials = [
-    { num: '01', title: 'SOLID BRICKS', subtitle: 'Hydraulic-Pressed Solid Cement Bricks (4", 6", 8")', description: 'Uniform 4", 6", and 8" units formed via automatic hydraulic-press technology from 6 mm aggregates and water-cured 15–21 days.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
-    { num: '02', title: 'SOLID BLOCKS', subtitle: 'Hydraulic-Pressed Solid Cement Blocks (4", 6", 8")', description: 'Nominal 400×200mm concrete blocks formed from 6 mm aggregates, stone dust, and cement with 15–21 day extended water curing.', img: '/assets/4-inch-block-bg.png', href: '/products?category=blocks' },
+    { num: '01', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Cement Blocks (4", 6", 8")', description: 'Nominal 400×200mm concrete blocks (~6 N/mm² approx.) formed on automatic hydraulic presses from 6 mm aggregates and naturally water-cured 15–21 days.', img: '/assets/6-inch-solid-blocks.jpg', href: '/products?category=blocks' },
+    { num: '02', title: 'AAC BLOCKS', subtitle: 'Autoclaved Aerated Concrete Blocks (4", 6", 8")', description: 'Lightweight precision wire-cut 600×200mm white AAC blocks engineered for reduced structural dead-load and clean thin-bed jointing.', img: '/assets/aac-6inch.jpg', href: '/products?category=aac' },
     { num: '03', title: 'AGGREGATES', subtitle: 'Crushed Stone Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Selected 6mm, 12mm, 20mm, and 40mm fractions supplied for block manufacturing, precast work, and specified concrete mixes.', img: '/assets/agg-20mm.jpg', href: '/products?category=aggregates' },
-    { num: '04', title: 'WASHED SAND', subtitle: 'M-Sand, P-Sand & C-Sand', description: 'Crushed rock construction sands produced for concrete batching, masonry mortar, and plastering per project grading specs.', img: '/assets/sand-crusher.jpg', href: '/products?category=sand' },
+    { num: '04', title: 'SANDS', subtitle: 'M-Sand, P-Sand & C-Sand', description: 'Crushed rock construction sands graded for concrete batching, blockwork mortar, and wall plastering per project mix specs.', img: '/assets/sand-2.jpg', href: '/products?category=sand' },
   ];
 
   const processItems = [
     { title: '01 · Material Selection & Mixing', content: 'Selected 6 mm aggregates, stone dust, and cement are proportioned and mixed uniformly with water before entering press moulds.' },
-    { title: '02 · Automatic Hydraulic Pressing', content: 'Our solid cement bricks and blocks undergo controlled moulding and hydraulic compaction for consistent nominal dimensions and defined edges.' },
+    { title: '02 · Automatic Hydraulic Pressing', content: 'Our solid cement blocks undergo controlled moulding and hydraulic compaction (~6 N/mm² approx.) for consistent nominal dimensions and defined edges.' },
     { title: '03 · Mechanical Handling', content: 'Forklifts and mechanical block grabbers move fresh cured-yard stacks methodically to protect edges during curing and staging.' },
-    { title: '04 · Extended Water Curing (15–21 Days)', content: 'Blocks undergo extended water curing — generally 15 days and up to 21 days depending on batch schedules and ambient site conditions.' },
+    { title: '04 · Normal Open Water Curing (15–21 Days)', content: 'Blocks undergo normal open water curing in outdoor curing yards — generally 15 days and up to 21 days depending on batch schedules and ambient weather.' },
   ];
 
   return (
     <div className="bg-[#080808] text-white font-body overflow-clip">
       <Helmet>
         <title>JELLY BRIICKS — Construction Materials Manufacturer &amp; Supplier</title>
-        <meta name="description" content="WE BUILT THE BASE. JELLY BRIICKS by MARUTII ROCKS manufactures hydraulic-pressed solid cement bricks & blocks and supplies aggregates, M-Sand, P-Sand, and C-Sand in Nelamangala, Bengaluru." />
+        <meta name="description" content="WE BUILT THE BASE. JELLY BRIICKS by MARUTII ROCKS manufactures hydro-pressed solid cement blocks & AAC blocks and supplies aggregates, M-Sand, P-Sand, and C-Sand in Nelamangala, Bengaluru." />
       </Helmet>
 
       {/* ── Hero ──────────────────────────────────────────────── */}
@@ -331,7 +332,7 @@ export default function Home({ ready = true }) {
           <motion.p initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.8, delay: 0.4 }}
             className="text-base md:text-lg text-white/80 font-light max-w-2xl mx-auto mb-12 sm:mb-14 leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
           >
-            Hydraulic-pressed solid cement bricks &amp; blocks alongside construction aggregates, M-Sand, P-Sand, and C-Sand — based in Nelamangala, Bengaluru.
+            Hydro-pressed solid cement blocks &amp; lightweight AAC blocks alongside construction aggregates, M-Sand, P-Sand, and C-Sand — serving Bengaluru from Nelamangala.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.8, delay: 0.55 }}
@@ -377,15 +378,17 @@ export default function Home({ ready = true }) {
         <div className="flex w-max animate-marquee">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-12 pr-12 text-[10px] tracking-[0.3em] font-bold uppercase text-white/45 whitespace-nowrap">
-              <span>Automatic Hydraulic-Press Masonry</span>
+              <span>Hydro-Pressed Solid Cement Blocks (~6 N/mm²)</span>
               <span className="text-jelly-rust">◆</span>
-              <span>15–21 Days Extended Water Curing</span>
+              <span>AAC Blocks (4" · 6" · 8")</span>
+              <span className="text-jelly-rust">◆</span>
+              <span>15–21 Days Normal Water Curing</span>
               <span className="text-jelly-rust">◆</span>
               <span>6mm · 12mm · 20mm · 40mm Aggregates</span>
               <span className="text-jelly-rust">◆</span>
               <span>M-Sand · P-Sand · C-Sand</span>
               <span className="text-jelly-rust">◆</span>
-              <span>Nelamangala, Bengaluru · WE BUILT THE BASE.</span>
+              <span>Nelamangala · Bengaluru Service</span>
               <span className="text-jelly-rust">◆</span>
             </div>
           ))}
@@ -404,7 +407,7 @@ export default function Home({ ready = true }) {
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7, delay: 0.15 }}
             className="text-xl text-white/60 leading-relaxed font-light lg:w-1/3"
           >
-            Our Nelamangala granite quarry is the stone origin behind our materials — crushed aggregates, crusher sands, and hydraulic-pressed water-cured bricks and blocks coordinated from plant to site.
+            Our Nelamangala granite quarry is the stone origin behind our materials — crushed aggregates, construction sands, and hydro-pressed water-cured solid cement blocks coordinated from plant to Bengaluru sites.
           </motion.p>
         </div>
       </section>
@@ -478,7 +481,7 @@ export default function Home({ ready = true }) {
               <SplitText delay={0.1}>of Strength</SplitText><span className="text-jelly-rust">.</span>
             </h2>
             <p className="text-white/60 font-light leading-relaxed mb-12 max-w-md">
-              From 6 mm aggregates and automatic hydraulic pressing to 15–21 day extended water curing — every stage follows controlled plant practice.
+              From 6 mm aggregates and automatic hydraulic pressing to 15–21 day normal open water curing — every stage follows controlled plant practice.
             </p>
             <div className="relative">
               <ImageReveal

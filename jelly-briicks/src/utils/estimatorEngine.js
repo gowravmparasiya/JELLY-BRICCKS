@@ -1,6 +1,6 @@
 // Deterministic JELLY ESTIMATE Calculation Engine
-// Supports Metric (m / cm) and Imperial (ft / in), 3 Solid Cement Block / Brick variants (SCB-04, SCB-06, SCB-08),
-// editable mortar joint allowance, wastage percentage, openings deduction, and volume/tonnage calculations.
+// Supports Metric (m / cm) and Imperial (ft / in), 3 Hydro-Pressed Solid Cement Block variants (SCB-04, SCB-06, SCB-08)
+// and 3 AAC Block variants (AAC-04, AAC-06, AAC-08), editable mortar joint allowance, wastage percentage, and tonnage.
 
 export const CUBIC_FEET_TO_CUBIC_METERS = 0.028316846592;
 const SQ_FT_TO_SQ_MM = 92903.04;
@@ -11,10 +11,12 @@ export const BLOCK_VARIANTS = [
   {
     sku: 'SCB-04',
     id: '4-inch',
-    label: '4" Solid Cement Block / Brick',
-    shortLabel: '4" (SCB-04)',
+    type: 'solid',
+    label: '4" Solid Cement Block',
+    shortLabel: '4" Solid (SCB-04)',
     nominalIn: '16 × 8 × 4 in',
     nominalMm: '400 × 200 × 100 mm',
+    defaultJointMm: 10,
     // 16 in × 8 in modular block face (406.4 × 203.2 mm)
     lengthMm: 406.4,
     heightMm: 203.2,
@@ -23,10 +25,12 @@ export const BLOCK_VARIANTS = [
   {
     sku: 'SCB-06',
     id: '6-inch',
-    label: '6" Solid Cement Block / Brick',
-    shortLabel: '6" (SCB-06)',
+    type: 'solid',
+    label: '6" Solid Cement Block',
+    shortLabel: '6" Solid (SCB-06)',
     nominalIn: '16 × 8 × 6 in',
     nominalMm: '400 × 200 × 150 mm',
+    defaultJointMm: 10,
     lengthMm: 406.4,
     heightMm: 203.2,
     thicknessMm: 152.4,
@@ -34,13 +38,54 @@ export const BLOCK_VARIANTS = [
   {
     sku: 'SCB-08',
     id: '8-inch',
-    label: '8" Solid Cement Block / Brick',
-    shortLabel: '8" (SCB-08)',
+    type: 'solid',
+    label: '8" Solid Cement Block',
+    shortLabel: '8" Solid (SCB-08)',
     nominalIn: '16 × 8 × 8 in',
     nominalMm: '400 × 200 × 200 mm',
+    defaultJointMm: 10,
     lengthMm: 406.4,
     heightMm: 203.2,
     thicknessMm: 203.2,
+  },
+  {
+    sku: 'AAC-04',
+    id: 'aac-4-inch',
+    type: 'aac',
+    label: '4" AAC Block',
+    shortLabel: '4" AAC (AAC-04)',
+    nominalIn: '24 × 8 × 4 in',
+    nominalMm: '600 × 200 × 100 mm',
+    defaultJointMm: 3,
+    lengthMm: 600,
+    heightMm: 200,
+    thicknessMm: 100,
+  },
+  {
+    sku: 'AAC-06',
+    id: 'aac-6-inch',
+    type: 'aac',
+    label: '6" AAC Block',
+    shortLabel: '6" AAC (AAC-06)',
+    nominalIn: '24 × 8 × 6 in',
+    nominalMm: '600 × 200 × 150 mm',
+    defaultJointMm: 3,
+    lengthMm: 600,
+    heightMm: 200,
+    thicknessMm: 150,
+  },
+  {
+    sku: 'AAC-08',
+    id: 'aac-8-inch',
+    type: 'aac',
+    label: '8" AAC Block',
+    shortLabel: '8" AAC (AAC-08)',
+    nominalIn: '24 × 8 × 8 in',
+    nominalMm: '600 × 200 × 200 mm',
+    defaultJointMm: 3,
+    lengthMm: 600,
+    heightMm: 200,
+    thicknessMm: 200,
   },
 ];
 
@@ -172,11 +217,13 @@ export function parseNaturalDimensionsText(text = '') {
     else deductionsSq += count * (unit === 'ft' ? 16 : 1.48);
   }
 
-  const variantId = /\b8\s*(?:inch|in|")\b/.test(normalized)
+  const isAac = /\baac\b/.test(normalized);
+  const sizeKey = /\b8\s*(?:inch|in|")\b/.test(normalized)
     ? '8-inch'
     : /\b4\s*(?:inch|in|")\b/.test(normalized)
     ? '4-inch'
     : '6-inch';
+  const variantId = isAac ? `aac-${sizeKey}` : sizeKey;
 
   return {
     parsed: Boolean(length > 0 && height > 0),

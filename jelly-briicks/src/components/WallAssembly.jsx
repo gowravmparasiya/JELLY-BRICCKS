@@ -13,12 +13,12 @@ const layers = [
     desc: 'RCC plinth, column, and lintel frame cast using selected aggregates and concrete-grade sand per engineering design.',
   },
   {
-    id: 'masonry',
+    id: 'blockwork',
     step: '02',
-    name: '2. Masonry',
-    material: 'Solid Cement Bricks & Solid Blocks',
+    name: '2. Blockwork',
+    material: 'Solid Cement Blocks & AAC Blocks',
     thickness: '100–200 MM',
-    desc: 'Running-bond solid masonry wall in nominal 4", 6", or 8" thickness — hydraulic-pressed and water-cured 15–21 days.',
+    desc: 'Running-bond solid walling in nominal 4", 6", or 8" thickness — hydro-pressed solid cement blocks (water-cured 15–21 days) or lightweight AAC blocks.',
   },
   {
     id: 'plaster',
@@ -34,7 +34,7 @@ const layers = [
     name: '4. Finish',
     material: 'Architectural Facade Coat',
     thickness: 'EXTERIOR',
-    desc: 'Weather-shield exterior finish with architectural reveal grooves over true-plumb Jelly Briicks masonry.',
+    desc: 'Weather-shield exterior finish with architectural reveal grooves over true-plumb Jelly Briicks blockwork.',
   },
 ];
 

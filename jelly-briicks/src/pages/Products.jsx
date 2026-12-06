@@ -5,18 +5,18 @@ import WallAssembly from '../components/WallAssembly';
 import { Helmet } from 'react-helmet-async';
 import { productsData, categoryBriefings } from '../data/products';
 
-const filters = ['all', 'bricks', 'blocks', 'aggregates', 'sand'];
+const filters = ['all', 'blocks', 'aac', 'aggregates', 'sand'];
 
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
   const categoryParam = searchParams.get('category');
-  const normalizedParam = categoryParam === 'aac' ? 'blocks' : categoryParam;
-  const active = filters.includes(normalizedParam) ? normalizedParam : 'bricks';
+  const normalizedParam = categoryParam === 'bricks' ? 'blocks' : categoryParam;
+  const active = filters.includes(normalizedParam) ? normalizedParam : 'blocks';
   const filtered = active === 'all' ? productsData : productsData.filter((p) => p.category === active);
   const briefing = categoryBriefings[active] || categoryBriefings.all;
 
   const handleSelectFilter = (f) => {
-    setSearchParams(f === 'bricks' ? {} : { category: f }, { replace: true });
+    setSearchParams(f === 'blocks' ? {} : { category: f }, { replace: true });
   };
 
   return (
@@ -25,7 +25,7 @@ export default function Products() {
         <title>Material Catalog | Jelly Briicks</title>
         <meta
           name="description"
-          content="Browse our complete range of aggregates, solid cement bricks, solid cement blocks, and washed sand with full technical briefings."
+          content="Browse our complete range of hydro-pressed solid cement blocks, AAC blocks, aggregates, and construction sands with full technical briefings."
         />
       </Helmet>
 
@@ -69,7 +69,7 @@ export default function Products() {
                   active === f ? 'text-jelly-rust' : 'text-white/50 hover:text-white'
                 }`}
               >
-                {f === 'blocks' ? 'Solid Blocks' : f === 'bricks' ? 'Solid Bricks' : f === 'all' ? 'All Products' : f === 'sand' ? 'Sand' : f}
+                {f === 'blocks' ? 'Solid Blocks' : f === 'aac' ? 'AAC Blocks' : f === 'all' ? 'All Products' : f === 'sand' ? 'Sands' : 'Aggregates'}
                 {active === f && (
                   <motion.div
                     layoutId="catalog-filter-underline"

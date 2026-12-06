@@ -53,8 +53,8 @@ const PROJECT_SCALES = [
 ];
 
 const MATERIAL_OPTIONS = [
-  { id: 'Solid Cement Bricks', note: '4" · 6" · 8"' },
   { id: 'Solid Cement Blocks', note: '4" · 6" · 8" Hydro-Pressed' },
+  { id: 'AAC Blocks', note: '4" · 6" · 8" Lightweight' },
   { id: 'Aggregates', note: '6mm · 12mm · 20mm · 40mm' },
   { id: 'Washed & Crushed Sand', note: 'M-Sand · P-Sand · C-Sand' },
 ];
@@ -76,11 +76,11 @@ function ProjectIllustration({ id, selected }) {
       <svg viewBox="0 0 120 96" className="w-24 h-20 mx-auto" fill="none" aria-hidden="true">
         {/* Concrete slab base */}
         <polygon points="60,82 18,62 60,44 102,62" fill={mutedFill} stroke={mutedStroke} strokeWidth="1.2" />
-        {/* Main rising masonry volume */}
+        {/* Main rising structural blockwork volume */}
         <polygon points="60,72 30,58 30,30 60,44" fill={accentFill} stroke={accent} strokeWidth="1.5" />
         <polygon points="60,72 90,58 90,30 60,44" fill={accentFill} stroke={accent} strokeWidth="1.5" />
         <polygon points="60,44 30,30 60,16 90,30" fill={selected ? 'rgba(200,122,93,0.42)' : 'rgba(255,255,255,0.1)'} stroke={accent} strokeWidth="1.5" />
-        {/* Masonry course lines */}
+        {/* Block course lines */}
         <line x1="30" y1="40" x2="60" y2="54" stroke={accent} strokeWidth="0.9" strokeOpacity="0.65" />
         <line x1="30" y1="49" x2="60" y2="63" stroke={accent} strokeWidth="0.9" strokeOpacity="0.65" />
         <line x1="60" y1="54" x2="90" y2="40" stroke={accent} strokeWidth="0.9" strokeOpacity="0.65" />
@@ -168,8 +168,8 @@ export default function GuidedQuoteForm() {
   const selectedProjectObj = PROJECT_TYPES.find((p) => p.id === formData.projectType);
   const selectedScaleObj = PROJECT_SCALES.find((s) => s.id === formData.projectScale);
   const showBlockSizePicker =
-    formData.materials.includes('Solid Cement Bricks') ||
-    formData.materials.includes('Solid Cement Blocks');
+    formData.materials.includes('Solid Cement Blocks') ||
+    formData.materials.includes('AAC Blocks');
 
   const toggleMaterial = (materialId) => {
     trackEvent('select_material', { material: materialId });
@@ -268,7 +268,7 @@ export default function GuidedQuoteForm() {
       `• Project Type: ${selectedProjectObj?.label || formData.projectType}`,
       `• Build Scale: ${selectedScaleObj?.label || formData.projectScale}`,
       `• Materials: ${formData.materials.length ? formData.materials.join(', ') : 'Need recommendation'}`,
-      showBlockSizePicker ? `• Block / Brick Size: ${formData.blockSize}` : null,
+      showBlockSizePicker ? `• Block Size: ${formData.blockSize}` : null,
       formData.quantity ? `• Est. Quantity: ${formData.quantity}` : null,
       formData.requiredDate ? `• Required Date: ${formData.requiredDate}` : null,
       `• Site Location: ${formData.location}`,
@@ -600,11 +600,11 @@ export default function GuidedQuoteForm() {
               </div>
             </div>
 
-            {/* Block / Brick Size Selector (only when Solid Cement Bricks or Blocks selected) */}
+            {/* Block Size Selector (only when Solid Cement Blocks or AAC Blocks selected) */}
             {showBlockSizePicker && (
               <div className="mb-8">
                 <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-3">
-                  Block / Brick Thickness Size
+                  Block Thickness Size
                 </label>
                 <div className="grid grid-cols-3 gap-3">
                   {BLOCK_SIZES.map((sz) => {

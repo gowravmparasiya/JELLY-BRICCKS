@@ -27,29 +27,29 @@ export const articlesData = [
     excerpt:
       'How controlled automatic hydraulic compaction and 15–21 day extended water curing shape solid cement block consistency.',
     content: `
-      <p>The reliability of solid cement masonry depends on mix proportioning, mechanical compaction, and thorough curing hydration. At JELLY BRIICKS, selected 6 mm aggregates, stone dust, cement, and water are compacted inside automatic hydraulic-press systems.</p>
+      <p>The reliability of solid cement blockwork depends on mix proportioning, mechanical compaction, and thorough curing hydration. At JELLY BRIICKS, selected 6 mm aggregates, stone dust, cement, and water are compacted inside automatic hydraulic-press systems.</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">15–21 Days Extended Water Curing</h3>
+      <h3 class="text-2xl font-display text-white my-6">15–21 Days Normal Water Curing</h3>
       <p>If freshly pressed concrete blocks dry out too quickly in open yards, cement hydration stalls before full strength develops.</p>
       <br/>
-      <p>Our solid cement blocks are moved systematically by forklifts and mechanical block grabbers for extended water curing — generally 15 days and extended up to 21 days depending on conditions — before dispatch.</p>
+      <p>Our solid cement blocks are moved systematically by forklifts and mechanical block grabbers for normal extended water curing — generally 15 days and extended up to 21 days depending on weather conditions — before dispatch.</p>
     `,
   },
   {
     id: 3,
-    title: 'Solid Cement Blocks vs. Red Clay Bricks: Site Planning Guide',
+    title: 'Hydro-Pressed Solid Cement Blocks vs. Traditional Wall Units: Site Guide',
     category: 'CASE STUDY',
     date: 'SEP 15',
     image: '/assets/4-inch-block-bg.png',
     excerpt:
-      'Comparing nominal sizing, walling speed, and water curing practices across residential and commercial construction sites.',
+      'Comparing nominal sizing, walling speed, and normal water curing practices across residential and commercial construction sites.',
     content: `
-      <p>Across Bengaluru and wider Karnataka, builders have shifted toward hydraulic-pressed solid cement blocks in nominal 4", 6", and 8" thicknesses (400 × 200 mm nominal face).</p>
+      <p>Across Bengaluru, builders have shifted toward hydro-pressed solid cement blocks in nominal 4", 6", and 8" thicknesses (400 × 200 mm nominal face) as well as lightweight AAC blocks.</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">Dimensional Consistency &amp; Walling Speed</h3>
-      <p>Because each nominal 400 × 200 mm concrete block covers a larger wall face than conventional small bricks with defined edges, masons build straight courses while managing mortar consumption efficiently.</p>
+      <p>Because each nominal 400 × 200 mm concrete block covers a larger wall face with defined edges, builders achieve straight courses while managing mortar consumption efficiently.</p>
       <br/>
-      <p>With extended 15–21 day water curing, solid cement blocks arrive ready for site masonry per applicable project engineering specifications.</p>
+      <p>With extended 15–21 day normal water curing, hydro-pressed solid cement blocks (~6 N/mm² approx.) arrive ready for structural walling per applicable project engineering specifications.</p>
     `,
   },
   {
@@ -98,7 +98,7 @@ export const articlesData = [
       <p>Natural riverbed sand varies widely across seasons and sources, prompting concrete engineers and contractors to specify controlled crushed sands matching mix requirements.</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">Matching Sand Type to Application</h3>
-      <p>Separating concrete-mix M-Sand from finer plastering P-Sand and C-Sand lets contractors follow structural mix designs clearly across masonry mortar, RCC concrete, and facade plastering.</p>
+      <p>Separating concrete-mix M-Sand from finer plastering P-Sand and C-Sand lets contractors follow structural mix designs clearly across blockwork mortar, RCC concrete, and facade plastering.</p>
       <br/>
       <p>Always verify moisture conditions and sieve grading documents prior to finalizing concrete batch proportions.</p>
     `,

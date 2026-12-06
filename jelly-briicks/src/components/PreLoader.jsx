@@ -1,17 +1,17 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-// Running-bond masonry stack: 3 base blocks -> 2 interlock blocks -> 1 rust keystone
+// Running-bond solid block stack: 3 base blocks -> 2 interlock blocks -> 1 crown solid block
 const BLOCKS = [
   // Row 1 (Foundation) — bottom center y = 104
-  { id: 'b1', x: 16, y: 104, w: 68, h: 30, delay: 0.04, fill: '#1c1c1c', stroke: 'rgba(255,255,255,0.18)' },
-  { id: 'b2', x: 90, y: 104, w: 68, h: 30, delay: 0.12, fill: '#222222', stroke: 'rgba(255,255,255,0.22)' },
-  { id: 'b3', x: 164, y: 104, w: 68, h: 30, delay: 0.2, fill: '#1a1a1a', stroke: 'rgba(255,255,255,0.18)' },
+  { id: 'b1', x: 16, y: 104, w: 68, h: 30, delay: 0.04, fill: '#3a3e42', stroke: 'rgba(255,255,255,0.22)' },
+  { id: 'b2', x: 90, y: 104, w: 68, h: 30, delay: 0.12, fill: '#474c52', stroke: 'rgba(255,255,255,0.26)' },
+  { id: 'b3', x: 164, y: 104, w: 68, h: 30, delay: 0.2, fill: '#3d4146', stroke: 'rgba(255,255,255,0.22)' },
   // Row 2 (Interlock) — middle y = 68
-  { id: 'b4', x: 53, y: 68, w: 68, h: 30, delay: 0.3, fill: '#262626', stroke: 'rgba(255,255,255,0.26)' },
-  { id: 'b5', x: 127, y: 68, w: 68, h: 30, delay: 0.38, fill: '#2b2b2b', stroke: 'rgba(255,255,255,0.28)' },
-  // Row 3 (Keystone) — crown y = 32
-  { id: 'b6', x: 90, y: 32, w: 68, h: 30, delay: 0.48, fill: '#c87a5d', stroke: '#e8a287', keystone: true },
+  { id: 'b4', x: 53, y: 68, w: 68, h: 30, delay: 0.3, fill: '#525860', stroke: 'rgba(255,255,255,0.3)' },
+  { id: 'b5', x: 127, y: 68, w: 68, h: 30, delay: 0.38, fill: '#5c636b', stroke: 'rgba(255,255,255,0.32)' },
+  // Row 3 (Crown Block) — crown y = 32 (Concrete grey matching Solid Cement Blocks)
+  { id: 'b6', x: 90, y: 32, w: 68, h: 30, delay: 0.48, fill: '#717882', stroke: 'rgba(229,231,235,0.65)', keystone: true },
 ];
 
 export default function PreLoader({ onComplete }) {
@@ -66,7 +66,7 @@ export default function PreLoader({ onComplete }) {
           </div>
         </div>
 
-        {/* Center Geometric Stone / Masonry Block Stacking Animation */}
+        {/* Center Geometric Stone / Solid Block Stacking Animation */}
         <div className="flex-1 flex flex-col items-center justify-center">
           <div className="relative mb-6">
             <svg
@@ -80,14 +80,14 @@ export default function PreLoader({ onComplete }) {
                 y1="140"
                 x2="240"
                 y2="140"
-                stroke="rgba(200,122,93,0.45)"
+                stroke="rgba(156,163,175,0.45)"
                 strokeWidth="1.2"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               />
 
-              {/* Stacked Masonry Blocks */}
+              {/* Stacked Solid Blocks */}
               {BLOCKS.map((b) => (
                 <motion.g
                   key={b.id}
@@ -145,7 +145,7 @@ export default function PreLoader({ onComplete }) {
 
         {/* Bottom Baseline Bar */}
         <div className="flex items-center justify-between text-[9px] tracking-[0.3em] uppercase text-white/45 font-bold">
-          <span>Solid Bricks · Solid Blocks · Aggregates · Sand</span>
+          <span>Solid Blocks · AAC Blocks · Aggregates · Sands</span>
           <span className="text-jelly-rust">Built For Strength</span>
         </div>
       </motion.div>

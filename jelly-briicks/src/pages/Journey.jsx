@@ -43,7 +43,7 @@ const journeyData = [
     title: 'THE FOUNDATION',
     name: 'MARUTII ROCKS',
     type: 'COMPANY FOUNDED',
-    description: 'Shiv Shakthi Stone Crusher grew into Marutii Rocks, forming the base for our present-day quarrying, crushing, and brick manufacturing operations.',
+    description: 'Shiv Shakthi Stone Crusher grew into Marutii Rocks, forming the base for our present-day quarrying, crushing, and solid cement block manufacturing operations.',
     top: '86%',
     left: '33%',
   },
@@ -137,12 +137,31 @@ export default function JourneyMap({ onOpenHeritage }) {
         {/* LEFT — Interactive Map */}
         <div className="relative w-full lg:w-1/2 py-8 lg:py-0 px-4 lg:px-0 flex shrink-0 items-center justify-center overflow-hidden border-b border-white/[0.06] lg:border-b-0 z-0 opacity-85 lg:opacity-100">
           <div className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[580px] aspect-square mx-auto px-4 md:px-12">
-            {/* India map watermark */}
+            {/* India map watermark with highlighted GJ, AP & KA state borders */}
             <img
               src="/assets/india_map.svg"
-              alt="India Map"
-              className="absolute inset-0 w-full h-full object-contain opacity-40 pointer-events-none"
+              alt="India Map highlighting Gujarat, Andhra Pradesh, and Karnataka"
+              className="absolute inset-0 w-full h-full object-contain opacity-90 pointer-events-none"
             />
+
+            {/* State Boundary Color Key */}
+            <div className="absolute bottom-2 left-2 right-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[9px] tracking-[0.18em] uppercase font-bold text-white/70 pointer-events-none">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-sm border-2 border-[#FF9933] bg-[#FF9933]/20" />
+                GJ · Kesari
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-sm border-2 border-[#4F46E5] bg-[#4F46E5]/20" />
+                AP · Indigo
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-sm overflow-hidden flex flex-col border border-white/25">
+                  <span className="flex-1 bg-[#FACC15]" />
+                  <span className="flex-1 bg-[#DC2626]" />
+                </span>
+                KA · State Flag
+              </span>
+            </div>
 
             {/* Grid overlay */}
             <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />

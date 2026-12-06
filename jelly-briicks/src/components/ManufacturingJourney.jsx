@@ -8,57 +8,65 @@ const PRODUCTION_STAGES = [
     id: 'arrival',
     step: '01',
     name: '1. Truck Arrival & Unloading',
-    subsystem: 'Tipper Truck · Aggregate Bays',
+    subsystem: 'Tipper Truck · Raw Material Bays',
     badge: 'RAW INTAKE',
-    desc: 'Raw materials arrive directly by tipper truck and are unloaded cleanly into dedicated quarry aggregate, stone dust, and fine-sand storage bays.',
+    desc: 'Raw 6 mm granite aggregates, stone dust, and fine sand arrive by tipper truck and unload cleanly into yard bays.',
   },
   {
     id: 'batching',
     step: '02',
-    name: '2. JCB Loading & Weigh Batching',
-    subsystem: 'JCB Loader · Weigh-Batching Bin',
-    badge: 'MEASURED BIN',
-    desc: 'A JCB loader scoops graded raw aggregates and loads them into the batching bin for accurate weight-based measurement per mix design.',
+    name: '2. Batching Plant (JCB Weigh-Bin)',
+    subsystem: 'JCB Loader · Weigh-Batching Plant',
+    badge: 'BATCHING PLANT',
+    desc: 'A JCB loader scoops graded raw aggregates into the batching plant weigh-bins for accurate mix proportioning.',
   },
   {
-    id: 'mixing',
+    id: 'conveyor',
     step: '03',
-    name: '3. Transfer & Planetary Mixing',
-    subsystem: 'Conveyor · Planetary Mixer',
-    badge: 'UNIFORM BLEND',
-    desc: 'Measured aggregates and stone dust transfer via conveyor into the planetary mixer, blending uniformly with cement and water.',
+    name: '3. Belt Conveyor Transfer',
+    subsystem: 'Inclined Belt Conveyor · Hopper Feed',
+    badge: 'CONVEYOR',
+    desc: 'Proportioned raw materials travel smoothly up an inclined belt conveyor directly into the mixer charging chute.',
   },
   {
-    id: 'hydropress',
+    id: 'mixer',
     step: '04',
-    name: '4. Hydro-Press Block Forming',
-    subsystem: 'Hydraulic Press · Steel Molds',
-    badge: 'HYDRO-PRESSED',
-    desc: 'Mixed concrete is fed into precision steel mold cavities inside our automatic hydraulic-press machine to compact dense, uniform 4", 6" & 8" blocks.',
+    name: '4. Planetary Mixing',
+    subsystem: 'Planetary Concrete Mixer · Cement & Water',
+    badge: 'PLANETARY MIXER',
+    desc: 'Aggregates, stone dust, cement, and controlled water are blended uniformly inside our high-torque planetary mixer.',
+  },
+  {
+    id: 'pressing',
+    step: '05',
+    name: '5. Main Machine Pressing',
+    subsystem: 'Hydraulic Punch Ram · 4-Cavity Mold',
+    badge: 'HYDRO-PRESS',
+    desc: 'The mixed charge fills steel molds where high-pressure hydraulic rams punch and compact dense, uniform 4", 6" & 8" blocks.',
   },
   {
     id: 'forklift',
-    step: '05',
-    name: '5. Forklift Pallet Stacking',
+    step: '06',
+    name: '6. Forklift Stacking',
     subsystem: 'Forklift · Curing Pallets',
     badge: 'FORKLIFT STACK',
-    desc: 'Freshly formed green blocks are lifted and stacked systematically onto curing pallets using a forklift to prevent manual handling damage.',
+    desc: 'Freshly formed green blocks are lifted and stacked neatly onto curing pallets by forklift without manual edge chipping.',
   },
   {
     id: 'curing',
-    step: '06',
-    name: '6. Open Water Curing (15–21 Days)',
+    step: '07',
+    name: '7. Water Curing Yard (15–21 Days)',
     subsystem: 'Water Curing · 15–21 Days',
     badge: 'WATER CURING',
-    desc: 'Pallet stacks move to the curing yard for extended normal open water curing — generally 15 to 21 days — building ~6 N/mm² approx. strength.',
+    desc: 'Pallet stacks move to the curing yard for extended normal open water curing (15–21 days) building ~6 N/mm² approx. strength.',
   },
   {
     id: 'dispatch',
-    step: '07',
-    name: '7. Staged & Ready for Dispatch',
+    step: '08',
+    name: '8. Ready for Dispatch',
     subsystem: 'Flatbed Truck · Bengaluru Supply',
     badge: 'DISPATCH READY',
-    desc: 'Once cured and verified, finished solid cement block bundles are loaded onto transport trucks ready for scheduled dispatch across Bengaluru.',
+    desc: 'Cured structural blocks are strapped into pallet bundles and loaded onto transport trucks ready for Bengaluru delivery.',
   },
 ];
 
@@ -90,10 +98,10 @@ export default function ManufacturingJourney() {
   const currentStage = PRODUCTION_STAGES[activeStage] || PRODUCTION_STAGES[0];
 
   return (
-    <section ref={containerRef} className="relative bg-[#030303] h-[380vh]">
+    <section ref={containerRef} className="relative bg-[#030303] h-[420vh]">
       <div className="sticky top-0 min-h-[100dvh] lg:h-[100dvh] w-full flex flex-col lg:flex-row items-center gap-5 lg:gap-12 px-6 md:px-16 lg:px-20 pt-24 pb-8 overflow-y-auto lg:overflow-hidden border-b border-white/[0.06]">
-        {/* Left: Real-Time WebGL 3D 7-Stage Plant Lifecycle */}
-        <div className="w-full lg:w-[54%] h-[290px] sm:h-[360px] lg:h-[68vh] shrink-0 relative rounded-2xl overflow-hidden glass border border-white/10">
+        {/* Left: Real-Time WebGL 3D 8-Stage Plant Lifecycle */}
+        <div className="w-full lg:w-[54%] h-[290px] sm:h-[360px] lg:h-[68vh] shrink-0 relative rounded-2xl overflow-hidden glass border border-white/10 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06)_0%,transparent_72%)]">
           {/* Top HUD */}
           <div className="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded bg-black/80 border border-white/10">
@@ -111,7 +119,7 @@ export default function ManufacturingJourney() {
                   transition={{ duration: 0.2 }}
                   className="text-[10px] tracking-[0.22em] font-bold uppercase text-jelly-rust"
                 >
-                  STAGE {currentStage.step} / 07
+                  STAGE {currentStage.step} / 08
                 </motion.span>
               </AnimatePresence>
             </div>
@@ -169,7 +177,7 @@ export default function ManufacturingJourney() {
                   <div key={stage.id} className="relative flex items-center">
                     <motion.div
                       animate={{
-                        width: isActive ? 18 : 5,
+                        width: isActive ? 16 : 5,
                         backgroundColor: isActive ? '#c87a5d' : 'rgba(255,255,255,0.22)',
                       }}
                       transition={{ type: 'spring', stiffness: 320, damping: 26 }}
@@ -194,25 +202,25 @@ export default function ManufacturingJourney() {
           </div>
         </div>
 
-        {/* Right: 7 Real Plant Stages Accordion Controls */}
+        {/* Right: 8-Stage Real Plant Flow Controls */}
         <div className="w-full lg:w-[46%] flex flex-col justify-center">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45 }}
-            className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-2"
+            className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-1.5"
           >
-            REAL PLANT WORKFLOW · 7 STAGES
+            REAL PLANT WORKFLOW · BATCHING TO DISPATCH
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.05 }}
-            className="font-display text-3xl md:text-5xl text-white leading-tight mb-2.5"
+            className="font-display text-3xl md:text-5xl text-white leading-tight mb-2"
           >
-            From Truck Arrival <br />
+            From Batching Plant <br />
             <span className="italic text-white/50">to Ready Dispatch.</span>
           </motion.h2>
 
@@ -221,12 +229,12 @@ export default function ManufacturingJourney() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-white/55 font-light leading-relaxed mb-4 max-w-lg text-xs sm:text-sm"
+            className="text-white/55 font-light leading-relaxed mb-3.5 max-w-lg text-xs sm:text-sm"
           >
-            Scroll or select any step to follow our actual plant workflow — from tipper unloading and JCB batching to hydro-press forming, forklift stacking, water curing, and dispatch.
+            Scroll or click any stage to follow our plant sequence — Batching Plant → Conveyor → Planetary Mixer → Main Machine Pressing → Forklift → Water Curing → Dispatch.
           </motion.p>
 
-          <div className="flex flex-col gap-1 max-w-md">
+          <div className="flex flex-col gap-0.5 max-w-md">
             {PRODUCTION_STAGES.map((stage, idx) => {
               const isActive = activeStage === idx;
               return (
@@ -234,7 +242,7 @@ export default function ManufacturingJourney() {
                   key={stage.id}
                   type="button"
                   onClick={() => scrollToStage(idx)}
-                  className={`relative text-left px-3.5 py-2.5 border-l-2 transition-colors duration-300 cursor-pointer ${
+                  className={`relative text-left px-3.5 py-2 border-l-2 transition-colors duration-300 cursor-pointer ${
                     isActive
                       ? 'border-transparent bg-white/[0.04]'
                       : 'border-white/[0.08] opacity-55 hover:opacity-90'
@@ -249,7 +257,7 @@ export default function ManufacturingJourney() {
                   )}
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`text-[11px] sm:text-xs tracking-[0.16em] font-bold uppercase ${
+                      className={`text-[11px] sm:text-xs tracking-[0.15em] font-bold uppercase ${
                         isActive ? 'text-white' : 'text-white/60'
                       }`}
                     >

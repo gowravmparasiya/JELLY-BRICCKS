@@ -71,9 +71,15 @@ export default function Applications() {
               <SplitText delay={0.15}>to Structure.</SplitText>
             </span>
           </h1>
-          <p className="text-lg text-white/60 font-light leading-relaxed">
+          <p className="text-lg text-white/60 font-light leading-relaxed mb-8">
             Matching each material line to its structural job across foundations, walling envelopes, and concrete batching.
           </p>
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] font-bold uppercase text-white bg-jelly-rust px-6 py-3.5 rounded-xl hover:bg-white hover:text-black transition-colors"
+          >
+            VIEW ALL SITE PROJECTS <span>→</span>
+          </Link>
         </div>
       </section>
 

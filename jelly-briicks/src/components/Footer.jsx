@@ -69,6 +69,7 @@ export default function Footer() {
               {[
                 ['HOME', '/'],
                 ['PRODUCTS', '/products'],
+                ['PROJECTS', '/projects'],
                 ['MANUFACTURING', '/manufacturing'],
                 ['ESTIMATOR', '/estimator'],
                 ['ABOUT US', '/about'],

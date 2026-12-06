@@ -13,6 +13,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Products = lazy(() => import('./pages/Products'));
 const ProductDetail = lazy(() => import('./pages/ProductDetail'));
 const Applications = lazy(() => import('./pages/Applications'));
+const Projects = lazy(() => import('./pages/Projects'));
 const Journal = lazy(() => import('./pages/Journal'));
 const Article = lazy(() => import('./pages/Article'));
 const Journey = lazy(() => import('./pages/Journey'));
@@ -72,6 +73,7 @@ function AnimatedRoutes({ ready }) {
           <Route path="/estimator" element={<PageWrapper><Estimator /></PageWrapper>} />
           <Route path="/estimator/:mode" element={<PageWrapper><Estimator /></PageWrapper>} />
           <Route path="/applications" element={<PageWrapper><Applications /></PageWrapper>} />
+          <Route path="/projects" element={<PageWrapper><Projects /></PageWrapper>} />
           <Route path="/journey" element={<PageWrapper><Journey /></PageWrapper>} />
           <Route path="/family" element={<PageWrapper><Family /></PageWrapper>} />
           <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />

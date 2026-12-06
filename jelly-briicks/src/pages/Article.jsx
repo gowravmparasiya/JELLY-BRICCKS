@@ -78,13 +78,18 @@ export default function Article() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/60 to-transparent" />
         <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-20 max-w-[1200px] mx-auto">
-          <div className="flex items-center gap-4 mb-6">
+          <div className="flex flex-wrap items-center gap-4 mb-6">
             <span className="text-[10px] tracking-[0.2em] font-bold text-white uppercase bg-jelly-rust px-3 py-1">
               {article.category}
             </span>
             <span className="text-xs tracking-[0.2em] font-bold text-white/70 uppercase">
               {article.date}
             </span>
+            {article.readTime && (
+              <span className="text-[10px] tracking-[0.2em] font-bold text-jelly-rust uppercase border border-jelly-rust/40 bg-black/60 px-3 py-1">
+                {article.readTime}
+              </span>
+            )}
           </div>
           <h1 className="font-display text-4xl md:text-6xl lg:text-7xl text-white max-w-4xl leading-[1.08]">
             {article.title}
@@ -101,14 +106,48 @@ export default function Article() {
           ← BACK TO JOURNAL
         </Link>
 
-        <p className="text-xl md:text-2xl font-light text-white/85 italic mb-14 leading-relaxed border-l-2 border-jelly-rust pl-6">
+        <p className="text-xl md:text-2xl font-light text-white/85 italic mb-12 leading-relaxed border-l-2 border-jelly-rust pl-6">
           {article.excerpt}
         </p>
+
+        {article.video && (
+          <div className="mb-12 rounded-2xl overflow-hidden border border-white/10 bg-black/60">
+            <div className="px-5 py-3 border-b border-white/[0.06] flex items-center justify-between text-[10px] tracking-[0.22em] font-bold uppercase text-jelly-rust">
+              <span>ON-SITE VIDEO · MATCH DAY NEW COURT (NELAMANGALA)</span>
+              <span className="text-white/45">PLAY CLIP</span>
+            </div>
+            <video
+              src={article.video}
+              controls
+              playsInline
+              preload="metadata"
+              poster={article.image}
+              className="w-full max-h-[520px] bg-black object-contain"
+            />
+          </div>
+        )}
 
         <div
           className="prose prose-invert prose-lg max-w-none font-body text-white/70 leading-relaxed"
           dangerouslySetInnerHTML={{ __html: article.content }}
         />
+
+        {article.secondaryImage && (
+          <figure className="mt-12 rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02]">
+            <img
+              src={article.secondaryImage}
+              alt={article.secondaryCaption || article.title}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto object-cover"
+            />
+            {article.secondaryCaption && (
+              <figcaption className="px-5 py-3.5 text-xs text-white/55 font-light border-t border-white/[0.06]">
+                {article.secondaryCaption}
+              </figcaption>
+            )}
+          </figure>
+        )}
       </div>
     </div>
   );

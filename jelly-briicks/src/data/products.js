@@ -69,6 +69,8 @@ export const productsData = [
     grade: 'SKU: SCB-04 · Partition Walling',
     specs: ['Nominal Size: 400 × 200 × 100 mm', 'Approx. Strength: ~6 N/mm²', 'Normal Water Curing: 15–21 Days'],
     img: '/assets/4-inch-block-bg.png',
+    siteImg: '/assets/site-4inch-solid-blocks.jpg',
+    siteCaption: 'Actual Site Showcase — 4-Inch Hydro-Pressed Solid Cement Blocks In Industrial Shed Construction',
     overview:
       'Hydro-pressed 4-inch solid cement block engineered for clean interior partition walls and non-load-bearing utility dividers, naturally water-cured for 15–21 days.',
     idealApplications: [

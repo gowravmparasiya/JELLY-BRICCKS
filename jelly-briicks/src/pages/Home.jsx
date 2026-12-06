@@ -284,7 +284,7 @@ export default function Home({ ready = true }) {
       </Helmet>
 
       {/* ── Hero ──────────────────────────────────────────────── */}
-      <section className="relative w-full h-[100dvh] min-h-[540px] flex flex-col justify-between pt-20 md:pt-24 pb-0 overflow-hidden">
+      <section className="relative w-full min-h-[100dvh] flex flex-col justify-between pb-0 overflow-hidden">
         {/* Background with lightweight GPU parallax — Active granite quarry */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -305,9 +305,9 @@ export default function Home({ ready = true }) {
         {/* Rust orb */}
         <div className="absolute inset-0 bg-orb-rust-top pointer-events-none" />
 
-        {/* Content — larger architectural desktop headline (~20% larger) with tight rhythm so full Hero+CTAs+marquee stay above the fold */}
+        {/* Content — generous top clearance below fixed navbar so kicker & headline never clip */}
         <motion.div 
-          className="relative z-10 text-center px-6 max-w-6xl mx-auto my-auto py-2 sm:py-3"
+          className="relative z-10 text-center px-6 max-w-6xl mx-auto my-auto pt-28 md:pt-32 pb-6 sm:pb-8"
           style={{ opacity: heroOpacity }}
         >
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.7, delay: 0.05 }}
@@ -357,11 +357,15 @@ export default function Home({ ready = true }) {
           </motion.div>
         </motion.div>
 
-        {/* ── Spec Marquee Strip (anchored cleanly at bottom of Hero viewport) ── */}
+        {/* ── Spec Marquee Strip (continuous linear loop with 2 identical strips) ── */}
         <div className="relative z-10 w-full border-y border-white/[0.06] bg-[#050505]/95 py-3 overflow-hidden select-none shrink-0">
-          <div className="flex w-max animate-marquee">
+          <div className="flex flex-nowrap w-max animate-marquee">
             {[0, 1].map((dup) => (
-              <div key={dup} className="flex items-center gap-12 pr-12 text-[10px] tracking-[0.3em] font-bold uppercase text-white/45 whitespace-nowrap">
+              <div
+                key={dup}
+                aria-hidden={dup === 1 ? 'true' : undefined}
+                className="flex shrink-0 items-center gap-12 pr-12 text-[10px] tracking-[0.3em] font-bold uppercase text-white/45 whitespace-nowrap"
+              >
                 <span>Hydro-Pressed Solid Cement Blocks (~6 N/mm²)</span>
                 <span className="text-jelly-rust">◆</span>
                 <span>AAC Blocks (4" · 6" · 8")</span>

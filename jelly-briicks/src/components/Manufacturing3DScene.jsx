@@ -937,7 +937,7 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
       stages.forEach((grp, idx) => {
         const dist = idx - focusVal;
         grp.position.x = dist * 5.4;
-        const op = clamp01(1 - Math.abs(dist) * 1.2);
+        const op = clamp01(1.12 - Math.abs(dist) * 1.25);
         setGroupOpacity(grp, op);
       });
 

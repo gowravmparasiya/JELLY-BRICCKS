@@ -10,8 +10,9 @@ const journeyData = [
     name: 'Late Shri Dhanji Lal Parasiya',
     type: 'STONE CRUSHER',
     description: 'The business began with a single stone crusher in Gujarat, built on steady work and honest material quality.',
-    top: '48%',
-    left: '15%',
+    top: '43.7%',
+    left: '5.4%',
+    labelAlign: 'right',
   },
   {
     id: 'vijayawada',
@@ -21,19 +22,21 @@ const journeyData = [
     name: 'Late Shri Jayanthi Lal Dhanji Lal Parasiya',
     type: 'SAWMILL',
     description: 'The next chapter began in Vijayawada with a sawmill operation, expanding the family footprint in construction supply and industrial timber processing.',
-    top: '68%',
-    left: '37%',
+    top: '68.0%',
+    left: '41.7%',
+    labelAlign: 'right',
   },
   {
     id: 'bengaluru1',
     year: '1998',
-    location: 'BENGALURU / NELAMANGALA',
+    location: 'NELAMANGALA, BENGALURU',
     title: 'STONE CRUSHING HERITAGE',
     name: 'Shiv Shakthi Stone Crusher',
     type: 'ESTABLISHED BY JAYANTHILAL',
     description: 'Founded and established in 1998 by Jayanthilal in Nelamangala, Bengaluru — laying the raw-material quality and stone crushing foundation behind Marutii Rocks.',
-    top: '84%',
-    left: '31%',
+    top: '78.3%',
+    left: '24.6%',
+    labelAlign: 'right',
     hasModal: true,
   },
   {
@@ -44,8 +47,9 @@ const journeyData = [
     name: 'MARUTII ROCKS',
     type: 'COMPANY FOUNDED',
     description: 'Shiv Shakthi Stone Crusher grew into Marutii Rocks, forming the base for our present-day quarrying, crushing, and solid cement block manufacturing operations.',
-    top: '86%',
-    left: '33%',
+    top: '81.6%',
+    left: '27.8%',
+    labelAlign: 'right',
   },
 ];
 
@@ -135,33 +139,14 @@ export default function JourneyMap({ onOpenHeritage }) {
       {/* Split Screen Body (Natural vertical flow on mobile, pinned split-screen on desktop) */}
       <div className="relative flex flex-col lg:flex-row flex-1 lg:overflow-hidden">
         {/* LEFT — Interactive Map */}
-        <div className="relative w-full lg:w-1/2 py-8 lg:py-0 px-4 lg:px-0 flex shrink-0 items-center justify-center overflow-hidden border-b border-white/[0.06] lg:border-b-0 z-0 opacity-85 lg:opacity-100">
-          <div className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[580px] aspect-square mx-auto px-4 md:px-12">
+        <div className="relative w-full lg:w-1/2 py-8 lg:py-0 px-4 lg:px-8 flex flex-col shrink-0 items-center justify-center overflow-hidden border-b border-white/[0.06] lg:border-b-0 z-0 opacity-95 lg:opacity-100">
+          <div className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[560px] aspect-square mx-auto">
             {/* India map watermark with highlighted GJ, AP & KA state borders */}
             <img
               src="/assets/india_map.svg"
               alt="India Map highlighting Gujarat, Andhra Pradesh, and Karnataka"
-              className="absolute inset-0 w-full h-full object-contain opacity-90 pointer-events-none"
+              className="absolute inset-0 w-full h-full object-contain opacity-95 pointer-events-none"
             />
-
-            {/* State Boundary Color Key */}
-            <div className="absolute bottom-2 left-2 right-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[9px] tracking-[0.18em] uppercase font-bold text-white/70 pointer-events-none">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm border-2 border-[#FF9933] bg-[#FF9933]/20" />
-                GJ · Kesari
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm border-2 border-[#4F46E5] bg-[#4F46E5]/20" />
-                AP · Indigo
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm overflow-hidden flex flex-col border border-white/25">
-                  <span className="flex-1 bg-[#FACC15]" />
-                  <span className="flex-1 bg-[#DC2626]" />
-                </span>
-                KA · State Flag
-              </span>
-            </div>
 
             {/* Grid overlay */}
             <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
@@ -174,9 +159,9 @@ export default function JourneyMap({ onOpenHeritage }) {
                     L ${parseFloat(journeyData[2].left)} ${parseFloat(journeyData[2].top)}
                     L ${parseFloat(journeyData[3].left)} ${parseFloat(journeyData[3].top)}`}
                 fill="none"
-                stroke="rgba(255,255,255,0.1)"
-                strokeWidth="0.5"
-                strokeDasharray="2 2"
+                stroke="rgba(255,255,255,0.16)"
+                strokeWidth="0.45"
+                strokeDasharray="1.8 1.8"
               />
               {journeyData.slice(0, -1).map((node, idx) => {
                 const next = journeyData[idx + 1];
@@ -185,7 +170,7 @@ export default function JourneyMap({ onOpenHeritage }) {
                     key={`seg-${idx}`}
                     d={`M ${parseFloat(node.left)} ${parseFloat(node.top)} L ${parseFloat(next.left)} ${parseFloat(next.top)}`}
                     stroke="#c87a5d"
-                    strokeWidth="0.5"
+                    strokeWidth="0.55"
                     fill="none"
                     initial={{ pathLength: 0 }}
                     animate={{ pathLength: activeIndex > idx ? 1 : 0 }}
@@ -198,36 +183,66 @@ export default function JourneyMap({ onOpenHeritage }) {
             {/* Nodes */}
             {journeyData.map((node, idx) => {
               const isActive = activeIndex === idx;
+              const isLeftLabel = node.labelAlign === 'left';
               return (
                 <button
                   key={node.id}
                   type="button"
                   onClick={() => scrollToSection(idx)}
                   aria-label={`${node.year} ${node.location}`}
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center group pointer-events-auto cursor-pointer"
+                  className={`absolute transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center group pointer-events-auto cursor-pointer p-1.5 ${
+                    isActive ? 'z-20' : 'z-10'
+                  }`}
                   style={{ top: node.top, left: node.left }}
                 >
                   <div
-                    className={`absolute w-12 md:w-16 h-12 md:h-16 rounded-full border transition-all duration-700 ${
-                      isActive ? 'border-jelly-rust opacity-40 scale-100' : 'border-white/10 opacity-0 scale-50 group-hover:opacity-20 group-hover:scale-75'
+                    className={`absolute w-10 md:w-14 h-10 md:h-14 rounded-full border transition-all duration-700 pointer-events-none ${
+                      isActive ? 'border-jelly-rust opacity-50 scale-100' : 'border-white/10 opacity-0 scale-50 group-hover:opacity-25 group-hover:scale-75'
                     }`}
                   />
                   <div
-                    className={`w-3 md:w-4 h-3 md:h-4 rounded-full transition-all duration-500 ${
-                      isActive ? 'bg-jelly-rust shadow-[0_0_20px_rgba(200,122,93,0.8)]' : 'bg-white/20 group-hover:bg-white/60'
+                    className={`w-2.5 md:w-3.5 h-2.5 md:h-3.5 rounded-full transition-all duration-500 ${
+                      isActive
+                        ? 'bg-jelly-rust ring-2 ring-white/80 shadow-[0_0_20px_rgba(200,122,93,0.9)]'
+                        : 'bg-white/40 group-hover:bg-white/80'
                     }`}
                   />
                   <div
-                    className={`absolute left-6 md:left-8 whitespace-nowrap transition-all duration-500 hidden md:block ${
-                      isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 group-hover:opacity-40 group-hover:translate-x-0'
+                    className={`absolute whitespace-nowrap transition-all duration-500 pointer-events-none px-2 py-1 rounded bg-black/75 backdrop-blur-sm border border-white/10 ${
+                      isLeftLabel ? 'right-6 md:right-7 text-right' : 'left-6 md:left-7 text-left'
+                    } ${
+                      isActive ? 'opacity-100 translate-x-0' : 'hidden md:block opacity-0 group-hover:opacity-60'
                     }`}
                   >
-                    <div className="text-white text-xs font-bold tracking-[0.2em]">{node.location}</div>
-                    <div className="text-jelly-rust text-xs font-bold tracking-widest mt-1">{node.year}</div>
+                    <div className="text-white text-[9px] md:text-[11px] font-bold tracking-[0.18em] leading-none">
+                      {node.location}
+                    </div>
+                    <div className="text-jelly-rust text-[9px] md:text-[10px] font-bold tracking-widest mt-1 leading-none">
+                      {node.year}
+                    </div>
                   </div>
                 </button>
               );
             })}
+          </div>
+
+          {/* State Boundary Color Key (placed cleanly below map silhouette so it never overlaps on mobile) */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[9px] tracking-[0.18em] uppercase font-bold text-white/75 pointer-events-none">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm border-2 border-[#FF9933] bg-[#FF9933]/20" />
+              GJ · Kesari
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm border-2 border-[#4F46E5] bg-[#4F46E5]/20" />
+              AP · Indigo
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm overflow-hidden flex flex-col border border-white/25">
+                <span className="flex-1 bg-[#FACC15]" />
+                <span className="flex-1 bg-[#DC2626]" />
+              </span>
+              KA · State Flag
+            </span>
           </div>
         </div>
 

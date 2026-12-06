@@ -52,10 +52,10 @@ export default function Family({ onOpenHeritage }) {
           <span className="text-jelly-rust">.</span>
         </h1>
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.65, delay: 0.12 }}
           className="text-lg md:text-xl text-white/60 max-w-2xl leading-relaxed font-light"
         >
           Three generations. Decades of material experience. The story moved across
@@ -85,10 +85,10 @@ export default function Family({ onOpenHeritage }) {
           return (
             <motion.div
               key={item.num}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.6 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.55 }}
               {...interactiveProps}
               className={`flex flex-col lg:flex-row items-start lg:items-center border-b border-white/[0.06] py-14 md:py-24 px-6 md:px-12 group touch-pan-y ${
                 item.hasModal ? 'cursor-pointer hover:bg-white/[0.025] transition-colors duration-300' : ''

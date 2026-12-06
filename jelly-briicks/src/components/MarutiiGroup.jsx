@@ -86,7 +86,7 @@ export default function MarutiiGroup() {
                 key={srv.code}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 className="glass rounded-2xl p-7 md:p-8 flex flex-col justify-between border border-white/[0.08]"
               >
@@ -124,7 +124,7 @@ export default function MarutiiGroup() {
                 key={brand.name}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 className="glass glass-hover rounded-2xl p-7 md:p-8 flex flex-col justify-between border border-white/[0.08]"
               >

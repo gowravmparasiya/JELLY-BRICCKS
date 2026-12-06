@@ -47,13 +47,13 @@ const PageWrapper = ({ children }) => {
         className="fixed top-0 left-0 right-0 h-1/3 bg-[#080808] z-[100] pointer-events-none border-b border-white/[0.08]"
       />
 
-      {/* Course 2 — Middle Accent Block Band */}
+      {/* Course 2 — Middle Concrete Block Band */}
       <motion.div
         initial={{ x: '0%' }}
         animate={{ x: '-100%' }}
         exit={{ x: '0%' }}
         transition={{ duration: 0.42, delay: 0.04, ease: [0.76, 0, 0.24, 1] }}
-        className="fixed top-1/3 left-0 right-0 h-1/3 bg-[#0c0c0c] z-[100] pointer-events-none border-y border-jelly-rust/40"
+        className="fixed top-1/3 left-0 right-0 h-1/3 bg-[#0c0c0c] z-[100] pointer-events-none border-y border-white/15"
       />
 
       {/* Course 3 — Bottom Block Band */}
@@ -70,7 +70,7 @@ const PageWrapper = ({ children }) => {
 
 const RouteFallback = () => (
   <div className="min-h-[100dvh] bg-[#080808] flex items-center justify-center">
-    <div className="w-8 h-8 rounded-full border-2 border-jelly-rust border-t-transparent animate-spin" />
+    <div className="w-8 h-8 rounded-full border-2 border-[#9ca3af] border-t-transparent animate-spin" />
   </div>
 );
 

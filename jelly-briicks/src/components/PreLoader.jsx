@@ -1,17 +1,17 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-// Running-bond solid block stack: 3 base blocks -> 2 interlock blocks -> 1 crown solid block
+// Running-bond solid block stack: 3 base blocks -> 2 interlock blocks -> 1 crown solid block (all concrete grey)
 const BLOCKS = [
   // Row 1 (Foundation) — bottom center y = 104
-  { id: 'b1', x: 16, y: 104, w: 68, h: 30, delay: 0.04, fill: '#3a3e42', stroke: 'rgba(255,255,255,0.22)' },
-  { id: 'b2', x: 90, y: 104, w: 68, h: 30, delay: 0.12, fill: '#474c52', stroke: 'rgba(255,255,255,0.26)' },
-  { id: 'b3', x: 164, y: 104, w: 68, h: 30, delay: 0.2, fill: '#3d4146', stroke: 'rgba(255,255,255,0.22)' },
+  { id: 'b1', x: 16, y: 104, w: 68, h: 30, delay: 0.04, fill: '#525860', stroke: 'rgba(255,255,255,0.28)' },
+  { id: 'b2', x: 90, y: 104, w: 68, h: 30, delay: 0.12, fill: '#606770', stroke: 'rgba(255,255,255,0.32)' },
+  { id: 'b3', x: 164, y: 104, w: 68, h: 30, delay: 0.2, fill: '#575d66', stroke: 'rgba(255,255,255,0.28)' },
   // Row 2 (Interlock) — middle y = 68
-  { id: 'b4', x: 53, y: 68, w: 68, h: 30, delay: 0.3, fill: '#525860', stroke: 'rgba(255,255,255,0.3)' },
-  { id: 'b5', x: 127, y: 68, w: 68, h: 30, delay: 0.38, fill: '#5c636b', stroke: 'rgba(255,255,255,0.32)' },
+  { id: 'b4', x: 53, y: 68, w: 68, h: 30, delay: 0.3, fill: '#6e7580', stroke: 'rgba(255,255,255,0.36)' },
+  { id: 'b5', x: 127, y: 68, w: 68, h: 30, delay: 0.38, fill: '#7a828e', stroke: 'rgba(255,255,255,0.38)' },
   // Row 3 (Crown Block) — crown y = 32 (Concrete grey matching Solid Cement Blocks)
-  { id: 'b6', x: 90, y: 32, w: 68, h: 30, delay: 0.48, fill: '#717882', stroke: 'rgba(229,231,235,0.65)', keystone: true },
+  { id: 'b6', x: 90, y: 32, w: 68, h: 30, delay: 0.48, fill: '#8e96a3', stroke: 'rgba(229,231,235,0.75)', keystone: true },
 ];
 
 export default function PreLoader({ onComplete }) {
@@ -38,13 +38,13 @@ export default function PreLoader({ onComplete }) {
         className="absolute top-0 bottom-0 right-0 w-1/2 bg-[#050505] border-l border-white/[0.06] pointer-events-none"
       />
 
-      {/* Subtle central rust hairline that flashes before splitting */}
+      {/* Subtle central concrete hairline that flashes before splitting */}
       <motion.div
         initial={{ scaleY: 0, opacity: 0 }}
-        animate={{ scaleY: 1, opacity: [0, 0.7, 0.25] }}
+        animate={{ scaleY: 1, opacity: [0, 0.55, 0.2] }}
         exit={{ opacity: 0, transition: { duration: 0.2 } }}
         transition={{ duration: 0.7, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-jelly-rust/40 pointer-events-none"
+        className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-white/25 pointer-events-none"
       />
 
       {/* Foreground Content */}
@@ -137,7 +137,7 @@ export default function PreLoader({ onComplete }) {
             initial={{ opacity: 0, letterSpacing: '0.25em' }}
             animate={{ opacity: 1, letterSpacing: '0.45em' }}
             transition={{ duration: 0.5, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[10px] font-bold uppercase text-jelly-rust"
+            className="text-[10px] font-bold uppercase text-[#9ca3af]"
           >
             WE BUILT THE BASE.
           </motion.div>
@@ -146,7 +146,7 @@ export default function PreLoader({ onComplete }) {
         {/* Bottom Baseline Bar */}
         <div className="flex items-center justify-between text-[9px] tracking-[0.3em] uppercase text-white/45 font-bold">
           <span>Solid Blocks · AAC Blocks · Aggregates · Sands</span>
-          <span className="text-jelly-rust">Built For Strength</span>
+          <span className="text-[#9ca3af]">Built For Strength</span>
         </div>
       </motion.div>
     </motion.div>

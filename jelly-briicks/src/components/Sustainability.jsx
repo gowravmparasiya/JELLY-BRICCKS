@@ -17,7 +17,7 @@ const ecoData = [
   {
     title: 'WATER CURING DISCIPLINE',
     metric: '15–21d',
-    metricLabel: 'NORMAL WATER CURING',
+    metricLabel: 'WATER CURING',
     description: 'Every batch of hydro-pressed solid cement blocks undergoes normal extended water curing — generally 15 days and up to 21 days depending on site conditions — for reliable strength before dispatch.'
   }
 ];

@@ -279,7 +279,7 @@ export default function Home({ ready = true }) {
   return (
     <div className="bg-[#080808] text-white font-body overflow-clip">
       <SeoHead
-        title="JELLY BRIICKS — Hydro-Pressed Solid Cement Blocks, AAC Blocks & Aggregates | Bengaluru"
+        title="JELLY BRIICKS | Construction Materials Manufacturer & Supplier in Nelamangala, Bengaluru"
         description="WE BUILT THE BASE. JELLY BRIICKS by MARUTII ROCKS manufactures hydro-pressed solid cement blocks & AAC blocks and supplies crushed granite aggregates, M-Sand, P-Sand, and C-Sand in Nelamangala, Bengaluru."
         keywords={[
           'Jelly Briicks',

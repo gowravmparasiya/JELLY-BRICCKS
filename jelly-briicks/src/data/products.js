@@ -159,6 +159,8 @@ export const productsData = [
     grade: 'SKU: AAC-04 · Lightweight Partition',
     specs: ['Nominal Size: 600 × 200 × 100 mm', 'Low Structural Dead-Load', 'Precision Wire-Cut Finish'],
     img: '/assets/aac-4inch.jpg',
+    siteImg: '/assets/site-4inch-aac-blocks.jpg',
+    siteCaption: 'Actual Site Delivery — Stacked 4-Inch AAC Blocks (Jelly Briicks Branded Batch)',
     overview:
       'Lightweight 100 mm white Autoclaved Aerated Concrete (AAC) block engineered for rapid interior partitions, reducing floor slab dead-load and enabling neat thin-bed jointing.',
     idealApplications: [

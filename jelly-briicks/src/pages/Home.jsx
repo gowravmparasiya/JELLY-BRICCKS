@@ -284,7 +284,7 @@ export default function Home({ ready = true }) {
       </Helmet>
 
       {/* ── Hero ──────────────────────────────────────────────── */}
-      <section className="relative w-full h-[100dvh] min-h-[640px] flex flex-col justify-between pt-20 pb-0 overflow-hidden">
+      <section className="relative w-full flex flex-col justify-between pt-20 md:pt-24 pb-0 overflow-hidden">
         {/* Background with lightweight GPU parallax — Active granite quarry */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -307,7 +307,7 @@ export default function Home({ ready = true }) {
 
         {/* Content */}
         <motion.div 
-          className="relative z-10 text-center px-6 max-w-6xl mx-auto my-auto py-4"
+          className="relative z-10 text-center px-6 max-w-6xl mx-auto pt-10 pb-10 sm:pt-14 sm:pb-12 md:pt-16 md:pb-14"
           style={{ opacity: heroOpacity }}
         >
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.7, delay: 0.05 }}
@@ -357,42 +357,25 @@ export default function Home({ ready = true }) {
           </motion.div>
         </motion.div>
 
-        {/* Bottom Stack: Scroll indicator + flush Spec Marquee Strip */}
-        <div className="relative z-10 w-full flex flex-col items-center shrink-0">
-          <motion.div 
-            initial={{ opacity: 0 }} 
-            animate={{ opacity: 1 }} 
-            transition={{ delay: 0.9 }}
-            className="mb-3 flex flex-col items-center gap-1.5 pointer-events-none"
-          >
-            <span className="text-[9px] tracking-[0.4em] text-white/55 uppercase">Scroll</span>
-            <motion.div
-              animate={{ scaleY: [1, 0.5, 1], opacity: [0.3, 0.85, 0.3] }}
-              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-px h-6 bg-gradient-to-b from-jelly-rust to-transparent origin-top"
-            />
-          </motion.div>
-
-          {/* ── Spec Marquee Strip ────────────────────────────────── */}
-          <div className="w-full border-y border-white/[0.06] bg-[#050505]/95 py-3.5 overflow-hidden select-none">
-            <div className="flex w-max animate-marquee">
-              {[0, 1].map((dup) => (
-                <div key={dup} className="flex items-center gap-12 pr-12 text-[10px] tracking-[0.3em] font-bold uppercase text-white/45 whitespace-nowrap">
-                  <span>Hydro-Pressed Solid Cement Blocks (~6 N/mm²)</span>
-                  <span className="text-jelly-rust">◆</span>
-                  <span>AAC Blocks (4" · 6" · 8")</span>
-                  <span className="text-jelly-rust">◆</span>
-                  <span>15–21 Days Normal Water Curing</span>
-                  <span className="text-jelly-rust">◆</span>
-                  <span>6mm · 12mm · 20mm · 40mm Aggregates</span>
-                  <span className="text-jelly-rust">◆</span>
-                  <span>M-Sand · P-Sand · C-Sand</span>
-                  <span className="text-jelly-rust">◆</span>
-                  <span>Nelamangala · Bengaluru Service</span>
-                  <span className="text-jelly-rust">◆</span>
-                </div>
-              ))}
-            </div>
+        {/* ── Spec Marquee Strip (tightened directly below CTAs above the fold) ── */}
+        <div className="relative z-10 w-full border-y border-white/[0.06] bg-[#050505]/95 py-3.5 overflow-hidden select-none shrink-0">
+          <div className="flex w-max animate-marquee">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex items-center gap-12 pr-12 text-[10px] tracking-[0.3em] font-bold uppercase text-white/45 whitespace-nowrap">
+                <span>Hydro-Pressed Solid Cement Blocks (~6 N/mm²)</span>
+                <span className="text-jelly-rust">◆</span>
+                <span>AAC Blocks (4" · 6" · 8")</span>
+                <span className="text-jelly-rust">◆</span>
+                <span>15–21 Days Normal Water Curing</span>
+                <span className="text-jelly-rust">◆</span>
+                <span>6mm · 12mm · 20mm · 40mm Aggregates</span>
+                <span className="text-jelly-rust">◆</span>
+                <span>M-Sand · P-Sand · C-Sand</span>
+                <span className="text-jelly-rust">◆</span>
+                <span>Nelamangala · Bengaluru Service</span>
+                <span className="text-jelly-rust">◆</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>

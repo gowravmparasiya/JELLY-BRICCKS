@@ -412,12 +412,11 @@ export default function Home({ ready = true }) {
 
       {/* ── Intro ─────────────────────────────────────────────── */}
       <section className="px-8 md:px-20 py-24 border-b border-white/[0.06]">
-        <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-16">01 — QUARRY ORIGIN</div>
         <div className="flex flex-col lg:flex-row justify-between items-end gap-16">
           <h2 className="font-display text-5xl md:text-7xl text-white leading-[1.1] lg:w-1/2">
             <SplitText delay={0}>Sourced straight from</SplitText>
             <br />
-            <SplitText delay={0.15}>our granite quarry</SplitText><span className="text-jelly-rust">.</span>
+            <SplitText delay={0.15}>the quarry</SplitText><span className="text-jelly-rust">.</span>
           </h2>
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7, delay: 0.15 }}
             className="text-xl text-white/60 leading-relaxed font-light lg:w-1/3"

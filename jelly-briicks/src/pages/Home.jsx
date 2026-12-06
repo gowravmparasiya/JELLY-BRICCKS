@@ -556,6 +556,25 @@ export default function Home({ ready = true }) {
         </div>
       </section>
 
+      {/* ── Homepage Bottom Tagline ───────────────────────────── */}
+      <section className="border-t border-white/[0.06] bg-[#050505] py-16 md:py-20 px-6 md:px-20">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.6 }}
+          className="max-w-4xl mx-auto text-center"
+        >
+          <p className="font-display text-2xl sm:text-3xl md:text-4xl text-white/85 leading-snug tracking-tight mb-6">
+            Quality in the product. Excellence in the process. Simplicity in the experience.
+          </p>
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs tracking-[0.34em] font-bold uppercase">
+            <span className="text-white">JELLY BRIICKS</span>
+            <span className="text-jelly-rust">WE BUILT THE BASE.</span>
+          </div>
+        </motion.div>
+      </section>
+
     </div>
   );
 }

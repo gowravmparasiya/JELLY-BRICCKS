@@ -71,13 +71,13 @@ export const productsData = [
     img: '/assets/4-inch-block-bg.png',
     overview:
       'Hydro-pressed 4-inch solid cement block engineered for clean interior partition walls and non-load-bearing utility dividers, naturally water-cured for 15–21 days.',
-    applications: [
+    idealApplications: [
       'Internal residential and apartment partitions',
       'Commercial cabin and corridor walls',
       'Utility shafts and duct enclosures',
       'Low-dead-load non-structural infills',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Nominal Dimensions', value: '400 × 200 × 100 mm (16" × 8" × 4")' },
       { label: 'Manufacturing Method', value: 'Automatic Hydraulic Press (Hydro-Pressed)' },
       { label: 'Compressive Strength', value: '~6 N/mm² (Approx.)' },
@@ -101,13 +101,13 @@ export const productsData = [
     siteCaption: 'Actual Site Showcase — 6-Inch Hydro-Pressed Solid Cement Blocks In Residential Construction',
     overview:
       'Our highest-volume structural solid cement block in 150 mm thickness, formed via high-pressure hydraulic compaction and extended normal water curing for crisp courses and dependable walling.',
-    applications: [
+    idealApplications: [
       'Primary exterior and perimeter residential walls',
       'Load-bearing and framed-structure infill panels',
       'Compound walls and boundary enclosures',
       'Apartment cores and commercial facades',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Nominal Dimensions', value: '400 × 200 × 150 mm (16" × 8" × 6")' },
       { label: 'Manufacturing Method', value: 'Automatic Hydraulic Press (Hydro-Pressed)' },
       { label: 'Compressive Strength', value: '~6 N/mm² (Approx.)' },
@@ -129,13 +129,13 @@ export const productsData = [
     img: '/assets/8-inch-solid-blocks.jpg',
     overview:
       'Full 8-inch solid concrete walling unit compacted on automatic hydraulic presses from selected 6 mm aggregates, stone dust, and cement — built for thick exterior, compound, and substructure walls.',
-    applications: [
+    idealApplications: [
       'Heavy perimeter security and compound walls',
       'Plinth levels and retaining boundary structures',
       'Industrial warehouse and factory sheds',
       'Thick exterior acoustic and thermal walls',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Nominal Dimensions', value: '400 × 200 × 200 mm (16" × 8" × 8")' },
       { label: 'Manufacturing Method', value: 'Automatic Hydraulic Press (Hydro-Pressed)' },
       { label: 'Compressive Strength', value: '~6 N/mm² (Approx.)' },
@@ -159,13 +159,13 @@ export const productsData = [
     img: '/assets/aac-4inch.jpg',
     overview:
       'Lightweight 100 mm white Autoclaved Aerated Concrete (AAC) block engineered for rapid interior partitions, reducing floor slab dead-load and enabling neat thin-bed jointing.',
-    applications: [
+    idealApplications: [
       'High-rise apartment interior room partitions',
       'Commercial office and retail fit-out dividers',
       'Renovations requiring low floor-load impact',
       'Fast-track residential modular walling',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Nominal Dimensions', value: '600 × 200 × 100 mm (24" × 8" × 4")' },
       { label: 'Material Composition', value: 'Autoclaved Aerated Cellular Concrete' },
       { label: 'Jointing System', value: '3–4 mm Thin-Bed Block Adhesive' },
@@ -187,13 +187,13 @@ export const productsData = [
     img: '/assets/aac-6inch.jpg',
     overview:
       'Versatile 150 mm white AAC block combining lightweight handling with strong thermal insulation — covering larger wall area per unit to speed up RCC frame infill schedules.',
-    applications: [
+    idealApplications: [
       'Framed RCC exterior and internal walls',
       'Multi-storey villas and residential towers',
       'Schools, hospitals, and hotel buildings',
       'Energy-efficient building envelopes',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Nominal Dimensions', value: '600 × 200 × 150 mm (24" × 8" × 6")' },
       { label: 'Material Composition', value: 'Autoclaved Aerated Cellular Concrete' },
       { label: 'Jointing System', value: '3–4 mm Thin-Bed Block Adhesive' },
@@ -215,13 +215,13 @@ export const productsData = [
     img: '/assets/aac-8inch.png',
     overview:
       'Thick 200 mm white wire-cut AAC block tailored for exterior elevations, fire-rated corridors, and acoustic separation walls where a full 8-inch section is needed without excessive dead weight.',
-    applications: [
+    idealApplications: [
       'Exterior infill envelopes in RCC structures',
       'Acoustic & privacy party walls between units',
       'Commercial facades requiring thick depth',
       'Projects engineered for 200 mm lightweight walling',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Nominal Dimensions', value: '600 × 200 × 200 mm (24" × 8" × 8")' },
       { label: 'Material Composition', value: 'Autoclaved Aerated Cellular Concrete' },
       { label: 'Jointing System', value: '3–4 mm Thin-Bed Block Adhesive' },
@@ -245,13 +245,13 @@ export const productsData = [
     img: '/assets/agg-6mm.jpg',
     overview:
       'Fine 6 mm crushed granite stone used as the primary skeletal aggregate inside Jelly Briicks hydro-pressed solid cement blocks as well as thin-section precast and paver work.',
-    applications: [
+    idealApplications: [
       'Hydro-pressed solid cement block manufacturing',
       'Paver tiles and precast garden kerbs',
       'Thin-section concrete toppings and screed',
       'Shotcrete and fine concrete repairs',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Fraction Size', value: '6 mm (Baby Jelly)' },
       { label: 'Rock Origin', value: 'Nelamangala Hard Granite Quarry' },
       { label: 'Grading Quality', value: 'Screened & Calibrated Fraction' },
@@ -271,13 +271,13 @@ export const productsData = [
     img: '/assets/agg-12mm.jpg',
     overview:
       'Well-graded 12 mm crushed granite stone essential for dense concrete compaction around tight rebar cages in slabs, stairs, beams, and high-grade RMC mixes.',
-    applications: [
+    idealApplications: [
       'Blended with 20 mm for structural RCC slabs',
       'Congested reinforcement columns & shear walls',
       'Ready-Mix Concrete (RMC) batching',
       'Smooth-finish exposed concrete elements',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Fraction Size', value: '12 mm Nominal' },
       { label: 'Rock Origin', value: 'Nelamangala Hard Granite Quarry' },
       { label: 'Particle Shape', value: 'Angular Cubical Crushed Stone' },
@@ -297,13 +297,13 @@ export const productsData = [
     img: '/assets/agg-20mm.jpg',
     overview:
       'The backbone coarse aggregate for Indian RCC construction — crisp, angular 20 mm crushed stone delivering reliable interlock for footings, columns, beams, and roof slabs.',
-    applications: [
+    idealApplications: [
       'RCC foundations, footings, columns & beams',
       'Residential and commercial roof slabs',
       'Rigid concrete pavements and driveways',
       'Site-batched and RMC structural concrete',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Fraction Size', value: '20 mm Nominal' },
       { label: 'Rock Origin', value: 'Nelamangala Hard Granite Quarry' },
       { label: 'Crusher Type', value: 'Multi-Stage Cone & VSI Crushed' },
@@ -323,13 +323,13 @@ export const productsData = [
     img: '/assets/agg-40mm.jpg',
     overview:
       'Heavy-duty 40 mm crushed granite metal suited for mass concrete beds, Plain Cement Concrete (PCC) leveling courses, WBM road sub-bases, and subsoil drainage blankets.',
-    applications: [
+    idealApplications: [
       'Foundation PCC blinding and mass concreting',
       'Road sub-base and hard-standing industrial yards',
       'Stormwater trenches and French drain beds',
       'Sump bases and heavy machine pads',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Fraction Size', value: '40 mm Nominal' },
       { label: 'Rock Origin', value: 'Nelamangala Hard Granite Quarry' },
       { label: 'Grading Quality', value: 'Screened Heavy Aggregate' },
@@ -349,13 +349,13 @@ export const productsData = [
     img: '/assets/agg-30mm.jpg',
     overview:
       'Fine granite screening derivative used in solid block production, paver block interlocking beds, pipeline trench cushioning, and engineered sub-grade compaction.',
-    applications: [
+    idealApplications: [
       'Interlocking paver sand bed layer',
       'Utility pipe bedding and site leveling fill',
       'Component blend in solid block casting',
       'Pathways and compactable sub-grade courses',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Fraction Type', value: 'Crushed Granite Quarry Dust' },
       { label: 'Rock Origin', value: 'Nelamangala Hard Granite Quarry' },
       { label: 'Primary Use', value: 'Bedding, Filling & Block Mix' },
@@ -377,13 +377,13 @@ export const productsData = [
     img: '/assets/sand-2.jpg',
     overview:
       'Manufactured fine aggregate produced by multi-stage VSI crushing of hard granite — graded cleanly for RCC concreting and heavy mortar mixes in compliance with project mix designs.',
-    applications: [
+    idealApplications: [
       'All RCC concrete mixes (slabs, beams, columns, footings)',
       'Blockwork laying mortar',
       'Precast concrete components and floor screeds',
       'Commercial Ready-Mix Concrete production',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Sand Category', value: 'Manufactured Sand (M-Sand)' },
       { label: 'Grading Profile', value: '0 – 4.75 mm Concrete Fine Aggregate' },
       { label: 'Source', value: 'Crushed Hard Granite · Zero River Dredging' },
@@ -403,13 +403,13 @@ export const productsData = [
     img: '/assets/sand-1.jpg',
     overview:
       'Specially sieved fine plastering sand tailored to yield cohesive, buttery cement-sand mortar that bonds tightly onto solid cement blocks and AAC walls for smooth interior and exterior finishes.',
-    applications: [
+    idealApplications: [
       'Internal ceiling and wall cement plastering',
       'External weather-coat facade rendering',
       'Skim coats and architectural reveal finishing',
       'Tile adhesive and wet-area waterproofing screeds',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Sand Category', value: 'Plastering Sand (P-Sand)' },
       { label: 'Grading Profile', value: 'Fine Screened (0 – 2.36 mm)' },
       { label: 'Workability', value: 'Cohesive trowel spread & minimal rebound' },
@@ -429,13 +429,13 @@ export const productsData = [
     img: '/assets/c-sand.jpg',
     overview:
       'Coarse-graded crushed rock construction sand prepared for structural batching, blockwork mortar joints, flooring screeds, and heavy site beddings.',
-    applications: [
+    idealApplications: [
       'Blockwork mortar courses and pointing',
       'Structural concrete batching per site design',
       'heavy floor screeds and plinth leveling',
       'External concrete paving bases',
     ],
-    technicalMetrics: [
+    technicalSpecs: [
       { label: 'Sand Category', value: 'Crushed Construction Sand (C-Sand)' },
       { label: 'Primary Use', value: 'Concrete Mixes & Blockwork Mortar' },
       { label: 'Source', value: 'Nelamangala Crushing Line' },

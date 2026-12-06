@@ -9,6 +9,9 @@ export default function ProductDetail() {
   const relatedProducts = productsData.filter(
     (p) => p.category === product.category && p.id !== product.id
   );
+  const techSpecs = product.technicalSpecs || product.technicalMetrics || [];
+  const idealApps = product.idealApplications || product.applications || [];
+  const siteAdvs = product.advantages || product.specs || [];
 
   const quoteHref = `/contact?material=${encodeURIComponent(product.quoteMaterial)}&item=${encodeURIComponent(product.name)}`;
 
@@ -105,7 +108,7 @@ export default function ProductDetail() {
                 TECHNICAL SPECIFICATIONS
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
-                {product.technicalSpecs.map((spec, index) => (
+                {techSpecs.map((spec, index) => (
                   <div key={index} className="border-b border-white/[0.06] pb-3.5">
                     <div className="text-[10px] tracking-[0.18em] font-bold text-white/45 uppercase mb-1">
                       {spec.label}
@@ -123,7 +126,7 @@ export default function ProductDetail() {
                   IDEAL APPLICATIONS
                 </h2>
                 <ul className="space-y-3">
-                  {product.idealApplications.map((app, idx) => (
+                  {idealApps.map((app, idx) => (
                     <li key={idx} className="flex items-start gap-3 text-sm text-white/70 font-light leading-relaxed">
                       <span className="w-1.5 h-1.5 rounded-full bg-jelly-rust mt-2 shrink-0" />
                       <span>{app}</span>
@@ -137,7 +140,7 @@ export default function ProductDetail() {
                   SITE ADVANTAGES
                 </h2>
                 <ul className="space-y-3">
-                  {product.advantages.map((adv, idx) => (
+                  {siteAdvs.map((adv, idx) => (
                     <li key={idx} className="flex items-start gap-3 text-sm text-white/70 font-light leading-relaxed">
                       <span className="text-jelly-rust text-xs mt-0.5 shrink-0">✓</span>
                       <span>{adv}</span>

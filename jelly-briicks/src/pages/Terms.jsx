@@ -41,7 +41,7 @@ export default function Terms() {
           <p>
             No public pricing or online checkout applies. Quotes submitted via our enquiry form or WhatsApp remain subject to stock availability, project location, and transport confirmation.
           </p>
-          <h3 className="text-white font-display text-2xl pt-4">3. Intellectual Property</h3>
+          <h3 className="text-white font-display text-2xl pt-4">4. Intellectual Property</h3>
           <p>
             All content, including archival photography, product specifications, text, and brand marks, are the exclusive property of Marutii Rocks and Jelly Briicks.
           </p>

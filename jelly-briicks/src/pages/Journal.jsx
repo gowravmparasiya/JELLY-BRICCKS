@@ -17,7 +17,7 @@ export default function Journal() {
           'M-Sand vs river sand Bengaluru',
           'solid cement block curing guide',
           'AAC blocks vs solid cement blocks India',
-          'crushed aggregate gradation IS 383',
+          'crushed aggregate gradation guide',
         ]}
         path="/journal"
         schema={[

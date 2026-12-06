@@ -30,7 +30,7 @@ const QUALITY_VERIFICATION = [
   { prop: 'Dimensions & Tolerances', evidence: 'Nominal commercial sizes with representative batch measurements' },
   { prop: 'Compressive Strength & Absorption', evidence: 'Laboratory test reports verified per applicable mix & batch' },
   { prop: 'Dry Density & Unit Weight', evidence: 'Size-specific batch sample measurements available on request' },
-  { prop: 'Standards Reference', evidence: 'IS 2185 Part 1 & IS 383 verification documents available on request' },
+  { prop: 'Verification Documentation', evidence: 'Verification documents and batch test reports are available only on request' },
 ];
 
 const FAQS = [
@@ -73,8 +73,8 @@ export default function Manufacturing() {
           'automatic hydraulic press solid blocks',
           'normal open water curing 15-21 days',
           'solid cement block manufacturing Nelamangala',
-          'IS 2185 Part 1 solid concrete blocks',
-          'IS 383 crushed granite aggregate grading',
+          'hydro-pressed solid concrete blocks',
+          'crushed granite aggregate grading',
           'Jelly Briicks manufacturing quality',
         ]}
         path="/manufacturing"

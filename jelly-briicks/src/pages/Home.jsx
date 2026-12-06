@@ -342,12 +342,6 @@ export default function Home({ ready = true }) {
           className="relative z-10 text-center px-6 max-w-6xl mx-auto my-auto pt-28 md:pt-32 pb-6 sm:pb-8"
           style={{ opacity: heroOpacity }}
         >
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.7, delay: 0.05 }}
-            className="text-[10px] tracking-[0.42em] sm:tracking-[0.5em] font-bold text-jelly-rust uppercase mb-2 sm:mb-3 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
-          >
-            JELLY BRIICKS BY MARUTII ROCKS · WE BUILT THE BASE.
-          </motion.div>
-
           <h1 className="font-display text-[clamp(2.25rem,9.5vw,3.5rem)] md:text-[clamp(3.5rem,min(7.6vw,10.4vh),6.5rem)] text-white leading-[1.08] mb-2.5 sm:mb-3 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
             <span className="block overflow-hidden pb-1">
               <motion.span className="block md:whitespace-nowrap" initial={{ y: '100%' }} animate={ready ? { y: 0 } : { y: '100%' }} transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}>
@@ -364,7 +358,7 @@ export default function Home({ ready = true }) {
           <motion.p initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.75, delay: 0.34 }}
             className="text-sm sm:text-base md:text-lg text-white/80 font-light max-w-2xl mx-auto leading-snug sm:leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
           >
-            Hydro-pressed solid cement &amp; AAC blocks alongside aggregates, M-Sand, P-Sand, and C-Sand — serving Bengaluru from Nelamangala.
+            Hydro-pressed solid cement &amp; AAC blocks alongside aggregates, serving across Nelamangala, Bengaluru.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.75, delay: 0.44 }}

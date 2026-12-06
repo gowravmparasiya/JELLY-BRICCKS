@@ -118,7 +118,7 @@ export default function JourneyMap({ onOpenHeritage }) {
       {/* Split Screen Body (Natural vertical flow everywhere + sticky map column on desktop so scrolling after the map is never blocked) */}
       <div className="relative flex flex-col lg:flex-row items-start">
         {/* LEFT — Sticky Interactive Map */}
-        <div className="relative w-full lg:w-1/2 lg:sticky lg:top-36 lg:h-[calc(100dvh-9rem)] py-8 lg:py-4 px-4 lg:px-8 flex flex-col shrink-0 items-center justify-center border-b border-white/[0.06] lg:border-b-0 z-10">
+        <div className="relative w-full lg:w-1/2 lg:sticky lg:top-[152px] lg:h-[calc(100dvh-152px)] py-8 lg:py-4 px-4 lg:px-8 flex flex-col shrink-0 items-center justify-center border-b border-white/[0.06] lg:border-b-0 z-10">
           <div className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[500px] aspect-square mx-auto">
             {/* India map with fully colored GJ, AP & KA states */}
             <img

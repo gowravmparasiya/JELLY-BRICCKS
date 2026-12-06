@@ -70,7 +70,7 @@ export default function Footer() {
                 ['HOME', '/'],
                 ['PRODUCTS', '/products'],
                 ['MANUFACTURING', '/manufacturing'],
-                ['SMART ESTIMATOR', '/estimator'],
+                ['ESTIMATOR', '/estimator'],
                 ['ABOUT US', '/about'],
                 ['JOURNAL', '/journal'],
               ].map(([name, path]) => (

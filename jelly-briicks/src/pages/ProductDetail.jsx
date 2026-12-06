@@ -12,6 +12,14 @@ export default function ProductDetail() {
   const techSpecs = product.technicalSpecs || product.technicalMetrics || [];
   const idealApps = product.idealApplications || product.applications || [];
   const siteAdvs = product.advantages || product.specs || [];
+  const codePrefix =
+    product.category === 'blocks'
+      ? 'SCB'
+      : product.category === 'aac'
+      ? 'AAC'
+      : product.category === 'sand'
+      ? 'SND'
+      : 'AGG';
 
   const quoteHref = `/contact?material=${encodeURIComponent(product.quoteMaterial)}&item=${encodeURIComponent(product.name)}`;
 
@@ -42,8 +50,8 @@ export default function ProductDetail() {
       <div className="flex flex-col lg:flex-row border-b border-white/[0.06]">
         {/* Left: Product Image Showcase */}
         <div className="w-full lg:w-5/12 bg-white/[0.02] border-b lg:border-b-0 lg:border-r border-white/[0.06] p-10 md:p-16 flex flex-col items-center justify-center relative overflow-hidden group">
-          <div className="w-full flex justify-between items-center text-[10px] font-bold tracking-[0.25em] text-white/35 uppercase mb-8">
-            <span>CODE: {product.category.slice(0, 3).toUpperCase()}-{product.slug.toUpperCase()}</span>
+          <div className="w-full flex flex-wrap justify-between items-center gap-3 text-[10px] font-bold tracking-[0.22em] text-white/35 uppercase mb-8">
+            <span>CODE: {codePrefix}-{product.slug.toUpperCase()}</span>
             <span className="text-jelly-rust">{product.grade}</span>
           </div>
 
@@ -151,16 +159,17 @@ export default function ProductDetail() {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
               <Link
                 to={quoteHref}
-                className="bg-jelly-rust text-white text-center text-[11px] font-bold tracking-[0.2em] uppercase py-5 px-10 hover:bg-white hover:text-black transition-colors glow-rust rounded-xl"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-jelly-rust text-white text-[11px] font-bold tracking-[0.18em] uppercase py-5 px-8 hover:bg-white hover:text-black transition-colors glow-rust rounded-xl"
               >
-                REQUEST QUOTE FOR {product.name} →
+                <span>REQUEST QUOTE FOR {product.name}</span>
+                <span aria-hidden="true">&rarr;</span>
               </Link>
               <Link
                 to={`/products?category=${product.category}`}
-                className="border border-white/15 text-white/80 text-center text-[11px] font-bold tracking-[0.2em] uppercase py-5 px-10 hover:border-jelly-rust hover:text-jelly-rust transition-colors rounded-xl"
+                className="inline-flex items-center justify-center whitespace-nowrap border border-white/15 text-white/80 text-[11px] font-bold tracking-[0.2em] uppercase py-5 px-8 hover:border-jelly-rust hover:text-jelly-rust transition-colors rounded-xl"
               >
                 BACK TO CATALOG
               </Link>

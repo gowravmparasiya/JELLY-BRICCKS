@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SeoHead, { SITE_URL } from '../components/SeoHead';
@@ -31,6 +32,13 @@ export default function ProductDetail() {
   const quoteHref = `/contact?material=${encodeURIComponent(product.quoteMaterial)}&item=${encodeURIComponent(product.name)}`;
   const productUrl = `/products/${product.categorySlug}/${product.slug}`;
   const skuCode = `${codePrefix}-${String(product.id).padStart(2, '0')}`;
+  const gallery = product.gallery?.length ? product.gallery : [{ src: product.img, label: product.name }];
+  const [activeGallery, setActiveGallery] = useState({ productId: product.id, idx: 0 });
+  const currentIdx =
+    activeGallery.productId === product.id
+      ? Math.min(activeGallery.idx, gallery.length - 1)
+      : 0;
+  const activeImage = gallery[currentIdx];
 
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-24">
@@ -109,14 +117,51 @@ export default function ProductDetail() {
           </div>
 
           <motion.img
-            key={product.img}
+            key={activeImage.src}
             initial={{ scale: 0.94, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.55 }}
-            src={product.img}
-            alt={product.name}
+            transition={{ duration: 0.45 }}
+            src={activeImage.src}
+            alt={`${product.name} — ${activeImage.label}`}
             className="w-full max-w-md aspect-[4/3] object-cover rounded-2xl border border-white/10 drop-shadow-2xl group-hover:scale-[1.03] transition-transform duration-700"
           />
+
+          {gallery.length > 1 && (
+            <div className="w-full max-w-md mt-5 grid grid-cols-3 gap-3">
+              {gallery.map((item, idx) => {
+                const isSelected = idx === currentIdx;
+                return (
+                  <button
+                    key={item.src}
+                    type="button"
+                    onClick={() => setActiveGallery({ productId: product.id, idx })}
+                    className={`rounded-xl overflow-hidden border text-left transition-all cursor-pointer bg-black/50 ${
+                      isSelected
+                        ? 'border-jelly-rust ring-1 ring-jelly-rust/60'
+                        : 'border-white/10 hover:border-white/30 opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <div className="aspect-[4/3] overflow-hidden">
+                      <img
+                        src={item.src}
+                        alt={`${product.name} — ${item.label}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div
+                      className={`px-2 py-1.5 text-[9px] tracking-[0.14em] uppercase font-bold truncate ${
+                        isSelected ? 'text-jelly-rust' : 'text-white/55'
+                      }`}
+                    >
+                      {item.label}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {product.siteImg && (
             <div className="w-full max-w-md mt-6 rounded-xl overflow-hidden border border-white/10 bg-black/50">

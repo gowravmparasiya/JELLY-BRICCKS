@@ -213,6 +213,11 @@ export const productsData = [
     grade: 'SKU: AAC-08 · Thick Envelope Walling',
     specs: ['Nominal Size: 600 × 200 × 200 mm', 'Enhanced Acoustic Buffer', 'Lightweight 200 mm Profile'],
     img: '/assets/aac-8inch.jpg',
+    gallery: [
+      { src: '/assets/aac-8inch.jpg', label: 'Stacked Profile' },
+      { src: '/assets/aac-8inch-angle.jpg', label: 'Close-Up Profile' },
+      { src: '/assets/aac-8inch.png', label: 'Side & Edge View' },
+    ],
     overview:
       'Thick 200 mm white wire-cut AAC block tailored for exterior elevations, fire-rated corridors, and acoustic separation walls where a full 8-inch section is needed without excessive dead weight.',
     idealApplications: [

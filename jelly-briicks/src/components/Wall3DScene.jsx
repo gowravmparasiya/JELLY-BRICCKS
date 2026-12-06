@@ -184,7 +184,7 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
     // Procedural Material Textures
     const concreteTex = createGranularTexture('#3a3b3d', '#6e7175', '#1d1e20', 2200);
     const brickTex = createGranularTexture('#6e7378', '#8d9399', '#4a4e52', 1800);
-    const plasterTex = createGranularTexture('#8f8a82', '#b5afa6', '#69645e', 1600);
+    const plasterTex = createGranularTexture('#52565b', '#6c7076', '#383b3f', 1600);
     const finishTex = createGranularTexture('#c87a5d', '#df967b', '#9c563d', 1100);
 
     const trackedGeometries = [shadowFloor.geometry];
@@ -403,10 +403,10 @@ export default function Wall3DScene({ scrollProgress = 0, activeLayer = 3 }) {
     const plasterMat = trackMat(
       new THREE.MeshStandardMaterial({
         map: plasterTex,
-        color: '#a39d94',
-        roughness: 0.94,
-        metalness: 0.02,
-        emissive: new THREE.Color('#c87a5d'),
+        color: '#767b82',
+        roughness: 0.92,
+        metalness: 0.03,
+        emissive: new THREE.Color('#707780'),
         emissiveIntensity: 0,
       })
     );

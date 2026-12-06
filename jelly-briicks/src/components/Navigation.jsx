@@ -5,8 +5,10 @@ import Magnetic from './Magnetic';
 
 const navLinks = [
   { name: 'HOME', path: '/' },
+  { name: 'PRODUCTS', path: '/products' },
+  { name: 'MANUFACTURING', path: '/manufacturing' },
+  { name: 'ESTIMATOR', path: '/estimator' },
   { name: 'ABOUT US', path: '/about' },
-  { name: 'CATALOG', path: '/products' },
   { name: 'JOURNAL', path: '/journal' },
 ];
 
@@ -44,7 +46,7 @@ export default function Navigation() {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden lg:flex items-center h-full gap-10 ml-auto">
+        <div className="hidden lg:flex items-center h-full gap-6 xl:gap-9 ml-auto">
           {navLinks.map((link) => (
             <div key={link.name} className="relative group h-full flex items-center">
               <Link

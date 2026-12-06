@@ -4,21 +4,21 @@ import SplitText from './SplitText';
 const ecoData = [
   {
     title: 'RIVER CONSERVATION',
-    metric: '0%',
-    metricLabel: 'RIVER SAND USED',
-    description: 'Our M-Sand and C-Sand are 100% produced using closed-loop hydro-cyclone washing. By crushing and washing granite, we eliminate river sand dredging and keep local riverbeds intact.'
+    metric: 'ZERO',
+    metricLabel: 'RIVER DREDGING',
+    description: 'Our crushed rock M-Sand, P-Sand, and C-Sand support structural concrete and plastering without digging natural riverbeds, helping preserve local river ecosystems.'
   },
   {
     title: 'ZERO KILN FIRING',
     metric: '0%',
     metricLabel: 'TOPSOIL OR COAL KILNS',
-    description: 'Unlike fired clay bricks that strip fertile topsoil and burn coal in open kilns, our solid cement bricks and blocks are hydro-pressed from quarry aggregates and mist-cured.'
+    description: 'Unlike fired clay bricks that strip fertile topsoil and burn coal in open kilns, our solid cement bricks and blocks are hydraulic-pressed from aggregates, stone dust, and cement.'
   },
   {
-    title: 'WATER PRESERVATION',
-    metric: '72h',
-    metricLabel: 'MIST-CURING CHAMBERS',
-    description: 'Open-yard brick watering wastes thousands of liters a day. Our solid bricks cure for 72 hours inside 90%+ humidity mist chambers, giving full strength with a fraction of the water.'
+    title: 'WATER CURING DISCIPLINE',
+    metric: '15–21d',
+    metricLabel: 'EXTENDED WATER CURING',
+    description: 'Every batch of hydraulic-pressed solid cement blocks undergoes extended water curing — generally 15 days and up to 21 days depending on site conditions — for reliable curing before dispatch.'
   }
 ];
 

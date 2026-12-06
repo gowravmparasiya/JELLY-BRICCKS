@@ -9,13 +9,13 @@ export default function Sustainability() {
         <title>Sustainability | Jelly Briicks by Marutii Rocks</title>
         <meta
           name="description"
-          content="Closed-loop water recycling, zero river sand depletion, and mist-cured solid cement masonry at Jelly Briicks by Marutii Rocks."
+          content="Zero river dredging, extended 15–21 day water-cured solid cement masonry, and cold hydraulic-press manufacturing at Jelly Briicks by Marutii Rocks."
         />
       </Helmet>
 
       <div className="max-w-4xl mx-auto">
         <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-12">
-          ENVIRONMENT &amp; FUTURE
+          ENVIRONMENT &amp; RESPONSIBILITY
         </div>
         <h1 className="font-display text-5xl md:text-7xl mb-12">
           <SplitText>Sustainability</SplitText>
@@ -27,26 +27,20 @@ export default function Sustainability() {
           className="prose prose-invert prose-lg max-w-none text-white/65 font-light"
         >
           <p className="text-xl mb-8 leading-relaxed">
-            At Jelly Briicks by Marutii Rocks, environmental responsibility is built into every material line. From closed-loop sand washing to eliminating river sand mining, our operations protect local ecosystems while raising concrete quality.
+            At Jelly Briicks by Marutii Rocks, practical resource stewardship is built into our material manufacturing and supply — replacing river sand mining and coal-fired clay kilns with hydraulic-pressed blocks and crushed rock sands.
           </p>
 
           <div className="space-y-12 mt-16">
             <div className="border-l-2 border-jelly-rust pl-6">
-              <h3 className="text-white text-2xl font-display mb-3">Closed-Loop Water Recycling</h3>
+              <h3 className="text-white text-2xl font-display mb-3">Crushed Construction Sand Over Riverbed Mining</h3>
               <p className="text-sm leading-relaxed">
-                Our hydro-cyclone M-Sand and P-Sand washing plants filter and recirculate wash water in a closed loop, minimizing freshwater draw per tonne produced.
-              </p>
-            </div>
-            <div className="border-l-2 border-jelly-rust pl-6">
-              <h3 className="text-white text-2xl font-display mb-3">0% Riverbed Depletion</h3>
-              <p className="text-sm leading-relaxed">
-                Hydro-cyclone washed manufactured sand replaces river sand across both structural RCC concrete and exterior plastering without disturbing riverbanks.
+                Crushed rock M-Sand, P-Sand, and C-Sand supply modern concrete mixes and plaster coats while avoiding ecological disruption to natural riverbanks.
               </p>
             </div>
             <div className="border-l-2 border-jelly-rust pl-6">
               <h3 className="text-white text-2xl font-display mb-3">Cold-Pressed Blocks Without Kiln Firing</h3>
               <p className="text-sm leading-relaxed">
-                Our solid cement bricks and solid cement blocks are hydro-pressed from crushed aggregate and mist-cured in humidity chambers, avoiding clay topsoil excavation and coal kiln emissions.
+                Our solid cement bricks and solid cement blocks are formed on automatic hydraulic presses from 6 mm aggregates, stone dust, cement, and water — avoiding topsoil excavation and kiln coal emissions, followed by extended 15–21 day water curing.
               </p>
             </div>
           </div>

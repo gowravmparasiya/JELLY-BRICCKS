@@ -9,9 +9,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-white/[0.06]">
           {/* Brand */}
           <div>
-            <img src="/assets/logo.png" alt="Jelly Briicks" className="h-12 w-auto opacity-85 mb-8" />
+            <img src="/assets/logo.png" alt="Jelly Briicks" className="h-12 w-auto opacity-85 mb-6" />
+            <div className="text-[10px] tracking-[0.28em] font-bold text-jelly-rust uppercase mb-3">
+              WE BUILT THE BASE.
+            </div>
             <p className="text-sm text-white/60 leading-relaxed max-w-xs">
-              Quality construction aggregates, solid cement bricks, solid cement blocks, and washed sand built for long-term durability.
+              Manufacturers and suppliers of hydro-pressed solid cement bricks, solid cement blocks, aggregates, and construction sands.
             </p>
             <div className="mt-6">
               <Magnetic>
@@ -65,9 +68,10 @@ export default function Footer() {
             <ul className="space-y-4">
               {[
                 ['HOME', '/'],
+                ['PRODUCTS', '/products'],
+                ['MANUFACTURING', '/manufacturing'],
+                ['SMART ESTIMATOR', '/estimator'],
                 ['ABOUT US', '/about'],
-                ['MATERIAL CATALOG', '/products'],
-                ['APPLICATIONS', '/applications'],
                 ['JOURNAL', '/journal'],
               ].map(([name, path]) => (
                 <li key={name}>
@@ -91,8 +95,9 @@ export default function Footer() {
               {[
                 ['REQUEST A QUOTE', '/contact'],
                 ['TECHNICAL SPECS', '/technical-specs'],
-                ['SUSTAINABILITY', '/sustainability'],
-                ['TERMS OF SERVICE', '/terms'],
+                ['APPLICATIONS', '/applications'],
+                ['PRIVACY POLICY', '/privacy-policy'],
+                ['TERMS & CONDITIONS', '/terms'],
               ].map(([name, path]) => (
                 <li key={name}>
                   {name === 'REQUEST A QUOTE' ? (
@@ -157,7 +162,7 @@ export default function Footer() {
         {/* Bottom row */}
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-[10px] tracking-[0.2em] font-bold text-white/40 uppercase">
-            © JELLY BRIICKS BY MARUTII ROCKS. ALL RIGHTS RESERVED.
+            © 2026 MARUTII ROCKS · JELLY BRIICKS. ALL RIGHTS RESERVED.
           </div>
           <a
             href="https://www.instagram.com/jellybriicks?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="

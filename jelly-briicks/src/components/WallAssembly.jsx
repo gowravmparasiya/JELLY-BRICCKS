@@ -10,7 +10,7 @@ const layers = [
     name: '1. Structure',
     material: '20mm / 40mm Aggregates & M-Sand',
     thickness: 'RCC + REBAR',
-    desc: 'Load-bearing RCC plinth, column, and lintel frame cast with cubical VSI aggregates and Zone II washed M-Sand.',
+    desc: 'RCC plinth, column, and lintel frame cast using selected aggregates and concrete-grade sand per engineering design.',
   },
   {
     id: 'masonry',
@@ -18,15 +18,15 @@ const layers = [
     name: '2. Masonry',
     material: 'Solid Cement Bricks & Solid Blocks',
     thickness: '100–200 MM',
-    desc: 'Interlocking running-bond masonry course built for compressive strength and true-plumb wall alignment.',
+    desc: 'Running-bond solid masonry wall in nominal 4", 6", or 8" thickness — hydraulic-pressed and water-cured 15–21 days.',
   },
   {
     id: 'plaster',
     step: '03',
     name: '3. Plaster',
-    material: 'Zone IV P-Sand / C-Sand',
+    material: 'P-Sand / C-Sand Render',
     thickness: '12–15 MM',
-    desc: 'Stepped trowel-finished plaster render made from hydro-cyclone washed fine sand for dense bonding and crack-free walls.',
+    desc: 'Trowel-finished cement plaster render mixed with fine construction sand (P-Sand) for clean wall bonding and surface uniformity.',
   },
   {
     id: 'finish',

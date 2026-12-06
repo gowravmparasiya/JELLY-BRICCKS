@@ -10,63 +10,63 @@ export const articlesData = [
     content: `
       <p>For decades, river sand was the standard fine aggregate across Indian construction. However, riverbed depletion and mining restrictions have pushed builders toward Manufactured Sand (M-Sand) and Crushed Sand (C-Sand).</p>
       <br/>
-      <p>M-Sand is produced by crushing hard granite stone into fine, cubical particles. Unlike unwashed river sand — which frequently carries organic clay and variable silt — washed M-Sand is processed under controlled gradation to hold a steady fineness modulus.</p>
+      <p>M-Sand is produced by crushing hard granite stone into fine particles processed under controlled gradation to suit concrete mix design requirements.</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">Why M-Sand Outperforms</h3>
-      <p>Cubical particle geometry and clean fracture surfaces create superior mechanical interlocking within concrete mixes, raising compressive strength and workability. Eliminating organic silt also allows tighter water-to-cement ratios, reducing shrinkage cracking over the life of a slab or column.</p>
+      <h3 class="text-2xl font-display text-white my-6">Why Contractors Specify M-Sand</h3>
+      <p>Manufactured fine aggregate avoids seasonal supply swings and organic riverbank impurities, helping site engineers regulate mix consistency cleanly.</p>
       <br/>
-      <p>At Jelly Briicks by Marutii Rocks, hydro-cyclone washing plants balance micro-fines and keep silt below 2% across M-Sand and P-Sand batches.</p>
+      <p>At Jelly Briicks by Marutii Rocks, M-Sand, P-Sand, and C-Sand are coordinated per project grading and batch availability.</p>
     `,
   },
   {
     id: 2,
-    title: 'Understanding Compressive Strength in Solid Cement Bricks',
+    title: 'Hydraulic Pressing & Extended Water Curing in Solid Cement Blocks',
     category: 'TECHNICAL SERIES',
     date: 'SEP 28',
     image: '/assets/6-inch-solid-blocks.jpg',
     excerpt:
-      'How load-bearing capacities and 72-hour mist-curing shape wall strength in solid cement bricks.',
+      'How controlled automatic hydraulic compaction and 15–21 day extended water curing shape solid cement block consistency.',
     content: `
-      <p>The structural capacity of a load-bearing masonry wall depends directly on the compressive strength and dimensional consistency of each block. While traditional clay bricks typically test around 3.5 N/mm², high-density solid cement bricks consistently exceed 10 N/mm².</p>
+      <p>The reliability of solid cement masonry depends on mix proportioning, mechanical compaction, and thorough curing hydration. At JELLY BRIICKS, selected 6 mm aggregates, stone dust, cement, and water are compacted inside automatic hydraulic-press systems.</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">The Science of Curing</h3>
-      <p>Compressive strength depends not only on cement-to-aggregate ratios, but on disciplined hydration. If freshly pressed concrete blocks dry too rapidly in open sun, hydration stalls prematurely, leaving weak internal voids.</p>
+      <h3 class="text-2xl font-display text-white my-6">15–21 Days Extended Water Curing</h3>
+      <p>If freshly pressed concrete blocks dry out too quickly in open yards, cement hydration stalls before full strength develops.</p>
       <br/>
-      <p>Our solid cement bricks undergo controlled mist-curing in high-humidity chambers for 72 hours. This ensures thorough cement hydration, water absorption under 10%, and crisp block edges that reduce mortar wastage on site.</p>
+      <p>Our solid cement blocks are moved systematically by forklifts and mechanical block grabbers for extended water curing — generally 15 days and extended up to 21 days depending on conditions — before dispatch.</p>
     `,
   },
   {
     id: 3,
-    title: 'Solid Cement Blocks vs. Red Clay Bricks: What Holds Up Better',
+    title: 'Solid Cement Blocks vs. Red Clay Bricks: Site Planning Guide',
     category: 'CASE STUDY',
     date: 'SEP 15',
     image: '/assets/4-inch-block-bg.png',
     excerpt:
-      'Comparing compressive load capacity, water absorption, and plastering speed on residential and commercial construction sites.',
+      'Comparing nominal sizing, walling speed, and water curing practices across residential and commercial construction sites.',
     content: `
-      <p>Across Bengaluru and wider Karnataka, builders have shifted decisively from uneven hand-molded clay bricks to hydro-pressed solid cement blocks in 4", 6", and 8" thicknesses (400 × 200 mm face dimensions).</p>
+      <p>Across Bengaluru and wider Karnataka, builders have shifted toward hydraulic-pressed solid cement blocks in nominal 4", 6", and 8" thicknesses (400 × 200 mm nominal face).</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">Dimensional Uniformity &amp; Faster Walling</h3>
-      <p>Because each 400 × 200 mm concrete block covers the wall area of multiple standard bricks with straight, square edges, masons lay vertical plumb walls faster while using noticeably less mortar and plaster thickness.</p>
+      <h3 class="text-2xl font-display text-white my-6">Dimensional Consistency &amp; Walling Speed</h3>
+      <p>Because each nominal 400 × 200 mm concrete block covers a larger wall face than conventional small bricks with defined edges, masons build straight courses while managing mortar consumption efficiently.</p>
       <br/>
-      <p>With mist-cured compressive strengths ranging from 7.5 to 12 N/mm² and water absorption below 10%, solid cement blocks resist monsoon dampness and support heavy wall fixtures without crumbling.</p>
+      <p>With extended 15–21 day water curing, solid cement blocks arrive ready for site masonry per applicable project engineering specifications.</p>
     `,
   },
   {
     id: 4,
-    title: 'Grading Aggregates: How Particle Shape Affects Concrete Quality',
+    title: 'Grading Aggregates: Choosing 6mm, 12mm, 20mm & 40mm Fractions',
     category: 'TECHNICAL SERIES',
     date: 'AUG 30',
     image: '/assets/agg-20mm.jpg',
     excerpt:
-      'Why Vertical Shaft Impactor (VSI) cubical crushing outperforms flaky aggregate particles in structural concrete mixes.',
+      'Matching nominal stone fractions to concrete batching, precast block production, and mass foundation works.',
     content: `
-      <p>Coarse aggregate accounts for nearly 70% of concrete volume, yet flakiness and elongation index are often overlooked on site. Flat or needle-shaped stones created by single-stage jaw crushers trap air pockets and bridge poorly around dense reinforcement steel.</p>
+      <p>Selecting the right aggregate size helps balance concrete compaction around reinforcement steel and surface finish quality across precast elements.</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">Cubical VSI Crushing</h3>
-      <p>Multi-stage cone and Vertical Shaft Impactor (VSI) crushing breaks granite along natural grain planes into uniform cubical particles across 6mm, 12mm, 20mm, and 40mm fractions.</p>
+      <h3 class="text-2xl font-display text-white my-6">Nominal Fractions by Application</h3>
+      <p>Fine 6 mm aggregates serve precast blocks and tight sections, 12 mm and 20 mm fractions serve RCC mixes per project specifications, and 40 mm aggregates support mass concrete beds and civil bases.</p>
       <br/>
-      <p>Cubical aggregates pack tighter with lower void ratios, improving concrete pumpability, minimizing segregation, and delivering predictable M20 to M40+ structural strength without excess cement paste.</p>
+      <p>Follow engineer-verified bulk density and sieve testing rather than universal weight assumptions when batching by volume or tonnage.</p>
     `,
   },
   {
@@ -76,31 +76,31 @@ export const articlesData = [
     date: 'AUG 10',
     image: '/assets/archival-quarry.jpg',
     excerpt:
-      "Inside our 1998 Shiv Shakthi Stone Crusher heritage archive and the three-generation family journey powering Karnataka's supply chain.",
+      "Inside our 1998 Shiv Shakthi Stone Crusher heritage archive and the family roots behind today's hydraulic-press manufacturing.",
     content: `
-      <p>Every legacy has a foundation. Our family's journey in construction materials began in 1975 in Bhuj, Kutch under Late Shri Dhanji Lal Parasiya, expanded through sawmill operations in Vijayawada in 1986 under Late Shri Jayanthi Lal Dhanji Lal Parasiya, and took root in Nelamangala, Bengaluru in 1990 with Shiv Shakthi Stone Crusher.</p>
+      <p>Every legacy has a foundation. Our family's journey in construction materials began with stone crushing and timber processing roots in 1975 and 1986, continuing into Shiv Shakthi Stone Crusher in Nelamangala, Bengaluru (founded by Late Shri Jayanthi Lal Dhanji Lal Parasiya).</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">1998 Shiv Shakthi Stone Crusher Archive</h3>
-      <p>This 1998 archival photograph from Shiv Shakthi Stone Crusher captures early quarry loading — hand-selected granite transferred into tipper trucks for Bengaluru's rapid expansion. Over the decades since, Marutii Rocks has scaled into modern mechanized quarrying, VSI crushing plants, hydro-cyclone sand washers, and mist-cured brick lines.</p>
+      <p>As regional building standards and regulations evolved, that deep practical understanding of stone aggregates expanded into modern hydraulic-pressed solid cement block manufacturing and material supply under Marutii Rocks and JELLY BRIICKS.</p>
       <br/>
-      <p>Through Jelly Briicks, that direct-from-quarry discipline now serves builders, architects, and infrastructure contractors across Karnataka with dependable grade consistency.</p>
+      <p>Our goal remains consistent: honest material selection, steady curing discipline, and dependable support for builders, contractors, and homeowners.</p>
     `,
   },
   {
     id: 6,
-    title: 'Why M-Sand Outperforms River Sand for High-Strength Concrete',
+    title: 'Understanding M-Sand, P-Sand & C-Sand in Site Concrete Mixes',
     category: 'INDUSTRY INSIGHTS',
     date: 'JUL 22',
     image: '/assets/sand-2.jpg',
     excerpt:
-      'Technical comparison: silt content, IS 383 Zone II grading curves, and workability across natural and manufactured sands.',
+      'Practical guide to selecting concrete sand, plastering sand, and crushed sand according to grading and project specifications.',
     content: `
-      <p>Natural river sand quality varies sharply by season and riverbed source, frequently bringing 6% to 12% silt, clay lumps, and shell fragments onto the construction site — all of which weaken cement-aggregate bonding.</p>
+      <p>Natural riverbed sand varies widely across seasons and sources, prompting concrete engineers and contractors to specify controlled crushed sands matching mix requirements.</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">Controlled Zone II &amp; Zone IV Gradation</h3>
-      <p>By separating concrete-grade M-Sand (IS 383 Zone II, fineness modulus 2.6–3.0) from finer plastering P-Sand (Zone IV) and high-finish C-Sand, contractors eliminate guesswork at the batching plant.</p>
+      <h3 class="text-2xl font-display text-white my-6">Matching Sand Type to Application</h3>
+      <p>Separating concrete-mix M-Sand from finer plastering P-Sand and C-Sand lets contractors follow structural mix designs clearly across masonry mortar, RCC concrete, and facade plastering.</p>
       <br/>
-      <p>Consistent particle distribution reduces bleeding, improves troweling finish on exterior facades, and ensures every cubic meter of concrete hits target strength reliably.</p>
+      <p>Always verify moisture conditions and sieve grading documents prior to finalizing concrete batch proportions.</p>
     `,
   },
 ];

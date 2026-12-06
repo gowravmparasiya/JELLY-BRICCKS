@@ -1,0 +1,244 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Helmet } from 'react-helmet-async';
+import SplitText from '../components/SplitText';
+import Magnetic from '../components/Magnetic';
+
+const STAGES = [
+  { step: '01', name: 'Material Selection', desc: 'Selected 6 mm aggregates, stone dust, and cement batched by weight.' },
+  { step: '02', name: 'Mixing', desc: 'Dry raw materials and stone dust are proportioned and mixed uniformly with water.' },
+  { step: '03', name: 'Hydraulic Pressing', desc: 'Controlled moulding and compaction inside automatic hydraulic-press systems.' },
+  { step: '04', name: 'Formation', desc: 'Formed in nominal 4-inch, 6-inch, and 8-inch thickness variants (SCB-04, SCB-06, SCB-08).' },
+  { step: '05', name: 'Mechanical Handling', desc: 'Forklifts and block grabbers move fresh stacks systematically without manual chipping.' },
+  { step: '06', name: 'Extended Water Curing', desc: 'Cured generally for 15 days — extended up to 21 days depending on site and weather conditions.' },
+  { step: '07', name: 'Dispatch', desc: 'Organized loading and tipper/flatbed delivery coordinated to project site schedules.' },
+];
+
+const COMPARISON_ROWS = [
+  { param: 'Formation', platform: 'Platform moulding', hydraulic: 'Hydraulic moulding' },
+  { param: 'Compaction', platform: 'Equipment dependent', hydraulic: 'Hydraulic compaction' },
+  { param: 'Texture', platform: 'Process dependent', hydraulic: 'Controlled formation' },
+  { param: 'Dimensions', platform: 'Mould dependent', hydraulic: 'Controlled mould dimensions' },
+  { param: 'Handling', platform: 'Facility dependent', hydraulic: 'Mechanical handling' },
+  { param: 'Curing', platform: 'Manufacturer dependent', hydraulic: '15–21-day water curing practice' },
+];
+
+const QUALITY_VERIFICATION = [
+  { prop: 'Dimensions & Tolerances', evidence: 'Nominal commercial sizes with representative batch measurements' },
+  { prop: 'Compressive Strength & Absorption', evidence: 'Laboratory test reports verified per applicable mix & batch' },
+  { prop: 'Dry Density & Unit Weight', evidence: 'Size-specific batch sample measurements available on request' },
+  { prop: 'Standards Reference', evidence: 'IS 2185 Part 1 & IS 383 verification documents available on request' },
+];
+
+const FAQS = [
+  {
+    q: 'What products do you manufacture and supply?',
+    a: 'We manufacture automatic hydraulic-pressed solid cement blocks/bricks (4", 6", and 8") and supply construction aggregates including 6mm, 12mm, 20mm, 40mm stones, stone dust, M-Sand, P-Sand, and C-Sand.',
+  },
+  {
+    q: 'How are your solid cement blocks manufactured?',
+    a: 'Each block is formed using automatic hydraulic-press technology combining selected 6 mm aggregates, stone dust, cement, and water — handled mechanically by forklifts and block grabbers.',
+  },
+  {
+    q: 'What block sizes are available?',
+    a: 'Nominal 16 × 8 inch face (400 × 200 mm) in 4-inch (SCB-04), 6-inch (SCB-06), and 8-inch (SCB-08) thicknesses. Actual tolerances vary within standard masonry allowances.',
+  },
+  {
+    q: 'How long are the blocks water-cured?',
+    a: 'Blocks undergo extended water curing — generally 15 days and up to 21 days depending on batch schedules and ambient curing conditions.',
+  },
+  {
+    q: 'Can I estimate required block or aggregate quantities online?',
+    a: 'Yes — JELLY ESTIMATE lets you calculate preliminary block, mortar joint, and aggregate quantities by wall, room, full house, or volume, and transfer those counts straight into a quote request.',
+  },
+  {
+    q: 'Do you list public prices or deliver outside Nelamangala?',
+    a: 'We issue project-specific quotations with no fixed public storefront pricing. Dispatch is coordinated from Nelamangala across Bengaluru and wider Karnataka subject to availability, site access, and transport confirmation.',
+  },
+];
+
+export default function Manufacturing() {
+  const [openFaq, setOpenFaq] = useState(0);
+
+  return (
+    <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
+      <Helmet>
+        <title>Hydraulic Cement Block Manufacturing &amp; Quality | Jelly Briicks</title>
+        <meta
+          name="description"
+          content="Explore the 7-stage automatic hydraulic-press manufacturing process, 15–21 day water curing, quality verification, and FAQs at Jelly Briicks by Marutii Rocks."
+        />
+      </Helmet>
+
+      {/* Hero */}
+      <section className="px-6 md:px-20 py-24 border-b border-white/[0.06] relative overflow-hidden">
+        <div className="absolute inset-0 bg-orb-rust-top opacity-50 pointer-events-none" />
+        <div className="relative max-w-4xl">
+          <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-8">
+            MANUFACTURING &amp; QUALITY · WE BUILT THE BASE.
+          </div>
+          <h1 className="font-display text-5xl sm:text-7xl md:text-8xl text-white leading-[1.05] mb-8">
+            <SplitText>The process behind</SplitText>
+            <br />
+            <span className="italic text-jelly-rust">
+              <SplitText delay={0.12}>every block.</SplitText>
+            </span>
+          </h1>
+          <p className="text-lg text-white/65 font-light max-w-2xl leading-relaxed">
+            Our solid cement blocks combine selected 6 mm aggregates, stone dust, cement, and water through controlled automatic hydraulic-press compaction, mechanical handling, and 15–21 day extended water curing.
+          </p>
+        </div>
+      </section>
+
+      {/* 7-Stage Manufacturing Process */}
+      <section className="px-6 md:px-20 py-20 border-b border-white/[0.06]">
+        <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-4">
+          01 — SEVEN-STAGE WORKFLOW
+        </div>
+        <h2 className="font-display text-4xl md:text-5xl text-white mb-12">
+          Quality begins with the process<span className="text-jelly-rust">.</span>
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {STAGES.map((s) => (
+            <div
+              key={s.step}
+              className="glass rounded-2xl p-7 border border-white/[0.06] flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-[10px] tracking-[0.25em] font-bold text-jelly-rust uppercase block mb-4">
+                  STAGE {s.step}
+                </span>
+                <h3 className="font-display text-2xl text-white mb-3">{s.name}</h3>
+                <p className="text-xs text-white/60 font-light leading-relaxed">{s.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Neutral Manufacturing Comparison */}
+      <section className="px-6 md:px-20 py-20 border-b border-white/[0.06]">
+        <div className="max-w-5xl">
+          <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-4">
+            02 — PROCESS COMPARISON
+          </div>
+          <h2 className="font-display text-3xl md:text-5xl text-white mb-4">
+            Platform Moulding vs. Hydraulic Process
+          </h2>
+          <p className="text-sm text-white/55 font-light max-w-2xl mb-10 leading-relaxed">
+            Block performance always depends on material composition, curing duration, and verified batch properties. Below are general process characteristics between conventional platform moulding and our hydraulic-press setup.
+          </p>
+
+          <div className="glass rounded-2xl overflow-hidden border border-white/[0.08]">
+            <div className="grid grid-cols-3 bg-white/[0.04] px-6 py-4 text-[10px] tracking-[0.22em] font-bold uppercase text-white/60 border-b border-white/[0.08]">
+              <span>Parameter</span>
+              <span>Platform Moulding</span>
+              <span className="text-jelly-rust">Our Hydraulic Process</span>
+            </div>
+            {COMPARISON_ROWS.map((row) => (
+              <div
+                key={row.param}
+                className="grid grid-cols-3 px-6 py-4 text-xs sm:text-sm border-b border-white/[0.05] last:border-b-0 items-center"
+              >
+                <span className="font-semibold text-white">{row.param}</span>
+                <span className="text-white/55 font-light">{row.platform}</span>
+                <span className="text-white/90 font-medium">{row.hydraulic}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quality & Verification Documentation */}
+      <section className="px-6 md:px-20 py-20 border-b border-white/[0.06]">
+        <div className="max-w-5xl">
+          <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-4">
+            03 — VERIFICATION &amp; DOCUMENTATION
+          </div>
+          <h2 className="font-display text-3xl md:text-5xl text-white mb-10">
+            Transparent Technical Records
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {QUALITY_VERIFICATION.map((item) => (
+              <div key={item.prop} className="glass rounded-2xl p-7 border border-white/[0.06]">
+                <h3 className="font-display text-xl text-white mb-2">{item.prop}</h3>
+                <p className="text-xs sm:text-sm text-white/60 font-light leading-relaxed">
+                  {item.evidence}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions */}
+      <section className="px-6 md:px-20 py-20">
+        <div className="max-w-4xl">
+          <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-4">
+            FREQUENTLY ASKED QUESTIONS
+          </div>
+          <h2 className="font-display text-3xl md:text-5xl text-white mb-10">
+            Common Site &amp; Supply Questions
+          </h2>
+
+          <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={faq.q}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className="w-full py-6 flex items-center justify-between gap-6 text-left cursor-pointer"
+                  >
+                    <span className={`font-display text-xl md:text-2xl ${isOpen ? 'text-white' : 'text-white/75'}`}>
+                      {faq.q}
+                    </span>
+                    <span className="text-xl text-jelly-rust shrink-0">{isOpen ? '−' : '+'}</span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pb-6 text-sm text-white/60 font-light leading-relaxed">
+                          {faq.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-14 flex flex-wrap gap-4">
+            <Magnetic>
+              <Link
+                to="/estimator"
+                className="px-8 py-4 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-colors rounded-xl inline-block"
+              >
+                Open JELLY ESTIMATE →
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <Link
+                to="/contact"
+                className="px-8 py-4 border border-white/20 text-white/80 text-[11px] font-bold tracking-[0.2em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-colors rounded-xl inline-block"
+              >
+                Request Batch Specs
+              </Link>
+            </Magnetic>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -17,10 +17,10 @@ export default function Contact() {
         <div className="relative max-w-3xl">
           <div className="text-[10px] tracking-[0.3em] text-white/25 font-bold uppercase mb-8">GET IN TOUCH</div>
           <h1 className="font-display text-6xl md:text-8xl text-white leading-[1.05] mb-6">
-            <SplitText>Build with the</SplitText>
+            <SplitText>Tell us what</SplitText>
             <br />
             <span className="italic text-jelly-rust">
-              <SplitText delay={0.15}>right material.</SplitText>
+              <SplitText delay={0.15}>you&apos;re building.</SplitText>
             </span>
           </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}

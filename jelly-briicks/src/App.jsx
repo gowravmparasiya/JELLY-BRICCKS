@@ -20,6 +20,9 @@ const Family = lazy(() => import('./pages/Family'));
 const TechnicalSpecs = lazy(() => import('./pages/TechnicalSpecs'));
 const Sustainability = lazy(() => import('./pages/Sustainability'));
 const Terms = lazy(() => import('./pages/Terms'));
+const Manufacturing = lazy(() => import('./pages/Manufacturing'));
+const Estimator = lazy(() => import('./pages/Estimator'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 
 /* ── Staggered Masonry Course Route Transition (no transform on content wrapper so sticky works) ── */
 const PageWrapper = ({ children }) => {
@@ -81,17 +84,23 @@ function AnimatedRoutes({ ready }) {
           <Route path="/" element={<PageWrapper><Home ready={ready} /></PageWrapper>} />
           <Route path="/products" element={<PageWrapper><Products /></PageWrapper>} />
           <Route path="/products/:category/:id" element={<PageWrapper><ProductDetail /></PageWrapper>} />
+          <Route path="/manufacturing" element={<PageWrapper><Manufacturing /></PageWrapper>} />
+          <Route path="/quality" element={<PageWrapper><Manufacturing /></PageWrapper>} />
+          <Route path="/estimator" element={<PageWrapper><Estimator /></PageWrapper>} />
+          <Route path="/estimator/:mode" element={<PageWrapper><Estimator /></PageWrapper>} />
           <Route path="/applications" element={<PageWrapper><Applications /></PageWrapper>} />
           <Route path="/journey" element={<PageWrapper><Journey /></PageWrapper>} />
           <Route path="/family" element={<PageWrapper><Family /></PageWrapper>} />
           <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
           <Route path="/journal" element={<PageWrapper><Journal /></PageWrapper>} />
+          <Route path="/knowledge" element={<PageWrapper><Journal /></PageWrapper>} />
           <Route path="/journal/:id" element={<PageWrapper><Article /></PageWrapper>} />
           <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
 
           {/* Footer Pages */}
           <Route path="/technical-specs" element={<PageWrapper><TechnicalSpecs /></PageWrapper>} />
           <Route path="/sustainability" element={<PageWrapper><Sustainability /></PageWrapper>} />
+          <Route path="/privacy-policy" element={<PageWrapper><PrivacyPolicy /></PageWrapper>} />
           <Route path="/terms" element={<PageWrapper><Terms /></PageWrapper>} />
 
           <Route

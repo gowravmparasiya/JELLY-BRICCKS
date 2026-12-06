@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
-export default function Magnetic({ children }) {
+export default function Magnetic({ children, className = 'inline-block' }) {
   const ref = useRef(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
@@ -24,7 +24,7 @@ export default function Magnetic({ children }) {
       onMouseLeave={mouseLeave}
       animate={{ x: position.x, y: position.y }}
       transition={{ type: 'spring', stiffness: 150, damping: 15, mass: 0.1 }}
-      className="inline-block"
+      className={className}
     >
       {children}
     </motion.div>

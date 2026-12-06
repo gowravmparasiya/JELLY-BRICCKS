@@ -139,7 +139,7 @@ export default function PreLoader({ onComplete }) {
             transition={{ duration: 0.5, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
             className="text-[10px] font-bold uppercase text-jelly-rust"
           >
-            Built Course By Course
+            WE BUILT THE BASE.
           </motion.div>
         </div>
 

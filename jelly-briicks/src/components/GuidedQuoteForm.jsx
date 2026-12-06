@@ -1,7 +1,20 @@
-import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Magnetic from './Magnetic';
+import { trackEvent, getStoredUtm, captureUtmParams } from '../utils/analytics';
+
+const CUSTOMER_TYPES = ['Homeowner', 'Contractor', 'Builder', 'Architect', 'Dealer', 'Developer'];
+const BLOCK_SIZES = ['4"', '6"', '8"'];
+
+function generateLeadRef() {
+  const now = new Date();
+  const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(
+    now.getDate()
+  ).padStart(2, '0')}`;
+  const code = Math.floor(1000 + Math.random() * 9000);
+  return `JB-${stamp}-${code}`;
+}
 
 const PROJECT_TYPES = [
   {
@@ -118,31 +131,48 @@ export default function GuidedQuoteForm() {
   const [searchParams] = useSearchParams();
   const initialMaterial = searchParams.get('material');
   const initialItem = searchParams.get('item');
+  const initialSize = searchParams.get('size');
+  const initialQty = searchParams.get('qty');
   const validInitialMaterial = MATERIAL_OPTIONS.some((m) => m.id === initialMaterial)
     ? [initialMaterial]
     : [];
 
+  useEffect(() => {
+    captureUtmParams();
+  }, []);
+
   const [step, setStep] = useState(1);
-  const [status, setStatus] = useState('idle'); // 'idle' | 'success'
+  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
+  const [submitError, setSubmitError] = useState('');
   const [focused, setFocused] = useState('');
+  const [leadRef, setLeadRef] = useState('');
 
   const [formData, setFormData] = useState({
     projectType: '',
     projectScale: '',
+    customerType: 'Homeowner',
     materials: validInitialMaterial,
-    quantity: '',
+    blockSize: BLOCK_SIZES.includes(initialSize) ? initialSize : '6"',
+    quantity: initialQty || '',
     location: '',
+    requiredDate: '',
     name: '',
     phone: '',
     company: '',
     email: '',
     notes: initialItem ? `Enquiry regarding: ${initialItem}` : '',
+    consent: true,
+    websiteHoneypot: '',
   });
 
   const selectedProjectObj = PROJECT_TYPES.find((p) => p.id === formData.projectType);
   const selectedScaleObj = PROJECT_SCALES.find((s) => s.id === formData.projectScale);
+  const showBlockSizePicker =
+    formData.materials.includes('Solid Cement Bricks') ||
+    formData.materials.includes('Solid Cement Blocks');
 
   const toggleMaterial = (materialId) => {
+    trackEvent('select_material', { material: materialId });
     setFormData((prev) => {
       const exists = prev.materials.includes(materialId);
       return {
@@ -158,31 +188,89 @@ export default function GuidedQuoteForm() {
     setFormData({
       projectType: '',
       projectScale: '',
+      customerType: 'Homeowner',
       materials: [],
+      blockSize: '6"',
       quantity: '',
       location: '',
+      requiredDate: '',
       name: '',
       phone: '',
       company: '',
       email: '',
       notes: '',
+      consent: true,
+      websiteHoneypot: '',
     });
+    setLeadRef('');
+    setSubmitError('');
     setStep(1);
     setStatus('idle');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('success');
+    if (formData.websiteHoneypot) return; // Honeypot spam guard
+    if (!formData.consent) {
+      setSubmitError('Please confirm consent so our team may contact you regarding this enquiry.');
+      return;
+    }
+
+    const refId = generateLeadRef();
+    const utm = getStoredUtm();
+    const webhookUrl = import.meta.env.VITE_ENQUIRY_WEBHOOK_URL;
+    setSubmitError('');
+    setStatus('submitting');
+
+    const payload = {
+      leadId: refId,
+      timestamp: new Date().toISOString(),
+      customerName: formData.name,
+      mobile: formData.phone,
+      customerType: formData.customerType,
+      category: formData.materials.join(', '),
+      size: showBlockSizePicker ? formData.blockSize : 'N/A',
+      estimatedQuantity: formData.quantity || 'Not specified',
+      location: formData.location,
+      requiredDate: formData.requiredDate || 'Flexible',
+      utmSource: utm.utm_source || 'direct',
+      status: 'New',
+      ownerRemarks: formData.notes,
+    };
+
+    try {
+      if (webhookUrl) {
+        const res = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error('Webhook rejected request');
+      }
+      setLeadRef(refId);
+      setStatus('success');
+      trackEvent('generate_lead', {
+        lead_ref: refId,
+        customer_type: formData.customerType,
+        has_materials: formData.materials.length > 0,
+      });
+    } catch {
+      setSubmitError('Unable to reach online sheet endpoint right now — please send directly on WhatsApp below.');
+      setStatus('idle');
+    }
   };
 
   const buildWhatsAppUrl = () => {
     const lines = [
       'Hello Jelly Briicks team, I would like a project quote:',
+      leadRef ? `• Reference ID: ${leadRef}` : null,
+      `• Customer Type: ${formData.customerType}`,
       `• Project Type: ${selectedProjectObj?.label || formData.projectType}`,
       `• Build Scale: ${selectedScaleObj?.label || formData.projectScale}`,
       `• Materials: ${formData.materials.length ? formData.materials.join(', ') : 'Need recommendation'}`,
+      showBlockSizePicker ? `• Block / Brick Size: ${formData.blockSize}` : null,
       formData.quantity ? `• Est. Quantity: ${formData.quantity}` : null,
+      formData.requiredDate ? `• Required Date: ${formData.requiredDate}` : null,
       `• Site Location: ${formData.location}`,
       `• Name: ${formData.name}`,
       `• Phone: ${formData.phone}`,
@@ -220,22 +308,32 @@ export default function GuidedQuoteForm() {
 
         {/* Structured Enquiry Summary */}
         <div className="bg-black/40 border border-white/[0.08] rounded-xl p-6 mb-8 space-y-4">
-          <div className="text-[10px] tracking-[0.25em] text-jelly-rust font-bold uppercase mb-2">
-            ENQUIRY SUMMARY
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span className="text-[10px] tracking-[0.25em] text-jelly-rust font-bold uppercase">
+              ENQUIRY SUMMARY
+            </span>
+            {leadRef && (
+              <span className="text-[10px] tracking-[0.2em] font-bold uppercase text-white/65 px-2.5 py-1 rounded bg-white/[0.05] border border-white/10">
+                REF: {leadRef}
+              </span>
+            )}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div>
-              <span className="block text-[10px] tracking-[0.2em] text-white/40 uppercase mb-1">Project Type</span>
-              <span className="text-white font-medium">{selectedProjectObj?.label}</span>
+              <span className="block text-[10px] tracking-[0.2em] text-white/40 uppercase mb-1">Customer Category</span>
+              <span className="text-white font-medium">{formData.customerType}</span>
             </div>
             <div>
-              <span className="block text-[10px] tracking-[0.2em] text-white/40 uppercase mb-1">Build Scale</span>
-              <span className="text-white font-medium">{selectedScaleObj?.label}</span>
+              <span className="block text-[10px] tracking-[0.2em] text-white/40 uppercase mb-1">Project Type &amp; Scale</span>
+              <span className="text-white font-medium">
+                {selectedProjectObj?.label} · {selectedScaleObj?.label}
+              </span>
             </div>
             <div>
               <span className="block text-[10px] tracking-[0.2em] text-white/40 uppercase mb-1">Materials</span>
               <span className="text-white font-medium">
                 {formData.materials.length > 0 ? formData.materials.join(', ') : 'Open to recommendations'}
+                {showBlockSizePicker ? ` (${formData.blockSize})` : ''}
               </span>
             </div>
             <div>
@@ -263,6 +361,7 @@ export default function GuidedQuoteForm() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { lead_ref: leadRef })}
               className="w-full sm:w-auto px-6 py-4 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.18em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust inline-flex items-center justify-center gap-2 rounded-xl whitespace-nowrap"
             >
               Send Directly on WhatsApp ↗
@@ -392,7 +491,10 @@ export default function GuidedQuoteForm() {
               <button
                 type="button"
                 disabled={!formData.projectType}
-                onClick={() => setStep(2)}
+                onClick={() => {
+                  trackEvent('enquiry_start', { project_type: formData.projectType });
+                  setStep(2);
+                }}
                 className={`w-full sm:w-auto px-10 py-4 rounded-xl text-[11px] font-bold tracking-[0.25em] uppercase transition-all duration-300 ${
                   formData.projectType
                     ? 'bg-jelly-rust text-white hover:bg-white hover:text-black cursor-pointer glow-rust'
@@ -498,20 +600,66 @@ export default function GuidedQuoteForm() {
               </div>
             </div>
 
-            {/* Optional Quantity */}
-            <div className="mb-10">
-              <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-2.5">
-                Estimated Quantity (Optional)
-              </label>
-              <input
-                type="text"
-                value={formData.quantity}
-                onChange={(e) => setFormData((prev) => ({ ...prev, quantity: e.target.value }))}
-                onFocus={() => setFocused('quantity')}
-                onBlur={() => setFocused('')}
-                placeholder="e.g. 5,000 bricks, 40 tonnes aggregates, or leave blank"
-                className={inputClass('quantity')}
-              />
+            {/* Block / Brick Size Selector (only when Solid Cement Bricks or Blocks selected) */}
+            {showBlockSizePicker && (
+              <div className="mb-8">
+                <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-3">
+                  Block / Brick Thickness Size
+                </label>
+                <div className="grid grid-cols-3 gap-3">
+                  {BLOCK_SIZES.map((sz) => {
+                    const activeSz = formData.blockSize === sz;
+                    return (
+                      <button
+                        key={sz}
+                        type="button"
+                        onClick={() => {
+                          setFormData((prev) => ({ ...prev, blockSize: sz }));
+                          trackEvent('select_block_size', { block_size: sz });
+                        }}
+                        className={`py-3 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
+                          activeSz
+                            ? 'border-jelly-rust bg-jelly-rust/15 text-white'
+                            : 'border-white/[0.08] bg-white/[0.02] text-white/60 hover:text-white'
+                        }`}
+                      >
+                        {sz} Thickness
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Optional Quantity & Required Date */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+              <div>
+                <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-2.5">
+                  Estimated Quantity (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={formData.quantity}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, quantity: e.target.value }))}
+                  onFocus={() => setFocused('quantity')}
+                  onBlur={() => setFocused('')}
+                  placeholder="e.g. 5,000 blocks or 40 tonnes aggregates"
+                  className={inputClass('quantity')}
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-2.5">
+                  Required Delivery Date (Optional)
+                </label>
+                <input
+                  type="date"
+                  value={formData.requiredDate}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, requiredDate: e.target.value }))}
+                  onFocus={() => setFocused('requiredDate')}
+                  onBlur={() => setFocused('')}
+                  className={inputClass('requiredDate')}
+                />
+              </div>
             </div>
 
             <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
@@ -575,20 +723,49 @@ export default function GuidedQuoteForm() {
             </div>
 
             <div className="space-y-5 mb-10">
-              <div>
-                <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-2">
-                  Site Location / City *
-                </label>
-                <input
-                  required
-                  type="text"
-                  value={formData.location}
-                  onChange={(e) => setFormData((prev) => ({ ...prev, location: e.target.value }))}
-                  onFocus={() => setFocused('location')}
-                  onBlur={() => setFocused('')}
-                  placeholder="e.g. Nelamangala, Whitefield, Bengaluru"
-                  className={inputClass('location')}
-                />
+              {/* Hidden spam honeypot field */}
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.websiteHoneypot}
+                onChange={(e) => setFormData((prev) => ({ ...prev, websiteHoneypot: e.target.value }))}
+                className="hidden"
+                aria-hidden="true"
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-2">
+                    Customer Category *
+                  </label>
+                  <select
+                    value={formData.customerType}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, customerType: e.target.value }))}
+                    className={`${inputClass('customerType')} bg-[#0c0c0c]`}
+                  >
+                    {CUSTOMER_TYPES.map((ct) => (
+                      <option key={ct} value={ct}>
+                        {ct}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-2">
+                    Site Location / City *
+                  </label>
+                  <input
+                    required
+                    type="text"
+                    value={formData.location}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, location: e.target.value }))}
+                    onFocus={() => setFocused('location')}
+                    onBlur={() => setFocused('')}
+                    placeholder="e.g. Nelamangala, Whitefield, Bengaluru"
+                    className={inputClass('location')}
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -657,7 +834,7 @@ export default function GuidedQuoteForm() {
 
               <div>
                 <label className="block text-[10px] tracking-[0.25em] text-white/50 font-bold uppercase mb-2">
-                  Project Notes (Optional)
+                  Additional Requirements / Notes (Optional)
                 </label>
                 <textarea
                   rows={2}
@@ -665,10 +842,32 @@ export default function GuidedQuoteForm() {
                   onChange={(e) => setFormData((prev) => ({ ...prev, notes: e.target.value }))}
                   onFocus={() => setFocused('notes')}
                   onBlur={() => setFocused('')}
-                  placeholder="Preferred delivery date or specific sizes..."
+                  placeholder="Preferred delivery schedule or unloading notes..."
                   className={`${inputClass('notes')} resize-none`}
                 />
               </div>
+
+              {/* Explicit Contact Consent */}
+              <label className="flex items-start gap-3 text-xs text-white/65 font-light cursor-pointer pt-2">
+                <input
+                  type="checkbox"
+                  checked={formData.consent}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, consent: e.target.checked }))}
+                  className="mt-0.5 accent-[#c87a5d] shrink-0"
+                />
+                <span>
+                  I consent to Jelly Briicks (by Marutii Rocks) contacting me via phone or WhatsApp regarding this quotation enquiry per the{' '}
+                  <Link to="/privacy-policy" className="text-jelly-rust hover:underline">
+                    Privacy Policy
+                  </Link>.
+                </span>
+              </label>
+
+              {submitError && (
+                <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300">
+                  {submitError}
+                </div>
+              )}
             </div>
 
             <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
@@ -682,9 +881,10 @@ export default function GuidedQuoteForm() {
               <Magnetic>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-12 py-4 rounded-xl bg-jelly-rust text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust cursor-pointer"
+                  disabled={status === 'submitting'}
+                  className="w-full sm:w-auto px-12 py-4 rounded-xl bg-jelly-rust text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust cursor-pointer disabled:opacity-60"
                 >
-                  Send Quote Request
+                  {status === 'submitting' ? 'Sending...' : 'Send Quote Request'}
                 </button>
               </Magnetic>
             </div>

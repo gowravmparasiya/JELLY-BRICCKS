@@ -262,24 +262,24 @@ export default function Home({ ready = true }) {
   ];
 
   const materials = [
-    { num: '01', title: 'SOLID BRICKS', subtitle: 'Hydro-Pressed Solid Cement Bricks (10+ N/mm²)', description: 'Uniform 4", 6", and 8" bricks formed on high-tonnage hydraulic presses and mist-cured for 72 hours for low water absorption and clean masonry courses.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
-    { num: '02', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Cement Blocks (4", 6", 8")', description: 'High-density 400×200mm hydro-pressed concrete blocks mist-cured for 72 hours for heavy load-bearing walls and low water absorption.', img: '/assets/4-inch-block-bg.png', href: '/products?category=blocks' },
-    { num: '03', title: 'AGGREGATES', subtitle: 'VSI Crushed Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Multi-stage Vertical Shaft Impactor crushing produces uniform cubical stone aggregates for dense concrete packing.', img: '/assets/agg-20mm.jpg', href: '/products?category=aggregates' },
-    { num: '04', title: 'WASHED SAND', subtitle: 'Crusher-Processed M-Sand, P-Sand & C-Sand', description: 'Crushed from granite at our plant and hydro-cyclone washed for <2% silt content and IS 383 Zone II & Zone IV grading.', img: '/assets/sand-crusher.jpg', href: '/products?category=sand' },
+    { num: '01', title: 'SOLID BRICKS', subtitle: 'Hydraulic-Pressed Solid Cement Bricks (4", 6", 8")', description: 'Uniform 4", 6", and 8" units formed via automatic hydraulic-press technology from 6 mm aggregates and water-cured 15–21 days.', img: '/assets/4-inch-bg.png', href: '/products?category=bricks' },
+    { num: '02', title: 'SOLID BLOCKS', subtitle: 'Hydraulic-Pressed Solid Cement Blocks (4", 6", 8")', description: 'Nominal 400×200mm concrete blocks formed from 6 mm aggregates, stone dust, and cement with 15–21 day extended water curing.', img: '/assets/4-inch-block-bg.png', href: '/products?category=blocks' },
+    { num: '03', title: 'AGGREGATES', subtitle: 'Crushed Stone Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Selected 6mm, 12mm, 20mm, and 40mm fractions supplied for block manufacturing, precast work, and specified concrete mixes.', img: '/assets/agg-20mm.jpg', href: '/products?category=aggregates' },
+    { num: '04', title: 'WASHED SAND', subtitle: 'M-Sand, P-Sand & C-Sand', description: 'Crushed rock construction sands produced for concrete batching, masonry mortar, and plastering per project grading specs.', img: '/assets/sand-crusher.jpg', href: '/products?category=sand' },
   ];
 
   const processItems = [
-    { title: 'The Quarry & Crushing', content: 'Our aggregates are quarried from hard granite reserves. Multi-stage crushing and VSI screens produce clean cubical stone shapes for concrete interlocking.' },
-    { title: 'M-Sand Washing Process', content: 'Raw crushed sand passes through hydro-cyclone washing plants — removing clay silt and balancing fine particles for concrete workability.' },
-    { title: 'Hydraulic Press Molding', content: 'Our solid cement bricks and solid cement blocks are hydro-pressed under high-tonnage hydraulic pressure using graded aggregates and OPC cement — eliminating internal air voids for 10+ N/mm² strength.' },
-    { title: 'Mist-Curing Bricks & Blocks', content: 'Controlled 90%+ humidity mist chambers for 72 hours. Full cement hydration, fewer drying cracks, and compressive strength beyond 10 N/mm².' },
+    { title: '01 · Material Selection & Mixing', content: 'Selected 6 mm aggregates, stone dust, and cement are proportioned and mixed uniformly with water before entering press moulds.' },
+    { title: '02 · Automatic Hydraulic Pressing', content: 'Our solid cement bricks and blocks undergo controlled moulding and hydraulic compaction for consistent nominal dimensions and defined edges.' },
+    { title: '03 · Mechanical Handling', content: 'Forklifts and mechanical block grabbers move fresh cured-yard stacks methodically to protect edges during curing and staging.' },
+    { title: '04 · Extended Water Curing (15–21 Days)', content: 'Blocks undergo extended water curing — generally 15 days and up to 21 days depending on batch schedules and ambient site conditions.' },
   ];
 
   return (
     <div className="bg-[#080808] text-white font-body overflow-clip">
       <Helmet>
-        <title>Home | Jelly Briicks by Marutii Rocks</title>
-        <meta name="description" content="Discover Jelly Briicks, the direct construction material line of Marutii Rocks. We supply hydro-pressed solid cement bricks, solid cement blocks, aggregates, and washed sand." />
+        <title>JELLY BRIICKS — Construction Materials Manufacturer &amp; Supplier</title>
+        <meta name="description" content="WE BUILT THE BASE. JELLY BRIICKS by MARUTII ROCKS manufactures hydraulic-pressed solid cement bricks & blocks and supplies aggregates, M-Sand, P-Sand, and C-Sand in Nelamangala, Bengaluru." />
       </Helmet>
 
       {/* ── Hero ──────────────────────────────────────────────── */}
@@ -312,18 +312,18 @@ export default function Home({ ready = true }) {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.7, delay: 0.05 }}
             className="text-[10px] tracking-[0.42em] sm:tracking-[0.5em] font-bold text-jelly-rust uppercase mb-8 sm:mb-10 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
           >
-            JELLY BRIICKS BY MARUTII ROCKS
+            JELLY BRIICKS BY MARUTII ROCKS · WE BUILT THE BASE.
           </motion.div>
 
           <h1 className="font-display text-4xl sm:text-6xl md:text-8xl lg:text-[8rem] text-white leading-[1.06] mb-7 sm:mb-8 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
             <span className="block overflow-hidden">
               <motion.span className="block" initial={{ y: '100%' }} animate={ready ? { y: 0 } : { y: '100%' }} transition={{ duration: 0.75, delay: 0.15, ease: [0.33, 1, 0.68, 1] }}>
-                High-Strength Masonry &amp;
+                We Built The Base.
               </motion.span>
             </span>
             <span className="block overflow-hidden">
               <motion.span className="block italic text-jelly-rust text-glow-rust" initial={{ y: '100%' }} animate={ready ? { y: 0 } : { y: '100%' }} transition={{ duration: 0.75, delay: 0.28, ease: [0.33, 1, 0.68, 1] }}>
-                Crushed Aggregates.
+                Blocks &amp; Aggregates.
               </motion.span>
             </span>
           </h1>
@@ -331,7 +331,7 @@ export default function Home({ ready = true }) {
           <motion.p initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.8, delay: 0.4 }}
             className="text-base md:text-lg text-white/80 font-light max-w-2xl mx-auto mb-12 sm:mb-14 leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
           >
-            Direct-from-quarry materials graded to IS specifications. Supplying builders, contractors, and infrastructure projects across Karnataka.
+            Hydraulic-pressed solid cement bricks &amp; blocks alongside construction aggregates, M-Sand, P-Sand, and C-Sand — based in Nelamangala, Bengaluru.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.8, delay: 0.55 }}
@@ -340,17 +340,17 @@ export default function Home({ ready = true }) {
             <Magnetic>
               <Link
                 to="/products"
-                className="inline-flex items-center justify-center min-w-[210px] px-9 py-4 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust rounded-xl border border-transparent"
+                className="inline-flex items-center justify-center min-w-[215px] px-8 py-4 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust rounded-xl border border-transparent"
               >
-                EXPLORE CATALOG
+                EXPLORE PRODUCTS
               </Link>
             </Magnetic>
             <Magnetic>
               <Link
-                to="/contact"
-                className="inline-flex items-center justify-center min-w-[210px] px-9 py-4 border border-white/30 text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300 bg-black/55 backdrop-blur-sm rounded-xl"
+                to="/estimator"
+                className="inline-flex items-center justify-center min-w-[215px] px-8 py-4 border border-white/30 text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300 bg-black/55 backdrop-blur-sm rounded-xl"
               >
-                GET IN TOUCH
+                CALCULATE REQUIREMENTS
               </Link>
             </Magnetic>
           </motion.div>
@@ -377,15 +377,15 @@ export default function Home({ ready = true }) {
         <div className="flex w-max animate-marquee">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-12 pr-12 text-[10px] tracking-[0.3em] font-bold uppercase text-white/45 whitespace-nowrap">
-              <span>10+ N/mm² Solid Cement Bricks</span>
+              <span>Automatic Hydraulic-Press Masonry</span>
               <span className="text-jelly-rust">◆</span>
-              <span>72h Mist-Cured Solid Cement Blocks</span>
+              <span>15–21 Days Extended Water Curing</span>
               <span className="text-jelly-rust">◆</span>
-              <span>VSI Cubical Aggregates</span>
+              <span>6mm · 12mm · 20mm · 40mm Aggregates</span>
               <span className="text-jelly-rust">◆</span>
-              <span>Hydro-Cyclone Washed M-Sand</span>
+              <span>M-Sand · P-Sand · C-Sand</span>
               <span className="text-jelly-rust">◆</span>
-              <span>Direct From Quarry · Karnataka</span>
+              <span>Nelamangala, Bengaluru · WE BUILT THE BASE.</span>
               <span className="text-jelly-rust">◆</span>
             </div>
           ))}
@@ -404,7 +404,7 @@ export default function Home({ ready = true }) {
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7, delay: 0.15 }}
             className="text-xl text-white/60 leading-relaxed font-light lg:w-1/3"
           >
-            Our Nelamangala granite quarry is the raw origin behind everything we supply — crushed aggregates, crusher-washed sand, and mist-cured bricks and blocks controlled from pit to site.
+            Our Nelamangala granite quarry is the stone origin behind our materials — crushed aggregates, crusher sands, and hydraulic-pressed water-cured bricks and blocks coordinated from plant to site.
           </motion.p>
         </div>
       </section>
@@ -478,7 +478,7 @@ export default function Home({ ready = true }) {
               <SplitText delay={0.1}>of Strength</SplitText><span className="text-jelly-rust">.</span>
             </h2>
             <p className="text-white/60 font-light leading-relaxed mb-12 max-w-md">
-              From raw granite to mist-curing chambers — every batch is checked for reliable site strength.
+              From 6 mm aggregates and automatic hydraulic pressing to 15–21 day extended water curing — every stage follows controlled plant practice.
             </p>
             <div className="relative">
               <ImageReveal
@@ -507,23 +507,35 @@ export default function Home({ ready = true }) {
       {/* ── Sustainability ────────────────────────────────────── */}
       <Sustainability />
 
-      {/* ── CTA Strip ─────────────────────────────────────────── */}
+      {/* ── CTA Strip (with JELLY ESTIMATE callout) ──────────── */}
       <section className="relative py-32 px-8 md:px-20 overflow-hidden">
         <div className="absolute inset-0 bg-orb-rust pointer-events-none" />
         <div className="relative text-center max-w-3xl mx-auto">
+          <div className="text-[10px] tracking-[0.35em] text-jelly-rust font-bold uppercase mb-5">
+            JELLY ESTIMATE · WE BUILT THE BASE.
+          </div>
           <h2 className="font-display text-5xl md:text-7xl text-white mb-8">
-            <SplitText>Ready to build</SplitText>
+            <SplitText>Know what you need</SplitText>
             <br />
             <span className="italic text-jelly-rust">
-              <SplitText delay={0.15}>something lasting?</SplitText>
+              <SplitText delay={0.15}>before you build.</SplitText>
             </span>
           </h2>
-          <p className="text-white/60 font-light mb-12 leading-relaxed">Get in touch with our team and let us support your next project with the right material.</p>
-          <Magnetic>
-            <Link to="/contact" className="px-14 py-5 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust inline-block">
-              REQUEST A QUOTE
-            </Link>
-          </Magnetic>
+          <p className="text-white/60 font-light mb-12 leading-relaxed">
+            Calculate block and aggregate requirements for a wall, room, or house — or message our Nelamangala team directly for site availability and quotations.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Magnetic>
+              <Link to="/estimator" className="min-w-[220px] px-10 py-4 bg-jelly-rust text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-all duration-300 glow-rust rounded-xl inline-block">
+                OPEN MATERIAL ESTIMATOR
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <Link to="/contact" className="min-w-[220px] px-10 py-4 border border-white/25 text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300 bg-black/40 rounded-xl inline-block">
+                TELL US WHAT YOU&apos;RE BUILDING
+              </Link>
+            </Magnetic>
+          </div>
         </div>
       </section>
 

@@ -203,10 +203,10 @@ export const productsData = [
     slug: '6-inch',
     grade: 'SKU: AAC-06 · Multi-Storey Walling',
     specs: ['Nominal Size: 600 × 200 × 150 mm', 'Thermal & Sound Insulation', '600 × 200 mm Large Face'],
-    img: '/assets/aac-6inch.jpg',
+    img: '/assets/aac-6inch.png',
     gallery: [
-      { src: '/assets/aac-6inch.jpg', label: 'Stacked 6" Course' },
       { src: '/assets/aac-6inch.png', label: '6" Block Trio' },
+      { src: '/assets/aac-6inch.jpg', label: 'Stacked 6" Course' },
       { src: '/assets/site-6inch-aac-blocks.jpg', label: 'On-Site 6" Batch' },
     ],
     siteImg: '/assets/site-6inch-aac-blocks.jpg',
@@ -244,10 +244,10 @@ export const productsData = [
     slug: '8-inch',
     grade: 'SKU: AAC-08 · Thick Envelope Walling',
     specs: ['Nominal Size: 600 × 200 × 200 mm', 'Enhanced Acoustic Buffer', 'Lightweight 200 mm Profile'],
-    img: '/assets/aac-8inch-stack.jpg',
+    img: '/assets/aac-8inch-single.jpg',
     gallery: [
-      { src: '/assets/aac-8inch-stack.jpg', label: '8" White AAC Stack' },
       { src: '/assets/aac-8inch-single.jpg', label: 'Single 8" Block' },
+      { src: '/assets/aac-8inch-stack.jpg', label: '8" White AAC Stack' },
     ],
     overview:
       'Thick 200 mm white wire-cut AAC block tailored for exterior elevations, fire-rated corridors, and acoustic separation walls where a full 8-inch section is needed without excessive dead weight.',

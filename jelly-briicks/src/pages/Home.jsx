@@ -234,7 +234,7 @@ const MaterialFilter = () => {
           {categories[active].map((item, idx) => (
             <Link to={item.href} key={idx} className="group glass glass-hover rounded-2xl overflow-hidden block relative">
               <div className="aspect-square overflow-hidden">
-                <img src={item.image} alt={item.name} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                <img src={item.image} alt={`${item.name} in Nelamangala, Bengaluru / Bangalore — ${item.desc}`} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
               </div>
               <div className="p-5">
                 <h4 className="font-display text-xl text-white mb-1 group-hover:text-jelly-rust transition-colors">{item.name}</h4>
@@ -270,19 +270,19 @@ export default function Home({ ready = true }) {
     { value: '50', suffix: '+', label: 'Years of Legacy', sub: 'Est. 1975, Kutch Bhuj' },
     { value: '3', suffix: '', label: 'Generations', sub: 'Family craftsmanship' },
     { value: '4', suffix: '', label: 'Material Lines', sub: 'Solid Blocks · AAC · Aggregates · Sands' },
-    { value: '100', suffix: 'K+', label: 'Tonnes Delivered', sub: 'Nelamangala & Bengaluru Supply' },
+    { value: '100', suffix: 'K+', label: 'Tonnes Delivered', sub: 'Nelamangala · Bengaluru / Bangalore' },
   ];
 
   const materials = [
-    { num: '01', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Cement Blocks (4", 6", 8")', description: 'Nominal 400×200mm concrete blocks (~6 N/mm² approx.) formed on automatic hydraulic presses from 6 mm aggregates and water-cured 15–21 days.', img: '/assets/6-inch-solid-blocks.jpg', href: '/products?category=blocks' },
-    { num: '02', title: 'AAC BLOCKS', subtitle: 'Autoclaved Aerated Concrete Blocks (4", 6", 8")', description: 'Lightweight precision wire-cut 600×200mm white AAC blocks engineered for reduced structural dead-load and clean thin-bed jointing.', img: '/assets/site-6inch-aac-blocks.jpg', href: '/products?category=aac' },
-    { num: '03', title: 'AGGREGATES', subtitle: 'Crushed Stone Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Selected 6mm, 12mm, 20mm, and 40mm fractions supplied for block manufacturing, precast work, and specified concrete mixes.', img: '/assets/agg-20mm.jpg', href: '/products?category=aggregates' },
-    { num: '04', title: 'SANDS', subtitle: 'M-Sand, P-Sand & C-Sand', description: 'Crushed rock construction sands graded for concrete batching, blockwork mortar, and wall plastering per project mix specs.', img: '/assets/sand-2.jpg', href: '/products?category=sand' },
+    { num: '01', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Concrete Blocks (4", 6", 8")', description: 'Nominal 400×200mm solid concrete blocks (~6 N/mm² approx.) pressed at our Nelamangala plant, open water-cured 15–21 days, and dispatched wholesale or by tractor load direct from factory.', img: '/assets/6-inch-solid-blocks.jpg', href: '/products/solid-blocks' },
+    { num: '02', title: 'AAC BLOCKS', subtitle: 'Weightless & Lightweight AAC Blocks (4", 6", 8")', description: 'Precision wire-cut 600×200mm lightweight blocks for partition walls and residential or commercial RCC frames across Nelamangala & Bangalore.', img: '/assets/site-6inch-aac-blocks.jpg', href: '/products/aac-blocks' },
+    { num: '03', title: 'AGGREGATES', subtitle: 'Blue Metal & Jelly Stone (6mm, 12mm, 20mm, 40mm)', description: 'Magadi-quarried blue metal, calibrated 6mm baby jelly, 12mm, 20mm, 40mm jelly stone, and quarry stone dust for RCC & block production.', img: '/assets/agg-20mm.jpg', href: '/products/aggregates' },
+    { num: '04', title: 'SANDS', subtitle: 'M-Sand, P-Sand Plastering Sand & C-Sand', description: 'Factory-crushed M-Sand (concrete sand), fine P-Sand plastering sand, and C-Sand graded for uniform mortar workability and strength.', img: '/assets/sand-2.jpg', href: '/products/sands' },
   ];
 
   const processItems = [
     { title: '01 · Material Selection & Mixing', content: 'Selected 6 mm aggregates, stone dust, and cement are proportioned and mixed uniformly with water before entering press moulds.' },
-    { title: '02 · Automatic Hydraulic Pressing', content: 'Our solid cement blocks undergo controlled moulding and hydraulic compaction (~6 N/mm² approx.) for consistent nominal dimensions and defined edges.' },
+    { title: '02 · Automatic Hydraulic Pressing', content: 'Our solid concrete blocks undergo controlled moulding and hydraulic compaction (~6 N/mm² approx.) for consistent nominal dimensions and defined edges.' },
     { title: '03 · Mechanical Handling', content: 'Forklifts and mechanical block grabbers move fresh cured-yard stacks methodically to protect edges during curing and staging.' },
     { title: '04 · Open Water Curing (15–21 Days)', waterAccent: true, content: 'Blocks undergo open water curing in outdoor curing yards — generally 15 days and up to 21 days depending on batch schedules and ambient weather.' },
   ];
@@ -290,25 +290,27 @@ export default function Home({ ready = true }) {
   return (
     <div className="bg-[#080808] text-white font-body overflow-clip">
       <SeoHead
-        title="JELLY BRIICKS | Hydro-Pressed Solid Cement Blocks, AAC Blocks, M-Sand & Aggregates in Nelamangala, Bengaluru"
-        description="WE BUILT THE BASE. JELLY BRIICKS by MARUTII ROCKS manufactures hydro-pressed solid cement blocks & AAC blocks and supplies Magadi-quarried crushed granite aggregates, M-Sand, P-Sand, and C-Sand in Nelamangala, Bengaluru."
+        title="JELLY BRIICKS | Cement Block Manufacturers, Solid Concrete Blocks, AAC Blocks & M-Sand in Nelamangala, Bengaluru & Bangalore"
+        description="WE BUILT THE BASE. Cement block manufacturers in Nelamangala serving Bengaluru / Bangalore (Tumkur Road, Peenya, Dasanapura, Makali, Madavara, Dabaspet, Hesaraghatta, Yeshwanthpur & Magadi). Direct from factory solid concrete blocks, 4/6/8 AAC blocks, blue metal jelly stone, stone dust, M-Sand, P-Sand & C-Sand."
         keywords={[
-          'solid cement blocks Nelamangala',
-          'solid cement blocks Bengaluru',
-          'AAC blocks Nelamangala',
-          'AAC blocks Bengaluru',
-          'crushed granite aggregates Nelamangala',
-          'M-Sand Nelamangala Bengaluru',
-          'Jelly Briicks Nelamangala',
-          'Marutii Rocks Nelamangala',
-          '4 inch solid cement block',
-          '6 inch solid cement block',
-          '8 inch solid cement block',
-          '6mm baby jelly',
-          '12mm 20mm 40mm aggregate',
-          'stone dust Nelamangala',
-          'P-Sand plastering sand Nelamangala',
-          'C-Sand Nelamangala Bengaluru',
+          'cement block manufacturers Bangalore',
+          'solid concrete blocks Bangalore',
+          '6 inch cement block price Bangalore',
+          '4 inch cement block price',
+          'cement blocks wholesale Bangalore',
+          'cement blocks tractor load Nelamangala',
+          'cement blocks direct from factory',
+          'AAC block suppliers Bangalore',
+          'AAC blocks price Bangalore',
+          'weightless blocks Bangalore',
+          'lightweight blocks for partition walls',
+          'M sand suppliers near me Nelamangala',
+          'M sand price Bangalore',
+          'blue metal suppliers Bangalore',
+          'jelly stone suppliers Nelamangala',
+          'P sand plastering sand Bangalore',
+          'C sand suppliers Bangalore',
+          'stone dust suppliers Nelamangala Bangalore',
         ]}
         path="/"
         schema={{
@@ -366,7 +368,7 @@ export default function Home({ ready = true }) {
           <motion.p initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.75, delay: 0.34 }}
             className="text-sm sm:text-base md:text-lg text-white/80 font-light max-w-2xl mx-auto leading-snug sm:leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
           >
-            Hydro-pressed solid cement &amp; AAC blocks alongside aggregates, serving across Nelamangala, Bengaluru.
+            Factory-direct solid concrete &amp; AAC blocks, blue metal aggregates, and M-Sand in Nelamangala, Bengaluru / Bangalore.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.75, delay: 0.44 }}
@@ -410,7 +412,7 @@ export default function Home({ ready = true }) {
                 <span className="text-jelly-rust">◆</span>
                 <span>M-Sand · P-Sand · C-Sand</span>
                 <span className="text-jelly-rust">◆</span>
-                <span>Nelamangala · Bengaluru Service</span>
+                <span>Nelamangala · Tumkur Rd · Peenya · Bengaluru / Bangalore</span>
                 <span className="text-jelly-rust">◆</span>
               </div>
             ))}
@@ -429,7 +431,7 @@ export default function Home({ ready = true }) {
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7, delay: 0.15 }}
             className="text-xl text-white/60 leading-relaxed font-light lg:w-1/3"
           >
-            Our Magadi quarry is the stone origin behind our materials — crushed aggregates, construction sands, and hydro-pressed water-cured solid cement blocks manufactured in Nelamangala and delivered across Bengaluru.
+            From our Magadi granite quarry to our automated block &amp; crushing plant in Nelamangala — delivering solid concrete blocks, AAC blocks, blue metal, M-Sand, P-Sand &amp; C-Sand across Dasanapura, Tumkur Road, Peenya, and Bengaluru / Bangalore.
           </motion.p>
         </div>
       </section>
@@ -547,8 +549,8 @@ export default function Home({ ready = true }) {
               <SplitText delay={0.15}>before you build.</SplitText>
             </span>
           </h2>
-          <p className="text-white/60 font-light mb-12 leading-relaxed">
-            Calculate block and aggregate requirements for a wall, room, or house — or message our Nelamangala team directly for site availability and quotations.
+          <p className="text-white/60 font-light mb-6 leading-relaxed">
+            Calculate block and aggregate requirements for a wall, room, or house — or request factory-direct tractor loads and wholesale dispatches across Nelamangala, Dasanapura, Makali, Tumkur Road, Madavara, Dabaspet, Peenya, Hesaraghatta, Yeshwanthpur, Magadi &amp; Bengaluru / Bangalore.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Magnetic>
@@ -557,8 +559,8 @@ export default function Home({ ready = true }) {
               </Link>
             </Magnetic>
             <Magnetic>
-              <Link to="/contact" className="min-w-[220px] px-10 py-4 border border-white/25 text-white text-[11px] font-bold tracking-[0.2em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300 bg-black/40 rounded-xl inline-block">
-                TELL US WHAT YOU&apos;RE BUILDING
+              <Link to="/contact" className="min-w-[240px] px-10 py-4 border border-white/25 text-white text-[11px] font-bold tracking-[0.18em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-all duration-300 bg-black/40 rounded-xl inline-block">
+                REQUEST LATEST QUOTATION / BULK ORDER PRICE
               </Link>
             </Magnetic>
           </div>

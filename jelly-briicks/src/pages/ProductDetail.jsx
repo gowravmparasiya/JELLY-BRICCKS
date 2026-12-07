@@ -4,11 +4,42 @@ import { motion } from 'framer-motion';
 import SeoHead, { SITE_URL } from '../components/SeoHead';
 import { findProduct, productsData } from '../data/products';
 
+const CATEGORY_PATHS = {
+  blocks: '/products/solid-blocks',
+  aac: '/products/aac-blocks',
+  aggregates: '/products/aggregates',
+  sand: '/products/sands',
+};
+
 const CATEGORY_KEYWORDS = {
-  blocks: ['solid cement bricks Nelamangala', 'solid cement blocks Bengaluru', 'hydro-pressed cement blocks', '~6 N/mm2 cement block'],
-  aac: ['AAC blocks Nelamangala', 'AAC blocks Bengaluru', 'Autoclaved Aerated Concrete blocks Nelamangala', 'lightweight wall blocks Karnataka'],
-  aggregates: ['granite jelly Nelamangala', 'crushed granite aggregates Bengaluru', 'Magadi granite aggregate'],
-  sand: ['M-Sand Nelamangala', 'P-Sand C-Sand Nelamangala Bengaluru', 'manufactured construction sand Karnataka'],
+  blocks: [
+    'cement block manufacturers Bangalore',
+    'solid concrete blocks Bangalore',
+    'cement blocks wholesale Bangalore',
+    'cement blocks tractor load',
+    'cement blocks direct from factory',
+    'solid cement bricks Nelamangala',
+  ],
+  aac: [
+    'AAC block suppliers Bangalore',
+    'AAC blocks price Bangalore',
+    'weightless blocks Bangalore',
+    'lightweight blocks for partition walls',
+    'AAC blocks Nelamangala Bengaluru',
+  ],
+  aggregates: [
+    'blue metal suppliers Bangalore',
+    'jelly stone suppliers Nelamangala',
+    'stone dust suppliers Nelamangala Bangalore',
+    'Magadi granite aggregate',
+  ],
+  sand: [
+    'M sand suppliers near me',
+    'M sand price Bangalore',
+    'P sand plastering sand',
+    'C sand suppliers Bangalore',
+    'manufactured sand Nelamangala Bengaluru',
+  ],
 };
 
 export default function ProductDetail() {
@@ -31,6 +62,7 @@ export default function ProductDetail() {
 
   const quoteHref = `/contact?material=${encodeURIComponent(product.quoteMaterial)}&item=${encodeURIComponent(product.name)}`;
   const productUrl = `/products/${product.categorySlug}/${product.slug}`;
+  const categoryUrl = CATEGORY_PATHS[product.category] || '/products';
   const skuCode = `${codePrefix}-${String(product.id).padStart(2, '0')}`;
   const gallery = product.gallery?.length ? product.gallery : [{ src: product.img, label: product.name }];
   const [activeGallery, setActiveGallery] = useState({ productId: product.id, idx: 0 });
@@ -47,12 +79,13 @@ export default function ProductDetail() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-24">
       <SeoHead
-        title={`${product.name} — ${product.categoryLabel} in Nelamangala, Bengaluru | Jelly Briicks`}
-        description={`${product.overview} Manufactured & supplied from Nelamangala across Bengaluru by Marutii Rocks.`}
+        title={`${product.name} — ${product.categoryLabel} in Nelamangala, Bengaluru & Bangalore | Jelly Briicks`}
+        description={`${product.overview} Direct from our Nelamangala plant across Bengaluru / Bangalore (Dasanapura, Tumkur Road, Peenya, Makali, Madavara, Dabaspet, Yeshwanthpur & Magadi). Request latest quotation / bulk order price.`}
         keywords={[
           product.name,
           `${product.name} Nelamangala`,
-          `${product.name} Bengaluru`,
+          `${product.name} Bangalore`,
+          `${product.name} price Bangalore`,
           product.categoryLabel,
           'Jelly Briicks',
           'Marutii Rocks',
@@ -67,7 +100,7 @@ export default function ProductDetail() {
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
               { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
-              { '@type': 'ListItem', position: 3, name: product.categoryLabel, item: `${SITE_URL}/products?category=${product.category}` },
+              { '@type': 'ListItem', position: 3, name: product.categoryLabel, item: `${SITE_URL}${categoryUrl}` },
               { '@type': 'ListItem', position: 4, name: product.name, item: `${SITE_URL}${productUrl}` },
             ],
           },
@@ -102,7 +135,7 @@ export default function ProductDetail() {
         </Link>
         <span>/</span>
         <Link
-          to={`/products?category=${product.category}`}
+          to={categoryUrl}
           className="hover:text-jelly-rust transition-colors"
         >
           {product.categoryLabel}
@@ -126,7 +159,7 @@ export default function ProductDetail() {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.45 }}
             src={activeImage.src}
-            alt={`${product.name} — ${activeImage.label}`}
+            alt={`${product.name} — ${activeImage.label} supplied in Nelamangala, Bengaluru / Bangalore`}
             className="w-full max-w-md aspect-[4/3] object-cover rounded-2xl border border-white/10 drop-shadow-2xl group-hover:scale-[1.03] transition-transform duration-700"
           />
 
@@ -264,13 +297,13 @@ export default function ProductDetail() {
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
               <Link
                 to={quoteHref}
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-jelly-rust text-white text-[11px] font-bold tracking-[0.18em] uppercase py-5 px-8 hover:bg-white hover:text-black transition-colors glow-rust rounded-xl"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-jelly-rust text-white text-[11px] font-bold tracking-[0.16em] uppercase py-5 px-8 hover:bg-white hover:text-black transition-colors glow-rust rounded-xl"
               >
-                <span>REQUEST QUOTE FOR {product.name}</span>
+                <span>REQUEST LATEST QUOTATION / BULK ORDER PRICE</span>
                 <span aria-hidden="true">&rarr;</span>
               </Link>
               <Link
-                to={`/products?category=${product.category}`}
+                to={categoryUrl}
                 className="inline-flex items-center justify-center whitespace-nowrap border border-white/15 text-white/80 text-[11px] font-bold tracking-[0.2em] uppercase py-5 px-8 hover:border-jelly-rust hover:text-jelly-rust transition-colors rounded-xl"
               >
                 BACK TO CATALOG

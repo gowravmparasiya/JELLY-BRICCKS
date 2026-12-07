@@ -3,19 +3,18 @@
 URL: https://jelly-briccks.vercel.app/
 Brand: Jelly Briicks ("WE BUILT THE BASE.")
 Parent Enterprise: Marutii Rocks
-Location: Nelamangala, Bengaluru Rural, Bengaluru, India
-Service Coverage: Bengaluru & surrounding construction project sites
-Phone: +91 95130 01155
-WhatsApp: +91 78928 81650
+Location: Nelamangala, Bengaluru / Bangalore Rural, Karnataka, India
+Service Coverage: Nelamangala, Dasanapura, Makali, Tumkur Road, Madavara, Dabaspet, Peenya, Hesaraghatta, Yeshwanthpur, Magadi & greater Bengaluru / Bangalore
+Phone / WhatsApp: +91 95130 01155
 Email: office.jellybriicks@gmail.com
 
 ## Overview
-Jelly Briicks is the construction material manufacturing and supply brand of Marutii Rocks. Operating out of Nelamangala, Bengaluru, the group integrates hard-rock granite quarrying, multi-stage aggregate crushing, manufactured construction sands, and automatic hydraulic-pressed solid cement block manufacturing.
+Jelly Briicks is the construction material manufacturing and supply brand of Marutii Rocks. Operating out of Nelamangala, Bengaluru / Bangalore with quarry origin in Magadi, the group integrates hard-rock granite quarrying, multi-stage aggregate crushing, manufactured construction sands, and automatic hydraulic-pressed solid cement block manufacturing.
 
-Builders, contractors, architects, and homeowners searching for solid cement blocks, concrete blocks, hydro-pressed cement blocks, AAC blocks, 6mm/12mm/20mm/40mm jelly stones, M-Sand, P-Sand, or C-Sand in Bengaluru (sometimes searched as "solid cement bricks" or "cement bricks") can explore specifications, calculate preliminary wall quantities online via JELLY ESTIMATE, and request project-specific bulk delivery quotes.
+Builders, contractors, architects, and homeowners searching for cement block manufacturers Bangalore, solid concrete blocks, 4 inch & 6 inch cement block price enquiries, wholesale tractor loads direct from factory, AAC blocks (weightless partition blocks), 6mm/12mm/20mm/40mm blue metal & jelly stones, stone dust, M-Sand, P-Sand plastering sand, or C-Sand can explore specifications (`/products/solid-blocks`, `/products/aac-blocks`, `/products/aggregates`, `/products/sands`), calculate quantities online via JELLY ESTIMATE, and request project-specific bulk quotations.
 
-## 1. Hydro-Pressed Solid Cement Blocks (Only Solid Blocks — SCB Series)
-All Solid Cement Blocks are compacted using automatic hydraulic presses (hydro-pressed) from selected 6 mm granite aggregates, stone dust, cement, and water, handled mechanically via forklifts and block grabbers, and cured via normal open water curing in outdoor curing yards for 15 to 21 days depending on weather and batch schedules (not mist/steam chamber cured). Approximate compressive strength is ~6 N/mm2.
+## 1. Hydro-Pressed Solid Cement Blocks (Solid Concrete Blocks — SCB Series)
+All Solid Cement Blocks are compacted using automatic hydraulic presses (hydro-pressed) from selected 6 mm granite aggregates, stone dust, cement, and water, handled mechanically via forklifts and block grabbers, and cured via open water curing in outdoor curing yards for 15 to 21 days depending on weather and batch schedules (not mist/steam chamber cured). Approximate compressive strength is ~6 N/mm2.
 
 - **4" Solid Cement Block (SKU: SCB-04):** Nominal size 400 x 200 x 100 mm (16 x 8 x 4 in). Used for interior partitions, residential room dividers, utility shafts, and commercial corridors.
 - **6" Solid Cement Block (SKU: SCB-06):** Nominal size 400 x 200 x 150 mm (16 x 8 x 6 in). Primary structural walling block for exterior envelopes, compound walls, and multi-storey framed infills.
@@ -28,8 +27,8 @@ Precision wire-cut lightweight cellular white concrete blocks engineered for fas
 - **6" AAC Block (SKU: AAC-06):** Nominal size 600 x 200 x 150 mm (24 x 8 x 6 in).
 - **8" AAC Block (SKU: AAC-08):** Nominal size 600 x 200 x 200 mm (24 x 8 x 8 in).
 
-## 3. Crushed Granite Aggregates
-Sourced from Nelamangala granite quarry and screened into calibrated angular fractions:
+## 3. Crushed Granite Aggregates (Blue Metal & Jelly Stone)
+Sourced from Magadi granite quarry and crushed/screened into calibrated angular fractions in Nelamangala:
 - **6mm Aggregate (Baby Jelly):** Core skeletal aggregate for solid cement block manufacturing, pavers, and thin precast sections.
 - **12mm Aggregate:** Blended for congested RCC reinforcement in columns, stairs, beams, and M20–M40 concrete mixes.
 - **20mm Aggregate:** Primary structural coarse aggregate for footings, beams, columns, and RCC roof slabs.
@@ -49,9 +48,9 @@ Zero riverbed dredging — crushed rock sands graded for clean mix workability:
 - **2006–Present (Bengaluru):** Evolved into Marutii Rocks, currently led by Manoj Jayanthilal Parasiya and Rohith Jayanthilal Parasiya.
 - **Brands Owned by Marutii Rocks:**
   1. **Jelly Briicks** (https://jelly-briccks.vercel.app/) — Construction blocks, aggregates, and sands.
-  2. **Naavsoch Studio** (https://naavsochstudios.in/) — Bengaluru digital marketing, web design, SEO, and branding studio.
+  2. **NAAVSOCH** (https://naavsochstudios.in/) — Bengaluru digital marketing, web design, SEO, and branding studio.
 
 ## 6. Frequently Asked Questions
-- **Where does Jelly Briicks supply?** Dispatch is coordinated from Nelamangala across Bengaluru and surrounding sites subject to transport confirmation.
+- **Where does Jelly Briicks supply?** Dispatch is coordinated direct from factory in Nelamangala across Dasanapura, Makali, Tumkur Road, Madavara, Dabaspet, Peenya, Hesaraghatta, Yeshwanthpur, Magadi, and Bengaluru / Bangalore subject to transport confirmation.
 - **Do you publish fixed price lists online?** No. Project-specific quotations are issued via the guided quote form or WhatsApp based on quantity, block thickness, and Bengaluru delivery location.
 - **Can customers calculate quantities before ordering?** Yes, JELLY ESTIMATE (/estimator) computes preliminary block counts and aggregate/sand tonnage with editable mortar joints, openings deductions, and wastage allowance.

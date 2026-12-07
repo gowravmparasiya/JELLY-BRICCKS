@@ -107,27 +107,27 @@ const QUALITY_VERIFICATION = [
 const FAQS = [
   {
     q: 'What products do you manufacture and supply?',
-    a: 'We manufacture automatic hydraulic-pressed solid cement blocks (4", 6", and 8") and supply AAC blocks alongside construction aggregates including 6mm, 12mm, 20mm, 40mm stones, stone dust, M-Sand, P-Sand, and C-Sand.',
+    a: 'We are cement block manufacturers in Nelamangala & Bangalore producing automatic hydraulic-pressed solid concrete blocks (4", 6", and 8") and supplying lightweight AAC blocks (weightless partition blocks), Magadi-quarried blue metal / jelly stone aggregates (6mm, 12mm, 20mm, 40mm), quarry stone dust, M-Sand, P-Sand plastering sand, and C-Sand.',
   },
   {
     q: 'How are your solid cement blocks manufactured?',
-    a: 'Each block is formed using automatic hydraulic-press technology combining selected 6 mm aggregates, stone dust, cement, and water — handled mechanically by forklifts and block grabbers.',
+    a: 'Each block is formed direct from factory using automatic hydraulic-press technology combining selected 6 mm aggregates, stone dust, cement, and water — handled mechanically by forklifts and block grabbers.',
   },
   {
     q: 'What block sizes are available?',
-    a: 'Nominal 16 × 8 inch face (400 × 200 mm) in 4-inch (SCB-04), 6-inch (SCB-06), and 8-inch (SCB-08) thicknesses (~6 N/mm² approx.), plus lightweight AAC blocks in 600 × 200 mm profiles. Actual tolerances vary within standard allowances.',
+    a: 'Nominal 16 × 8 inch face (400 × 200 mm) in 4-inch (400 × 200 × 100 mm, SCB-04), 6-inch (400 × 200 × 150 mm, SCB-06), and 8-inch (400 × 200 × 200 mm, SCB-08) solid concrete thicknesses (~6 N/mm² approx.), plus lightweight AAC blocks in 600 × 200 × 100 / 150 / 200 mm profiles for partition walls. Actual tolerances vary within standard allowances.',
   },
   {
     q: 'How long are the blocks water-cured?',
     a: 'Blocks undergo open water curing — generally 15 days and up to 21 days depending on batch schedules and ambient site conditions.',
   },
   {
-    q: 'Can I estimate required block or aggregate quantities online?',
-    a: 'Yes — JELLY ESTIMATE lets you calculate preliminary block, mortar joint, and aggregate quantities by wall, room, full house, or volume, and transfer those counts straight into a quote request.',
+    q: 'How do I check 6 inch cement block price, 4 inch cement block price, AAC block price, or M-Sand price in Bangalore?',
+    a: 'Rather than listing fixed public rates online, we issue project-specific factory-direct quotations based on your ordered tonnage, tractor load or bulk wholesale volume, and delivery corridor across Nelamangala, Dasanapura, Makali, Tumkur Road, Madavara, Dabaspet, Peenya, Hesaraghatta, Yeshwanthpur, Magadi, and Bengaluru / Bangalore.',
   },
   {
-    q: 'Do you list public prices or deliver across Nelamangala & Bengaluru?',
-    a: 'We issue project-specific quotations with no fixed public storefront pricing. Dispatch is coordinated from Nelamangala across Nelamangala, Bengaluru, and surrounding sites subject to availability, site access, and transport confirmation.',
+    q: 'Can I order cement blocks wholesale by tractor load or estimate quantities online?',
+    a: 'Yes — JELLY ESTIMATE lets you calculate preliminary 4", 6" & 8" block counts and M-Sand/aggregate tonnage, and transfer them straight into a factory-direct wholesale or tractor load quotation request.',
   },
 ];
 
@@ -137,16 +137,16 @@ export default function Manufacturing() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body overflow-x-clip">
       <SeoHead
-        title="Quarry Crushing, Hydraulic Block Manufacturing & Open Water Curing | Nelamangala, Bengaluru"
-        description="Explore our continuous Magadi quarry-to-Nelamangala crusher circuit and 10-stage automated hydraulic-press block manufacturing line with 15–21 day open water curing at Jelly Briicks by Marutii Rocks in Nelamangala, Bengaluru."
+        title="Quarry Crushing, Cement Block Manufacturers & Open Water Curing in Nelamangala, Bengaluru & Bangalore | Jelly Briicks"
+        description="Explore our continuous Magadi quarry-to-Nelamangala crusher circuit and 10-stage automated hydraulic-press block plant with 15–21 day open water curing. Supplying solid concrete blocks wholesale, tractor loads, AAC blocks, blue metal & M-Sand across Nelamangala, Tumkur Road, Peenya, Dasanapura & Bangalore."
         keywords={[
-          'stone crushing and block manufacturing Nelamangala Bengaluru',
-          'hydraulic cement block manufacturing Nelamangala',
+          'cement block manufacturers Bangalore',
+          'cement blocks direct from factory Nelamangala',
           'Magadi granite quarry aggregates Bengaluru',
-          'automatic hydraulic press solid blocks',
-          'open water curing 15-21 days',
-          'solid cement block manufacturing Nelamangala',
-          'Jelly Briicks manufacturing quality',
+          'blue metal jelly stone crushing plant Nelamangala',
+          'hydraulic solid concrete blocks open water curing',
+          'cement blocks tractor load Peenya Tumkur Road',
+          'M-Sand VSI crushing Nelamangala Bangalore',
         ]}
         path="/manufacturing"
         schema={[
@@ -388,9 +388,9 @@ export default function Manufacturing() {
             <Magnetic>
               <Link
                 to="/contact"
-                className="px-8 py-4 border border-white/20 text-white/80 text-[11px] font-bold tracking-[0.2em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-colors rounded-xl inline-block"
+                className="px-8 py-4 border border-white/20 text-white/80 text-[11px] font-bold tracking-[0.18em] uppercase hover:border-jelly-rust hover:text-jelly-rust transition-colors rounded-xl inline-block"
               >
-                Request Batch Specs
+                Request Latest Quotation / Bulk Order Price →
               </Link>
             </Magnetic>
           </div>

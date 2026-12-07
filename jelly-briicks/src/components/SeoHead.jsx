@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 
 export const SITE_URL = 'https://jelly-briccks.vercel.app';
@@ -48,6 +49,10 @@ export default function SeoHead({
   const ogImage = toAbsoluteUrl(image);
   const keywordString = Array.isArray(keywords) ? keywords.join(', ') : keywords;
   const jsonLd = buildJsonLd(schema);
+
+  useEffect(() => {
+    document.querySelectorAll('head [data-static-seo="true"]').forEach((el) => el.remove());
+  }, []);
 
   return (
     <Helmet>

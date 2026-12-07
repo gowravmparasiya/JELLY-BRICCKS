@@ -68,6 +68,7 @@ function AnimatedRoutes({ ready }) {
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<PageWrapper><Home ready={ready} /></PageWrapper>} />
           <Route path="/products" element={<PageWrapper><Products /></PageWrapper>} />
+          <Route path="/products/:category" element={<PageWrapper><Products /></PageWrapper>} />
           <Route path="/products/:category/:id" element={<PageWrapper><ProductDetail /></PageWrapper>} />
           <Route path="/manufacturing" element={<PageWrapper><Manufacturing /></PageWrapper>} />
           <Route path="/simulator" element={<PageWrapper><Simulator /></PageWrapper>} />

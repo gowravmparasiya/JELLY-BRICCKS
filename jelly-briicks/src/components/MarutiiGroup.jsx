@@ -31,10 +31,10 @@ const OWNED_BRANDS = [
     external: false,
   },
   {
-    name: 'Naavsoch',
+    name: 'NAAVSOCH',
     category: 'Digital Marketing · Web Design · Branding',
     description:
-      'NaavSoch Studio — Bengaluru digital marketing, web design, SEO, and branding agency helping modern brands build performance growth systems.',
+      'NAAVSOCH — Bengaluru digital marketing, web design, SEO, and branding studio helping modern brands build performance growth systems.',
     logoSrc: '/assets/naavsoch-logo-horiz.png',
     ctaLabel: 'Visit naavsochstudios.in',
     ctaHref: 'https://naavsochstudios.in',

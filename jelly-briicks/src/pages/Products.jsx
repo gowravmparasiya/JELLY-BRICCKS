@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SplitText from '../components/SplitText';
 import WallAssembly from '../components/WallAssembly';
@@ -9,68 +9,157 @@ import { productsData, categoryBriefings } from '../data/products';
 
 const filters = ['all', 'blocks', 'aac', 'aggregates', 'sand'];
 
+const CATEGORY_PATHS = {
+  all: '/products',
+  blocks: '/products/solid-blocks',
+  aac: '/products/aac-blocks',
+  aggregates: '/products/aggregates',
+  sand: '/products/sands',
+};
+
+const PARAM_TO_FILTER = {
+  all: 'all',
+  blocks: 'blocks',
+  bricks: 'blocks',
+  'solid-blocks': 'blocks',
+  'solid-cement-blocks': 'blocks',
+  aac: 'aac',
+  'aac-blocks': 'aac',
+  aggregates: 'aggregates',
+  sand: 'sand',
+  sands: 'sand',
+};
+
+const SERVICE_CORRIDORS = [
+  'Nelamangala',
+  'Dasanapura',
+  'Makali',
+  'Tumkur Road',
+  'Madavara',
+  'Dabaspet',
+  'Peenya',
+  'Hesaraghatta',
+  'Yeshwanthpur',
+  'Magadi',
+  'Bengaluru / Bangalore',
+];
+
+const CATEGORY_FAQS = {
+  all: [
+    {
+      q: 'How do I check current 4 inch or 6 inch cement block price, AAC block price, or M-Sand price in Bangalore?',
+      a: 'We issue project-specific factory-direct quotations based on block thickness (4", 6", 8"), total quantity (tractor load or bulk tipper), and delivery location across Nelamangala, Tumkur Road, Peenya, Dasanapura, and Bengaluru. Use "Request Latest Quotation / Bulk Order Price" or call +91 95130 01155.',
+    },
+    {
+      q: 'Can I order cement blocks by tractor load or wholesale factory-direct dispatch?',
+      a: 'Yes — both tight-street low-bed tractor loads and high-volume wholesale factory dispatches are coordinated straight from our Nelamangala yard across Dasanapura, Makali, Madavara, Dabaspet, Yeshwanthpur, and Hesaraghatta.',
+    },
+  ],
+  blocks: [
+    {
+      q: 'How can I get the latest 6 inch cement block price or 4 inch cement block price in Bangalore?',
+      a: 'Because transport distance and order volume vary per build, we provide live factory-direct bulk pricing rather than static online rates. Click Request Latest Quotation / Bulk Order Price with your site corridor (Nelamangala, Peenya, Dasanapura, Magadi, or Bangalore) and block count.',
+    },
+    {
+      q: 'Do you supply hydro-pressed solid concrete blocks wholesale by tractor load direct from the factory?',
+      a: 'Yes — our 4", 6", and 8" solid concrete blocks (400×200 mm nominal face, 15–21 days open water curing) are manufactured at our Nelamangala plant and supplied wholesale in tractor loads and flatbed trucks across Tumkur Road, Makali, Madavara, Dabaspet, and Yeshwanthpur.',
+    },
+  ],
+  aac: [
+    {
+      q: 'How are AAC blocks prices in Bangalore calculated for 4", 6" & 8" lightweight partition walls?',
+      a: 'Project pricing depends on cubic volume / block size (4" 600×200×100 mm, 6" 600×200×150 mm, or 8" 600×200×200 mm) and drop location. Submit your wall quantities for a live factory-direct quotation.',
+    },
+    {
+      q: 'Are weightless AAC blocks suitable for internal partition walls and high-rise RCC frames?',
+      a: 'Yes — precision wire-cut AAC blocks are lightweight blocks for partition walls and multi-storey infill bays, lowering dead load across apartments and commercial builds in Nelamangala, Peenya, Yeshwanthpur, and Bangalore.',
+    },
+  ],
+  aggregates: [
+    {
+      q: 'How do blue metal suppliers and jelly stone suppliers quote 6mm, 12mm, 20mm, and 40mm loads in Bangalore?',
+      a: 'Rates vary by fraction size (6mm baby jelly, 12mm, 20mm, 40mm, or quarry stone dust), tonnage, and haulage corridor from Magadi / Nelamangala to your site. Request a live bulk quotation for your exact tipper volume.',
+    },
+    {
+      q: 'Do you supply stone dust and graded blue metal along Tumkur Road, Peenya, and Dabaspet?',
+      a: 'Yes — direct crusher tipper loads of calibrated blue metal aggregates and stone dust serve Nelamangala, Dasanapura, Makali, Madavara, Dabaspet, Hesaraghatta, Yeshwanthpur, Magadi, and greater Bengaluru.',
+    },
+  ],
+  sand: [
+    {
+      q: 'How do I check live M-Sand price in Bangalore, P-Sand plastering sand, or C-Sand rates near me?',
+      a: 'Manufactured sand rates depend on grade (M-Sand concrete grade, P-Sand plastering sand, or C-Sand), moisture condition, and site drop corridor. Tap Request Latest Quotation / Bulk Order Price for same-day plant pricing.',
+    },
+    {
+      q: 'Where do your M-Sand, P-Sand, and C-Sand tippers deliver near Nelamangala & Bangalore?',
+      a: 'Daily dispatches cover Nelamangala, Dasanapura, Makali, Tumkur Road, Madavara, Dabaspet, Peenya, Hesaraghatta, Yeshwanthpur, Magadi, and across Bengaluru.',
+    },
+  ],
+};
+
 const CATEGORY_SEO = {
   all: {
-    title: 'Hydro-Pressed Solid Cement Blocks, AAC Blocks, M-Sand & Aggregates in Nelamangala, Bengaluru | Jelly Briicks',
+    title: 'Cement Block Manufacturers, AAC Blocks, M-Sand & Blue Metal in Nelamangala, Bengaluru & Bangalore | Jelly Briicks',
     description:
-      'Browse the complete Jelly Briicks catalog in Nelamangala, Bengaluru: 4", 6" & 8" hydro-pressed solid cement blocks, AAC blocks, Magadi crushed granite aggregates (6mm, 12mm, 20mm, 40mm, stone dust), M-Sand, P-Sand, and C-Sand.',
+      'Direct factory catalog from Nelamangala serving Bengaluru / Bangalore: solid concrete blocks, 4" & 6" cement block tractor loads, lightweight AAC blocks, blue metal jelly stone (6mm–40mm), M-Sand, P-Sand plastering sand, and C-Sand.',
     keywords: [
-      'solid cement blocks Nelamangala Bengaluru',
-      'AAC blocks Nelamangala Bengaluru',
-      'crushed granite aggregates Nelamangala Bengaluru',
-      'M-Sand P-Sand C-Sand Nelamangala Bengaluru',
-      'Jelly Briicks material catalog Nelamangala',
+      'cement block manufacturers Bangalore',
+      'solid concrete blocks Nelamangala Bengaluru',
+      'AAC block suppliers Bangalore',
+      'M sand suppliers near me Nelamangala',
+      'blue metal suppliers Bangalore',
+      'jelly stone suppliers Nelamangala',
+      'stone dust suppliers Tumkur Road Peenya',
     ],
   },
   blocks: {
-    title: '4", 6" & 8" Hydro-Pressed Solid Cement Blocks in Nelamangala, Bengaluru | Jelly Briicks',
+    title: 'Cement Block Manufacturers in Nelamangala, Bengaluru & Bangalore | Solid Concrete Blocks Wholesale',
     description:
-      'Explore hydro-pressed 4-inch, 6-inch, and 8-inch solid cement blocks (~6 N/mm² approx., 400×200 mm face, 15–21 day open water curing) manufactured by Jelly Briicks in Nelamangala, Bengaluru.',
+      'Factory-direct 4", 6" & 8" hydro-pressed solid concrete blocks (400×200 mm, 15–21 days open water curing). Request latest 6 inch & 4 inch cement block price in Bangalore for tractor loads & wholesale dispatch across Dasanapura, Peenya, Tumkur Road & Nelamangala.',
     keywords: [
-      'solid cement blocks Nelamangala',
-      'solid cement blocks Bengaluru',
-      '4 inch solid cement block Nelamangala',
-      '6 inch solid cement block Nelamangala',
-      '8 inch solid cement block Nelamangala',
-      'hydro-pressed solid concrete blocks Nelamangala Bengaluru',
+      'cement block manufacturers Bangalore',
+      'solid concrete blocks Bangalore',
+      '6 inch cement block price Bangalore',
+      '4 inch cement block price',
+      'cement blocks wholesale Bangalore',
+      'cement blocks tractor load Nelamangala',
+      'cement blocks direct from factory',
     ],
   },
   aac: {
-    title: '4", 6" & 8" Lightweight AAC Blocks in Nelamangala, Bengaluru | Jelly Briicks',
+    title: 'AAC Block Suppliers in Nelamangala, Bengaluru & Bangalore | Weightless & Lightweight Partition Blocks',
     description:
-      'Precision wire-cut Autoclaved Aerated Concrete (AAC) blocks in 600×200 mm modular 4", 6" & 8" thicknesses for thin-bed adhesive walling across Nelamangala and Bengaluru.',
+      'AAC block suppliers in Nelamangala & Bangalore offering wire-cut 4", 6" & 8" (600×200 mm) weightless blocks and lightweight blocks for partition walls. Request current AAC blocks price in Bangalore for site delivery.',
     keywords: [
-      'AAC blocks Nelamangala',
-      'AAC blocks Bengaluru',
-      '4 inch AAC block Nelamangala',
-      '6 inch AAC block Nelamangala',
-      '8 inch AAC block Nelamangala',
-      'lightweight thermal insulation blocks Nelamangala Bengaluru',
+      'AAC block suppliers Bangalore',
+      'AAC blocks price Bangalore',
+      'weightless blocks Bangalore',
+      'lightweight blocks for partition walls',
+      '4 inch 6 inch 8 inch AAC blocks Nelamangala',
     ],
   },
   aggregates: {
-    title: 'Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm & Dust) in Nelamangala, Bengaluru | Jelly Briicks',
+    title: 'Blue Metal, Jelly Stone & Stone Dust Suppliers in Nelamangala, Bengaluru & Bangalore | Jelly Briicks',
     description:
-      'Magadi-quarried angular cubical crushed granite aggregates in 6mm baby jelly, 12mm, 20mm, 40mm ballast, and quarry stone dust dispatched from Nelamangala across Bengaluru.',
+      'Magadi-quarried blue metal suppliers & jelly stone suppliers in Nelamangala, Bengaluru / Bangalore: 6mm baby jelly, 12mm, 20mm, 40mm coarse metal & stone dust dispatched to Tumkur Road, Peenya, Dabaspet, Dasanapura & Makali.',
     keywords: [
-      'crushed granite aggregates Nelamangala',
-      'crushed granite aggregates Bengaluru',
-      '6mm baby jelly Nelamangala',
-      '12mm aggregate Nelamangala',
-      '20mm aggregate Nelamangala Bengaluru',
-      'stone dust Nelamangala Bengaluru',
+      'blue metal suppliers Bangalore',
+      'jelly stone suppliers Nelamangala Bangalore',
+      'stone dust suppliers Nelamangala Peenya',
+      '6mm 12mm 20mm 40mm aggregates Tumkur Road',
+      'Magadi quarry crushed granite aggregates',
     ],
   },
   sand: {
-    title: 'M-Sand, P-Sand & C-Sand Manufacturer & Supplier in Nelamangala, Bengaluru | Jelly Briicks',
+    title: 'M-Sand Suppliers Near Me, P-Sand Plastering Sand & C-Sand in Nelamangala, Bengaluru & Bangalore',
     description:
-      'Graded Manufactured Sand (M-Sand), Plastering Sand (P-Sand), and Crushed Concrete Sand (C-Sand) supplied across Nelamangala and Bengaluru from Marutii Rocks, Nelamangala.',
+      'Crushed rock M-Sand, P-Sand plastering sand, and C-Sand suppliers in Nelamangala, Bengaluru / Bangalore. Request today’s M-Sand price in Bangalore for tipper deliveries across Peenya, Tumkur Road, Madavara, Hesaraghatta & Yeshwanthpur.',
     keywords: [
-      'M-Sand Nelamangala',
-      'M-Sand Bengaluru',
-      'P-Sand plastering sand Nelamangala',
-      'C-Sand Nelamangala Bengaluru',
-      'manufactured sand Nelamangala Bengaluru',
+      'M sand suppliers near me Nelamangala',
+      'M sand price Bangalore',
+      'P sand plastering sand Bangalore',
+      'C sand suppliers Bangalore',
+      'manufactured concrete sand Nelamangala Tumkur Road',
     ],
   },
 };
@@ -162,13 +251,13 @@ function ProductCard({ p, active, idx }) {
             to={detailUrl}
             className="inline-flex items-center gap-2 text-[10px] tracking-[0.2em] font-bold uppercase text-white/75 hover:text-jelly-rust transition-colors"
           >
-            VIEW BRIEFING <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+            VIEW SPECS <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
           <Link
             to={quoteUrl}
-            className="text-[10px] tracking-[0.2em] font-bold uppercase text-jelly-rust hover:text-white transition-colors"
+            className="text-[10px] tracking-[0.16em] font-bold uppercase text-jelly-rust hover:text-white transition-colors"
           >
-            ENQUIRE ↗
+            REQUEST BULK PRICE ↗
           </Link>
         </div>
       </div>
@@ -177,26 +266,29 @@ function ProductCard({ p, active, idx }) {
 }
 
 export default function Products() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const categoryParam = searchParams.get('category');
-  const normalizedParam = categoryParam === 'bricks' ? 'blocks' : categoryParam;
-  const active = filters.includes(normalizedParam) ? normalizedParam : 'blocks';
+  const { category: routeCategory } = useParams();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const queryCategory = searchParams.get('category');
+  const rawCategory = routeCategory || queryCategory || 'all';
+  const active = PARAM_TO_FILTER[rawCategory.toLowerCase()] || 'all';
   const filtered = active === 'all' ? productsData : productsData.filter((p) => p.category === active);
   const briefing = categoryBriefings[active] || categoryBriefings.all;
   const seoMeta = CATEGORY_SEO[active] || CATEGORY_SEO.all;
-  const seoPath = active === 'blocks' ? '/products' : `/products?category=${active}`;
+  const seoPath = CATEGORY_PATHS[active] || '/products';
+  const categoryFaqs = CATEGORY_FAQS[active] || CATEGORY_FAQS.all;
   const [customWallType, setCustomWallType] = useState(null);
   const wallBlockType = customWallType ?? (active === 'aac' ? 'aac' : 'scb');
 
   const handleSelectFilter = (f) => {
     setCustomWallType(null);
-    setSearchParams(f === 'blocks' ? {} : { category: f }, { replace: true });
+    navigate(CATEGORY_PATHS[f] || '/products');
   };
 
   const handleWallBlockTypeChange = (nextType) => {
     setCustomWallType(nextType);
     if (active === 'blocks' || active === 'aac') {
-      setSearchParams(nextType === 'aac' ? { category: 'aac' } : {}, { replace: true });
+      navigate(nextType === 'aac' ? '/products/aac-blocks' : '/products/solid-blocks');
     }
   };
 
@@ -213,7 +305,10 @@ export default function Products() {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: 'Material Catalog', item: `${SITE_URL}${seoPath}` },
+              { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
+              ...(active !== 'all'
+                ? [{ '@type': 'ListItem', position: 3, name: briefing.title, item: `${SITE_URL}${seoPath}` }]
+                : []),
             ],
           },
           {
@@ -231,6 +326,14 @@ export default function Products() {
                 url: `${SITE_URL}/products/${item.categorySlug}/${item.slug}`,
               })),
             },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: categoryFaqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: { '@type': 'Answer', text: faq.a },
+            })),
           },
         ]}
       />
@@ -346,11 +449,61 @@ export default function Products() {
       </section>
 
       {/* Products Grid */}
-      <section className="px-8 md:px-20 py-14 pb-24">
+      <section className="px-8 md:px-20 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((p, idx) => (
             <ProductCard key={`${active}-${p.id}`} p={p} active={active} idx={idx} />
           ))}
+        </div>
+      </section>
+
+      {/* Price-Intent FAQ & Hyperlocal Delivery Corridors */}
+      <section className="px-8 md:px-20 py-16 border-t border-white/[0.06] bg-[#050505]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="text-[10px] tracking-[0.28em] text-jelly-rust font-bold uppercase">
+              FACTORY-DIRECT QUOTATIONS · TRACTOR &amp; WHOLESALE DISPATCH
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl text-white">
+              Pricing, Bulk Loads &amp; Supply FAQs<span className="text-jelly-rust">.</span>
+            </h2>
+            <div className="space-y-4">
+              {categoryFaqs.map((faq) => (
+                <div key={faq.q} className="glass rounded-2xl p-6 border border-white/[0.07]">
+                  <h3 className="font-display text-xl text-white mb-2">{faq.q}</h3>
+                  <p className="text-xs sm:text-sm text-white/60 font-light leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 glass rounded-2xl p-7 md:p-8 border border-white/[0.08]">
+            <div className="text-[10px] tracking-[0.26em] text-jelly-rust font-bold uppercase mb-3">
+              DIRECT FACTORY DISPATCH CORRIDORS
+            </div>
+            <h3 className="font-display text-2xl md:text-3xl text-white mb-3">
+              Nelamangala to Bengaluru / Bangalore<span className="text-jelly-rust">.</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-white/60 font-light leading-relaxed mb-5">
+              Supplying cement blocks wholesale, tractor loads of solid &amp; AAC blocks, blue metal jelly stone, M-Sand, P-Sand plastering sand, and C-Sand directly from our Nelamangala yard and Magadi quarries across:
+            </p>
+            <div className="flex flex-wrap gap-2 mb-7">
+              {SERVICE_CORRIDORS.map((zone) => (
+                <span
+                  key={zone}
+                  className="text-[10px] tracking-[0.14em] font-semibold uppercase px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-white/75"
+                >
+                  {zone}
+                </span>
+              ))}
+            </div>
+            <Link
+              to="/contact"
+              className="w-full inline-flex items-center justify-center px-6 py-4 rounded-xl bg-jelly-rust text-white text-[10px] tracking-[0.18em] font-bold uppercase hover:bg-white hover:text-black transition-colors text-center"
+            >
+              Request Latest Quotation / Bulk Order Price →
+            </Link>
+          </div>
         </div>
       </section>
 

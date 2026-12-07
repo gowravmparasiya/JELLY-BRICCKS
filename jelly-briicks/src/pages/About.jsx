@@ -12,16 +12,16 @@ export default function About() {
   return (
     <div className="bg-[#080808] w-full flex flex-col overflow-x-clip">
       <SeoHead
-        title="About Marutii Rocks & Jelly Briicks — Family Stone Heritage Since 1975 | Nelamangala, Bengaluru"
-        description="Discover the legacy of Marutii Rocks from Kutch Bhuj (1975) and Shiv Shakthi Stone Crusher (1998) to Magadi quarries, Jelly Briicks, and Naavsoch Studio in Nelamangala, Bengaluru."
+        title="About Marutii Rocks & Jelly Briicks — Family Stone Heritage Since 1975 | Nelamangala, Bengaluru & Bangalore"
+        description="Discover the legacy of Marutii Rocks from Kutch Bhuj (1975) and Shiv Shakthi Stone Crusher (1998) to Magadi quarries, Jelly Briicks, and NAAVSOCH in Nelamangala, Bengaluru / Bangalore."
         keywords={[
           'Marutii Rocks Nelamangala',
-          'Jelly Briicks Nelamangala Bengaluru',
+          'Jelly Briicks Nelamangala Bengaluru Bangalore',
           'Magadi quarry granite stone supplier',
           'Jelly Briicks founder Manoj Jayanthilal Parasiya',
           'Rohith Jayanthilal Parasiya Marutii Rocks',
           'Shiv Shakthi Stone Crusher Nelamangala',
-          'Naavsoch Studio Bengaluru',
+          'NAAVSOCH',
         ]}
         path="/about"
         schema={[

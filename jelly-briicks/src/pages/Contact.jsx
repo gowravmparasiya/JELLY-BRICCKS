@@ -7,15 +7,15 @@ export default function Contact() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body">
       <SeoHead
-        title="Contact & Request a Quote — Solid Blocks, AAC & Aggregates in Nelamangala, Bengaluru | Jelly Briicks"
-        description="Request project-specific quotes for hydro-pressed solid cement blocks, AAC blocks, 6mm/12mm/20mm/40mm granite aggregates, M-Sand, P-Sand, and C-Sand from Marutii Rocks in Nelamangala, Bengaluru."
+        title="Request Latest Quotation / Bulk Order Price — Solid Blocks, AAC, M-Sand & Blue Metal in Nelamangala, Bengaluru & Bangalore"
+        description="Request factory-direct bulk quotations for 4 & 6 inch solid concrete blocks, tractor loads, AAC blocks price, blue metal jelly stone, stone dust, M-Sand, P-Sand & C-Sand across Nelamangala, Dasanapura, Makali, Tumkur Road, Madavara, Dabaspet, Peenya, Hesaraghatta, Yeshwanthpur & Magadi."
         keywords={[
           'Jelly Briicks contact Nelamangala',
-          'Marutii Rocks quote Nelamangala Bengaluru',
-          'buy solid cement blocks Nelamangala',
-          'buy solid cement blocks Bengaluru',
-          'order AAC blocks Nelamangala',
-          'granite aggregates bulk order Nelamangala Bengaluru',
+          'cement block price Bangalore quotation',
+          'cement blocks tractor load Nelamangala',
+          'AAC blocks price Bangalore',
+          'M sand price Bangalore',
+          'blue metal stone dust bulk order Peenya Tumkur Road',
         ]}
         path="/contact"
         schema={[
@@ -50,7 +50,7 @@ export default function Contact() {
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
             className="text-lg text-white/60 font-light leading-relaxed"
           >
-            Select your project scope in a few taps to receive tailored material pricing and supply timelines.
+            Request your latest quotation or bulk order price direct from our factory for tractor loads and tipper dispatches across Nelamangala, Dasanapura, Makali, Tumkur Road, Madavara, Dabaspet, Peenya, Hesaraghatta, Yeshwanthpur, Magadi &amp; Bengaluru / Bangalore.
           </motion.p>
         </div>
       </section>

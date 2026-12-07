@@ -82,7 +82,7 @@ export const productsData = [
       },
     ],
     overview:
-      'Hydro-pressed 4-inch solid cement block engineered for clean interior partition walls and non-load-bearing utility dividers, naturally water-cured for 15–21 days.',
+      'Hydro-pressed 4-inch solid concrete cement block (400 × 200 × 100 mm) direct from factory — engineered for clean interior partition walls and non-load-bearing utility dividers, open water-cured for 15–21 days and dispatched by tractor load or wholesale delivery across Nelamangala & Bangalore.',
     idealApplications: [
       'Internal residential and apartment partitions',
       'Commercial cabin and corridor walls',
@@ -117,7 +117,7 @@ export const productsData = [
     siteImg: '/assets/house-solid-blocks.jpg',
     siteCaption: 'Actual Site Showcase — 6-Inch Hydro-Pressed Solid Cement Blocks In Residential Construction',
     overview:
-      'Our highest-volume structural solid cement block in 150 mm thickness, formed via high-pressure hydraulic compaction and extended open water curing for crisp courses and dependable walling.',
+      'Our highest-volume structural 6-inch solid concrete cement block (400 × 200 × 150 mm) direct from our Nelamangala factory, formed via high-pressure hydraulic compaction and extended open water curing for wholesale & tractor load orders across Bengaluru / Bangalore.',
     idealApplications: [
       'Primary exterior and perimeter residential walls',
       'Load-bearing and framed-structure infill panels',
@@ -181,7 +181,7 @@ export const productsData = [
     siteImg: '/assets/site-4inch-aac-blocks.jpg',
     siteCaption: 'Actual Site Delivery — Stacked 4-Inch AAC Blocks (Jelly Briicks Branded Batch)',
     overview:
-      'Lightweight 100 mm white Autoclaved Aerated Concrete (AAC) block engineered for rapid interior partitions, reducing floor slab dead-load and enabling neat thin-bed jointing.',
+      'Lightweight 100 mm (600 × 200 × 100 mm) white Autoclaved Aerated Concrete (AAC) weightless block ideal for partition walls — lowering structural dead-load across Nelamangala & Bangalore builds with fast thin-bed jointing.',
     idealApplications: [
       'High-rise apartment interior room partitions',
       'Commercial office and retail fit-out dividers',
@@ -222,7 +222,7 @@ export const productsData = [
       },
     ],
     overview:
-      'Versatile 150 mm white AAC block combining lightweight handling with strong thermal insulation — covering larger wall area per unit to speed up RCC frame infill schedules.',
+      'Versatile 150 mm (600 × 200 × 150 mm) weightless AAC block combining lightweight partition & structural infill handling with strong thermal insulation across Nelamangala, Tumkur Road, Peenya & Bangalore sites.',
     idealApplications: [
       'Framed RCC exterior and internal walls',
       'Multi-storey villas and residential towers',

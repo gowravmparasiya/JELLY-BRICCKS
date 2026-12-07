@@ -7,14 +7,15 @@ export default function Contact() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body">
       <SeoHead
-        title="Contact & Request a Quote — Solid Blocks, AAC & Aggregates Bengaluru | Jelly Briicks"
+        title="Contact & Request a Quote — Solid Blocks, AAC & Aggregates in Nelamangala, Bengaluru | Jelly Briicks"
         description="Request project-specific quotes for hydro-pressed solid cement blocks, AAC blocks, 6mm/12mm/20mm/40mm granite aggregates, M-Sand, P-Sand, and C-Sand from Marutii Rocks in Nelamangala, Bengaluru."
         keywords={[
           'Jelly Briicks contact Nelamangala',
-          'Marutii Rocks quote Bengaluru',
+          'Marutii Rocks quote Nelamangala Bengaluru',
+          'buy solid cement blocks Nelamangala',
           'buy solid cement blocks Bengaluru',
           'order AAC blocks Nelamangala',
-          'granite aggregates bulk order Bengaluru',
+          'granite aggregates bulk order Nelamangala Bengaluru',
         ]}
         path="/contact"
         schema={[

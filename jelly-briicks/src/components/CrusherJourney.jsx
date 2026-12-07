@@ -9,9 +9,9 @@ const CRUSHER_CIRCUIT_STAGES = [
     id: 'extraction',
     step: '01',
     name: '1. Extraction and Hauling',
-    subsystem: 'Quarry Mines · Excavator & Dumper Haulage',
+    subsystem: 'Magadi Quarry Mines · Excavator & Dumper Haulage',
     badge: 'EXTRACTION',
-    desc: 'Excavators and dumpers haul blasted rock from the quarry face to the crushing plant.',
+    desc: 'Excavators and dumpers haul blasted rock from the Magadi quarry face to the crushing plant.',
   },
   {
     id: 'feeding',
@@ -144,7 +144,7 @@ export default function CrusherJourney() {
               </div>
             }
           >
-            <Crusher3DScene progressRef={progressRef} activeStage={activeStage} />
+            <Crusher3DScene progressRef={progressRef} activeStage={activeStage} zoomClassName="top-14 right-3" />
           </Suspense>
 
           {/* Bottom HUD */}
@@ -205,7 +205,7 @@ export default function CrusherJourney() {
         <div className="w-full lg:w-[46%] flex flex-col justify-center">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase">
-              02 — CONTINUOUS QUARRY &amp; CRUSHER CIRCUIT
+              01 — CONTINUOUS QUARRY &amp; CRUSHER CIRCUIT
             </div>
             <Link
               to="/simulator"

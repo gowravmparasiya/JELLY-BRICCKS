@@ -73,7 +73,7 @@ function clamp01(v) {
   return Math.max(0, Math.min(1, v));
 }
 
-export default function Manufacturing3DScene({ activeStage = 0, enableZoom = false }) {
+export default function Manufacturing3DScene({ activeStage = 0, enableZoom = false, zoomClassName = 'bottom-3 right-3' }) {
   const mountRef = useRef(null);
   const cameraApiRef = useRef(null);
   const [webglFailed, setWebglFailed] = useState(false);
@@ -1331,7 +1331,7 @@ export default function Manufacturing3DScene({ activeStage = 0, enableZoom = fal
         className="w-full h-full cursor-grab active:cursor-grabbing touch-pan-y"
         aria-label="Interactive 3D 10-Stage Block Manufacturing and Site Delivery Workflow Model"
       />
-      <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 rounded-lg bg-black/75 border border-white/15 px-2 py-1.5 backdrop-blur-sm">
+      <div className={`absolute ${zoomClassName} z-20 flex items-center gap-1.5 rounded-lg bg-black/75 border border-white/15 px-2 py-1.5 backdrop-blur-sm`}>
         <button
           type="button"
           onClick={() => cameraApiRef.current?.zoom(0.84)}

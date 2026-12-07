@@ -80,12 +80,12 @@ export default function Journal() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24">
       <SeoHead
-        title="Material Notes & Technical Guides (60 Articles) | Jelly Briicks Journal"
-        description="Sixty practical field guides, M-Sand grading comparisons, 15–21 day water curing insights, AAC vs solid cement block engineering guides, and site logistics notes from Jelly Briicks by Marutii Rocks in Bengaluru."
+        title="Material Notes & Technical Guides (60 Articles) | Nelamangala, Bengaluru — Jelly Briicks Journal"
+        description="Sixty practical field guides, M-Sand grading comparisons, 15–21 day open water curing insights, AAC vs solid cement block engineering guides, and site logistics notes from Jelly Briicks by Marutii Rocks in Nelamangala, Bengaluru."
         keywords={[
           'Jelly Briicks Journal',
-          'M-Sand vs river sand Bengaluru',
-          'solid cement block curing guide',
+          'M-Sand vs river sand Nelamangala Bengaluru',
+          'solid cement block open water curing guide',
           'AAC blocks vs solid cement blocks India',
           'crushed aggregate gradation guide',
         ]}

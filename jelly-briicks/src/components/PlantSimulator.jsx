@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Manufacturing3DScene = lazy(() => import('./Manufacturing3DScene'));
+const Crusher3DScene = lazy(() => import('./Crusher3DScene'));
 
 const CRUSHER_OUTPUTS = [
   {
@@ -97,24 +98,24 @@ const BLOCK_OUTPUTS = [
     label: '6" Solid Cement Block (~6 N/mm²)',
     routeLabel: 'FULL 6-STAGE HYDRAULIC BLOCK LINE ACTIVE',
     dims: '400 × 200 × 150 mm (6")',
-    pressImg: '/assets/6-inch-solid-main.png',
-    cureImg: '/assets/6-inch-solid-blocks.jpg',
+    pressImg: '/assets/6-inch-solid-blocks.jpg',
+    cureImg: '/assets/house-solid-blocks.jpg',
   },
   {
     id: 'scb-04',
     label: '4" Solid Cement Block (~6 N/mm²)',
     routeLabel: 'FULL 6-STAGE HYDRAULIC BLOCK LINE ACTIVE',
     dims: '400 × 200 × 100 mm (4")',
-    pressImg: '/assets/6-inch-solid-main.png',
-    cureImg: '/assets/stack-4inch-solid-blocks.jpg',
+    pressImg: '/assets/stack-4inch-solid-blocks.jpg',
+    cureImg: '/assets/site-4inch-solid-blocks.jpg',
   },
   {
     id: 'scb-08',
     label: '8" Solid Cement Block (~6 N/mm²)',
     routeLabel: 'FULL 6-STAGE HYDRAULIC BLOCK LINE ACTIVE',
     dims: '400 × 200 × 200 mm (8")',
-    pressImg: '/assets/8-inch-solid-blocks.jpg',
-    cureImg: '/assets/8-inch-solid-blocks.jpg',
+    pressImg: '/assets/8-inch-bg.png',
+    cureImg: '/assets/8-inch-bg.png',
   },
 ];
 
@@ -128,11 +129,11 @@ const LINES = {
       {
         step: '01',
         name: 'Extraction & Hauling',
-        machine: 'Excavator + Quarry Dumper Fleet',
+        machine: 'Magadi Quarry · Excavator + Dumper Fleet',
         status: 'ACTIVE BENCH HAUL',
-        desc: 'Excavators and dumpers haul blasted rock from the quarry face to the crushing plant.',
+        desc: 'Excavators and dumpers haul blasted rock from the Magadi quarry face to the crushing plant.',
         telemetry: [
-          { label: 'Feed Type', value: 'Blasted Quarry Boulders' },
+          { label: 'Quarry Origin', value: 'Magadi Hard Granite Face' },
           { label: 'Overburden Filter', value: 'Clay & Soil Stripped' },
           { label: 'Transfer Mode', value: 'Dumper Tipper Haulage' },
         ],
@@ -215,7 +216,7 @@ const LINES = {
           { label: 'Storage', value: 'Paved Segregated Bays' },
           { label: 'Dispatch', value: 'Weighbridge Tipper Loading' },
         ],
-        img: '/assets/aggregates.png',
+        img: '/assets/crusher-conveyor-plant.jpg',
       },
     ],
   },
@@ -265,7 +266,7 @@ const LINES = {
           { label: 'Compaction', value: 'Hydraulic Punch + Vibration' },
           { label: 'Target Strength', value: '~6 N/mm² Approx. (Cured)' },
         ],
-        img: '/assets/6-inch-solid-main.png',
+        img: '/assets/6-inch-solid-blocks.jpg',
       },
       {
         step: '04',
@@ -284,10 +285,10 @@ const LINES = {
       {
         step: '05',
         sceneStage: 5,
-        name: 'Natural Water Curing',
+        name: 'Open Water Curing',
         machine: 'Open Curing Yard · Sprinkler Grid',
         status: '15–21 DAYS CURING',
-        desc: 'Stacks undergo normal open water curing — generally 15 days and up to 21 days depending on conditions.',
+        desc: 'Stacks undergo open water curing — generally 15 days and up to 21 days depending on conditions.',
         telemetry: [
           { label: 'Duration', value: '15–21 Days Open Water Curing' },
           { label: 'Method', value: 'Regular Yard Water Sprinkling' },
@@ -400,9 +401,11 @@ export default function PlantSimulator({ embedded = false }) {
   const [lineKey, setLineKey] = useState('crusher');
   const [stepIdx, setStepIdx] = useState(0);
   const [selectedOutput, setSelectedOutput] = useState(0);
-  const [blockViewMode, setBlockViewMode] = useState('3d');
+  const [viewModeByLine, setViewModeByLine] = useState({ crusher: 'photo', blocks: '3d' });
   const [isPlaying, setIsPlaying] = useState(true);
   const [speedMs, setSpeedMs] = useState(2600);
+  const activeViewMode = viewModeByLine[lineKey] || 'photo';
+  const is3DActive = activeViewMode === '3d';
 
   const activeLine = LINES[lineKey];
   const stages = activeLine.stages;
@@ -682,16 +685,20 @@ export default function PlantSimulator({ embedded = false }) {
           <div className="px-5 sm:px-8 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Visual Feed Frame */}
             <div className="lg:col-span-6 relative rounded-xl overflow-hidden border border-white/10 min-h-[320px] sm:min-h-[380px] bg-[#060606]">
-              {lineKey === 'blocks' && blockViewMode === '3d' ? (
+              {is3DActive ? (
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06)_0%,#050505_75%)]">
                   <Suspense
                     fallback={
                       <div className="w-full h-full flex items-center justify-center text-[10px] tracking-[0.25em] uppercase text-white/40">
-                        Loading 3D Block Machinery...
+                        Loading 3D Machinery Simulation...
                       </div>
                     }
                   >
-                    <Manufacturing3DScene activeStage={activeStage.sceneStage ?? 0} enableZoom />
+                    {lineKey === 'blocks' ? (
+                      <Manufacturing3DScene activeStage={activeStage.sceneStage ?? 0} enableZoom />
+                    ) : (
+                      <Crusher3DScene activeStage={effectiveStepIdx} enableZoom />
+                    )}
                   </Suspense>
                 </div>
               ) : (
@@ -711,7 +718,7 @@ export default function PlantSimulator({ embedded = false }) {
 
               <div
                 className={`absolute inset-0 pointer-events-none ${
-                  lineKey === 'blocks' && blockViewMode === '3d'
+                  is3DActive
                     ? 'bg-gradient-to-t from-black/75 via-transparent to-black/25'
                     : 'bg-gradient-to-t from-black/90 via-black/30 to-transparent'
                 }`}
@@ -722,7 +729,7 @@ export default function PlantSimulator({ embedded = false }) {
                   <span className="px-3 py-1 rounded bg-black/80 border border-white/15 text-[9px] tracking-[0.22em] font-bold uppercase text-jelly-rust">
                     {activeStage.status}
                   </span>
-                  {lineKey === 'blocks' && blockViewMode === '3d' && (
+                  {is3DActive && (
                     <span className="hidden sm:inline-block px-2.5 py-1 rounded bg-black/75 border border-white/10 text-[9px] tracking-[0.16em] uppercase text-white/65">
                       DRAG 360° · ZOOM
                     </span>
@@ -730,27 +737,27 @@ export default function PlantSimulator({ embedded = false }) {
                 </div>
 
                 <div className="flex items-center gap-2 pointer-events-auto">
-                  {lineKey === 'blocks' && (
-                    <div className="flex items-center rounded-md bg-black/85 border border-white/15 p-0.5">
-                      {[
-                        { id: '3d', label: '3D 360°' },
-                        { id: 'photo', label: 'PHOTO' },
-                      ].map((mode) => (
-                        <button
-                          key={mode.id}
-                          type="button"
-                          onClick={() => setBlockViewMode(mode.id)}
-                          className={`px-2.5 py-1 rounded text-[9px] tracking-[0.16em] font-bold uppercase transition-colors cursor-pointer ${
-                            blockViewMode === mode.id
-                              ? 'bg-jelly-rust text-white'
-                              : 'text-white/60 hover:text-white'
-                          }`}
-                        >
-                          {mode.label}
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                  <div className="flex items-center rounded-md bg-black/85 border border-white/15 p-0.5">
+                    {[
+                      { id: '3d', label: '3D 360°' },
+                      { id: 'photo', label: 'PHOTO' },
+                    ].map((mode) => (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        onClick={() =>
+                          setViewModeByLine((prev) => ({ ...prev, [lineKey]: mode.id }))
+                        }
+                        className={`px-2.5 py-1 rounded text-[9px] tracking-[0.16em] font-bold uppercase transition-colors cursor-pointer ${
+                          activeViewMode === mode.id
+                            ? 'bg-jelly-rust text-white'
+                            : 'text-white/60 hover:text-white'
+                        }`}
+                      >
+                        {mode.label}
+                      </button>
+                    ))}
+                  </div>
                   <span className="px-3 py-1 rounded bg-black/80 border border-white/15 text-[9px] tracking-[0.16em] font-bold uppercase text-white/80 pointer-events-none">
                     {isPlaying ? 'RUNNING' : 'PAUSED'} · {currentOutputObj.label}
                   </span>
@@ -759,7 +766,7 @@ export default function PlantSimulator({ embedded = false }) {
 
               <div
                 className={`absolute bottom-4 left-5 z-20 pointer-events-none ${
-                  lineKey === 'blocks' && blockViewMode === '3d' ? 'right-48 sm:right-52' : 'right-5'
+                  is3DActive ? 'right-48 sm:right-52' : 'right-5'
                 }`}
               >
                 <div className="text-[10px] tracking-[0.2em] uppercase text-white/60 font-bold mb-1">
@@ -767,9 +774,7 @@ export default function PlantSimulator({ embedded = false }) {
                 </div>
                 <h3
                   className={`font-display text-white leading-tight ${
-                    lineKey === 'blocks' && blockViewMode === '3d'
-                      ? 'text-xl sm:text-2xl'
-                      : 'text-2xl sm:text-3xl'
+                    is3DActive ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'
                   }`}
                 >
                   {activeStage.step}. {activeStage.name}

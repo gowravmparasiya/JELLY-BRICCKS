@@ -8,6 +8,7 @@ import Magnetic from '../components/Magnetic';
 import Sustainability from '../components/Sustainability';
 import SeoHead, { SITE_URL } from '../components/SeoHead';
 import { WaterCuringHighlight } from '../components/WaterDroplets';
+import TaglineBanner from '../components/TaglineBanner';
 
 /* ─── Accordion ──────────────────────────────────────────────── */
 const AccordionItem = ({ title, content, idx, waterAccent }) => {
@@ -24,7 +25,7 @@ const AccordionItem = ({ title, content, idx, waterAccent }) => {
               <span className="inline-flex flex-wrap items-center gap-2">
                 <span>04 ·</span>
                 <WaterCuringHighlight className="text-xl md:text-2xl">
-                  Normal Open Water Curing (15–21 Days)
+                  Open Water Curing (15–21 Days)
                 </WaterCuringHighlight>
               </span>
             ) : (
@@ -68,9 +69,9 @@ const HorizontalScroll = () => {
   const isSectionInView = useInView(stickyRef, { once: true, amount: 'some' });
 
   const featured = [
-    { title: '4" SOLID BLOCK', sub: 'Partition walling', img: '/assets/4-inch-block-bg.png', href: '/products/solid-cement-blocks/4-inch' },
+    { title: '4" SOLID BLOCK', sub: 'Partition walling', img: '/assets/stack-4inch-solid-blocks.jpg', href: '/products/solid-cement-blocks/4-inch' },
     { title: '6" SOLID BLOCK', sub: 'In active residential builds', img: '/assets/house-solid-blocks.jpg', href: '/products/solid-cement-blocks/6-inch' },
-    { title: '6" AAC BLOCK', sub: 'Lightweight wire-cut unit', img: '/assets/aac-6inch.jpg', href: '/products/aac-blocks/6-inch' },
+    { title: '6" AAC BLOCK', sub: 'Lightweight wire-cut unit', img: '/assets/site-6inch-aac-blocks.jpg', href: '/products/aac-blocks/6-inch' },
     { title: 'M-SAND', sub: 'Graded concrete sand', img: '/assets/sand-2.jpg', href: '/products/sand/m-sand' },
     { title: '20mm Aggregate', sub: 'Structural grade', img: '/assets/agg-20mm.jpg', href: '/products/aggregates/20mm' },
     { title: '6mm Aggregate (Baby Jelly)', sub: 'Nominal 6 mm · Core block & precast mix', img: '/assets/agg-6mm.jpg', href: '/products/aggregates/6mm' },
@@ -174,14 +175,14 @@ const MaterialFilter = () => {
   const [active, setActive] = useState('blocks');
   const categories = {
     blocks: [
-      { name: '4" SOLID BLOCK', image: '/assets/4-inch-block-bg.png', desc: '400×200×100 mm hydro-pressed block (~6 N/mm²).', href: '/products/solid-cement-blocks/4-inch' },
-      { name: '6" SOLID BLOCK', image: '/assets/6-inch-solid-main.png', desc: '400×200×150 mm structural walling block.', href: '/products/solid-cement-blocks/6-inch' },
-      { name: '8" SOLID BLOCK', image: '/assets/8-inch-solid-blocks.jpg', desc: '400×200×200 mm heavy perimeter & plinth block.', href: '/products/solid-cement-blocks/8-inch' },
+      { name: '4" SOLID BLOCK', image: '/assets/stack-4inch-solid-blocks.jpg', desc: '400×200×100 mm hydro-pressed block (~6 N/mm²).', href: '/products/solid-cement-blocks/4-inch' },
+      { name: '6" SOLID BLOCK', image: '/assets/6-inch-solid-blocks.jpg', desc: '400×200×150 mm structural walling block.', href: '/products/solid-cement-blocks/6-inch' },
+      { name: '8" SOLID BLOCK', image: '/assets/8-inch-bg.png', desc: '400×200×200 mm heavy perimeter & plinth block.', href: '/products/solid-cement-blocks/8-inch' },
     ],
     aac: [
-      { name: '4" AAC BLOCK', image: '/assets/aac-4inch.jpg', desc: '600×200×100 mm lightweight internal partition unit.', href: '/products/aac-blocks/4-inch' },
-      { name: '6" AAC BLOCK', image: '/assets/aac-6inch.jpg', desc: '600×200×150 mm multi-storey & villa walling.', href: '/products/aac-blocks/6-inch' },
-      { name: '8" AAC BLOCK', image: '/assets/aac-8inch-stack.jpg', desc: '600×200×200 mm high-insulation exterior block.', href: '/products/aac-blocks/8-inch' },
+      { name: '4" AAC BLOCK', image: '/assets/site-4inch-aac-blocks.jpg', desc: '600×200×100 mm lightweight internal partition unit.', href: '/products/aac-blocks/4-inch' },
+      { name: '6" AAC BLOCK', image: '/assets/site-6inch-aac-blocks.jpg', desc: '600×200×150 mm multi-storey & villa walling.', href: '/products/aac-blocks/6-inch' },
+      { name: '8" AAC BLOCK', image: '/assets/aac-8inch.jpg', desc: '600×200×200 mm high-insulation exterior block.', href: '/products/aac-blocks/8-inch' },
     ],
     aggregates: [
       { name: '6mm Aggregate (Baby Jelly)', image: '/assets/agg-6mm.jpg', desc: 'Nominal 6 mm · Core block manufacturing & precast mix.', href: '/products/aggregates/6mm' },
@@ -269,11 +270,11 @@ export default function Home({ ready = true }) {
     { value: '50', suffix: '+', label: 'Years of Legacy', sub: 'Est. 1975, Kutch Bhuj' },
     { value: '3', suffix: '', label: 'Generations', sub: 'Family craftsmanship' },
     { value: '4', suffix: '', label: 'Material Lines', sub: 'Solid Blocks · AAC · Aggregates · Sands' },
-    { value: '100', suffix: 'K+', label: 'Tonnes Delivered', sub: 'Bengaluru Service Coverage' },
+    { value: '100', suffix: 'K+', label: 'Tonnes Delivered', sub: 'Nelamangala & Bengaluru Supply' },
   ];
 
   const materials = [
-    { num: '01', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Cement Blocks (4", 6", 8")', description: 'Nominal 400×200mm concrete blocks (~6 N/mm² approx.) formed on automatic hydraulic presses from 6 mm aggregates and naturally water-cured 15–21 days.', img: '/assets/6-inch-solid-blocks.jpg', href: '/products?category=blocks' },
+    { num: '01', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Cement Blocks (4", 6", 8")', description: 'Nominal 400×200mm concrete blocks (~6 N/mm² approx.) formed on automatic hydraulic presses from 6 mm aggregates and water-cured 15–21 days.', img: '/assets/6-inch-solid-blocks.jpg', href: '/products?category=blocks' },
     { num: '02', title: 'AAC BLOCKS', subtitle: 'Autoclaved Aerated Concrete Blocks (4", 6", 8")', description: 'Lightweight precision wire-cut 600×200mm white AAC blocks engineered for reduced structural dead-load and clean thin-bed jointing.', img: '/assets/site-6inch-aac-blocks.jpg', href: '/products?category=aac' },
     { num: '03', title: 'AGGREGATES', subtitle: 'Crushed Stone Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Selected 6mm, 12mm, 20mm, and 40mm fractions supplied for block manufacturing, precast work, and specified concrete mixes.', img: '/assets/agg-20mm.jpg', href: '/products?category=aggregates' },
     { num: '04', title: 'SANDS', subtitle: 'M-Sand, P-Sand & C-Sand', description: 'Crushed rock construction sands graded for concrete batching, blockwork mortar, and wall plastering per project mix specs.', img: '/assets/sand-2.jpg', href: '/products?category=sand' },
@@ -283,43 +284,40 @@ export default function Home({ ready = true }) {
     { title: '01 · Material Selection & Mixing', content: 'Selected 6 mm aggregates, stone dust, and cement are proportioned and mixed uniformly with water before entering press moulds.' },
     { title: '02 · Automatic Hydraulic Pressing', content: 'Our solid cement blocks undergo controlled moulding and hydraulic compaction (~6 N/mm² approx.) for consistent nominal dimensions and defined edges.' },
     { title: '03 · Mechanical Handling', content: 'Forklifts and mechanical block grabbers move fresh cured-yard stacks methodically to protect edges during curing and staging.' },
-    { title: '04 · Normal Open Water Curing (15–21 Days)', waterAccent: true, content: 'Blocks undergo normal open water curing in outdoor curing yards — generally 15 days and up to 21 days depending on batch schedules and ambient weather.' },
+    { title: '04 · Open Water Curing (15–21 Days)', waterAccent: true, content: 'Blocks undergo open water curing in outdoor curing yards — generally 15 days and up to 21 days depending on batch schedules and ambient weather.' },
   ];
 
   return (
     <div className="bg-[#080808] text-white font-body overflow-clip">
       <SeoHead
-        title="JELLY BRIICKS | Construction Materials Manufacturer & Supplier in Nelamangala, Bengaluru"
-        description="WE BUILT THE BASE. JELLY BRIICKS by MARUTII ROCKS manufactures hydro-pressed solid cement blocks & AAC blocks and supplies crushed granite aggregates, M-Sand, P-Sand, and C-Sand in Nelamangala, Bengaluru."
+        title="JELLY BRIICKS | Hydro-Pressed Solid Cement Blocks, AAC Blocks, M-Sand & Aggregates in Nelamangala, Bengaluru"
+        description="WE BUILT THE BASE. JELLY BRIICKS by MARUTII ROCKS manufactures hydro-pressed solid cement blocks & AAC blocks and supplies Magadi-quarried crushed granite aggregates, M-Sand, P-Sand, and C-Sand in Nelamangala, Bengaluru."
         keywords={[
-          'Jelly Briicks',
-          'Marutii Rocks',
-          'solid cement blocks Bengaluru',
           'solid cement blocks Nelamangala',
-          'solid cement bricks Bengaluru',
+          'solid cement blocks Bengaluru',
+          'AAC blocks Nelamangala',
+          'AAC blocks Bengaluru',
+          'crushed granite aggregates Nelamangala',
+          'M-Sand Nelamangala Bengaluru',
+          'Jelly Briicks Nelamangala',
+          'Marutii Rocks Nelamangala',
           '4 inch solid cement block',
           '6 inch solid cement block',
           '8 inch solid cement block',
-          'AAC blocks Bengaluru',
-          '4 inch AAC block',
-          '6 inch AAC block',
-          '8 inch AAC block',
-          'crushed granite aggregates Bengaluru',
           '6mm baby jelly',
           '12mm 20mm 40mm aggregate',
           'stone dust Nelamangala',
-          'M-Sand Bengaluru',
-          'P-Sand plastering sand',
-          'C-Sand Bengaluru',
+          'P-Sand plastering sand Nelamangala',
+          'C-Sand Nelamangala Bengaluru',
         ]}
         path="/"
         schema={{
           '@type': 'WebPage',
           '@id': `${SITE_URL}/#webpage`,
           url: `${SITE_URL}/`,
-          name: 'JELLY BRIICKS — Hydro-Pressed Solid Cement Blocks, AAC Blocks & Aggregates',
+          name: 'JELLY BRIICKS — Hydro-Pressed Solid Cement Blocks, AAC Blocks & Aggregates in Nelamangala, Bengaluru',
           description:
-            'Manufacturer and direct supplier of hydro-pressed solid cement blocks, AAC blocks, crushed granite aggregates, M-Sand, P-Sand, and C-Sand serving Bengaluru from Nelamangala.',
+            'Manufacturer and direct supplier of hydro-pressed solid cement blocks, AAC blocks, crushed granite aggregates, M-Sand, P-Sand, and C-Sand in Nelamangala, serving Bengaluru.',
           isPartOf: { '@id': `${SITE_URL}/#website` },
           about: { '@id': `${SITE_URL}/#localbusiness` },
         }}
@@ -406,7 +404,7 @@ export default function Home({ ready = true }) {
                 <span className="text-jelly-rust">◆</span>
                 <span>AAC Blocks (4" · 6" · 8")</span>
                 <span className="text-jelly-rust">◆</span>
-                <WaterCuringHighlight compact>15–21 Days Normal Water Curing</WaterCuringHighlight>
+                <WaterCuringHighlight compact>15–21 Days Open Water Curing</WaterCuringHighlight>
                 <span className="text-jelly-rust">◆</span>
                 <span>6mm · 12mm · 20mm · 40mm Aggregates</span>
                 <span className="text-jelly-rust">◆</span>
@@ -431,7 +429,7 @@ export default function Home({ ready = true }) {
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7, delay: 0.15 }}
             className="text-xl text-white/60 leading-relaxed font-light lg:w-1/3"
           >
-            Our Nelamangala quarry is the stone origin behind our materials — crushed aggregates, construction sands, and hydro-pressed water-cured solid cement blocks coordinated from plant to Bengaluru sites.
+            Our Magadi quarry is the stone origin behind our materials — crushed aggregates, construction sands, and hydro-pressed water-cured solid cement blocks manufactured in Nelamangala and delivered across Bengaluru.
           </motion.p>
         </div>
       </section>
@@ -506,18 +504,18 @@ export default function Home({ ready = true }) {
             </h2>
             <p className="text-white/60 font-light leading-relaxed mb-12 max-w-md">
               From 6 mm aggregates and automatic hydraulic pressing to{' '}
-              <WaterCuringHighlight>15–21 day normal open water curing</WaterCuringHighlight> — every stage follows controlled plant practice.
+              <WaterCuringHighlight>15–21 day open water curing</WaterCuringHighlight> — every stage follows controlled plant practice.
             </p>
             <div className="relative">
               <ImageReveal
                 src="/assets/granite-quarry.jpg"
-                alt="Active quarry excavation and aggregate tipper loading at Marutii Rocks"
+                alt="Active Magadi quarry excavation and aggregate tipper loading for Marutii Rocks"
                 className="aspect-[4/3] rounded-2xl"
                 imgClassName="object-[center_68%]"
                 direction="up"
               />
               <span className="absolute bottom-4 left-4 z-30 text-[9px] tracking-[0.22em] font-bold uppercase px-3 py-1.5 rounded bg-black/80 border border-white/10 text-jelly-rust">
-                MINING ORIGIN · NELAMANGALA QUARRY
+                MINING ORIGIN · MAGADI QUARRY
               </span>
             </div>
           </div>
@@ -568,23 +566,7 @@ export default function Home({ ready = true }) {
       </section>
 
       {/* ── Homepage Bottom Tagline ───────────────────────────── */}
-      <section className="border-t border-white/[0.06] bg-[#050505] py-16 md:py-20 px-6 md:px-20">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.6 }}
-          className="max-w-4xl mx-auto text-center"
-        >
-          <p className="font-display text-2xl sm:text-3xl md:text-4xl text-white/85 leading-snug tracking-tight mb-6">
-            Quality in the product. Excellence in the process. Simplicity in the experience.
-          </p>
-          <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs tracking-[0.34em] font-bold uppercase">
-            <span className="text-white">JELLY BRIICKS</span>
-            <span className="text-jelly-rust">WE BUILT THE BASE.</span>
-          </div>
-        </motion.div>
-      </section>
+      <TaglineBanner />
 
     </div>
   );

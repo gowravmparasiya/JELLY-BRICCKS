@@ -51,7 +51,7 @@ export default function Sustainability() {
             <div className="border-l-2 border-jelly-rust pl-6">
               <h3 className="text-white text-2xl font-display mb-3">Cold-Pressed Blocks Without Kiln Firing</h3>
               <p className="text-sm leading-relaxed">
-                Our hydro-pressed solid cement blocks are formed on automatic hydraulic presses from 6 mm aggregates, stone dust, cement, and water — avoiding topsoil excavation and kiln coal emissions, followed by normal open water curing (15–21 days).
+                Our hydro-pressed solid cement blocks are formed on automatic hydraulic presses from 6 mm aggregates, stone dust, cement, and water — avoiding topsoil excavation and kiln coal emissions, followed by open water curing (15–21 days).
               </p>
             </div>
           </div>

@@ -25,8 +25,9 @@ function createSurfaceTexture(baseHex, speckLight, speckDark, count = 1400) {
 
 const STATION_X = [-11.4, -7.6, -3.8, 0.0, 3.8, 7.6, 11.4];
 
-export default function Crusher3DScene({ progressRef, activeStage = 0 }) {
+export default function Crusher3DScene({ progressRef, activeStage = 0, enableZoom = false, zoomClassName = 'bottom-3 right-3' }) {
   const mountRef = useRef(null);
+  const cameraApiRef = useRef(null);
   const [webglFailed, setWebglFailed] = useState(false);
   const stageRef = useRef(activeStage);
 
@@ -65,7 +66,9 @@ export default function Crusher3DScene({ progressRef, activeStage = 0 }) {
     camera.position.set(1.2, 2.35, 6.4);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableZoom = false;
+    controls.enableZoom = Boolean(enableZoom);
+    controls.minDistance = 3.2;
+    controls.maxDistance = 12.0;
     controls.enablePan = false;
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
@@ -73,6 +76,21 @@ export default function Crusher3DScene({ progressRef, activeStage = 0 }) {
     controls.maxPolarAngle = Math.PI * 0.56;
     controls.target.set(0, -0.05, 0);
     controls.update();
+
+    cameraApiRef.current = {
+      zoom: (factor) => {
+        const offset = camera.position.clone().sub(controls.target);
+        const nextDist = Math.max(3.2, Math.min(12.0, offset.length() * factor));
+        offset.setLength(nextDist);
+        camera.position.copy(controls.target).add(offset);
+        controls.update();
+      },
+      reset: () => {
+        camera.position.set(1.2, 2.35, 6.4);
+        controls.target.set(0, -0.05, 0);
+        controls.update();
+      },
+    };
 
     let isDragging = false;
     let lastInteract = -10;
@@ -333,6 +351,53 @@ export default function Crusher3DScene({ progressRef, activeStage = 0 }) {
     grizzlyTray.position.set(-6.9, -0.26, 0);
     plantRoot.add(grizzlyTray);
 
+    // Overhead Apron Feed Chute & Dynamic Falling Stones dropping from above into Primary Hopper (x = -7.6)
+    const feedGantryPost = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.14, 2.95, 0.14)), steelFrameMat);
+    feedGantryPost.position.set(-8.55, 0.3, -0.58);
+    plantRoot.add(feedGantryPost);
+    const feedChute = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.18, 0.24, 0.72, 2, 0.02)), chromeMat);
+    feedChute.rotation.z = -0.34;
+    feedChute.position.set(-8.08, 2.15, 0);
+    feedChute.castShadow = true;
+    plantRoot.add(feedChute);
+    const feedChuteLip = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(0.18, 0.14, 0.74, 2, 0.02)), accentRustMat);
+    feedChuteLip.position.set(-7.62, 1.94, 0);
+    plantRoot.add(feedChuteLip);
+
+    const dropStoneGeo = trackGeo(new THREE.DodecahedronGeometry(0.11, 0));
+    const hopperDrops = [];
+    for (let i = 0; i < 20; i++) {
+      const rock = new THREE.Mesh(dropStoneGeo, i % 3 === 0 ? mSandMat : quarryRockMat);
+      const scale = 0.72 + (i % 4) * 0.18;
+      rock.scale.set(scale * 1.1, scale * 0.85, scale);
+      rock.castShadow = true;
+      plantRoot.add(rock);
+      hopperDrops.push({
+        mesh: rock,
+        phase: i / 20,
+        offsetX: ((i % 5) - 2) * 0.095,
+        offsetZ: (((i * 7) % 5) - 2) * 0.085,
+        speed: 0.72 + (i % 3) * 0.12,
+        spinSpeed: 2.2 + (i % 4) * 0.8,
+      });
+    }
+
+    const hopperDustCount = 90;
+    const hopperDustPos = new Float32Array(hopperDustCount * 3);
+    const hopperDustSpeeds = [];
+    for (let i = 0; i < hopperDustCount; i++) {
+      hopperDustPos[i * 3] = -7.6 + (Math.random() - 0.5) * 0.55;
+      hopperDustPos[i * 3 + 1] = 0.52 + Math.random() * 1.5;
+      hopperDustPos[i * 3 + 2] = (Math.random() - 0.5) * 0.45;
+      hopperDustSpeeds.push(0.024 + Math.random() * 0.02);
+    }
+    const hopperDustGeo = trackGeo(new THREE.BufferGeometry());
+    hopperDustGeo.setAttribute('position', new THREE.BufferAttribute(hopperDustPos, 3));
+    const hopperDustMat = trackMat(
+      new THREE.PointsMaterial({ color: '#e5dcd2', size: 0.052, transparent: true, opacity: 0.82, depthWrite: false })
+    );
+    plantRoot.add(new THREE.Points(hopperDustGeo, hopperDustMat));
+
     // Feeder-to-Primary transfer belt (-6.2 -> -4.35)
     addConveyorLink(-6.25, -0.38, -4.35, 0.35, 0, false, 5);
 
@@ -462,7 +527,8 @@ export default function Crusher3DScene({ progressRef, activeStage = 0 }) {
     );
     plantRoot.add(new THREE.Points(streamGeo, streamMat));
 
-    let curPanX = STATION_X[0];
+    const initialProgress = progressRef?.current ?? stageRef.current / (STATION_X.length - 1);
+    let curPanX = STATION_X[0] + initialProgress * (STATION_X[STATION_X.length - 1] - STATION_X[0]);
     let curRotY = 0;
     let rafId;
 
@@ -475,6 +541,25 @@ export default function Crusher3DScene({ progressRef, activeStage = 0 }) {
       const targetPanX = STATION_X[0] + rawProgress * (STATION_X[STATION_X.length - 1] - STATION_X[0]);
       curPanX += (targetPanX - curPanX) * 0.085;
       plantRoot.position.x = -curPanX;
+
+      // Animate dynamic boulders falling from overhead feed chute into Primary Crusher Hopper
+      hopperDrops.forEach((d) => {
+        const p = (d.phase + t * d.speed) % 1;
+        const fallY = 1.98 - Math.pow(p, 1.45) * 1.46;
+        d.mesh.position.set(
+          -7.6 + d.offsetX * (0.65 + p * 0.5),
+          fallY,
+          d.offsetZ * (0.65 + p * 0.5)
+        );
+        d.mesh.rotation.set(t * d.spinSpeed, t * d.spinSpeed * 0.7, p * Math.PI);
+      });
+      const hdPos = hopperDustGeo.getAttribute('position');
+      for (let i = 0; i < hopperDustCount; i++) {
+        let hy = hdPos.getY(i) - hopperDustSpeeds[i];
+        if (hy < 0.52) hy = 1.98;
+        hdPos.setY(i, hy);
+      }
+      hdPos.needsUpdate = true;
 
       // Animate streaming stones continuously along ALL belt conveyors + return recirculation belt
       beltFlows.forEach((f) => {
@@ -527,6 +612,7 @@ export default function Crusher3DScene({ progressRef, activeStage = 0 }) {
     ro.observe(container);
 
     return () => {
+      cameraApiRef.current = null;
       cancelAnimationFrame(rafId);
       ro.disconnect();
       controls.removeEventListener('start', onStart);
@@ -540,7 +626,7 @@ export default function Crusher3DScene({ progressRef, activeStage = 0 }) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [progressRef]);
+  }, [progressRef, enableZoom]);
 
   if (webglFailed) {
     return (
@@ -551,10 +637,41 @@ export default function Crusher3DScene({ progressRef, activeStage = 0 }) {
   }
 
   return (
-    <div
-      ref={mountRef}
-      className="w-full h-full cursor-grab active:cursor-grabbing touch-pan-y"
-      aria-label="Continuous 7-Stage Connected Quarry and Stone Crusher Plant 3D Model"
-    />
+    <div className="relative w-full h-full">
+      <div
+        ref={mountRef}
+        className="w-full h-full cursor-grab active:cursor-grabbing touch-pan-y"
+        aria-label="Continuous 7-Stage Connected Quarry and Stone Crusher Plant 3D Model"
+      />
+      <div className={`absolute ${zoomClassName} z-20 flex items-center gap-1.5 rounded-lg bg-black/75 border border-white/15 px-2 py-1.5 backdrop-blur-sm`}>
+        <button
+          type="button"
+          onClick={() => cameraApiRef.current?.zoom(0.84)}
+          title="Zoom In"
+          aria-label="Zoom In Crusher 3D View"
+          className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold text-white/80 hover:bg-jelly-rust hover:text-white transition-colors cursor-pointer"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          onClick={() => cameraApiRef.current?.zoom(1.18)}
+          title="Zoom Out"
+          aria-label="Zoom Out Crusher 3D View"
+          className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold text-white/80 hover:bg-jelly-rust hover:text-white transition-colors cursor-pointer"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          onClick={() => cameraApiRef.current?.reset()}
+          title="Reset 360° Camera"
+          aria-label="Reset Crusher 360° Camera"
+          className="px-2 h-6 rounded flex items-center justify-center text-[9px] tracking-[0.14em] font-bold uppercase text-white/70 hover:bg-jelly-rust hover:text-white transition-colors cursor-pointer"
+        >
+          360° Reset
+        </button>
+      </div>
+    </div>
   );
 }

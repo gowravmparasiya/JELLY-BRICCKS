@@ -5,10 +5,10 @@ import SeoHead, { SITE_URL } from '../components/SeoHead';
 import { findProduct, productsData } from '../data/products';
 
 const CATEGORY_KEYWORDS = {
-  blocks: ['solid cement blocks Bengaluru', 'solid cement bricks Nelamangala', 'hydro-pressed cement blocks', '~6 N/mm2 cement block'],
-  aac: ['AAC blocks Bengaluru', 'Autoclaved Aerated Concrete blocks Nelamangala', 'lightweight wall blocks Karnataka'],
-  aggregates: ['crushed granite aggregates Bengaluru', 'granite jelly Nelamangala', 'concrete coarse aggregate'],
-  sand: ['M-Sand Bengaluru', 'P-Sand C-Sand Nelamangala', 'manufactured construction sand Karnataka'],
+  blocks: ['solid cement bricks Nelamangala', 'solid cement blocks Bengaluru', 'hydro-pressed cement blocks', '~6 N/mm2 cement block'],
+  aac: ['AAC blocks Nelamangala', 'AAC blocks Bengaluru', 'Autoclaved Aerated Concrete blocks Nelamangala', 'lightweight wall blocks Karnataka'],
+  aggregates: ['granite jelly Nelamangala', 'crushed granite aggregates Bengaluru', 'Magadi granite aggregate'],
+  sand: ['M-Sand Nelamangala', 'P-Sand C-Sand Nelamangala Bengaluru', 'manufactured construction sand Karnataka'],
 };
 
 export default function ProductDetail() {
@@ -47,12 +47,12 @@ export default function ProductDetail() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-24">
       <SeoHead
-        title={`${product.name} — ${product.categoryLabel} in Bengaluru | Jelly Briicks`}
-        description={`${product.overview} Manufactured & supplied across Bengaluru from Nelamangala by Marutii Rocks.`}
+        title={`${product.name} — ${product.categoryLabel} in Nelamangala, Bengaluru | Jelly Briicks`}
+        description={`${product.overview} Manufactured & supplied from Nelamangala across Bengaluru by Marutii Rocks.`}
         keywords={[
           product.name,
-          `${product.name} Bengaluru`,
           `${product.name} Nelamangala`,
+          `${product.name} Bengaluru`,
           product.categoryLabel,
           'Jelly Briicks',
           'Marutii Rocks',
@@ -187,8 +187,8 @@ export default function ProductDetail() {
           ))}
 
           <div className="w-full mt-8 pt-6 border-t border-white/[0.06] flex flex-wrap justify-between gap-4 text-xs text-white/50 font-light">
-            <span>Direct Quarry &amp; Plant Supply</span>
-            <span>Bengaluru Service</span>
+            <span>Magadi Quarry &amp; Nelamangala Plant</span>
+            <span>Nelamangala &amp; Bengaluru Supply</span>
           </div>
         </div>
 

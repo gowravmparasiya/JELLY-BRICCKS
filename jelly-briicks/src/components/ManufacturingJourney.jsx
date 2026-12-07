@@ -50,7 +50,7 @@ const PRODUCTION_STAGES = [
     name: '6. Water Curing',
     subsystem: 'Open Water Curing Yard · 15–21 Days',
     badge: 'WATER CURING',
-    desc: 'Pallet stacks undergo extended normal open water curing (15–21 days depending on conditions) to build ~6 N/mm² approx. strength.',
+    desc: 'Pallet stacks undergo extended open water curing (15–21 days depending on conditions) to build ~6 N/mm² approx. strength.',
   },
   {
     id: 'dispatch',
@@ -161,7 +161,7 @@ export default function ManufacturingJourney() {
               </div>
             }
           >
-            <Manufacturing3DScene activeStage={activeStage} />
+            <Manufacturing3DScene activeStage={activeStage} zoomClassName="top-14 right-3" />
           </Suspense>
 
           {/* Bottom HUD */}

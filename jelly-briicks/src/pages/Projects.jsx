@@ -226,7 +226,7 @@ export default function Projects() {
             <SplitText>Built on site,</SplitText>
             <br />
             <span className="italic text-jelly-rust">
-              <SplitText delay={0.12}>across Bengaluru.</SplitText>
+              <SplitText delay={0.12}>across Nelamangala &amp; Bengaluru.</SplitText>
             </span>
           </h1>
           <p className="text-base md:text-lg text-white/60 font-light leading-relaxed">

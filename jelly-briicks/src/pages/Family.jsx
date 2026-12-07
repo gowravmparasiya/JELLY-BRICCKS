@@ -22,7 +22,7 @@ const familyData = [
     num: 'III',
     image: '/assets/shiv-shakthi-crusher.jpg',
     imagePos: 'object-center',
-    yearLocation: '1998 • BENGALURU / NELAMANGALA',
+    yearLocation: '1998 • NELAMANGALA, BENGALURU',
     name: 'Shiv Shakthi Stone Crusher',
     subtitle: 'FOUNDED BY JAYANTHILAL — HERITAGE ARCHIVE',
     hasModal: true,
@@ -30,7 +30,7 @@ const familyData = [
   {
     num: 'IV',
     image: null,
-    yearLocation: '2006 — PRESENT · BENGALURU',
+    yearLocation: '2006 — PRESENT · NELAMANGALA, BENGALURU',
     name: 'Marutii Rocks',
     subtitle: 'THE NEXT CHAPTER',
     namesLine: 'Manoj Jayanthilal Parasiya & Rohith Jayanthilal Parasiya',

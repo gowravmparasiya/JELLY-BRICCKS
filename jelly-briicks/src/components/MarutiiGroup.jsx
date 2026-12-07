@@ -5,7 +5,7 @@ const MARUTII_SERVICES = [
   {
     code: '01 · QUARRY & CRUSHING',
     title: 'Granite Quarry & Aggregate Crushing',
-    desc: 'Direct stone extraction and calibrated crushing producing 6mm, 12mm, 20mm, and 40mm aggregates alongside graded stone dust.',
+    desc: 'Hard-rock granite extraction from our Magadi quarry paired with calibrated crushing in Nelamangala producing 6mm, 12mm, 20mm, and 40mm aggregates and graded stone dust.',
   },
   {
     code: '02 · WALLING SYSTEMS',
@@ -15,7 +15,7 @@ const MARUTII_SERVICES = [
   {
     code: '03 · SAND & BATCH SUPPLY',
     title: 'Engineered Crushed Sands & Dispatch',
-    desc: 'Consistent M-Sand, P-Sand, and C-Sand graded for concrete mixes and wall plastering, coordinated from plant to Bengaluru project sites.',
+    desc: 'Consistent M-Sand, P-Sand, and C-Sand graded for concrete mixes and wall plastering, coordinated from Nelamangala to Bengaluru project sites.',
   },
 ];
 
@@ -24,7 +24,7 @@ const OWNED_BRANDS = [
     name: 'Jelly Briicks',
     category: 'Hydro-Pressed Blocks · AAC · Aggregates · Sands',
     description:
-      'Flagship structural walling and aggregate brand delivering hydro-pressed Solid Cement Blocks (~6 N/mm² approx.), AAC Blocks, graded stone, and construction sands across Bengaluru.',
+      'Flagship structural walling and aggregate brand delivering hydro-pressed Solid Cement Blocks (~6 N/mm² approx.), AAC Blocks, graded stone, and construction sands across Nelamangala & Bengaluru.',
     logoSrc: '/assets/logo.png',
     ctaLabel: 'Explore Materials',
     ctaHref: '/products',
@@ -62,7 +62,7 @@ export default function MarutiiGroup() {
             </div>
             <div className="lg:col-span-5">
               <p className="text-white/65 font-light text-base md:text-lg leading-relaxed">
-                Headquartered in Nelamangala, Bengaluru, Marutii Rocks integrates hard-rock quarrying, multi-stage crushing, construction sands, hydro-pressed solid cement blocks, AAC blocks, and allied creative ventures under one accountable group.
+                Headquartered in Nelamangala, Bengaluru, Marutii Rocks integrates hard-rock quarrying in Magadi with multi-stage crushing, construction sands, hydro-pressed solid cement blocks, AAC blocks, and allied creative ventures under one accountable group.
               </p>
             </div>
           </div>

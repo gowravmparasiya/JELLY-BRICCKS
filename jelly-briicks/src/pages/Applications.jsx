@@ -38,14 +38,14 @@ export default function Applications() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body">
       <SeoHead
-        title="Structural Construction Applications in Bengaluru | Jelly Briicks by Marutii Rocks"
-        description="Explore structural walling, foundations, plastering, and partition applications using Jelly Briicks hydro-pressed solid cement blocks, AAC blocks, crushed granite aggregates, and M-Sand in Bengaluru."
+        title="Structural Construction Applications in Nelamangala, Bengaluru | Jelly Briicks by Marutii Rocks"
+        description="Explore structural walling, foundations, plastering, and partition applications using Jelly Briicks hydro-pressed solid cement blocks, AAC blocks, Magadi crushed granite aggregates, and M-Sand in Nelamangala, Bengaluru."
         keywords={[
-          'solid cement block structural walling Bengaluru',
-          'foundation aggregates 20mm 40mm Bengaluru',
-          'AAC partition walling Bengaluru',
+          'solid cement block structural walling Nelamangala Bengaluru',
+          'foundation aggregates 20mm 40mm Nelamangala Bengaluru',
+          'AAC partition walling Nelamangala Bengaluru',
           'plastering P-Sand construction applications',
-          'Marutii Rocks structural materials',
+          'Marutii Rocks structural materials Nelamangala',
         ]}
         path="/applications"
         schema={{

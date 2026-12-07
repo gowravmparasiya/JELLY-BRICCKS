@@ -6,7 +6,7 @@ export default function TechnicalSpecs() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-32 pb-24 px-8 md:px-20">
       <SeoHead
-        title="Technical Specifications & Nominal Sizing | Jelly Briicks Bengaluru"
+        title="Technical Specifications & Nominal Sizing | Nelamangala, Bengaluru"
         description="Nominal commercial dimensions (400×200×100/150/200 mm Solid Cement Blocks ~6 N/mm² approx., 600×200 mm AAC Blocks), aggregate sieve fractions, and sand grades from Marutii Rocks."
         keywords={[
           'solid cement block dimensions mm',
@@ -56,7 +56,7 @@ export default function TechnicalSpecs() {
                   <span>Compressive Strength</span> <span className="text-white">~6 N/mm² (Approx.)</span>
                 </li>
                 <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Curing Protocol</span> <span className="text-white">Normal Open Water Curing (15–21 Days)</span>
+                  <span>Curing Protocol</span> <span className="text-white">Open Water Curing (15–21 Days)</span>
                 </li>
               </ul>
             </div>

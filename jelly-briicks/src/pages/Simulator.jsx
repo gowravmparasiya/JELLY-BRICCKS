@@ -6,13 +6,13 @@ export default function Simulator() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-20 font-body overflow-x-clip">
       <SeoHead
-        title="Interactive Plant & Crusher Process Simulator | Jelly Briicks"
-        description="Operate the interactive Crusher Line and Block Manufacturing Line simulator at Jelly Briicks by Marutii Rocks in Nelamangala, Bengaluru."
+        title="Interactive Plant & Crusher Process Simulator | Nelamangala, Bengaluru — Jelly Briicks"
+        description="Operate the interactive Crusher Line and Block Manufacturing Line simulator at Jelly Briicks by Marutii Rocks in Nelamangala, Bengaluru (quarried in Magadi)."
         keywords={[
-          'stone crusher plant simulator',
+          'Jelly Briicks Nelamangala plant',
+          'stone crusher plant simulator Nelamangala Bengaluru',
           'block manufacturing process simulator',
           'M-Sand VSI crushing circuit',
-          'Jelly Briicks Nelamangala plant',
         ]}
         path="/simulator"
         schema={[

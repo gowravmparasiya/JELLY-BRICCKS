@@ -7,6 +7,7 @@ import Magnetic from '../components/Magnetic';
 import ManufacturingJourney from '../components/ManufacturingJourney';
 import CrusherJourney from '../components/CrusherJourney';
 import PlantSimulator from '../components/PlantSimulator';
+import TaglineBanner from '../components/TaglineBanner';
 
 const STAGES = [
   { step: '01', name: 'Batching Plant', desc: 'Raw 6 mm aggregates, stone dust, and cement are loaded by JCB into multi-compartment weigh-bins for accurate batch measurement.' },
@@ -14,41 +15,76 @@ const STAGES = [
   { step: '03', name: 'Planetary Concrete Mixer', desc: 'Aggregates, stone dust, cement, and controlled water blend uniformly inside our planetary mixer.' },
   { step: '04', name: 'Main Machine Hydraulic Press', desc: 'Hydraulic Punch Ram compacts dense, uniform 4", 6", and 8" solid cement blocks inside precision steel molds.' },
   { step: '05', name: 'Forklift Transport to Curing', desc: 'Freshly formed green block pallets are picked up by forklift and transported smoothly to the water curing zone.' },
-  { step: '06', name: 'Water Curing Yard', desc: 'Blocks undergo normal open water curing — generally 15 days and extended up to 21 days depending on site conditions.' },
+  { step: '06', name: 'Water Curing Yard', desc: 'Blocks undergo open water curing — generally 15 days and extended up to 21 days depending on site conditions.' },
   { step: '07', name: 'Final Dispatch Stacking', desc: 'Cured blocks are shifted to the dispatch side by forklift and arranged into tight, neat dispatch-ready cube bundles.' },
   { step: '08', name: 'Truck Loading', desc: 'Forklifts load strapped cured cube bundles onto delivery vehicles at the dispatch bay ready for highway transit.' },
   { step: '09', name: 'Site Arrival & Unloading', desc: 'Delivery trucks reach the project plot and unload cured block bundles cleanly onto ground skids near the build zone.' },
   { step: '10', name: 'On-Site Stacking', desc: 'Blocks are stacked neatly beside and behind the building under construction for organized mason access and edge protection.' },
 ];
 
-const CRUSHER_GALLERY = [
+const CRUSHER_STEPS = [
   {
-    src: '/assets/quarry-mines-overview.jpg',
+    step: '01',
+    stage: 'Extraction and Hauling',
+    machine: 'Magadi Quarry Face · Excavator & Dumpers',
+    output: 'Blasted Quarry Rock',
+    img: '/assets/quarry-mines-overview.jpg',
     pos: 'object-center',
-    badge: '01 · QUARRY MINES',
-    title: 'Active Hard-Rock Quarry Bench & Haul Roads',
-    caption: 'Benched rock extraction feeding clean unweathered stone to primary crushing hoppers.',
+    desc: 'Excavators and dumpers haul blasted rock from our Magadi quarry face directly to the crushing plant intake.',
   },
   {
-    src: '/assets/granite-quarry.jpg',
+    step: '02',
+    stage: 'Feeding',
+    machine: 'Hopper + Vibrating Grizzly Feeder',
+    output: 'Metered Rock Infeed',
+    img: '/assets/granite-quarry.jpg',
     pos: 'object-[center_68%]',
-    badge: '02 · CONTROLLED BLASTING & LOADING',
-    title: 'Excavator & Tipper Haulage at Quarry Face',
-    caption: 'Controlled fragmented stone loaded directly from quarry benches into tipper trucks.',
+    desc: 'A hopper and vibrating feeder meter raw stones into the primary crusher at a steady rate.',
   },
   {
-    src: '/assets/crusher-conveyor-plant.jpg',
-    pos: 'object-[center_42%]',
-    badge: '03 · PRIMARY & SECONDARY CRUSHING',
-    title: 'Radial Conveyor Crusher & Stockpile Cones',
-    caption: 'Choke-fed cone crushing and VSI circuits building crisp aggregate and M-Sand stockpiles.',
-  },
-  {
-    src: '/assets/crusher-screening-plant.jpg',
+    step: '03',
+    stage: 'Primary Crushing',
+    machine: 'Heavy-Duty Jaw Crusher',
+    output: 'Coarse Primary Aggregate',
+    img: '/assets/primary-crusher-plant.jpg',
     pos: 'object-center',
-    badge: '04 · VIBRATORY SCREENING & GRADING',
-    title: 'Multi-Deck Vibratory Screening & Grading Bays',
-    caption: 'Calibrated 6mm, 12mm, 20mm, 40mm aggregates alongside Zone II M-Sand and plastering P-Sand.',
+    desc: 'A jaw or gyratory crusher compresses large boulders into smaller fragments.',
+  },
+  {
+    step: '04',
+    stage: 'Secondary Crushing',
+    machine: 'Cone Crusher / Horizontal Impactor',
+    output: '40mm · 20mm · 12mm · 6mm',
+    img: '/assets/crusher-conveyor-plant.jpg',
+    pos: 'object-[center_42%]',
+    desc: 'Cone crushers or horizontal shaft impactors reduce stone size further and improve grain shape.',
+  },
+  {
+    step: '05',
+    stage: 'Screening and Recirculation',
+    machine: 'Multi-Deck Vibratory Screen + Return Belt',
+    output: 'Graded Fractions · Closed Loop',
+    img: '/assets/crusher-screening-plant.jpg',
+    pos: 'object-center',
+    desc: 'Vibrating screens sort stones by mesh size and loop oversized pieces back to the crushers.',
+  },
+  {
+    step: '06',
+    stage: 'Tertiary Crushing (Optional)',
+    machine: 'Vertical Shaft Impactor (VSI)',
+    output: 'M-Sand & P-Sand',
+    img: '/assets/sand-crusher.jpg',
+    pos: 'object-center',
+    desc: 'Vertical shaft impactors (VSI) shape fine aggregates or produce manufactured sand (M-Sand).',
+  },
+  {
+    step: '07',
+    stage: 'Washing and Stockpiling',
+    machine: 'Hydro Wash + Radial Conveyors',
+    output: 'Sorted Final Stockpiles',
+    img: '/assets/crusher-conveyor-plant.jpg',
+    pos: 'object-center',
+    desc: 'Belt conveyors move graded aggregates and M-Sand into final segregated stockpile bays.',
   },
 ];
 
@@ -83,15 +119,15 @@ const FAQS = [
   },
   {
     q: 'How long are the blocks water-cured?',
-    a: 'Blocks undergo normal open water curing — generally 15 days and up to 21 days depending on batch schedules and ambient site conditions.',
+    a: 'Blocks undergo open water curing — generally 15 days and up to 21 days depending on batch schedules and ambient site conditions.',
   },
   {
     q: 'Can I estimate required block or aggregate quantities online?',
     a: 'Yes — JELLY ESTIMATE lets you calculate preliminary block, mortar joint, and aggregate quantities by wall, room, full house, or volume, and transfer those counts straight into a quote request.',
   },
   {
-    q: 'Do you list public prices or deliver across Bengaluru?',
-    a: 'We issue project-specific quotations with no fixed public storefront pricing. Dispatch is coordinated from Nelamangala exclusively across Bengaluru and surrounding sites subject to availability, site access, and transport confirmation.',
+    q: 'Do you list public prices or deliver across Nelamangala & Bengaluru?',
+    a: 'We issue project-specific quotations with no fixed public storefront pricing. Dispatch is coordinated from Nelamangala across Nelamangala, Bengaluru, and surrounding sites subject to availability, site access, and transport confirmation.',
   },
 ];
 
@@ -99,17 +135,17 @@ export default function Manufacturing() {
   const [openFaq, setOpenFaq] = useState(0);
 
   return (
-    <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
+    <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body overflow-x-clip">
       <SeoHead
-        title="Hydraulic Cement Block Manufacturing & Water Curing | Jelly Briicks Bengaluru"
-        description="Explore the 10-stage automated plant-to-site workflow from batching plant, conveyor, planetary mixer, and hydraulic press to 15–21 day water curing, truck loading, site arrival & unloading, and on-site stacking at Jelly Briicks by Marutii Rocks."
+        title="Quarry Crushing, Hydraulic Block Manufacturing & Open Water Curing | Nelamangala, Bengaluru"
+        description="Explore our continuous Magadi quarry-to-Nelamangala crusher circuit and 10-stage automated hydraulic-press block manufacturing line with 15–21 day open water curing at Jelly Briicks by Marutii Rocks in Nelamangala, Bengaluru."
         keywords={[
-          'hydraulic cement block manufacturing Bengaluru',
+          'stone crushing and block manufacturing Nelamangala Bengaluru',
+          'hydraulic cement block manufacturing Nelamangala',
+          'Magadi granite quarry aggregates Bengaluru',
           'automatic hydraulic press solid blocks',
-          'normal open water curing 15-21 days',
+          'open water curing 15-21 days',
           'solid cement block manufacturing Nelamangala',
-          'hydro-pressed solid concrete blocks',
-          'crushed granite aggregate grading',
           'Jelly Briicks manufacturing quality',
         ]}
         path="/manufacturing"
@@ -150,18 +186,69 @@ export default function Manufacturing() {
             </span>
           </h1>
           <p className="text-lg text-white/65 font-light max-w-2xl leading-relaxed">
-            Our solid cement blocks combine selected 6 mm aggregates, stone dust, cement, and water through controlled automatic hydraulic-press compaction, mechanical handling, and 15–21 day extended water curing.
+            From raw granite extraction at our Magadi quarry and multi-stage stone crushing to hydraulic-press solid block compaction and 15–21 day open water curing in Nelamangala, Bengaluru.
           </p>
         </div>
       </section>
 
-      {/* Interactive Scroll-Driven 3D Production Lifecycle */}
+      {/* 01 · Continuous Connected 3D Crusher & Quarry Scroll Journey */}
+      <CrusherJourney />
+
+      {/* Uniform Line-by-Line Crusher & Quarry Process (Real Plant Photography) */}
+      <section className="px-6 md:px-20 py-20 border-b border-white/[0.06] bg-[#050505]">
+        <div className="max-w-[1600px] mx-auto">
+          <div className="text-[10px] tracking-[0.28em] text-jelly-rust font-bold uppercase mb-3">
+            01B — STEP-BY-STEP QUARRY &amp; CRUSHER PLANT LINE
+          </div>
+          <h2 className="font-display text-3xl md:text-5xl text-white mb-10">
+            Seven-Stage Crushing &amp; Screening Flow<span className="text-jelly-rust">.</span>
+          </h2>
+
+          <div className="space-y-4">
+            {CRUSHER_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="glass rounded-2xl border border-white/[0.08] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center"
+              >
+                <div className="lg:col-span-3 aspect-[16/10] lg:aspect-auto lg:h-36 overflow-hidden bg-black/60 border-b lg:border-b-0 lg:border-r border-white/[0.06]">
+                  <img
+                    src={item.img}
+                    alt={`${item.stage} — ${item.machine}`}
+                    loading="lazy"
+                    decoding="async"
+                    className={`w-full h-full object-cover ${item.pos} opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-700`}
+                  />
+                </div>
+                <div className="lg:col-span-3 p-5 lg:px-7">
+                  <span className="text-[10px] tracking-[0.25em] font-bold text-jelly-rust uppercase block mb-1">
+                    STAGE {item.step}
+                  </span>
+                  <h3 className="font-display text-2xl text-white leading-snug">{item.stage}</h3>
+                  <div className="text-[11px] text-white/45 font-light mt-1">{item.machine}</div>
+                </div>
+                <div className="lg:col-span-4 px-5 pb-5 lg:py-5 lg:px-6">
+                  <p className="text-xs sm:text-sm text-white/65 font-light leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+                <div className="lg:col-span-2 px-5 pb-5 lg:py-5 lg:px-6 lg:text-right">
+                  <span className="inline-block text-[10px] tracking-[0.16em] font-bold uppercase px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-white/75">
+                    {item.output}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 02 · Interactive Scroll-Driven 3D Block Production Lifecycle */}
       <ManufacturingJourney />
 
-      {/* 10-Stage Plant-to-Site Workflow */}
+      {/* 10-Stage Plant-to-Site Block Workflow */}
       <section className="px-6 md:px-20 py-20 border-b border-white/[0.06]">
         <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-4">
-          01 — TEN-STAGE PLANT TO SITE WORKFLOW
+          02 — TEN-STAGE BLOCK PLANT TO SITE WORKFLOW
         </div>
         <h2 className="font-display text-4xl md:text-5xl text-white mb-12">
           Quality begins with the process<span className="text-jelly-rust">.</span>
@@ -182,45 +269,6 @@ export default function Manufacturing() {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Continuous Connected 3D Crusher & Quarry Scroll Journey */}
-      <CrusherJourney />
-
-      {/* Quarry & Stone Crusher Plant Gallery */}
-      <section className="px-6 md:px-20 py-20 border-b border-white/[0.06] bg-[#050505]">
-        <div className="max-w-[1600px] mx-auto">
-          <div className="text-[10px] tracking-[0.28em] text-white/45 font-bold uppercase mb-6">
-            QUARRY &amp; STONE CRUSHER PLANT GALLERY
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {CRUSHER_GALLERY.map((item) => (
-              <div
-                key={item.src}
-                className="glass rounded-2xl overflow-hidden border border-white/[0.08] flex flex-col group"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-black/50">
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    loading="lazy"
-                    decoding="async"
-                    className={`w-full h-full object-cover ${item.pos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700`}
-                  />
-                  <span className="absolute top-3 left-3 text-[9px] tracking-[0.18em] font-bold uppercase px-2.5 py-1 rounded bg-black/80 border border-white/15 text-jelly-rust">
-                    {item.badge}
-                  </span>
-                </div>
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <h3 className="font-display text-xl text-white mb-2 group-hover:text-jelly-rust transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-white/55 font-light leading-relaxed">{item.caption}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -348,6 +396,13 @@ export default function Manufacturing() {
           </div>
         </div>
       </section>
+
+      {/* Tailored Manufacturing Tagline Banner */}
+      <TaglineBanner
+        tagline="From Magadi quarry rock to hydraulic presses and 15–21 day open water curing."
+        brandMark="JELLY BRIICKS"
+        brandSub="PRECISION IN EVERY STAGE."
+      />
     </div>
   );
 }

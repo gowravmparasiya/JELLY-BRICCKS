@@ -318,11 +318,11 @@ export default function Estimator() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
       <SeoHead
-        title="JELLY ESTIMATE — Solid & AAC Block & Aggregate Calculator | Jelly Briicks"
-        description="Calculate hydro-pressed 4, 6 & 8 inch solid cement blocks, AAC blocks, dry mortar requirements, and M-Sand/aggregate tonnage using wall dimensions, openings deduction, and editable bulk densities."
+        title="JELLY ESTIMATE — Solid & AAC Block & Aggregate Calculator | Nelamangala, Bengaluru"
+        description="Calculate hydro-pressed 4, 6 & 8 inch solid cement blocks, AAC blocks, dry mortar requirements, and M-Sand/aggregate tonnage for sites across Nelamangala, Bengaluru using wall dimensions, openings deduction, and editable bulk densities."
         keywords={[
-          'solid cement block calculator',
-          'AAC block calculator Bengaluru',
+          'solid cement block calculator Nelamangala',
+          'AAC block calculator Nelamangala Bengaluru',
           'wall block quantity estimator India',
           '4 inch 6 inch 8 inch block calculator',
           'construction aggregate tonnage calculator',

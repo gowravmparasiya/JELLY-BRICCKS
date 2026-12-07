@@ -4,72 +4,73 @@ import { motion } from 'framer-motion';
 import SplitText from '../components/SplitText';
 import WallAssembly from '../components/WallAssembly';
 import SeoHead, { SITE_URL } from '../components/SeoHead';
+import TaglineBanner from '../components/TaglineBanner';
 import { productsData, categoryBriefings } from '../data/products';
 
 const filters = ['all', 'blocks', 'aac', 'aggregates', 'sand'];
 
 const CATEGORY_SEO = {
   all: {
-    title: 'Material Catalog — Solid Cement Blocks, AAC Blocks, Aggregates & Sands | Jelly Briicks',
+    title: 'Hydro-Pressed Solid Cement Blocks, AAC Blocks, M-Sand & Aggregates in Nelamangala, Bengaluru | Jelly Briicks',
     description:
-      'Browse the complete Jelly Briicks catalog: 4", 6" & 8" hydro-pressed solid cement blocks, AAC blocks, crushed granite aggregates (6mm, 12mm, 20mm, 40mm, stone dust), M-Sand, P-Sand, and C-Sand in Bengaluru.',
+      'Browse the complete Jelly Briicks catalog in Nelamangala, Bengaluru: 4", 6" & 8" hydro-pressed solid cement blocks, AAC blocks, Magadi crushed granite aggregates (6mm, 12mm, 20mm, 40mm, stone dust), M-Sand, P-Sand, and C-Sand.',
     keywords: [
-      'Jelly Briicks material catalog',
-      'solid cement blocks Bengaluru',
-      'AAC blocks Bengaluru',
-      'crushed granite aggregates Bengaluru',
-      'M-Sand P-Sand C-Sand Nelamangala',
+      'solid cement blocks Nelamangala Bengaluru',
+      'AAC blocks Nelamangala Bengaluru',
+      'crushed granite aggregates Nelamangala Bengaluru',
+      'M-Sand P-Sand C-Sand Nelamangala Bengaluru',
+      'Jelly Briicks material catalog Nelamangala',
     ],
   },
   blocks: {
-    title: '4", 6" & 8" Hydro-Pressed Solid Cement Blocks in Bengaluru | Jelly Briicks',
+    title: '4", 6" & 8" Hydro-Pressed Solid Cement Blocks in Nelamangala, Bengaluru | Jelly Briicks',
     description:
       'Explore hydro-pressed 4-inch, 6-inch, and 8-inch solid cement blocks (~6 N/mm² approx., 400×200 mm face, 15–21 day open water curing) manufactured by Jelly Briicks in Nelamangala, Bengaluru.',
     keywords: [
+      'solid cement blocks Nelamangala',
       'solid cement blocks Bengaluru',
-      '4 inch solid cement block',
-      '6 inch solid cement block',
-      '8 inch solid cement block',
-      'solid cement bricks Nelamangala',
-      'hydro-pressed solid concrete blocks',
+      '4 inch solid cement block Nelamangala',
+      '6 inch solid cement block Nelamangala',
+      '8 inch solid cement block Nelamangala',
+      'hydro-pressed solid concrete blocks Nelamangala Bengaluru',
     ],
   },
   aac: {
-    title: '4", 6" & 8" Lightweight AAC Blocks in Bengaluru | Jelly Briicks',
+    title: '4", 6" & 8" Lightweight AAC Blocks in Nelamangala, Bengaluru | Jelly Briicks',
     description:
-      'Precision wire-cut Autoclaved Aerated Concrete (AAC) blocks in 600×200 mm modular 4", 6" & 8" thicknesses for thin-bed adhesive walling across Bengaluru.',
+      'Precision wire-cut Autoclaved Aerated Concrete (AAC) blocks in 600×200 mm modular 4", 6" & 8" thicknesses for thin-bed adhesive walling across Nelamangala and Bengaluru.',
     keywords: [
+      'AAC blocks Nelamangala',
       'AAC blocks Bengaluru',
-      '4 inch AAC block',
-      '6 inch AAC block',
-      '8 inch AAC block',
-      'Autoclaved Aerated Concrete blocks Nelamangala',
-      'lightweight thermal insulation blocks Karnataka',
+      '4 inch AAC block Nelamangala',
+      '6 inch AAC block Nelamangala',
+      '8 inch AAC block Nelamangala',
+      'lightweight thermal insulation blocks Nelamangala Bengaluru',
     ],
   },
   aggregates: {
-    title: 'Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm & Dust) Bengaluru | Jelly Briicks',
+    title: 'Crushed Granite Aggregates (6mm, 12mm, 20mm, 40mm & Dust) in Nelamangala, Bengaluru | Jelly Briicks',
     description:
-      'Angular cubical crushed granite aggregates in 6mm baby jelly, 12mm, 20mm, 40mm ballast, and quarry stone dust dispatched from Nelamangala across Bengaluru.',
+      'Magadi-quarried angular cubical crushed granite aggregates in 6mm baby jelly, 12mm, 20mm, 40mm ballast, and quarry stone dust dispatched from Nelamangala across Bengaluru.',
     keywords: [
+      'crushed granite aggregates Nelamangala',
       'crushed granite aggregates Bengaluru',
-      '6mm baby jelly Bengaluru',
+      '6mm baby jelly Nelamangala',
       '12mm aggregate Nelamangala',
-      '20mm aggregate Bengaluru',
-      '40mm aggregate ballast',
-      'stone dust Bengaluru',
+      '20mm aggregate Nelamangala Bengaluru',
+      'stone dust Nelamangala Bengaluru',
     ],
   },
   sand: {
-    title: 'M-Sand, P-Sand & C-Sand Manufacturer & Supplier in Bengaluru | Jelly Briicks',
+    title: 'M-Sand, P-Sand & C-Sand Manufacturer & Supplier in Nelamangala, Bengaluru | Jelly Briicks',
     description:
-      'Graded Manufactured Sand (M-Sand), Plastering Sand (P-Sand), and Crushed Concrete Sand (C-Sand) supplied across Bengaluru from Marutii Rocks, Nelamangala.',
+      'Graded Manufactured Sand (M-Sand), Plastering Sand (P-Sand), and Crushed Concrete Sand (C-Sand) supplied across Nelamangala and Bengaluru from Marutii Rocks, Nelamangala.',
     keywords: [
+      'M-Sand Nelamangala',
       'M-Sand Bengaluru',
-      'P-Sand plastering sand Bengaluru',
-      'C-Sand Bengaluru',
-      'manufactured sand Nelamangala',
-      'washed stone sand concrete grade Karnataka',
+      'P-Sand plastering sand Nelamangala',
+      'C-Sand Nelamangala Bengaluru',
+      'manufactured sand Nelamangala Bengaluru',
     ],
   },
 };
@@ -352,6 +353,13 @@ export default function Products() {
           ))}
         </div>
       </section>
+
+      {/* Tailored Products Tagline Banner */}
+      <TaglineBanner
+        tagline="Calibrated aggregates. Precision-pressed blocks. Consistent grading for every structural pour."
+        brandMark="JELLY BRIICKS"
+        brandSub="BUILT FOR EVERY LAYER."
+      />
     </div>
   );
 }

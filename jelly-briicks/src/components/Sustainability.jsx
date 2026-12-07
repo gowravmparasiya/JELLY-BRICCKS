@@ -23,7 +23,7 @@ const ecoData = [
     description: (
       <>
         Every batch of hydro-pressed solid cement blocks undergoes{' '}
-        <WaterCuringHighlight compact>normal extended water curing</WaterCuringHighlight> — generally 15 days and up to 21 days depending on site conditions — for reliable strength before dispatch.
+        <WaterCuringHighlight compact>open water curing</WaterCuringHighlight> — generally 15 days and up to 21 days depending on site conditions — for reliable strength before dispatch.
       </>
     )
   }

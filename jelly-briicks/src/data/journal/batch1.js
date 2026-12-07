@@ -236,7 +236,7 @@ export const batch1Articles = [
       {
         src: '/assets/stack-4inch-solid-blocks.jpg',
         label: '02 · FULL HYDRATION',
-        caption: '15 to 21 days of normal open water curing lets internal cement gel lock 6 mm aggregates tight.',
+        caption: '15 to 21 days of open water curing lets internal cement gel lock 6 mm aggregates tight.',
       },
       {
         src: '/assets/house-solid-blocks.jpg',
@@ -254,7 +254,7 @@ export const batch1Articles = [
     content: `
       <p>Every builder dreads the call six months after handover: fine spider-web cracks tracing horizontal and vertical block lines straight through newly painted exterior plaster. Most people immediately blame the plastering sand or the painter's primer. On site inspections around Bengaluru, however, the real culprit is often hidden underneath the plaster—green, freshly pressed cement blocks laid into the wall before curing and drying shrinkage ever finished.</p>
       <br/>
-      <p>Understanding how cement paste behaves inside a pressed concrete block explains why Jelly Briicks insists on 15 to 21 days of normal open water curing at our Nelamangala yard before blocks head to your site.</p>
+      <p>Understanding how cement paste behaves inside a pressed concrete block explains why Jelly Briicks insists on 15 to 21 days of open water curing at our Nelamangala yard before blocks head to your site.</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">What Happens Inside an Under-Cured Block</h3>
       <p>A hydro-pressed solid cement block is concrete made with 6 mm baby jelly, graded stone dust, cement, and controlled mixing water. When the hydraulic press ejects a fresh block, cement hydration has barely started. Over the next two to three weeks, chemical reactions bind water into dense calcium silicate crystals, building compressive strength (~6 N/mm² approx.) while the paste undergoes natural early-age shrinkage.</p>

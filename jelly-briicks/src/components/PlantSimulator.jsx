@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+
+const Manufacturing3DScene = lazy(() => import('./Manufacturing3DScene'));
 
 const CRUSHER_OUTPUTS = [
   {
@@ -225,6 +227,7 @@ const LINES = {
     stages: [
       {
         step: '01',
+        sceneStage: 0,
         name: 'Batching & Conveyor',
         machine: 'JCB Weigh-Bins + Inclined Belt',
         status: 'MIX PROPORTIONING',
@@ -238,6 +241,7 @@ const LINES = {
       },
       {
         step: '02',
+        sceneStage: 2,
         name: 'Planetary Mixing',
         machine: 'High-Torque Planetary Mixer',
         status: 'UNIFORM HYDRATION',
@@ -251,6 +255,7 @@ const LINES = {
       },
       {
         step: '03',
+        sceneStage: 3,
         name: 'Hydraulic Press Compaction',
         machine: 'Hydraulic Punch Ram · Automated Press',
         status: 'HIGH-PRESSURE COMPACTION',
@@ -264,6 +269,7 @@ const LINES = {
       },
       {
         step: '04',
+        sceneStage: 4,
         name: 'Forklift Transport',
         machine: 'Forklift + Steel Pallets',
         status: 'MECHANICAL HANDLING',
@@ -277,6 +283,7 @@ const LINES = {
       },
       {
         step: '05',
+        sceneStage: 5,
         name: 'Natural Water Curing',
         machine: 'Open Curing Yard · Sprinkler Grid',
         status: '15–21 DAYS CURING',
@@ -290,6 +297,7 @@ const LINES = {
       },
       {
         step: '06',
+        sceneStage: 7,
         name: 'Dispatch & Site Delivery',
         machine: 'Interlocking Cube Bundles + Tractor / Truck',
         status: 'SITE STACKING READY',
@@ -392,6 +400,7 @@ export default function PlantSimulator({ embedded = false }) {
   const [lineKey, setLineKey] = useState('crusher');
   const [stepIdx, setStepIdx] = useState(0);
   const [selectedOutput, setSelectedOutput] = useState(0);
+  const [blockViewMode, setBlockViewMode] = useState('3d');
   const [isPlaying, setIsPlaying] = useState(true);
   const [speedMs, setSpeedMs] = useState(2600);
 
@@ -590,7 +599,11 @@ export default function PlantSimulator({ embedded = false }) {
             </div>
 
             {/* Clickable Pipeline Nodes */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 mb-6">
+            <div
+              className={`grid grid-cols-2 sm:grid-cols-3 ${
+                stages.length === 6 ? 'lg:grid-cols-6' : 'lg:grid-cols-7'
+              } gap-2.5 mb-6`}
+            >
               {stages.map((st, idx) => {
                 const bypassed = isStageBypassed(lineKey, st, currentOutputObj);
                 const routePos = activeIndices.indexOf(idx);
@@ -668,33 +681,97 @@ export default function PlantSimulator({ embedded = false }) {
           {/* Live Stage Visual Feedback & Metrics Panel */}
           <div className="px-5 sm:px-8 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Visual Feed Frame */}
-            <div className="lg:col-span-6 relative rounded-xl overflow-hidden border border-white/10 min-h-[260px] sm:min-h-[320px] bg-black">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={`${lineKey}-${activeStage.step}-${currentOutputObj.id}`}
-                  src={activeStage.img}
-                  alt={activeStage.name}
-                  initial={{ opacity: 0.3, scale: 1.03 }}
-                  animate={{ opacity: 0.9, scale: 1 }}
-                  exit={{ opacity: 0.25 }}
-                  transition={{ duration: 0.35 }}
-                  className="w-full h-full object-cover absolute inset-0"
-                />
-              </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-              <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                <span className="px-3 py-1 rounded bg-black/80 border border-white/15 text-[9px] tracking-[0.22em] font-bold uppercase text-jelly-rust">
-                  {activeStage.status}
-                </span>
-                <span className="px-3 py-1 rounded bg-black/80 border border-white/15 text-[9px] tracking-[0.16em] font-bold uppercase text-white/80">
-                  {isPlaying ? 'RUNNING' : 'PAUSED'} · {currentOutputObj.label}
-                </span>
+            <div className="lg:col-span-6 relative rounded-xl overflow-hidden border border-white/10 min-h-[320px] sm:min-h-[380px] bg-[#060606]">
+              {lineKey === 'blocks' && blockViewMode === '3d' ? (
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06)_0%,#050505_75%)]">
+                  <Suspense
+                    fallback={
+                      <div className="w-full h-full flex items-center justify-center text-[10px] tracking-[0.25em] uppercase text-white/40">
+                        Loading 3D Block Machinery...
+                      </div>
+                    }
+                  >
+                    <Manufacturing3DScene activeStage={activeStage.sceneStage ?? 0} enableZoom />
+                  </Suspense>
+                </div>
+              ) : (
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={`${lineKey}-${activeStage.step}-${currentOutputObj.id}`}
+                    src={activeStage.img}
+                    alt={activeStage.name}
+                    initial={{ opacity: 0.3, scale: 1.03 }}
+                    animate={{ opacity: 0.9, scale: 1 }}
+                    exit={{ opacity: 0.25 }}
+                    transition={{ duration: 0.35 }}
+                    className="w-full h-full object-cover absolute inset-0"
+                  />
+                </AnimatePresence>
+              )}
+
+              <div
+                className={`absolute inset-0 pointer-events-none ${
+                  lineKey === 'blocks' && blockViewMode === '3d'
+                    ? 'bg-gradient-to-t from-black/75 via-transparent to-black/25'
+                    : 'bg-gradient-to-t from-black/90 via-black/30 to-transparent'
+                }`}
+              />
+
+              <div className="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-3 py-1 rounded bg-black/80 border border-white/15 text-[9px] tracking-[0.22em] font-bold uppercase text-jelly-rust">
+                    {activeStage.status}
+                  </span>
+                  {lineKey === 'blocks' && blockViewMode === '3d' && (
+                    <span className="hidden sm:inline-block px-2.5 py-1 rounded bg-black/75 border border-white/10 text-[9px] tracking-[0.16em] uppercase text-white/65">
+                      DRAG 360° · ZOOM
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2 pointer-events-auto">
+                  {lineKey === 'blocks' && (
+                    <div className="flex items-center rounded-md bg-black/85 border border-white/15 p-0.5">
+                      {[
+                        { id: '3d', label: '3D 360°' },
+                        { id: 'photo', label: 'PHOTO' },
+                      ].map((mode) => (
+                        <button
+                          key={mode.id}
+                          type="button"
+                          onClick={() => setBlockViewMode(mode.id)}
+                          className={`px-2.5 py-1 rounded text-[9px] tracking-[0.16em] font-bold uppercase transition-colors cursor-pointer ${
+                            blockViewMode === mode.id
+                              ? 'bg-jelly-rust text-white'
+                              : 'text-white/60 hover:text-white'
+                          }`}
+                        >
+                          {mode.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <span className="px-3 py-1 rounded bg-black/80 border border-white/15 text-[9px] tracking-[0.16em] font-bold uppercase text-white/80 pointer-events-none">
+                    {isPlaying ? 'RUNNING' : 'PAUSED'} · {currentOutputObj.label}
+                  </span>
+                </div>
               </div>
-              <div className="absolute bottom-5 left-5 right-5">
+
+              <div
+                className={`absolute bottom-4 left-5 z-20 pointer-events-none ${
+                  lineKey === 'blocks' && blockViewMode === '3d' ? 'right-48 sm:right-52' : 'right-5'
+                }`}
+              >
                 <div className="text-[10px] tracking-[0.2em] uppercase text-white/60 font-bold mb-1">
                   {activeStage.machine}
                 </div>
-                <h3 className="font-display text-2xl sm:text-3xl text-white">
+                <h3
+                  className={`font-display text-white leading-tight ${
+                    lineKey === 'blocks' && blockViewMode === '3d'
+                      ? 'text-xl sm:text-2xl'
+                      : 'text-2xl sm:text-3xl'
+                  }`}
+                >
                   {activeStage.step}. {activeStage.name}
                 </h3>
               </div>

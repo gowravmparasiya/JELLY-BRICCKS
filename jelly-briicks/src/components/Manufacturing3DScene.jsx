@@ -73,15 +73,16 @@ function clamp01(v) {
   return Math.max(0, Math.min(1, v));
 }
 
-export default function Manufacturing3DScene({ activeStage = 0 }) {
+export default function Manufacturing3DScene({ activeStage = 0, enableZoom = false }) {
   const mountRef = useRef(null);
+  const cameraApiRef = useRef(null);
   const [webglFailed, setWebglFailed] = useState(false);
 
-  const liveRef = useRef({ activeStage });
+  const liveRef = useRef({ activeStage, enableZoom });
 
   useEffect(() => {
-    liveRef.current = { activeStage };
-  }, [activeStage]);
+    liveRef.current = { activeStage, enableZoom };
+  }, [activeStage, enableZoom]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -114,7 +115,9 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     camera.position.set(3.45, 2.05, 5.25);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableZoom = false;
+    controls.enableZoom = Boolean(enableZoom);
+    controls.minDistance = 3.0;
+    controls.maxDistance = 11.5;
     controls.enablePan = false;
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
@@ -122,6 +125,21 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     controls.maxPolarAngle = Math.PI * 0.58;
     controls.target.set(0, -0.05, 0);
     controls.update();
+
+    cameraApiRef.current = {
+      zoom: (factor) => {
+        const offset = camera.position.clone().sub(controls.target);
+        const nextDist = Math.max(3.0, Math.min(11.5, offset.length() * factor));
+        offset.setLength(nextDist);
+        camera.position.copy(controls.target).add(offset);
+        controls.update();
+      },
+      reset: () => {
+        camera.position.set(3.45, 2.05, 5.25);
+        controls.target.set(0, -0.05, 0);
+        controls.update();
+      },
+    };
 
     let isDragging = false;
     let lastInteractionTime = -10;
@@ -1169,7 +1187,7 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     // Clone materials per stage so fading inactive stages never mutates active stage opacity
     stages.forEach((grp) => isolateStageMaterials(grp, trackMat));
 
-    let focusVal = 0;
+    let focusVal = liveRef.current.activeStage ?? 0;
     let curRootRotY = 0;
     let rafId;
 
@@ -1282,6 +1300,7 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     ro.observe(container);
 
     return () => {
+      cameraApiRef.current = null;
       cancelAnimationFrame(rafId);
       ro.disconnect();
       controls.removeEventListener('start', onControlStart);
@@ -1295,7 +1314,7 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [enableZoom]);
 
   if (webglFailed) {
     return (
@@ -1306,10 +1325,41 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
   }
 
   return (
-    <div
-      ref={mountRef}
-      className="w-full h-full cursor-grab active:cursor-grabbing touch-pan-y"
-      aria-label="Interactive 3D 10-Stage Block Manufacturing and Site Delivery Workflow Model"
-    />
+    <div className="relative w-full h-full">
+      <div
+        ref={mountRef}
+        className="w-full h-full cursor-grab active:cursor-grabbing touch-pan-y"
+        aria-label="Interactive 3D 10-Stage Block Manufacturing and Site Delivery Workflow Model"
+      />
+      <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 rounded-lg bg-black/75 border border-white/15 px-2 py-1.5 backdrop-blur-sm">
+        <button
+          type="button"
+          onClick={() => cameraApiRef.current?.zoom(0.84)}
+          title="Zoom In"
+          aria-label="Zoom In 3D View"
+          className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold text-white/80 hover:bg-jelly-rust hover:text-white transition-colors cursor-pointer"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          onClick={() => cameraApiRef.current?.zoom(1.18)}
+          title="Zoom Out"
+          aria-label="Zoom Out 3D View"
+          className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold text-white/80 hover:bg-jelly-rust hover:text-white transition-colors cursor-pointer"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          onClick={() => cameraApiRef.current?.reset()}
+          title="Reset 360° Camera"
+          aria-label="Reset 360° Camera"
+          className="px-2 h-6 rounded flex items-center justify-center text-[9px] tracking-[0.14em] font-bold uppercase text-white/70 hover:bg-jelly-rust hover:text-white transition-colors cursor-pointer"
+        >
+          360° Reset
+        </button>
+      </div>
+    </div>
   );
 }

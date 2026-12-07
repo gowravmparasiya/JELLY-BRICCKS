@@ -104,7 +104,7 @@ function ProductCard({ p, active, idx }) {
             <span className="text-[9px] tracking-[0.18em] font-bold uppercase px-2.5 py-1 rounded bg-black/80 border border-white/15 text-white/85">
               {currentImg.label}
             </span>
-            <div className="flex items-center gap-1.5 pointer-events-auto">
+            <div className="flex items-center gap-1.5 pointer-events-auto bg-black/80 backdrop-blur-md border border-white/25 p-1 rounded-md shadow-lg">
               {gallery.map((item, gIdx) => {
                 const isSelected = gIdx === imgIdx;
                 return (

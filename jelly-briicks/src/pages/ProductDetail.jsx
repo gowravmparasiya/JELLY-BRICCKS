@@ -131,7 +131,7 @@ export default function ProductDetail() {
           />
 
           {gallery.length > 1 && (
-            <div className="w-full max-w-md mt-5 grid grid-cols-3 gap-3">
+            <div className={`w-full max-w-md mt-5 grid ${gallery.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-3`}>
               {gallery.map((item, idx) => {
                 const isSelected = idx === currentIdx;
                 return (

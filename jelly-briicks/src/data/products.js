@@ -203,10 +203,10 @@ export const productsData = [
     slug: '6-inch',
     grade: 'SKU: AAC-06 · Multi-Storey Walling',
     specs: ['Nominal Size: 600 × 200 × 150 mm', 'Thermal & Sound Insulation', '600 × 200 mm Large Face'],
-    img: '/assets/aac-6inch.png',
+    img: '/assets/aac-6inch.jpg',
     gallery: [
-      { src: '/assets/aac-6inch.png', label: '6" Block Trio' },
       { src: '/assets/aac-6inch.jpg', label: 'Stacked 6" Course' },
+      { src: '/assets/aac-6inch.png', label: '6" Block Trio' },
       { src: '/assets/site-6inch-aac-blocks.jpg', label: 'On-Site 6" Batch' },
     ],
     siteImg: '/assets/site-6inch-aac-blocks.jpg',
@@ -244,10 +244,9 @@ export const productsData = [
     slug: '8-inch',
     grade: 'SKU: AAC-08 · Thick Envelope Walling',
     specs: ['Nominal Size: 600 × 200 × 200 mm', 'Enhanced Acoustic Buffer', 'Lightweight 200 mm Profile'],
-    img: '/assets/aac-8inch.jpg',
+    img: '/assets/aac-8inch-stack.jpg',
     gallery: [
-      { src: '/assets/aac-8inch.jpg', label: 'Stacked 8" Profile' },
-      { src: '/assets/aac-8inch-stack.jpg', label: '200mm Wide Course' },
+      { src: '/assets/aac-8inch-stack.jpg', label: '8" White AAC Stack' },
       { src: '/assets/aac-8inch-single.jpg', label: 'Single 8" Block' },
     ],
     overview:

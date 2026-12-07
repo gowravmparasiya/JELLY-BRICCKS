@@ -63,7 +63,7 @@ const HorizontalScroll = () => {
     { title: '6" AAC BLOCK', sub: 'Lightweight wire-cut unit', img: '/assets/aac-6inch.jpg', href: '/products/aac-blocks/6-inch' },
     { title: 'M-SAND', sub: 'Graded concrete sand', img: '/assets/sand-2.jpg', href: '/products/sand/m-sand' },
     { title: '20mm Aggregate', sub: 'Structural grade', img: '/assets/agg-20mm.jpg', href: '/products/aggregates/20mm' },
-    { title: '6mm Aggregate', sub: 'Fine concrete mix', img: '/assets/agg-6mm.jpg', href: '/products/aggregates/6mm' },
+    { title: '6mm Aggregate (Baby Jelly)', sub: 'Nominal 6 mm · Core block & precast mix', img: '/assets/agg-6mm.jpg', href: '/products/aggregates/6mm' },
   ];
 
   useEffect(() => {
@@ -170,11 +170,11 @@ const MaterialFilter = () => {
     ],
     aac: [
       { name: '4" AAC BLOCK', image: '/assets/aac-4inch.jpg', desc: '600×200×100 mm lightweight internal partition unit.', href: '/products/aac-blocks/4-inch' },
-      { name: '6" AAC BLOCK', image: '/assets/aac-6inch.png', desc: '600×200×150 mm multi-storey & villa walling.', href: '/products/aac-blocks/6-inch' },
-      { name: '8" AAC BLOCK', image: '/assets/aac-8inch.jpg', desc: '600×200×200 mm high-insulation exterior block.', href: '/products/aac-blocks/8-inch' },
+      { name: '6" AAC BLOCK', image: '/assets/aac-6inch.jpg', desc: '600×200×150 mm multi-storey & villa walling.', href: '/products/aac-blocks/6-inch' },
+      { name: '8" AAC BLOCK', image: '/assets/aac-8inch-stack.jpg', desc: '600×200×200 mm high-insulation exterior block.', href: '/products/aac-blocks/8-inch' },
     ],
     aggregates: [
-      { name: '6mm Aggregate', image: '/assets/agg-6mm.jpg', desc: 'Cleanly screened for fine concrete & block mix.', href: '/products/aggregates/6mm' },
+      { name: '6mm Aggregate (Baby Jelly)', image: '/assets/agg-6mm.jpg', desc: 'Nominal 6 mm · Core block manufacturing & precast mix.', href: '/products/aggregates/6mm' },
       { name: '12mm Aggregate', image: '/assets/agg-12mm.jpg', desc: 'Uniform interlocking for structural slabs.', href: '/products/aggregates/12mm' },
       { name: '20mm Aggregate', image: '/assets/agg-20mm.jpg', desc: 'High-strength foundation stone.', href: '/products/aggregates/20mm' },
       { name: '40mm Aggregate', image: '/assets/agg-40mm.jpg', desc: 'Heavy grade mass concrete stone.', href: '/products/aggregates/40mm' },

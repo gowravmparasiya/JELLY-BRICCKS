@@ -6,6 +6,7 @@ import SplitText from '../components/SplitText';
 import Magnetic from '../components/Magnetic';
 import WallAssembly from '../components/WallAssembly';
 import { trackEvent } from '../utils/analytics';
+import { productsData } from '../data/products';
 import {
   BLOCK_VARIANTS,
   AGGREGATE_MATERIALS,
@@ -203,6 +204,7 @@ export default function Estimator() {
   }, [mode, aggLength, aggWidth, aggDepth, aggUnit, bulkDensity]);
 
   const selectedAggObj = AGGREGATE_MATERIALS.find((a) => a.id === aggMaterialId) || AGGREGATE_MATERIALS[2];
+  const selectedAggProduct = productsData.find((p) => p.slug === aggMaterialId);
 
   const handleAggMaterialChange = (id) => {
     setAggMaterialId(id);
@@ -875,6 +877,40 @@ export default function Estimator() {
                 <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] text-xs text-white/60 leading-relaxed">
                   No universal bulk density applies across moisture levels or quarry grading. Adjust batch bulk density above using verified site or lab test measurements.
                 </div>
+
+                {selectedAggProduct && (
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-xl bg-white/[0.03] border border-white/[0.08]">
+                    <img
+                      src={selectedAggProduct.img}
+                      alt={selectedAggProduct.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-24 h-20 object-cover rounded-lg border border-white/10 shrink-0"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[9px] tracking-[0.22em] font-bold uppercase text-jelly-rust mb-1">
+                        {selectedAggProduct.grade}
+                      </div>
+                      <div className="font-display text-xl text-white mb-1.5">
+                        {selectedAggProduct.name}
+                      </div>
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-white/60">
+                        {selectedAggProduct.specs.map((spec) => (
+                          <span key={spec} className="inline-flex items-center gap-1.5">
+                            <span className="w-1 h-1 rounded-full bg-jelly-rust shrink-0" />
+                            {spec}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <Link
+                      to={`/products/${selectedAggProduct.categorySlug}/${selectedAggProduct.slug}`}
+                      className="text-[10px] tracking-[0.2em] font-bold uppercase text-jelly-rust hover:text-white transition-colors shrink-0"
+                    >
+                      SPECS →
+                    </Link>
+                  </div>
+                )}
               </div>
             )}
           </div>

@@ -90,10 +90,10 @@ export const BLOCK_VARIANTS = [
 ];
 
 export const AGGREGATE_MATERIALS = [
-  { id: '6mm', label: '6 mm Aggregate', defaultDensity: 1.55 },
-  { id: '12mm', label: '12 mm Aggregate', defaultDensity: 1.58 },
-  { id: '20mm', label: '20 mm Aggregate', defaultDensity: 1.6 },
-  { id: '40mm', label: '40 mm Aggregate', defaultDensity: 1.55 },
+  { id: '6mm', label: '6mm Aggregate (Baby Jelly)', defaultDensity: 1.55 },
+  { id: '12mm', label: '12mm Aggregate', defaultDensity: 1.58 },
+  { id: '20mm', label: '20mm Aggregate', defaultDensity: 1.6 },
+  { id: '40mm', label: '40mm Aggregate', defaultDensity: 1.55 },
   { id: 'stone-dust', label: 'Stone Dust', defaultDensity: 1.62 },
   { id: 'm-sand', label: 'M-Sand (Concrete Sand)', defaultDensity: 1.68 },
   { id: 'p-sand', label: 'P-Sand (Plastering Sand)', defaultDensity: 1.6 },

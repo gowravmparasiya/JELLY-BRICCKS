@@ -1,13 +1,127 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+
+const CRUSHER_OUTPUTS = [
+  {
+    id: '6mm',
+    label: '6mm Aggregate',
+    usesVsi: false,
+    routeLabel: 'DIRECT AGGREGATE ROUTE · 6 STAGES (VSI BYPASSED)',
+    screenTarget: '6mm Baby Jelly Mesh Chute',
+    screenDesc:
+      'Vibratory screen decks segregate calibrated 6mm baby jelly directly and bypass the Tertiary VSI crusher straight to washing & stockpiling.',
+    washDesc:
+      'Belt conveyors move clean, screened 6mm granite baby jelly straight into graded stockpile bays.',
+    finalImg: '/assets/agg-6mm.jpg',
+    stockpileValue: '6mm Baby Jelly Bay',
+  },
+  {
+    id: '12mm',
+    label: '12mm Aggregate',
+    usesVsi: false,
+    routeLabel: 'DIRECT AGGREGATE ROUTE · 6 STAGES (VSI BYPASSED)',
+    screenTarget: '12mm Coarse Concrete Chute',
+    screenDesc:
+      'Multi-deck vibratory screens capture 12mm stone directly from the secondary circuit and route it past the VSI stage to stockpiling.',
+    washDesc:
+      'Graded 12mm granite aggregate conveys directly from screen decks into segregated RCC stockpile bays.',
+    finalImg: '/assets/agg-12mm.jpg',
+    stockpileValue: '12mm RCC Stockpile Bay',
+  },
+  {
+    id: '20mm',
+    label: '20mm Aggregate',
+    usesVsi: false,
+    routeLabel: 'DIRECT AGGREGATE ROUTE · 6 STAGES (VSI BYPASSED)',
+    screenTarget: '20mm Structural RCC Chute',
+    screenDesc:
+      'Calibrated screens isolate primary 20mm structural aggregate and route straight to stockpiles, skipping Tertiary VSI sand crushing.',
+    washDesc:
+      'Angular 20mm structural granite aggregate travels straight from vibratory screening to stockpile bays.',
+    finalImg: '/assets/agg-20mm.jpg',
+    stockpileValue: '20mm Structural Bay',
+  },
+  {
+    id: '40mm',
+    label: '40mm Aggregate',
+    usesVsi: false,
+    routeLabel: 'DIRECT AGGREGATE ROUTE · 6 STAGES (VSI BYPASSED)',
+    screenTarget: '40mm Ballast & Sub-Base Deck',
+    screenDesc:
+      'Coarse screen decks separate heavy 40mm granite ballast directly after primary/secondary crushing, bypassing the Tertiary VSI zone.',
+    washDesc:
+      'Heavy 40mm aggregate feeds straight from coarse screening into sub-base and foundation stockpile bays.',
+    finalImg: '/assets/agg-40mm.jpg',
+    stockpileValue: '40mm Heavy Ballast Bay',
+  },
+  {
+    id: 'm-sand',
+    label: 'M-Sand',
+    usesVsi: true,
+    routeLabel: 'FULL VSI SAND CIRCUIT · ALL 7 STAGES ACTIVE',
+    screenTarget: 'VSI Feed + Zone II Mesh',
+    screenDesc:
+      'Vibratory screens meter oversize grit directly into the active Vertical Shaft Impactor (VSI) rotor to shape cubical M-Sand.',
+    vsiDesc:
+      'Vertical Shaft Impactor (VSI) applies high-speed rock-on-rock impact to shape cubical Zone II Manufactured Sand (0–4.75 mm).',
+    vsiOutput: 'Zone II Concreting M-Sand',
+    washDesc:
+      'Hydro-washing strips excess micro-fines and radial conveyors build drained Zone II M-Sand stockpile cones.',
+    finalImg: '/assets/sand-2.jpg',
+    stockpileValue: 'Zone II M-Sand Cone',
+  },
+  {
+    id: 'p-sand',
+    label: 'P-Sand',
+    usesVsi: true,
+    routeLabel: 'FULL VSI SAND CIRCUIT · ALL 7 STAGES ACTIVE',
+    screenTarget: 'Fine Plastering Mesh (0–2.36 mm)',
+    screenDesc:
+      'Vibratory screens route granite chips into high-speed VSI shaping and filter fine 0–2.36 mm plastering fractions.',
+    vsiDesc:
+      'Vertical Shaft Impactor (VSI) refines washed chips into smooth, uniform 0–2.36 mm Plastering Sand (P-Sand).',
+    vsiOutput: '0–2.36 mm Plastering P-Sand',
+    washDesc:
+      'Double hydro-washing reduces silt and conveyors stack smooth Plastering P-Sand into dedicated bays.',
+    finalImg: '/assets/sand-1.jpg',
+    stockpileValue: 'Fine Plastering P-Sand Bay',
+  },
+];
+
+const BLOCK_OUTPUTS = [
+  {
+    id: 'scb-06',
+    label: '6" Solid Cement Block (~6 N/mm²)',
+    routeLabel: 'FULL 6-STAGE HYDRAULIC BLOCK LINE ACTIVE',
+    dims: '400 × 200 × 150 mm (6")',
+    pressImg: '/assets/6-inch-solid-main.png',
+    cureImg: '/assets/6-inch-solid-blocks.jpg',
+  },
+  {
+    id: 'scb-04',
+    label: '4" Solid Cement Block (~6 N/mm²)',
+    routeLabel: 'FULL 6-STAGE HYDRAULIC BLOCK LINE ACTIVE',
+    dims: '400 × 200 × 100 mm (4")',
+    pressImg: '/assets/6-inch-solid-main.png',
+    cureImg: '/assets/stack-4inch-solid-blocks.jpg',
+  },
+  {
+    id: 'scb-08',
+    label: '8" Solid Cement Block (~6 N/mm²)',
+    routeLabel: 'FULL 6-STAGE HYDRAULIC BLOCK LINE ACTIVE',
+    dims: '400 × 200 × 200 mm (8")',
+    pressImg: '/assets/8-inch-solid-blocks.jpg',
+    cureImg: '/assets/8-inch-solid-blocks.jpg',
+  },
+];
 
 const LINES = {
   crusher: {
     id: 'crusher',
     label: 'Crusher & Quarry Line',
-    subtitle: '7-Stage Stone Crushing, Screening & VSI Sand Circuit',
-    outputs: ['M-Sand (Zone II)', '6mm Baby Jelly', '12mm Aggregate', '20mm Aggregate', '40mm Ballast', 'P-Sand / C-Sand'],
+    subtitle: 'Product-Aware Stone Crushing, Screening & VSI Sand Circuit',
+    outputs: CRUSHER_OUTPUTS,
     stages: [
       {
         step: '01',
@@ -79,10 +193,11 @@ const LINES = {
         name: 'Tertiary Crushing (Optional)',
         machine: 'Vertical Shaft Impactor (VSI)',
         status: 'HIGH-SPEED VSI SHAPING',
+        requiresVsi: true,
         desc: 'Vertical shaft impactors (VSI) shape fine aggregates or produce manufactured sand (M-sand).',
         telemetry: [
           { label: 'Rotor Action', value: 'Rock-on-Rock Impact' },
-          { label: 'Primary Output', value: 'Cubical M-Sand & 6mm' },
+          { label: 'Primary Output', value: 'Cubical M-Sand & P-Sand' },
           { label: 'Workability', value: 'Smooth Concrete Finishing' },
         ],
         img: '/assets/sand-crusher.jpg',
@@ -106,7 +221,7 @@ const LINES = {
     id: 'blocks',
     label: 'Block Manufacturing Line',
     subtitle: 'Interactive Batching → Hydraulic Press → Water Curing → Site Dispatch',
-    outputs: ['6" Solid Cement Block (~6 N/mm²)', '4" Solid Cement Block (~6 N/mm²)', '8" Solid Cement Block (~6 N/mm²)'],
+    outputs: BLOCK_OUTPUTS,
     stages: [
       {
         step: '01',
@@ -190,6 +305,89 @@ const LINES = {
   },
 };
 
+function isStageBypassed(lineKey, stage, output) {
+  return lineKey === 'crusher' && Boolean(stage.requiresVsi) && !output.usesVsi;
+}
+
+function getActiveIndices(lineKey, stages, output) {
+  return stages.reduce((acc, stage, idx) => {
+    if (!isStageBypassed(lineKey, stage, output)) acc.push(idx);
+    return acc;
+  }, []);
+}
+
+function resolveStageView(lineKey, stage, output) {
+  if (lineKey === 'crusher') {
+    if (stage.step === '04') {
+      return {
+        ...stage,
+        telemetry: [
+          stage.telemetry[0],
+          stage.telemetry[1],
+          { label: 'Target Output', value: output.label },
+        ],
+      };
+    }
+    if (stage.step === '05') {
+      return {
+        ...stage,
+        desc: output.screenDesc,
+        telemetry: [
+          stage.telemetry[0],
+          {
+            label: output.usesVsi ? 'VSI Diversion' : 'VSI Bypass',
+            value: output.usesVsi ? 'Routed to VSI Sand Rotor' : 'Skipped → Direct Wash Belt',
+          },
+          { label: 'Active Mesh', value: output.screenTarget },
+        ],
+      };
+    }
+    if (stage.step === '06') {
+      return {
+        ...stage,
+        desc: output.vsiDesc || stage.desc,
+        telemetry: [
+          stage.telemetry[0],
+          { label: 'Primary Output', value: output.vsiOutput || output.label },
+          stage.telemetry[2],
+        ],
+      };
+    }
+    if (stage.step === '07') {
+      return {
+        ...stage,
+        desc: output.washDesc,
+        img: output.finalImg,
+        telemetry: [
+          { label: 'Target Grade', value: output.label },
+          { label: 'Storage Bay', value: output.stockpileValue },
+          stage.telemetry[2],
+        ],
+      };
+    }
+    return stage;
+  }
+
+  if (stage.step === '03') {
+    return {
+      ...stage,
+      img: output.pressImg,
+      telemetry: [
+        { label: 'Nominal Face', value: output.dims },
+        stage.telemetry[1],
+        stage.telemetry[2],
+      ],
+    };
+  }
+  if (stage.step === '05') {
+    return {
+      ...stage,
+      img: output.cureImg,
+    };
+  }
+  return stage;
+}
+
 export default function PlantSimulator({ embedded = false }) {
   const [lineKey, setLineKey] = useState('crusher');
   const [stepIdx, setStepIdx] = useState(0);
@@ -199,16 +397,28 @@ export default function PlantSimulator({ embedded = false }) {
 
   const activeLine = LINES[lineKey];
   const stages = activeLine.stages;
-  const activeStage = stages[stepIdx] || stages[0];
-  const currentOutput = activeLine.outputs[selectedOutput] || activeLine.outputs[0];
+  const currentOutputObj = activeLine.outputs[selectedOutput] || activeLine.outputs[0];
+  const activeIndices = useMemo(
+    () => getActiveIndices(lineKey, stages, currentOutputObj),
+    [lineKey, stages, currentOutputObj]
+  );
+  const currentRoutePos = activeIndices.indexOf(stepIdx);
+  const safeRoutePos = currentRoutePos >= 0 ? currentRoutePos : 0;
+  const effectiveStepIdx = activeIndices[safeRoutePos] ?? 0;
+  const baseStage = stages[effectiveStepIdx] || stages[0];
+  const activeStage = resolveStageView(lineKey, baseStage, currentOutputObj);
 
   useEffect(() => {
     if (!isPlaying) return undefined;
     const timer = setInterval(() => {
-      setStepIdx((prev) => (prev + 1) % stages.length);
+      setStepIdx((prev) => {
+        const pos = activeIndices.indexOf(prev);
+        const nextPos = pos >= 0 ? (pos + 1) % activeIndices.length : 0;
+        return activeIndices[nextPos] ?? 0;
+      });
     }, speedMs);
     return () => clearInterval(timer);
-  }, [isPlaying, speedMs, stages.length]);
+  }, [isPlaying, speedMs, activeIndices]);
 
   const handleSelectLine = (nextKey) => {
     setLineKey(nextKey);
@@ -216,7 +426,23 @@ export default function PlantSimulator({ embedded = false }) {
     setSelectedOutput(0);
   };
 
-  const progressPct = ((stepIdx + 1) / stages.length) * 100;
+  const handleSelectOutput = (idx) => {
+    setSelectedOutput(idx);
+    const nextOutputObj = activeLine.outputs[idx] || activeLine.outputs[0];
+    const nextIndices = getActiveIndices(lineKey, stages, nextOutputObj);
+    if (!nextIndices.includes(stepIdx)) {
+      const nextAfterCurrent = nextIndices.find((i) => i > stepIdx) ?? nextIndices[0] ?? 0;
+      setStepIdx(nextAfterCurrent);
+    }
+  };
+
+  const stepByRoute = (delta) => {
+    setIsPlaying(false);
+    const nextPos = (safeRoutePos + delta + activeIndices.length) % activeIndices.length;
+    setStepIdx(activeIndices[nextPos] ?? 0);
+  };
+
+  const progressPct = ((safeRoutePos + 1) / activeIndices.length) * 100;
 
   return (
     <section
@@ -236,7 +462,7 @@ export default function PlantSimulator({ embedded = false }) {
               Operate Both Production Lines Live<span className="text-jelly-rust">.</span>
             </h2>
             <p className="text-xs sm:text-sm text-white/60 font-light mt-2 max-w-2xl leading-relaxed">
-              Switch between the 7-stage Quarry Crusher Line and Block Manufacturing Line, choose your target output grade, and step or play through each machine station interactively.
+              Switch between the Quarry Crusher Line and Block Manufacturing Line, select your target product, and watch stations route dynamically — bypassing Tertiary VSI for graded aggregates and engaging VSI shaping for M-Sand and P-Sand.
             </p>
           </div>
 
@@ -275,27 +501,21 @@ export default function PlantSimulator({ embedded = false }) {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setIsPlaying(false);
-                  setStepIdx((prev) => (prev - 1 + stages.length) % stages.length);
-                }}
+                onClick={() => stepByRoute(-1)}
                 className="px-3.5 py-2 rounded-lg border border-white/15 text-[10px] tracking-[0.16em] font-bold uppercase text-white/75 hover:border-jelly-rust hover:text-jelly-rust transition-colors cursor-pointer"
               >
                 ← PREV
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setIsPlaying(false);
-                  setStepIdx((prev) => (prev + 1) % stages.length);
-                }}
+                onClick={() => stepByRoute(1)}
                 className="px-3.5 py-2 rounded-lg border border-white/15 text-[10px] tracking-[0.16em] font-bold uppercase text-white/75 hover:border-jelly-rust hover:text-jelly-rust transition-colors cursor-pointer"
               >
                 NEXT →
               </button>
               <button
                 type="button"
-                onClick={() => setStepIdx(0)}
+                onClick={() => setStepIdx(activeIndices[0] ?? 0)}
                 className="px-3.5 py-2 rounded-lg border border-white/10 text-[10px] tracking-[0.16em] font-bold uppercase text-white/50 hover:text-white transition-colors cursor-pointer"
               >
                 RESET
@@ -325,24 +545,30 @@ export default function PlantSimulator({ embedded = false }) {
           </div>
 
           {/* Target Output Selector Strip */}
-          <div className="px-5 sm:px-8 py-3.5 border-b border-white/[0.06] bg-white/[0.015] flex flex-wrap items-center gap-2.5">
-            <span className="text-[9px] tracking-[0.22em] font-bold uppercase text-white/45 mr-2">
-              TARGET MATERIAL OUTPUT:
+          <div className="px-5 sm:px-8 py-3.5 border-b border-white/[0.06] bg-white/[0.015] flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-[9px] tracking-[0.22em] font-bold uppercase text-white/45 mr-2">
+                TARGET MATERIAL OUTPUT:
+              </span>
+              {activeLine.outputs.map((out, i) => (
+                <button
+                  key={out.id}
+                  type="button"
+                  onClick={() => handleSelectOutput(i)}
+                  className={`px-3 py-1.5 rounded-full text-[10px] tracking-[0.12em] font-semibold transition-all cursor-pointer border ${
+                    selectedOutput === i
+                      ? 'bg-jelly-rust/20 border-jelly-rust text-white'
+                      : 'bg-black/40 border-white/10 text-white/55 hover:text-white'
+                  }`}
+                >
+                  {out.label}
+                </button>
+              ))}
+            </div>
+
+            <span className="text-[9px] tracking-[0.18em] font-bold uppercase text-jelly-rust bg-jelly-rust/10 border border-jelly-rust/25 px-3 py-1.5 rounded-full">
+              {currentOutputObj.routeLabel}
             </span>
-            {activeLine.outputs.map((out, i) => (
-              <button
-                key={out}
-                type="button"
-                onClick={() => setSelectedOutput(i)}
-                className={`px-3 py-1.5 rounded-full text-[10px] tracking-[0.12em] font-semibold transition-all cursor-pointer border ${
-                  selectedOutput === i
-                    ? 'bg-jelly-rust/20 border-jelly-rust text-white'
-                    : 'bg-black/40 border-white/10 text-white/55 hover:text-white'
-                }`}
-              >
-                {out}
-              </button>
-            ))}
           </div>
 
           {/* Interactive Node Flow Schematic */}
@@ -350,7 +576,7 @@ export default function PlantSimulator({ embedded = false }) {
             <div className="flex items-center justify-between text-[10px] tracking-[0.2em] font-bold uppercase text-white/50 mb-3">
               <span>{activeLine.subtitle}</span>
               <span className="text-jelly-rust">
-                STATION {activeStage.step} / 0{stages.length}
+                ROUTE STEP 0{safeRoutePos + 1} / 0{activeIndices.length} (STN {activeStage.step})
               </span>
             </div>
 
@@ -366,35 +592,54 @@ export default function PlantSimulator({ embedded = false }) {
             {/* Clickable Pipeline Nodes */}
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 mb-6">
               {stages.map((st, idx) => {
-                const isCurrent = idx === stepIdx;
-                const isDone = idx < stepIdx;
+                const bypassed = isStageBypassed(lineKey, st, currentOutputObj);
+                const routePos = activeIndices.indexOf(idx);
+                const isCurrent = !bypassed && idx === effectiveStepIdx;
+                const isDone = !bypassed && routePos >= 0 && routePos < safeRoutePos;
                 return (
                   <button
                     key={st.step}
                     type="button"
+                    disabled={bypassed}
+                    title={
+                      bypassed
+                        ? `Bypassed for ${currentOutputObj.label} — routes directly from Screening to Washing & Stockpiling`
+                        : st.name
+                    }
                     onClick={() => {
+                      if (bypassed) return;
                       setIsPlaying(false);
                       setStepIdx(idx);
                     }}
-                    className={`relative p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
-                      isCurrent
-                        ? 'bg-jelly-rust/15 border-jelly-rust shadow-[0_0_24px_rgba(200,122,93,0.18)]'
+                    className={`relative p-3.5 rounded-xl border text-left transition-all ${
+                      bypassed
+                        ? 'bg-black/20 border-dashed border-white/10 opacity-40 cursor-not-allowed'
+                        : isCurrent
+                        ? 'bg-jelly-rust/15 border-jelly-rust shadow-[0_0_24px_rgba(200,122,93,0.18)] cursor-pointer'
                         : isDone
-                        ? 'bg-white/[0.04] border-white/20 text-white/85'
-                        : 'bg-black/40 border-white/[0.08] text-white/50 hover:border-white/20'
+                        ? 'bg-white/[0.04] border-white/20 text-white/85 cursor-pointer'
+                        : 'bg-black/40 border-white/[0.08] text-white/50 hover:border-white/20 cursor-pointer'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span
                         className={`text-[9px] tracking-[0.2em] font-bold uppercase ${
-                          isCurrent ? 'text-jelly-rust' : isDone ? 'text-white/75' : 'text-white/40'
+                          bypassed
+                            ? 'text-white/35 line-through'
+                            : isCurrent
+                            ? 'text-jelly-rust'
+                            : isDone
+                            ? 'text-white/75'
+                            : 'text-white/40'
                         }`}
                       >
-                        STN {st.step}
+                        {bypassed ? 'BYPASSED' : `STN ${st.step}`}
                       </span>
                       <span
                         className={`w-2 h-2 rounded-full ${
-                          isCurrent
+                          bypassed
+                            ? 'bg-white/15'
+                            : isCurrent
                             ? 'bg-jelly-rust animate-pulse'
                             : isDone
                             ? 'bg-emerald-400/80'
@@ -402,7 +647,18 @@ export default function PlantSimulator({ embedded = false }) {
                         }`}
                       />
                     </div>
-                    <div className="text-xs font-semibold leading-snug text-white">{st.name}</div>
+                    <div
+                      className={`text-xs font-semibold leading-snug ${
+                        bypassed ? 'text-white/40 line-through' : 'text-white'
+                      }`}
+                    >
+                      {st.name}
+                    </div>
+                    {bypassed && (
+                      <div className="text-[9px] text-white/45 mt-1 leading-tight">
+                        Screen → Wash Direct
+                      </div>
+                    )}
                   </button>
                 );
               })}
@@ -415,7 +671,7 @@ export default function PlantSimulator({ embedded = false }) {
             <div className="lg:col-span-6 relative rounded-xl overflow-hidden border border-white/10 min-h-[260px] sm:min-h-[320px] bg-black">
               <AnimatePresence mode="wait">
                 <motion.img
-                  key={`${lineKey}-${activeStage.step}`}
+                  key={`${lineKey}-${activeStage.step}-${currentOutputObj.id}`}
                   src={activeStage.img}
                   alt={activeStage.name}
                   initial={{ opacity: 0.3, scale: 1.03 }}
@@ -431,7 +687,7 @@ export default function PlantSimulator({ embedded = false }) {
                   {activeStage.status}
                 </span>
                 <span className="px-3 py-1 rounded bg-black/80 border border-white/15 text-[9px] tracking-[0.16em] font-bold uppercase text-white/80">
-                  {isPlaying ? 'RUNNING' : 'PAUSED'} · {currentOutput}
+                  {isPlaying ? 'RUNNING' : 'PAUSED'} · {currentOutputObj.label}
                 </span>
               </div>
               <div className="absolute bottom-5 left-5 right-5">
@@ -448,7 +704,7 @@ export default function PlantSimulator({ embedded = false }) {
             <div className="lg:col-span-6 glass rounded-xl p-6 sm:p-8 border border-white/[0.08] flex flex-col justify-between bg-white/[0.02]">
               <div>
                 <div className="text-[10px] tracking-[0.25em] font-bold uppercase text-jelly-rust mb-3">
-                  ACTIVE STATION BRIEFING · TARGET: {currentOutput}
+                  ACTIVE STATION BRIEFING · TARGET: {currentOutputObj.label}
                 </div>
                 <p className="text-sm sm:text-base text-white/80 font-light leading-relaxed mb-6">
                   {activeStage.desc}

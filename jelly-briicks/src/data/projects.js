@@ -2,28 +2,38 @@ export const projectsData = [
   {
     id: 'match-day-new-court-nelamangala',
     featured: true,
+    client: 'MatchDay Sports Arena & Cafe',
+    clientLogo: '/assets/matchday-logo.jpg',
     category: 'Sports & Commercial',
     location: 'Nelamangala (Near BGS College), Bengaluru',
-    title: 'Match Day New Court — Semi-Olympic Swimming Pool & Rooms',
+    title: 'Match Day New Court — Semi-Olympic Swimming Pool Complex',
     materials: [
-      '4" Hydro-Pressed Solid Cement Blocks (Swimming Pool)',
-      '6" Hydro-Pressed Solid Cement Blocks (Surrounding Rooms)',
+      '4" Hydro-Pressed Solid Cement Blocks (Pool Basin Structure)',
+      '6" Hydro-Pressed Solid Cement Blocks (Surrounding Changing & Club Rooms)',
     ],
     summary:
-      'Complete blockwork supply for the semi-Olympic swimming pool complex and sports facility near BGS College in Nelamangala — pairing 4-inch hydro-pressed solid cement blocks for the pool basin walls with 6-inch solid cement blocks across the surrounding changing rooms and utility blocks.',
+      'Complete blockwork supply for MatchDay Sports Arena & Cafe near BGS College in Nelamangala — pairing 4-inch hydro-pressed solid cement blocks for the semi-Olympic pool basin structure with 6-inch solid cement blocks across the surrounding changing, shower, cafe, and utility rooms.',
     images: [
       {
         src: '/assets/matchday-pool-1.jpg',
-        label: 'Semi-Olympic Pool Basin (4" Solid Blocks)',
+        label: 'Pool Basin Construction (4" Solid Blocks)',
+      },
+      {
+        src: '/assets/matchday-pool-completed.jpg',
+        label: 'Completed Semi-Olympic Pool & Arena',
+      },
+      {
+        src: '/assets/matchday-rooms-6inch.jpg',
+        label: '6" Solid Blocks — Surrounding Rooms',
       },
       {
         src: '/assets/matchday-court-2.jpg',
-        label: 'Court Framing & Surrounding Rooms (6" Solid Blocks)',
+        label: 'Yard Block Staging & Truss Framing',
       },
     ],
     video: '/assets/matchday-court-video.mp4',
     journalArticleId: 7,
-    specsNote: 'Approx. ~6 N/mm² strength · 15–21 days open water curing before site dispatch',
+    specsNote: 'Client: MatchDay Sports Arena & Cafe · ~6 N/mm² strength · 15–21 days open water curing',
   },
   {
     id: 'dmy-construction-nelamangala-tb-road',

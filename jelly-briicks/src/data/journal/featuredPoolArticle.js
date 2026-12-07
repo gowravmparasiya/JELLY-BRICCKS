@@ -3,32 +3,34 @@ export const featuredPoolArticle = {
   title: 'Building the Match Day New Court Semi-Olympic Pool Near BGS College, Nelamangala',
   category: 'PROJECT CASE STUDY',
   date: 'DEC 06',
+  clientName: 'MatchDay Sports Arena & Cafe',
+  clientLogo: '/assets/matchday-logo.jpg',
   image: '/assets/matchday-pool-1.jpg',
-  secondaryImage: '/assets/matchday-court-2.jpg',
+  secondaryImage: '/assets/matchday-rooms-6inch.jpg',
   secondaryCaption:
-    'Site block staging, 6-inch surrounding room walls, and overhead sports court truss work near BGS College, Nelamangala.',
+    'Surrounding club and changing rooms built with 6-inch solid cement blocks beneath the MatchDay Sports Arena floodlight trusses.',
   video: '/assets/matchday-court-video.mp4',
-  videoTitle: 'FIELD MOTION REEL · MATCH DAY NEW COURT, NELAMANGALA',
+  videoTitle: 'FIELD MOTION REEL · MATCHDAY SPORTS ARENA & CAFE, NELAMANGALA',
   reelFrames: [
     {
+      src: '/assets/matchday-pool-completed.jpg',
+      label: '01 · COMPLETED POOL',
+      caption: 'Completed semi-Olympic swimming pool complex at MatchDay Sports Arena & Cafe near BGS College, Nelamangala.',
+    },
+    {
       src: '/assets/matchday-pool-1.jpg',
-      label: '01 · POOL WALL LINER',
-      caption: '4-inch hydro-pressed solid cement blocks keeping the long semi-Olympic pool basin straight ahead of water-hold inspection.',
+      label: '02 · 4" POOL WALL LINER',
+      caption: '4-inch hydro-pressed solid cement blocks keeping the long pool basin straight ahead of water-hold inspection.',
+    },
+    {
+      src: '/assets/matchday-rooms-6inch.jpg',
+      label: '03 · 6" SURROUNDING ROOMS',
+      caption: '6-inch solid cement block walls raised for adjacent shower, locker, and cafe utility bays beneath roof trusses.',
     },
     {
       src: '/assets/matchday-court-2.jpg',
-      label: '02 · COURT & YARD STAGING',
-      caption: 'Simultaneous steel court truss erection and 6-inch surrounding room block staging near BGS College.',
-    },
-    {
-      src: '/assets/stack-4inch-solid-blocks.jpg',
-      label: '03 · 4-INCH BASIN BATCH',
-      caption: 'Crisp 400 × 200 × 100 mm 4-inch cured blocks staged cleanly beside excavated trench clearance.',
-    },
-    {
-      src: '/assets/6-inch-solid-blocks.jpg',
-      label: '04 · 6-INCH ROOM BLOCKS',
-      caption: 'Dense 6-inch solid blocks forming locker, shower, pump, and support room walls.',
+      label: '04 · COURT & YARD STAGING',
+      caption: 'Simultaneous steel court truss erection and staged block batches near BGS College.',
     },
   ],
   excerpt:

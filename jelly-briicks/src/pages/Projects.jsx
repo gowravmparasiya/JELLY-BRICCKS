@@ -109,7 +109,7 @@ function ProjectCard({ project, idx }) {
                       alt={`${project.client} logo`}
                       loading="lazy"
                       decoding="async"
-                      className="w-10 h-10 rounded-lg object-contain bg-white p-0.5 shrink-0"
+                      className="w-10 h-10 rounded-lg object-cover shrink-0 border border-white/10"
                     />
                   )}
                   <div className="min-w-0">

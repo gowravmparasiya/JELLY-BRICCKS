@@ -133,7 +133,7 @@ export default function Article() {
                 <img
                   src={article.clientLogo}
                   alt={`${article.clientName || 'Project Partner'} logo`}
-                  className="w-12 h-12 rounded-xl object-contain bg-white p-0.5 shrink-0"
+                  className="w-12 h-12 rounded-xl object-cover shrink-0 border border-white/10"
                 />
               )}
               <div className="min-w-0">

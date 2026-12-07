@@ -773,19 +773,19 @@ export const batch4Articles = [
     title: 'Coordinated Single-Source Supply of Blocks, Sands & Aggregates Saves Idle Crane Days',
     category: 'LOGISTICS & HERITAGE',
     date: 'OCT 18',
-    image: '/assets/journal-aac-local-truck.jpg',
-    secondaryImage: '/assets/agg-20mm.jpg',
-    secondaryCaption: 'Sequencing solid/AAC block carriers alongside 20 mm granite aggregates and M-Sand keeps multi-trade sites moving without downtime.',
+    image: '/assets/crusher-screening-plant.jpg',
+    secondaryImage: '/assets/crusher-conveyor-plant.jpg',
+    secondaryCaption: 'Integrated stone crushing, screening, and block dispatch keeps Bengaluru jobsites supplied from one Nelamangala desk.',
     videoTitle: 'FIELD MOTION REEL · COORDINATED SITE SUPPLY',
     reelFrames: [
       {
-        src: '/assets/agg-20mm.jpg',
-        label: 'FRAME 01 · SUBSTRUCTURE METAL',
-        caption: 'Dispatching calibrated 20 mm and 12 mm granite aggregates alongside M-Sand for slab pours.',
+        src: '/assets/crusher-screening-plant.jpg',
+        label: 'FRAME 01 · CRUSHER & SCREENING',
+        caption: 'Calibrated 20 mm and 12 mm stone fractions stocked alongside screened M-Sand bays.',
       },
       {
-        src: '/assets/sand-crusher.jpg',
-        label: 'FRAME 02 · MORTAR & PLASTER',
+        src: '/assets/crusher-conveyor-plant.jpg',
+        label: 'FRAME 02 · CONVEYOR & M-SAND',
         caption: 'Timed M-Sand and P-Sand loads matched to masonry lifting and wall plaster phases.',
       },
       {

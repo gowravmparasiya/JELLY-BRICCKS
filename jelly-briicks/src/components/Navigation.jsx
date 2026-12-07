@@ -5,11 +5,11 @@ import Magnetic from './Magnetic';
 
 const navLinks = [
   { name: 'HOME', path: '/' },
-  { name: 'PRODUCTS', path: '/products' },
-  { name: 'PROJECTS', path: '/projects' },
-  { name: 'MANUFACTURING', path: '/manufacturing' },
-  { name: 'ESTIMATOR', path: '/estimator' },
   { name: 'ABOUT US', path: '/about' },
+  { name: 'PRODUCTS', path: '/products' },
+  { name: 'MANUFACTURING', path: '/manufacturing' },
+  { name: 'PROJECTS', path: '/projects' },
+  { name: 'ESTIMATOR', path: '/estimator' },
   { name: 'JOURNAL', path: '/journal' },
 ];
 

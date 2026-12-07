@@ -100,11 +100,11 @@ export default function Footer() {
             <ul className="space-y-4">
               {[
                 ['HOME', '/'],
-                ['PRODUCTS', '/products'],
-                ['PROJECTS', '/projects'],
-                ['MANUFACTURING', '/manufacturing'],
-                ['ESTIMATOR', '/estimator'],
                 ['ABOUT US', '/about'],
+                ['PRODUCTS', '/products'],
+                ['MANUFACTURING', '/manufacturing'],
+                ['PROJECTS', '/projects'],
+                ['ESTIMATOR', '/estimator'],
                 ['JOURNAL', '/journal'],
               ].map(([name, path]) => (
                 <li key={name}>

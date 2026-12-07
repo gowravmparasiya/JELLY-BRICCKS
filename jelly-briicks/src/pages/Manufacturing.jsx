@@ -19,6 +19,72 @@ const STAGES = [
   { step: '10', name: 'On-Site Stacking', desc: 'Blocks are stacked neatly beside and behind the building under construction for organized mason access and edge protection.' },
 ];
 
+const CRUSHER_STAGES = [
+  {
+    step: '01',
+    name: 'Quarry Mines',
+    tag: 'RAW ROCK EXTRACTION',
+    img: '/assets/quarry-mines-overview.jpg',
+    imgPos: 'object-center',
+    desc: 'Deep-bench hard rock excavation inside Nelamangala quarry pits after stripping away weathered surface soil and clay overburden.',
+  },
+  {
+    step: '02',
+    name: 'Controlled Blasting',
+    tag: 'BENCH FRAGMENTATION',
+    img: '/assets/granite-quarry.jpg',
+    imgPos: 'object-[center_68%]',
+    desc: 'Planned hole patterns and controlled bench blasting fracture solid rock seams into clean, uniform boulder sizes for tipper loading.',
+  },
+  {
+    step: '03',
+    name: 'Primary & Secondary Crushing',
+    tag: 'JAW · CONE · VSI CIRCUIT',
+    img: '/assets/crusher-conveyor-plant.jpg',
+    imgPos: 'object-[center_40%]',
+    desc: 'Heavy jaw crushers reduce mined boulders before choke-fed secondary cone crushers and VSI shapers produce compact, cubical grains.',
+  },
+  {
+    step: '04',
+    name: 'Vibratory Screening & Grading',
+    tag: '6MM · 12MM · 20MM · 40MM · M-SAND · P-SAND',
+    img: '/assets/crusher-screening-plant.jpg',
+    imgPos: 'object-center',
+    desc: 'Multi-deck vibratory screens classify clean 6mm, 12mm, 20mm, and 40mm aggregates alongside graded M-Sand, P-Sand, and C-Sand.',
+  },
+];
+
+const CRUSHER_GALLERY = [
+  {
+    src: '/assets/quarry-mines-overview.jpg',
+    pos: 'object-center',
+    badge: '01 · QUARRY MINES',
+    title: 'Active Hard-Rock Quarry Bench & Haul Roads',
+    caption: 'Benched rock extraction feeding clean unweathered stone to primary crushing hoppers.',
+  },
+  {
+    src: '/assets/granite-quarry.jpg',
+    pos: 'object-[center_68%]',
+    badge: '02 · CONTROLLED BLASTING & LOADING',
+    title: 'Excavator & Tipper Haulage at Quarry Face',
+    caption: 'Controlled fragmented stone loaded directly from quarry benches into tipper trucks.',
+  },
+  {
+    src: '/assets/crusher-conveyor-plant.jpg',
+    pos: 'object-[center_42%]',
+    badge: '03 · PRIMARY & SECONDARY CRUSHING',
+    title: 'Radial Conveyor Crusher & Stockpile Cones',
+    caption: 'Choke-fed cone crushing and VSI circuits building crisp aggregate and M-Sand stockpiles.',
+  },
+  {
+    src: '/assets/crusher-screening-plant.jpg',
+    pos: 'object-center',
+    badge: '04 · VIBRATORY SCREENING & GRADING',
+    title: 'Multi-Deck Vibratory Screening & Grading Bays',
+    caption: 'Calibrated 6mm, 12mm, 20mm, 40mm aggregates alongside Zone II M-Sand and plastering P-Sand.',
+  },
+];
+
 const COMPARISON_ROWS = [
   { param: 'Formation', platform: 'Platform moulding', hydraulic: 'Hydraulic moulding' },
   { param: 'Compaction', platform: 'Equipment dependent', hydraulic: 'Hydraulic compaction' },
@@ -64,6 +130,7 @@ const FAQS = [
 
 export default function Manufacturing() {
   const [openFaq, setOpenFaq] = useState(0);
+  const [activeCrusherStep, setActiveCrusherStep] = useState(0);
 
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
@@ -152,11 +219,116 @@ export default function Manufacturing() {
         </div>
       </section>
 
+      {/* Crusher & Quarry Production Process */}
+      <section className="px-6 md:px-20 py-20 border-b border-white/[0.06] bg-[#050505]">
+        <div className="max-w-[1600px] mx-auto">
+          <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-4">
+            02 — CRUSHER &amp; AGGREGATE PRODUCTION PROCESS
+          </div>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <h2 className="font-display text-3xl md:text-5xl text-white">
+              From Quarry Mines to Calibrated Aggregates<span className="text-jelly-rust">.</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-white/55 font-light max-w-xl leading-relaxed">
+              Every block and concrete mix starts inside our hard-rock quarry and stone crushing circuit: Quarry Mines → Controlled Blasting → Primary &amp; Secondary Crushing → Vibratory Screening &amp; Grading (6mm, 12mm, 20mm, 40mm Aggregates &amp; M-Sand / P-Sand).
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-14">
+            {/* Step-by-Step Interactive Stages */}
+            <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+              {CRUSHER_STAGES.map((stage, idx) => {
+                const isActive = activeCrusherStep === idx;
+                return (
+                  <button
+                    key={stage.step}
+                    type="button"
+                    onClick={() => setActiveCrusherStep(idx)}
+                    className={`text-left glass rounded-2xl p-6 border transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? 'border-jelly-rust/60 bg-white/[0.05]'
+                        : 'border-white/[0.06] hover:border-white/20 opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-3 mb-2">
+                      <span className="text-[10px] tracking-[0.22em] font-bold uppercase text-jelly-rust">
+                        STEP {stage.step} · {stage.tag}
+                      </span>
+                      <span className={`w-2 h-2 rounded-full ${isActive ? 'bg-jelly-rust' : 'bg-white/20'}`} />
+                    </div>
+                    <h3 className="font-display text-2xl text-white mb-2">{stage.name}</h3>
+                    <p className="text-xs sm:text-sm text-white/60 font-light leading-relaxed">{stage.desc}</p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Crusher Stage Showcase */}
+            <div className="lg:col-span-6 glass rounded-2xl overflow-hidden border border-white/[0.08] flex flex-col">
+              <div className="relative aspect-[4/3] lg:flex-1 overflow-hidden bg-black/50">
+                <img
+                  src={CRUSHER_STAGES[activeCrusherStep].img}
+                  alt={CRUSHER_STAGES[activeCrusherStep].name}
+                  className={`w-full h-full object-cover ${CRUSHER_STAGES[activeCrusherStep].imgPos} transition-all duration-500`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                <div className="absolute bottom-5 left-5 right-5">
+                  <div className="text-[10px] tracking-[0.24em] font-bold uppercase text-jelly-rust mb-1">
+                    STAGE {CRUSHER_STAGES[activeCrusherStep].step} / 04 · {CRUSHER_STAGES[activeCrusherStep].tag}
+                  </div>
+                  <div className="font-display text-2xl sm:text-3xl text-white">
+                    {CRUSHER_STAGES[activeCrusherStep].name}
+                  </div>
+                </div>
+              </div>
+              <div className="p-5 sm:p-6 bg-black/40 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-[10px] tracking-[0.18em] font-bold uppercase text-white/65">
+                <span>GRADED OUTPUT: 6MM · 12MM · 20MM · 40MM</span>
+                <span className="text-jelly-rust">WASHED M-SAND · P-SAND · C-SAND</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Quarry & Stone Crusher Plant Gallery */}
+          <div>
+            <div className="text-[10px] tracking-[0.28em] text-white/45 font-bold uppercase mb-6">
+              QUARRY &amp; STONE CRUSHER PLANT GALLERY
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {CRUSHER_GALLERY.map((item) => (
+                <div
+                  key={item.src}
+                  className="glass rounded-2xl overflow-hidden border border-white/[0.08] flex flex-col group"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-black/50">
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full object-cover ${item.pos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700`}
+                    />
+                    <span className="absolute top-3 left-3 text-[9px] tracking-[0.18em] font-bold uppercase px-2.5 py-1 rounded bg-black/80 border border-white/15 text-jelly-rust">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <h3 className="font-display text-xl text-white mb-2 group-hover:text-jelly-rust transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-white/55 font-light leading-relaxed">{item.caption}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Neutral Manufacturing Comparison */}
       <section className="px-6 md:px-20 py-20 border-b border-white/[0.06]">
         <div className="max-w-5xl">
           <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-4">
-            02 — PROCESS COMPARISON
+            03 — PROCESS COMPARISON
           </div>
           <h2 className="font-display text-3xl md:text-5xl text-white mb-4">
             Platform Moulding vs. Hydraulic Process
@@ -189,7 +361,7 @@ export default function Manufacturing() {
       <section className="px-6 md:px-20 py-20 border-b border-white/[0.06]">
         <div className="max-w-5xl">
           <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-4">
-            03 — VERIFICATION &amp; DOCUMENTATION
+            04 — VERIFICATION &amp; DOCUMENTATION
           </div>
           <h2 className="font-display text-3xl md:text-5xl text-white mb-10">
             Transparent Technical Records

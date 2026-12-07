@@ -325,75 +325,88 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     const stage1Group = new THREE.Group();
     lineRoot.add(stage1Group);
 
-    const batchPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(3.9, 0.18, 2.0, 2, 0.02)), frameSteelMat);
+    const batchPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(4.3, 0.18, 2.0, 2, 0.02)), frameSteelMat);
     batchPad.position.set(0, -1.25, 0);
     batchPad.receiveShadow = true;
     stage1Group.add(batchPad);
 
-    // Twin Weigh-Batching Plant Hopper Frame (Right Side)
-    const binLegGeo = trackGeo(new THREE.BoxGeometry(0.12, 1.38, 0.12));
+    // Twin Weigh-Batching Plant Hopper Frame (Right Side — lowered for vertical balance)
+    const binLegGeo = trackGeo(new THREE.BoxGeometry(0.12, 1.46, 0.12));
     [
-      [0.35, -0.56],
-      [1.52, -0.56],
-      [0.35, 0.56],
-      [1.52, 0.56],
+      [0.45, -0.56],
+      [1.61, -0.56],
+      [0.45, 0.56],
+      [1.61, 0.56],
     ].forEach(([lx, lz]) => {
       const leg = new THREE.Mesh(binLegGeo, chromeSteelMat);
-      leg.position.set(lx, -0.48, lz);
+      leg.position.set(lx, -0.44, lz);
       leg.castShadow = true;
       stage1Group.add(leg);
     });
 
-    const binHopper = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.78, 0.36, 0.94, 4)), moldSteelMat);
+    const binHopper = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.8, 0.36, 0.78, 4)), moldSteelMat);
     binHopper.rotation.y = Math.PI / 4;
-    binHopper.position.set(0.94, 0.45, 0);
+    binHopper.position.set(1.03, -0.04, 0);
     binHopper.castShadow = true;
     stage1Group.add(binHopper);
 
-    const binCollar = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.22, 0.14, 1.22, 2, 0.02)), accentRustMat);
-    binCollar.position.set(0.94, 0.95, 0);
-    stage1Group.add(binCollar);
+    // Open-mouth rust steel collar perimeter (4 rim rails so aggregate fill is clearly visible inside)
+    const collarRailXGeo = trackGeo(new RoundedBoxGeometry(1.26, 0.12, 0.11, 2, 0.02));
+    const collarRailZGeo = trackGeo(new RoundedBoxGeometry(0.11, 0.12, 1.04, 2, 0.02));
+    [0.575, -0.575].forEach((cz) => {
+      const railX = new THREE.Mesh(collarRailXGeo, accentRustMat);
+      railX.position.set(1.03, 0.36, cz);
+      stage1Group.add(railX);
+    });
+    [0.455, 1.605].forEach((cx) => {
+      const railZ = new THREE.Mesh(collarRailZGeo, accentRustMat);
+      railZ.position.set(cx, 0.36, 0);
+      stage1Group.add(railZ);
+    });
 
-    const binFill = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.96, 0.16, 0.96)), wetMixMat);
-    binFill.position.set(0.94, 0.93, 0);
+    const binFill = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.98, 0.14, 0.98)), wetMixMat);
+    binFill.position.set(1.03, 0.27, 0);
     stage1Group.add(binFill);
 
-    // JCB Loader Body (Left Side facing right into Batching Bin)
-    const jcbBody = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.22, 0.52, 0.84, 2, 0.04)), jcbAmberMat);
-    jcbBody.position.set(-0.95, -0.68, 0);
-    jcbBody.castShadow = true;
-    stage1Group.add(jcbBody);
+    // JCB Loader Group (Left Side — scoops low, lifts high, then pulls slightly forward to pour over rim)
+    const jcbLoaderGroup = new THREE.Group();
+    stage1Group.add(jcbLoaderGroup);
 
-    const jcbCab = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(0.68, 0.64, 0.72, 2, 0.03)), cabBodyMat);
-    jcbCab.position.set(-1.05, -0.14, 0);
+    const jcbBody = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.14, 0.52, 0.84, 2, 0.04)), jcbAmberMat);
+    jcbBody.position.set(-1.34, -0.68, 0);
+    jcbBody.castShadow = true;
+    jcbLoaderGroup.add(jcbBody);
+
+    const jcbCab = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(0.66, 0.64, 0.72, 2, 0.03)), cabBodyMat);
+    jcbCab.position.set(-1.44, -0.14, 0);
     jcbCab.castShadow = true;
-    stage1Group.add(jcbCab);
+    jcbLoaderGroup.add(jcbCab);
 
     const jcbGlass = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.06, 0.36, 0.58)), windshieldMat);
-    jcbGlass.position.set(-0.7, -0.1, 0);
-    stage1Group.add(jcbGlass);
+    jcbGlass.position.set(-1.1, -0.1, 0);
+    jcbLoaderGroup.add(jcbGlass);
 
     [
-      [-1.28, -0.98, 0.45],
-      [-1.28, -0.98, -0.45],
-      [-0.6, -0.98, 0.45],
-      [-0.6, -0.98, -0.45],
-    ].forEach(([wx, wy, wz]) => addWheel(stage1Group, wx, wy, wz));
+      [-1.65, -0.98, 0.45],
+      [-1.65, -0.98, -0.45],
+      [-0.99, -0.98, 0.45],
+      [-0.99, -0.98, -0.45],
+    ].forEach(([wx, wy, wz]) => addWheel(jcbLoaderGroup, wx, wy, wz));
 
     const jcbBoomPivot = new THREE.Group();
-    jcbBoomPivot.position.set(-0.68, -0.46, 0);
-    stage1Group.add(jcbBoomPivot);
+    jcbBoomPivot.position.set(-1.08, -0.28, 0);
+    jcbLoaderGroup.add(jcbBoomPivot);
 
-    const armBarGeo = trackGeo(new RoundedBoxGeometry(1.38, 0.12, 0.1, 2, 0.015));
+    const armBarGeo = trackGeo(new RoundedBoxGeometry(1.18, 0.12, 0.1, 2, 0.015));
     [-0.36, 0.36].forEach((az) => {
       const arm = new THREE.Mesh(armBarGeo, jcbAmberMat);
-      arm.position.set(0.62, 0.06, az);
+      arm.position.set(0.52, 0.06, az);
       arm.castShadow = true;
       jcbBoomPivot.add(arm);
     });
 
     const jcbBucketPivot = new THREE.Group();
-    jcbBucketPivot.position.set(1.3, 0.06, 0);
+    jcbBucketPivot.position.set(1.1, 0.06, 0);
     jcbBoomPivot.add(jcbBucketPivot);
 
     const jcbBucket = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(0.56, 0.38, 0.86, 2, 0.03)), cabBodyMat);
@@ -914,10 +927,12 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
         setGroupOpacity(grp, op);
       });
 
-      // Stage 01: Batching Plant — JCB Boom scoops & lifts aggregate into weigh-batching bin
+      // Stage 01: Batching Plant — JCB scoops low, lifts above rim height, then advances cleanly to pour
       const jcbCycle = (Math.sin(t * 1.25) + 1) * 0.5;
-      jcbBoomPivot.rotation.z = -0.28 + jcbCycle * 0.92;
-      jcbBucketPivot.rotation.z = jcbCycle > 0.72 ? -0.65 : 0.25;
+      const advance = clamp01((jcbCycle - 0.58) / 0.34);
+      jcbLoaderGroup.position.x = advance * 0.44;
+      jcbBoomPivot.rotation.z = -0.36 + jcbCycle * 1.2;
+      jcbBucketPivot.rotation.z = jcbCycle > 0.78 ? -0.68 : 0.25;
 
       // Stage 02: Conveyor granules climb the belt and discharge cleanly into mixer chute
       beltChunks.forEach((chunk) => {

@@ -12,14 +12,13 @@ export default function About() {
     <div className="bg-[#080808] w-full flex flex-col overflow-x-clip">
       <SeoHead
         title="About Marutii Rocks & Jelly Briicks — Family Stone Heritage Since 1975 | Bengaluru"
-        description="Discover the legacy of Marutii Rocks from Bhuj (1975) and Shiv Shakthi Stone Crusher (1998) to Jelly Briicks, Naavsoch Studio, and Antarr in Nelamangala, Bengaluru."
+        description="Discover the legacy of Marutii Rocks from Kutch Bhuj (1975) and Shiv Shakthi Stone Crusher (1998) to Jelly Briicks and Naavsoch Studio in Nelamangala, Bengaluru."
         keywords={[
           'Marutii Rocks Nelamangala',
           'Jelly Briicks founder Manoj Jayanthilal Parasiya',
           'Rohith Jayanthilal Parasiya Marutii Rocks',
           'Shiv Shakthi Stone Crusher Nelamangala',
           'Naavsoch Studio Bengaluru',
-          'Antarr uPVC Windows Bengaluru',
         ]}
         path="/about"
         schema={[
@@ -36,7 +35,7 @@ export default function About() {
             url: `${SITE_URL}/about`,
             about: { '@id': `${SITE_URL}/#organization` },
             description:
-              'Three generations of stone quarrying, crushing, and hydraulic solid cement block manufacturing from Bhuj (1975) and Nelamangala, Bengaluru (1998–present).',
+              'Three generations of stone quarrying, crushing, and hydraulic solid cement block manufacturing from Kutch Bhuj (1975) and Nelamangala, Bengaluru (1998–present).',
           },
         ]}
       />

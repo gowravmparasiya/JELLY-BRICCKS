@@ -31,14 +31,14 @@ export const batch4Articles = [
       },
     ],
     excerpt:
-      'Inside our 1998 Shiv Shakthi Stone Crusher heritage archive—tracing the Parasiya family journey from Bhuj, Kutch in 1975 and 1986 to Nelamangala crushing yards, Marutii Rocks, and Jelly Briicks.',
+      'Inside our 1998 Shiv Shakthi Stone Crusher heritage archive—tracing the Parasiya family journey from Kutch Bhuj in 1975 and 1986 to Nelamangala crushing yards, Marutii Rocks, and Jelly Briicks.',
     content: `
-      <p>Every block that leaves our Nelamangala yard carries nearly five decades of family grit, timber-yard discipline, and hard-rock crushing lessons. Long before automatic hydraulic presses and calibrated M-Sand screens operated under the Marutii Rocks and JELLY BRIICKS banners, our family story began far from Bengaluru—in Bhuj, Kutch, where Late Shri Jayanthi Lal Dhanji Lal Parasiya built his earliest businesses from the ground up.</p>
+      <p>Every block that leaves our Nelamangala yard carries nearly five decades of family grit, timber-yard discipline, and hard-rock crushing lessons. Long before automatic hydraulic presses and calibrated M-Sand screens operated under the Marutii Rocks and JELLY BRIICKS banners, our family story began far from Bengaluru—in Kutch Bhuj, where Late Shri Jayanthi Lal Dhanji Lal Parasiya built his earliest businesses from the ground up.</p>
       <br/>
-      <p>In 1975 and again through an expanded timber and stone venture in 1986 across Bhuj, Late Shri Jayanthi Lal Dhanji Lal Parasiya learned a practical truth that still governs our plants today: a contractor can forgive a tough day on site, but a site engineer never forgets an inconsistent batch of material. Whether sizing heavy timber logs for structural shuttering or breaking stone for road metal, reliability at the yard gate meant keeping promises on count, grade, and dispatch time.</p>
+      <p>In 1975 and again through an expanded timber and stone venture in 1986 across Kutch Bhuj, Late Shri Jayanthi Lal Dhanji Lal Parasiya learned a practical truth that still governs our plants today: a contractor can forgive a tough day on site, but a site engineer never forgets an inconsistent batch of material. Whether sizing heavy timber logs for structural shuttering or breaking stone for road metal, reliability at the yard gate meant keeping promises on count, grade, and dispatch time.</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">From Bhuj, Kutch (1975 &amp; 1986) to Nelamangala</h3>
-      <p>During the 1970s and 1980s in Kutch, construction supply was hands-on work with zero room for shortcuts. Yard owners weighed carts personally, checked moisture in stacked timber by hand, and walked quarry faces at dawn before lorries queued along the road. Those early years in Bhuj instilled two family habits that crossed state lines when operations expanded south to Karnataka: own the primary raw material quality yourself, and inspect every outgoing load before the driver leaves the weighbridge.</p>
+      <h3 class="text-2xl font-display text-white my-6">From Kutch Bhuj (1975 &amp; 1986) to Nelamangala</h3>
+      <p>During the 1970s and 1980s in Kutch Bhuj, construction supply was hands-on work with zero room for shortcuts. Yard owners weighed carts personally, checked moisture in stacked timber by hand, and walked quarry faces at dawn before lorries queued along the road. Those early years in Kutch Bhuj instilled two family habits that crossed state lines when operations expanded south to Karnataka: own the primary raw material quality yourself, and inspect every outgoing load before the driver leaves the weighbridge.</p>
       <br/>
       <p>By the late 1990s, Bengaluru's industrial belts along Tumakuru Road, Peenya, and Nelamangala were expanding rapidly. Factory sheds, cold storages, residential layouts, and highway widening projects all needed dependable crushed granite jelly rather than unpredictable manual hammer-broken metal. Recognizing that shift early, Late Shri Jayanthi Lal Dhanji Lal Parasiya established Shiv Shakthi Stone Crusher in Nelamangala in 1998.</p>
       <br/>
@@ -62,11 +62,11 @@ export const batch4Articles = [
       <br/>
       <ul class="list-disc pl-6 space-y-2 my-4 text-white/75">
         <li><strong>Full 15–21 day yard curing:</strong> Every solid block batch still rests on our Nelamangala curing yard under systematic water spraying until hydration settles and compressive strength reaches ~6 N/mm² approx.</li>
-        <li><strong>Honest counts and clean aggregates:</strong> The same rule Late Shri Jayanthi Lal Dhanji Lal Parasiya enforced at the Bhuj yard in 1975 applies on every dispatch slip today—no short counts, no muddy dust fillers, and no unscreened waste in block mixes.</li>
+        <li><strong>Honest counts and clean aggregates:</strong> The same rule Late Shri Jayanthi Lal Dhanji Lal Parasiya enforced at the Kutch Bhuj yard in 1975 applies on every dispatch slip today—no short counts, no muddy dust fillers, and no unscreened waste in block mixes.</li>
         <li><strong>Accountability from quarry to site gate:</strong> When a structural engineer calls our desk on 9513001155 about an ongoing pour or block drop, the people answering have walked the quarry benches, crusher screens, and curing bays themselves.</li>
       </ul>
       <br/>
-      <p>From a family timber and stone foundation in Bhuj in 1975 and 1986, through the iron frames of Shiv Shakthi Stone Crusher in 1998, to the hydraulic block lines of JELLY BRIICKS and Marutii Rocks today, the equipment has scaled up—but the standard at the yard gate has stayed unchanged. When builders drive into our Nelamangala yard, they still deal directly with a family team that checks rock faces, curing aisles, and outgoing counts personally before the gate opens.</p>
+      <p>From a family timber and stone foundation in Kutch Bhuj in 1975 and 1986, through the iron frames of Shiv Shakthi Stone Crusher in 1998, to the hydraulic block lines of JELLY BRIICKS and Marutii Rocks today, the equipment has scaled up—but the standard at the yard gate has stayed unchanged. When builders drive into our Nelamangala yard, they still deal directly with a family team that checks rock faces, curing aisles, and outgoing counts personally before the gate opens.</p>
     `,
   },
   {
@@ -698,7 +698,7 @@ export const batch4Articles = [
   },
   {
     id: 57,
-    title: 'Five Decades From Bhuj (1975) to Modern Block Manufacturing Under Marutii Group',
+    title: 'Five Decades From Kutch Bhuj (1975) to Modern Block Manufacturing Under Marutii Group',
     category: 'LOGISTICS & HERITAGE',
     date: 'OCT 22',
     image: '/assets/granite-quarry.jpg',
@@ -709,7 +709,7 @@ export const batch4Articles = [
       {
         src: '/assets/archival-quarry.jpg',
         label: 'FRAME 01 · 1975 & 1986 ROOTS',
-        caption: 'Family timber and stone enterprise established by Late Shri Jayanthi Lal Dhanji Lal Parasiya in Bhuj, Kutch.',
+        caption: 'Family timber and stone enterprise established by Late Shri Jayanthi Lal Dhanji Lal Parasiya in Kutch Bhuj.',
       },
       {
         src: '/assets/shiv-shakthi-crusher.jpg',
@@ -728,14 +728,14 @@ export const batch4Articles = [
       },
     ],
     excerpt:
-      'Tracing fifty years of the Parasiya family construction supply journey—from Late Shri Jayanthi Lal Dhanji Lal Parasiya in Bhuj (1975 & 1986) and Shiv Shakthi Stone Crusher (1998) to Marutii Rocks and JELLY BRIICKS.',
+      'Tracing fifty years of the Parasiya family construction supply journey—from Late Shri Jayanthi Lal Dhanji Lal Parasiya in Kutch Bhuj (1975 & 1986) and Shiv Shakthi Stone Crusher (1998) to Marutii Rocks and JELLY BRIICKS.',
     content: `
-      <p>Construction brands come and go with every real estate wave in Bengaluru, yet the yards that civil contractors trust with multi-year apartment schedules and family homes usually share one clear trait: multi-generational ownership of the primary materials they supply. Behind JELLY BRIICKS and Marutii Rocks stands a five-decade family story that started in 1975 in Bhuj, Kutch, and grew step by step into one of Nelamangala's dependable quarry, sand, and block manufacturing hubs.</p>
+      <p>Construction brands come and go with every real estate wave in Bengaluru, yet the yards that civil contractors trust with multi-year apartment schedules and family homes usually share one clear trait: multi-generational ownership of the primary materials they supply. Behind JELLY BRIICKS and Marutii Rocks stands a five-decade family story that started in 1975 in Kutch Bhuj, and grew step by step into one of Nelamangala's dependable quarry, sand, and block manufacturing hubs.</p>
       <br/>
       <p>Every major expansion across those fifty years happened for one practical reason: solving the exact supply bottleneck builders on active sites were battling at that moment—never chasing short-term trading margins.</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">1975 &amp; 1986: The Bhuj Foundation Under Late Shri Jayanthi Lal Dhanji Lal Parasiya</h3>
-      <p>In 1975, Late Shri Jayanthi Lal Dhanji Lal Parasiya began working in stone and construction materials in Bhuj, Gujarat, expanding into a dedicated timber and building supply enterprise in 1986. Running a timber and stone yard in Kutch taught the family early lessons in material discipline—separating seasoned structural timber cleanly from green stock, judging stone hardness by fresh fracture faces rather than outer dust, and standing personally behind every cartload dispatched to local masons.</p>
+      <h3 class="text-2xl font-display text-white my-6">1975 &amp; 1986: The Kutch Bhuj Foundation Under Late Shri Jayanthi Lal Dhanji Lal Parasiya</h3>
+      <p>In 1975, Late Shri Jayanthi Lal Dhanji Lal Parasiya began working in stone and construction materials in Kutch Bhuj, Gujarat, expanding into a dedicated timber and building supply enterprise in 1986. Running a timber and stone yard in Kutch Bhuj taught the family early lessons in material discipline—separating seasoned structural timber cleanly from green stock, judging stone hardness by fresh fracture faces rather than outer dust, and standing personally behind every cartload dispatched to local masons.</p>
       <br/>
       <p>Those practical habits—direct yard supervision, straightforward weighment, and repeat trust with local builders—travelled south with the family when Karnataka's industrial growth opened fresh demand on the outskirts of Bengaluru.</p>
       <br/>
@@ -765,7 +765,7 @@ export const batch4Articles = [
       <h3 class="text-2xl font-display text-white my-6">Carrying the Standard Forward Into the Next Generation</h3>
       <p>Technology in construction will keep shifting—automated batching displays, cleaner vertical impact crushers, digital quantity tools, and enclosed container logistics for lightweight AAC blocks. Yet the real test of any building material company stays completely physical: how straight the wall runs under a mason's plumb line, how tightly plaster grips five monsoons later, and whether a truck reaches the gate on the promised morning.</p>
       <br/>
-      <p>Five decades after Late Shri Jayanthi Lal Dhanji Lal Parasiya opened his first yard in Bhuj in 1975, the next generation still walks the Nelamangala curing bays every morning with one straightforward rule: send out stone, sand, and blocks we would trust on our own family homes.</p>
+      <p>Five decades after Late Shri Jayanthi Lal Dhanji Lal Parasiya opened his first yard in Kutch Bhuj in 1975, the next generation still walks the Nelamangala curing bays every morning with one straightforward rule: send out stone, sand, and blocks we would trust on our own family homes.</p>
     `,
   },
   {

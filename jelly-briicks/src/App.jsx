@@ -22,6 +22,7 @@ const TechnicalSpecs = lazy(() => import('./pages/TechnicalSpecs'));
 const Sustainability = lazy(() => import('./pages/Sustainability'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Manufacturing = lazy(() => import('./pages/Manufacturing'));
+const Simulator = lazy(() => import('./pages/Simulator'));
 const Estimator = lazy(() => import('./pages/Estimator'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 
@@ -69,6 +70,7 @@ function AnimatedRoutes({ ready }) {
           <Route path="/products" element={<PageWrapper><Products /></PageWrapper>} />
           <Route path="/products/:category/:id" element={<PageWrapper><ProductDetail /></PageWrapper>} />
           <Route path="/manufacturing" element={<PageWrapper><Manufacturing /></PageWrapper>} />
+          <Route path="/simulator" element={<PageWrapper><Simulator /></PageWrapper>} />
           <Route path="/quality" element={<PageWrapper><Manufacturing /></PageWrapper>} />
           <Route path="/estimator" element={<PageWrapper><Estimator /></PageWrapper>} />
           <Route path="/estimator/:mode" element={<PageWrapper><Estimator /></PageWrapper>} />

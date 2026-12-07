@@ -574,11 +574,11 @@ export const articlesIndex = [
   },
   {
     "id": 57,
-    "title": "Five Decades From Bhuj (1975) to Modern Block Manufacturing Under Marutii Group",
+    "title": "Five Decades From Kutch Bhuj (1975) to Modern Block Manufacturing Under Marutii Group",
     "category": "LOGISTICS & HERITAGE",
     "date": "OCT 22",
     "image": "/assets/granite-quarry.jpg",
-    "excerpt": "Tracing fifty years of the Parasiya family construction supply journey—from Late Shri Jayanthi Lal Dhanji Lal Parasiya in Bhuj (1975 & 1986) and Shiv Shakthi Stone Crusher (1998) to Marutii Rocks and JELLY BRIICKS.",
+    "excerpt": "Tracing fifty years of the Parasiya family construction supply journey—from Late Shri Jayanthi Lal Dhanji Lal Parasiya in Kutch Bhuj (1975 & 1986) and Shiv Shakthi Stone Crusher (1998) to Marutii Rocks and JELLY BRIICKS.",
     "batch": "batch4",
     "hasVideo": false,
     "hasReel": true
@@ -666,7 +666,7 @@ export const articlesIndex = [
     "category": "HERITAGE ARCHIVE · 1998",
     "date": "AUG 10",
     "image": "/assets/archival-quarry.jpg",
-    "excerpt": "Inside our 1998 Shiv Shakthi Stone Crusher heritage archive—tracing the Parasiya family journey from Bhuj, Kutch in 1975 and 1986 to Nelamangala crushing yards, Marutii Rocks, and Jelly Briicks.",
+    "excerpt": "Inside our 1998 Shiv Shakthi Stone Crusher heritage archive—tracing the Parasiya family journey from Kutch Bhuj in 1975 and 1986 to Nelamangala crushing yards, Marutii Rocks, and Jelly Briicks.",
     "batch": "batch4",
     "hasVideo": false,
     "hasReel": true

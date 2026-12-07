@@ -5,7 +5,7 @@ const journeyData = [
   {
     id: 'kutch',
     year: '1975',
-    location: 'BHUJ, KUTCH',
+    location: 'KUTCH BHUJ',
     title: 'THE BEGINNING',
     name: 'Late Shri Dhanji Lal Parasiya',
     type: 'STONE CRUSHER',

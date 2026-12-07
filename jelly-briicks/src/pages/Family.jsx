@@ -6,7 +6,7 @@ const familyData = [
     num: 'I',
     image: '/assets/dhanjilal-parasiya.jpg',
     imagePos: 'object-top',
-    yearLocation: '1975 — BHUJ, KUTCH',
+    yearLocation: '1975 — KUTCH BHUJ',
     name: 'Late Shri Dhanji Lal Parasiya',
     subtitle: 'STONE CRUSHER — THE BEGINNING',
   },

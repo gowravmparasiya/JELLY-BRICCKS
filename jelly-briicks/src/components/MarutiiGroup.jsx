@@ -42,17 +42,6 @@ const OWNED_BRANDS = [
     ctaHref: 'https://naavsochstudios.in',
     external: true,
   },
-  {
-    name: 'Antarr',
-    category: 'UPVC Windows & Doors',
-    description:
-      'Architectural UPVC window and door systems engineered for acoustic insulation, weather sealing, and clean contemporary framing across residential and commercial builds.',
-    logoType: 'image-light',
-    logoSrc: '/assets/antarr-logo.png',
-    ctaLabel: 'Visit antarr.net',
-    ctaHref: 'https://antarr.net',
-    external: true,
-  },
 ];
 
 export default function MarutiiGroup() {
@@ -75,7 +64,7 @@ export default function MarutiiGroup() {
             </div>
             <div className="lg:col-span-5">
               <p className="text-white/65 font-light text-base md:text-lg leading-relaxed">
-                Headquartered in Nelamangala, Bengaluru, Marutii Rocks integrates hard-rock quarrying, multi-stage crushing, construction sands, hydro-pressed solid cement blocks, AAC blocks, and allied architectural &amp; creative ventures under one accountable group.
+                Headquartered in Nelamangala, Bengaluru, Marutii Rocks integrates hard-rock quarrying, multi-stage crushing, construction sands, hydro-pressed solid cement blocks, AAC blocks, and allied creative ventures under one accountable group.
               </p>
             </div>
           </div>
@@ -114,11 +103,11 @@ export default function MarutiiGroup() {
               </h3>
             </div>
             <p className="text-xs md:text-sm text-white/50 font-light max-w-md">
-              Building materials, architectural fenestration, and creative studio ventures operating under the Marutii Rocks banner.
+              Building materials and creative studio ventures operating under the Marutii Rocks banner.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
             {OWNED_BRANDS.map((brand, idx) => (
               <motion.div
                 key={brand.name}

@@ -5,6 +5,7 @@ import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 import Magnetic from '../components/Magnetic';
 import ManufacturingJourney from '../components/ManufacturingJourney';
+import PlantSimulator from '../components/PlantSimulator';
 
 const STAGES = [
   { step: '01', name: 'Batching Plant', desc: 'Raw 6 mm aggregates, stone dust, and cement are loaded by JCB into multi-compartment weigh-bins for accurate batch measurement.' },
@@ -22,35 +23,59 @@ const STAGES = [
 const CRUSHER_STAGES = [
   {
     step: '01',
-    name: 'Quarry Mines',
-    tag: 'RAW ROCK EXTRACTION',
+    name: 'Extraction and Hauling',
+    tag: 'QUARRY FACE HAULAGE',
     img: '/assets/quarry-mines-overview.jpg',
     imgPos: 'object-center',
-    desc: 'Deep-bench hard rock excavation inside Nelamangala quarry pits after stripping away weathered surface soil and clay overburden.',
+    desc: 'Excavators and dumpers haul blasted rock from the quarry face to the crushing plant.',
   },
   {
     step: '02',
-    name: 'Controlled Blasting',
-    tag: 'BENCH FRAGMENTATION',
+    name: 'Feeding',
+    tag: 'HOPPER & VIBRATING FEEDER',
     img: '/assets/granite-quarry.jpg',
     imgPos: 'object-[center_68%]',
-    desc: 'Planned hole patterns and controlled bench blasting fracture solid rock seams into clean, uniform boulder sizes for tipper loading.',
+    desc: 'A hopper and vibrating feeder meter raw stones into the primary crusher at a steady rate.',
   },
   {
     step: '03',
-    name: 'Primary & Secondary Crushing',
-    tag: 'JAW · CONE · VSI CIRCUIT',
-    img: '/assets/crusher-conveyor-plant.jpg',
-    imgPos: 'object-[center_40%]',
-    desc: 'Heavy jaw crushers reduce mined boulders before choke-fed secondary cone crushers and VSI shapers produce compact, cubical grains.',
+    name: 'Primary Crushing',
+    tag: 'JAW / GYRATORY REDUCTION',
+    img: '/assets/shiv-shakthi-crusher.jpg',
+    imgPos: 'object-center',
+    desc: 'A jaw or gyratory crusher compresses large boulders into smaller fragments.',
   },
   {
     step: '04',
-    name: 'Vibratory Screening & Grading',
-    tag: '6MM · 12MM · 20MM · 40MM · M-SAND · P-SAND',
+    name: 'Secondary Crushing',
+    tag: 'CONE & IMPACTOR CIRCUIT',
+    img: '/assets/crusher-conveyor-plant.jpg',
+    imgPos: 'object-[center_40%]',
+    desc: 'Cone crushers or horizontal shaft impactors reduce stone size further and improve grain shape.',
+  },
+  {
+    step: '05',
+    name: 'Screening and Recirculation',
+    tag: 'MESH SORTING & RETURN LOOP',
     img: '/assets/crusher-screening-plant.jpg',
     imgPos: 'object-center',
-    desc: 'Multi-deck vibratory screens classify clean 6mm, 12mm, 20mm, and 40mm aggregates alongside graded M-Sand, P-Sand, and C-Sand.',
+    desc: 'Vibrating screens sort stones by mesh size and loop oversized pieces back to the crushers.',
+  },
+  {
+    step: '06',
+    name: 'Tertiary Crushing (Optional)',
+    tag: 'VERTICAL SHAFT IMPACTOR (VSI)',
+    img: '/assets/sand-crusher.jpg',
+    imgPos: 'object-center',
+    desc: 'Vertical shaft impactors (VSI) shape fine aggregates or produce manufactured sand (M-sand).',
+  },
+  {
+    step: '07',
+    name: 'Washing and Stockpiling',
+    tag: 'GRADED AGGREGATES & M-SAND BAYS',
+    img: '/assets/aggregates.png',
+    imgPos: 'object-center',
+    desc: 'Belt conveyors move graded aggregates and M-Sand into final stockpiles.',
   },
 ];
 
@@ -222,21 +247,29 @@ export default function Manufacturing() {
       {/* Crusher & Quarry Production Process */}
       <section className="px-6 md:px-20 py-20 border-b border-white/[0.06] bg-[#050505]">
         <div className="max-w-[1600px] mx-auto">
-          <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-4">
-            02 — CRUSHER &amp; AGGREGATE PRODUCTION PROCESS
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase">
+              02 — SEVEN-STAGE CRUSHER &amp; AGGREGATE PRODUCTION PROCESS
+            </div>
+            <Link
+              to="/simulator"
+              className="text-[10px] tracking-[0.2em] font-bold uppercase text-white/70 hover:text-jelly-rust transition-colors border-b border-white/15 hover:border-jelly-rust pb-0.5"
+            >
+              Launch Full Plant Simulator ↗
+            </Link>
           </div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <h2 className="font-display text-3xl md:text-5xl text-white">
-              From Quarry Mines to Calibrated Aggregates<span className="text-jelly-rust">.</span>
+              From Quarry Face to Calibrated Stockpiles<span className="text-jelly-rust">.</span>
             </h2>
             <p className="text-xs sm:text-sm text-white/55 font-light max-w-xl leading-relaxed">
-              Every block and concrete mix starts inside our hard-rock quarry and stone crushing circuit: Quarry Mines → Controlled Blasting → Primary &amp; Secondary Crushing → Vibratory Screening &amp; Grading (6mm, 12mm, 20mm, 40mm Aggregates &amp; M-Sand / P-Sand).
+              Every block and concrete mix relies on our 7-stage crushing circuit: Extraction and Hauling → Feeding → Primary Crushing → Secondary Crushing → Screening and Recirculation → Tertiary Crushing (VSI) → Washing and Stockpiling (6mm, 12mm, 20mm, 40mm &amp; M-Sand / P-Sand).
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-14">
-            {/* Step-by-Step Interactive Stages */}
-            <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+            {/* Step-by-Step Interactive 7 Stages */}
+            <div className="lg:col-span-6 flex flex-col justify-between gap-2.5">
               {CRUSHER_STAGES.map((stage, idx) => {
                 const isActive = activeCrusherStep === idx;
                 return (
@@ -244,20 +277,20 @@ export default function Manufacturing() {
                     key={stage.step}
                     type="button"
                     onClick={() => setActiveCrusherStep(idx)}
-                    className={`text-left glass rounded-2xl p-6 border transition-all duration-300 cursor-pointer ${
+                    className={`text-left glass rounded-xl p-4 sm:p-5 border transition-all duration-300 cursor-pointer ${
                       isActive
                         ? 'border-jelly-rust/60 bg-white/[0.05]'
                         : 'border-white/[0.06] hover:border-white/20 opacity-75 hover:opacity-100'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-3 mb-2">
+                    <div className="flex items-center justify-between gap-3 mb-1">
                       <span className="text-[10px] tracking-[0.22em] font-bold uppercase text-jelly-rust">
-                        STEP {stage.step} · {stage.tag}
+                        STAGE {stage.step} · {stage.tag}
                       </span>
                       <span className={`w-2 h-2 rounded-full ${isActive ? 'bg-jelly-rust' : 'bg-white/20'}`} />
                     </div>
-                    <h3 className="font-display text-2xl text-white mb-2">{stage.name}</h3>
-                    <p className="text-xs sm:text-sm text-white/60 font-light leading-relaxed">{stage.desc}</p>
+                    <h3 className="font-display text-xl sm:text-2xl text-white mb-1">{stage.name}</h3>
+                    <p className="text-xs text-white/60 font-light leading-relaxed">{stage.desc}</p>
                   </button>
                 );
               })}
@@ -265,7 +298,7 @@ export default function Manufacturing() {
 
             {/* Active Crusher Stage Showcase */}
             <div className="lg:col-span-6 glass rounded-2xl overflow-hidden border border-white/[0.08] flex flex-col">
-              <div className="relative aspect-[4/3] lg:flex-1 overflow-hidden bg-black/50">
+              <div className="relative aspect-[4/3] lg:flex-1 overflow-hidden bg-black/50 min-h-[320px]">
                 <img
                   src={CRUSHER_STAGES[activeCrusherStep].img}
                   alt={CRUSHER_STAGES[activeCrusherStep].name}
@@ -274,7 +307,7 @@ export default function Manufacturing() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5">
                   <div className="text-[10px] tracking-[0.24em] font-bold uppercase text-jelly-rust mb-1">
-                    STAGE {CRUSHER_STAGES[activeCrusherStep].step} / 04 · {CRUSHER_STAGES[activeCrusherStep].tag}
+                    STAGE {CRUSHER_STAGES[activeCrusherStep].step} / 07 · {CRUSHER_STAGES[activeCrusherStep].tag}
                   </div>
                   <div className="font-display text-2xl sm:text-3xl text-white">
                     {CRUSHER_STAGES[activeCrusherStep].name}
@@ -323,6 +356,9 @@ export default function Manufacturing() {
           </div>
         </div>
       </section>
+
+      {/* Embedded Interactive Plant Process Simulator */}
+      <PlantSimulator embedded />
 
       {/* Neutral Manufacturing Comparison */}
       <section className="px-6 md:px-20 py-20 border-b border-white/[0.06]">

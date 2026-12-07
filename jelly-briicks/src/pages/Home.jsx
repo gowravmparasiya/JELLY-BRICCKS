@@ -266,7 +266,7 @@ export default function Home({ ready = true }) {
   const heroOpacity = useTransform(scrollY, [0, 600], [1, 0]);
 
   const stats = [
-    { value: '50', suffix: '+', label: 'Years of Legacy', sub: 'Est. 1975, Bhuj Kutch' },
+    { value: '50', suffix: '+', label: 'Years of Legacy', sub: 'Est. 1975, Kutch Bhuj' },
     { value: '3', suffix: '', label: 'Generations', sub: 'Family craftsmanship' },
     { value: '4', suffix: '', label: 'Material Lines', sub: 'Solid Blocks · AAC · Aggregates · Sands' },
     { value: '100', suffix: 'K+', label: 'Tonnes Delivered', sub: 'Bengaluru Service Coverage' },

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import SplitText from './SplitText';
+import { WaterCuringHighlight, WaterDropletsCluster } from './WaterDroplets';
 
 const ecoData = [
   {
@@ -18,7 +19,13 @@ const ecoData = [
     title: 'WATER CURING DISCIPLINE',
     metric: '15–21d',
     metricLabel: 'WATER CURING',
-    description: 'Every batch of hydro-pressed solid cement blocks undergoes normal extended water curing — generally 15 days and up to 21 days depending on site conditions — for reliable strength before dispatch.'
+    hasWaterDroplets: true,
+    description: (
+      <>
+        Every batch of hydro-pressed solid cement blocks undergoes{' '}
+        <WaterCuringHighlight compact>normal extended water curing</WaterCuringHighlight> — generally 15 days and up to 21 days depending on site conditions — for reliable strength before dispatch.
+      </>
+    )
   }
 ];
 
@@ -51,8 +58,11 @@ export default function Sustainability() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.6, delay: idx * 0.12 }}
-              className="bg-white/[0.02] border border-white/[0.05] p-10 hover:bg-white/[0.04] transition-colors duration-500 rounded-2xl flex flex-col items-start"
+              className="relative bg-white/[0.02] border border-white/[0.05] p-10 hover:bg-white/[0.04] transition-colors duration-500 rounded-2xl flex flex-col items-start"
             >
+              {item.hasWaterDroplets && (
+                <WaterDropletsCluster className="absolute top-8 right-8 opacity-90" />
+              )}
               <div className="text-[9px] tracking-[0.3em] text-white/40 font-bold uppercase mb-10">
                 {item.title}
               </div>

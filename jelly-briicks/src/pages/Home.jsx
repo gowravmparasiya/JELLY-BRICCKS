@@ -7,9 +7,10 @@ import CountUp from '../components/CountUp';
 import Magnetic from '../components/Magnetic';
 import Sustainability from '../components/Sustainability';
 import SeoHead, { SITE_URL } from '../components/SeoHead';
+import { WaterCuringHighlight } from '../components/WaterDroplets';
 
 /* ─── Accordion ──────────────────────────────────────────────── */
-const AccordionItem = ({ title, content, idx }) => {
+const AccordionItem = ({ title, content, idx, waterAccent }) => {
   const [open, setOpen] = useState(idx === 0);
   return (
     <div className={`border-b transition-colors duration-300 ${open ? 'border-jelly-rust/40' : 'border-white/[0.06]'}`}>
@@ -19,7 +20,16 @@ const AccordionItem = ({ title, content, idx }) => {
             0{idx + 1}
           </span>
           <span className={`font-display text-2xl md:text-3xl transition-colors ${open ? 'text-white' : 'text-white/80 group-hover:text-jelly-rust'}`}>
-            {title}
+            {waterAccent ? (
+              <span className="inline-flex flex-wrap items-center gap-2">
+                <span>04 ·</span>
+                <WaterCuringHighlight className="text-xl md:text-2xl">
+                  Normal Open Water Curing (15–21 Days)
+                </WaterCuringHighlight>
+              </span>
+            ) : (
+              title
+            )}
           </span>
         </div>
         <motion.span
@@ -264,7 +274,7 @@ export default function Home({ ready = true }) {
 
   const materials = [
     { num: '01', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Cement Blocks (4", 6", 8")', description: 'Nominal 400×200mm concrete blocks (~6 N/mm² approx.) formed on automatic hydraulic presses from 6 mm aggregates and naturally water-cured 15–21 days.', img: '/assets/6-inch-solid-blocks.jpg', href: '/products?category=blocks' },
-    { num: '02', title: 'AAC BLOCKS', subtitle: 'Autoclaved Aerated Concrete Blocks (4", 6", 8")', description: 'Lightweight precision wire-cut 600×200mm white AAC blocks engineered for reduced structural dead-load and clean thin-bed jointing.', img: '/assets/aac-6inch.jpg', href: '/products?category=aac' },
+    { num: '02', title: 'AAC BLOCKS', subtitle: 'Autoclaved Aerated Concrete Blocks (4", 6", 8")', description: 'Lightweight precision wire-cut 600×200mm white AAC blocks engineered for reduced structural dead-load and clean thin-bed jointing.', img: '/assets/site-6inch-aac-blocks.jpg', href: '/products?category=aac' },
     { num: '03', title: 'AGGREGATES', subtitle: 'Crushed Stone Aggregates (6mm, 12mm, 20mm, 40mm)', description: 'Selected 6mm, 12mm, 20mm, and 40mm fractions supplied for block manufacturing, precast work, and specified concrete mixes.', img: '/assets/agg-20mm.jpg', href: '/products?category=aggregates' },
     { num: '04', title: 'SANDS', subtitle: 'M-Sand, P-Sand & C-Sand', description: 'Crushed rock construction sands graded for concrete batching, blockwork mortar, and wall plastering per project mix specs.', img: '/assets/sand-2.jpg', href: '/products?category=sand' },
   ];
@@ -273,7 +283,7 @@ export default function Home({ ready = true }) {
     { title: '01 · Material Selection & Mixing', content: 'Selected 6 mm aggregates, stone dust, and cement are proportioned and mixed uniformly with water before entering press moulds.' },
     { title: '02 · Automatic Hydraulic Pressing', content: 'Our solid cement blocks undergo controlled moulding and hydraulic compaction (~6 N/mm² approx.) for consistent nominal dimensions and defined edges.' },
     { title: '03 · Mechanical Handling', content: 'Forklifts and mechanical block grabbers move fresh cured-yard stacks methodically to protect edges during curing and staging.' },
-    { title: '04 · Normal Open Water Curing (15–21 Days)', content: 'Blocks undergo normal open water curing in outdoor curing yards — generally 15 days and up to 21 days depending on batch schedules and ambient weather.' },
+    { title: '04 · Normal Open Water Curing (15–21 Days)', waterAccent: true, content: 'Blocks undergo normal open water curing in outdoor curing yards — generally 15 days and up to 21 days depending on batch schedules and ambient weather.' },
   ];
 
   return (
@@ -317,7 +327,7 @@ export default function Home({ ready = true }) {
 
       {/* ── Hero ──────────────────────────────────────────────── */}
       <section className="relative w-full min-h-[100dvh] flex flex-col justify-between pb-0 overflow-hidden">
-        {/* Background with lightweight GPU parallax — Active granite quarry */}
+        {/* Background with lightweight GPU parallax — Active quarry */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.42 }}
@@ -396,7 +406,7 @@ export default function Home({ ready = true }) {
                 <span className="text-jelly-rust">◆</span>
                 <span>AAC Blocks (4" · 6" · 8")</span>
                 <span className="text-jelly-rust">◆</span>
-                <span>15–21 Days Normal Water Curing</span>
+                <WaterCuringHighlight compact>15–21 Days Normal Water Curing</WaterCuringHighlight>
                 <span className="text-jelly-rust">◆</span>
                 <span>6mm · 12mm · 20mm · 40mm Aggregates</span>
                 <span className="text-jelly-rust">◆</span>
@@ -421,7 +431,7 @@ export default function Home({ ready = true }) {
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7, delay: 0.15 }}
             className="text-xl text-white/60 leading-relaxed font-light lg:w-1/3"
           >
-            Our Nelamangala granite quarry is the stone origin behind our materials — crushed aggregates, construction sands, and hydro-pressed water-cured solid cement blocks coordinated from plant to Bengaluru sites.
+            Our Nelamangala quarry is the stone origin behind our materials — crushed aggregates, construction sands, and hydro-pressed water-cured solid cement blocks coordinated from plant to Bengaluru sites.
           </motion.p>
         </div>
       </section>
@@ -495,18 +505,19 @@ export default function Home({ ready = true }) {
               <SplitText delay={0.1}>of Strength</SplitText><span className="text-jelly-rust">.</span>
             </h2>
             <p className="text-white/60 font-light leading-relaxed mb-12 max-w-md">
-              From 6 mm aggregates and automatic hydraulic pressing to 15–21 day normal open water curing — every stage follows controlled plant practice.
+              From 6 mm aggregates and automatic hydraulic pressing to{' '}
+              <WaterCuringHighlight>15–21 day normal open water curing</WaterCuringHighlight> — every stage follows controlled plant practice.
             </p>
             <div className="relative">
               <ImageReveal
                 src="/assets/granite-quarry.jpg"
-                alt="Active granite quarry excavation and aggregate tipper loading at Marutii Rocks"
+                alt="Active quarry excavation and aggregate tipper loading at Marutii Rocks"
                 className="aspect-[4/3] rounded-2xl"
                 imgClassName="object-[center_68%]"
                 direction="up"
               />
               <span className="absolute bottom-4 left-4 z-30 text-[9px] tracking-[0.22em] font-bold uppercase px-3 py-1.5 rounded bg-black/80 border border-white/10 text-jelly-rust">
-                MINING ORIGIN · NELAMANGALA GRANITE QUARRY
+                MINING ORIGIN · NELAMANGALA QUARRY
               </span>
             </div>
           </div>

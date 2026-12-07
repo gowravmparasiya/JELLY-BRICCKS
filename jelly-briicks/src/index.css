@@ -85,9 +85,36 @@
   100% { transform: translateX(0); }
 }
 
+@keyframes water-drop-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(0, 3px, 0) scale(1.08); opacity: 1; }
+}
+
+@keyframes water-drop-cascade {
+  0% { transform: translate3d(0, -3px, 0) scale(0.9); opacity: 0; }
+  30% { opacity: 0.95; }
+  75% { opacity: 0.85; }
+  100% { transform: translate3d(0, 5px, 0) scale(1.04); opacity: 0; }
+}
+
+.animate-water-float {
+  animation: water-drop-float 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-water-cascade {
+  animation: water-drop-cascade 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glass-hover:hover {
     transform: none;
+  }
+  .animate-water-float,
+  .animate-water-cascade {
+    animation: none;
+    opacity: 0.85;
   }
 }
 

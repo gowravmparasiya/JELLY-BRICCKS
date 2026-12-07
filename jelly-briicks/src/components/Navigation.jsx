@@ -43,7 +43,7 @@ export default function Navigation() {
         
         {/* Logo */}
         <Link to="/" className="flex-shrink-0">
-          <img src="/assets/logo.png" alt="Jelly Briicks" className="w-28 sm:w-36 md:w-auto md:h-12 h-auto object-contain" />
+          <img src="/assets/logo.png" alt="Jelly Briicks" className="w-32 sm:w-40 md:w-auto md:h-14 h-auto object-contain rounded-[3px]" />
         </Link>
 
         {/* Desktop Links */}

@@ -10,10 +10,13 @@ const STAGES = [
   { step: '01', name: 'Batching Plant', desc: 'Raw 6 mm aggregates, stone dust, and cement are loaded by JCB into multi-compartment weigh-bins for accurate batch measurement.' },
   { step: '02', name: 'Conveyor Transfer', desc: 'Measured raw materials travel smoothly up an inclined belt conveyor directly into the mixer charging chute.' },
   { step: '03', name: 'Planetary Concrete Mixer', desc: 'Aggregates, stone dust, cement, and controlled water blend uniformly inside our planetary mixer.' },
-  { step: '04', name: 'Main Machine Hydraulic Press', desc: 'Automatic hydraulic-press rams punch and compact uniform 4", 6", and 8" solid cement blocks inside steel molds.' },
+  { step: '04', name: 'Main Machine Hydraulic Press', desc: 'Hydraulic Punch Ram compacts dense, uniform 4", 6", and 8" solid cement blocks inside precision steel molds.' },
   { step: '05', name: 'Forklift Transport to Curing', desc: 'Freshly formed green block pallets are picked up by forklift and transported smoothly to the water curing zone.' },
   { step: '06', name: 'Water Curing Yard', desc: 'Blocks undergo normal open water curing — generally 15 days and extended up to 21 days depending on site conditions.' },
   { step: '07', name: 'Final Dispatch Stacking', desc: 'Cured blocks are shifted to the dispatch side by forklift and arranged into tight, neat dispatch-ready cube bundles.' },
+  { step: '08', name: 'Truck Loading', desc: 'Forklifts load strapped cured cube bundles onto delivery vehicles at the dispatch bay ready for highway transit.' },
+  { step: '09', name: 'Site Arrival & Unloading', desc: 'Delivery trucks reach the project plot and unload cured block bundles cleanly onto ground skids near the build zone.' },
+  { step: '10', name: 'On-Site Stacking', desc: 'Blocks are stacked neatly beside and behind the building under construction for organized mason access and edge protection.' },
 ];
 
 const COMPARISON_ROWS = [
@@ -66,7 +69,7 @@ export default function Manufacturing() {
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
       <SeoHead
         title="Hydraulic Cement Block Manufacturing & Water Curing | Jelly Briicks Bengaluru"
-        description="Explore the 7-stage automated plant workflow from batching plant, conveyor, planetary mixer, and hydraulic press to forklift curing transfer, 15–21 day water curing, and final dispatch cube stacking at Jelly Briicks by Marutii Rocks in Nelamangala, Bengaluru."
+        description="Explore the 10-stage automated plant-to-site workflow from batching plant, conveyor, planetary mixer, and hydraulic press to 15–21 day water curing, truck loading, site arrival & unloading, and on-site stacking at Jelly Briicks by Marutii Rocks."
         keywords={[
           'hydraulic cement block manufacturing Bengaluru',
           'automatic hydraulic press solid blocks',
@@ -122,10 +125,10 @@ export default function Manufacturing() {
       {/* Interactive Scroll-Driven 3D Production Lifecycle */}
       <ManufacturingJourney />
 
-      {/* 7-Stage Manufacturing Process */}
+      {/* 10-Stage Plant-to-Site Workflow */}
       <section className="px-6 md:px-20 py-20 border-b border-white/[0.06]">
         <div className="text-[10px] tracking-[0.3em] text-white/45 font-bold uppercase mb-4">
-          01 — SEVEN-STAGE PLANT WORKFLOW
+          01 — TEN-STAGE PLANT TO SITE WORKFLOW
         </div>
         <h2 className="font-display text-4xl md:text-5xl text-white mb-12">
           Quality begins with the process<span className="text-jelly-rust">.</span>

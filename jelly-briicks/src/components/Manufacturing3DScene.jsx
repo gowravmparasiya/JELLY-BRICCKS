@@ -896,6 +896,264 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
       }
     }
 
+    // ── SHARED HELPERS FOR STAGE 08–10 (TRUCK & CURED BUNDLES) ────────────────────
+    const addCubeBundle = (parent, bx, by, bz, cols = 2, rows = 2, depth = 2) => {
+      const grp = new THREE.Group();
+      grp.position.set(bx, by, bz);
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          for (let d = 0; d < depth; d++) {
+            const blk = new THREE.Mesh(
+              bundleBlockA,
+              (r + c + d) % 3 === 0 ? greenBlockMat : curedBlockMat
+            );
+            blk.position.set(
+              (c - (cols - 1) / 2) * 0.468,
+              0.15 + r * 0.295,
+              (d - (depth - 1) / 2) * 0.295
+            );
+            blk.castShadow = true;
+            grp.add(blk);
+          }
+        }
+      }
+      parent.add(grp);
+      return grp;
+    };
+
+    const addDeliveryTruck = (parent, tx, facingRight = true) => {
+      const truck = new THREE.Group();
+      truck.position.set(tx, 0, 0);
+      if (!facingRight) truck.rotation.y = Math.PI;
+
+      const chassis = new THREE.Mesh(
+        trackGeo(new RoundedBoxGeometry(2.35, 0.16, 0.88, 2, 0.02)),
+        cabBodyMat
+      );
+      chassis.position.set(0.05, -0.78, 0);
+      truck.add(chassis);
+
+      const bed = new THREE.Mesh(
+        trackGeo(new RoundedBoxGeometry(1.52, 0.12, 1.12, 2, 0.02)),
+        frameSteelMat
+      );
+      bed.position.set(-0.35, -0.64, 0);
+      bed.castShadow = true;
+      bed.receiveShadow = true;
+      truck.add(bed);
+
+      const headboard = new THREE.Mesh(
+        trackGeo(new RoundedBoxGeometry(0.08, 0.56, 1.1, 2, 0.015)),
+        accentRustMat
+      );
+      headboard.position.set(0.38, -0.32, 0);
+      truck.add(headboard);
+
+      const cab = new THREE.Mesh(
+        trackGeo(new RoundedBoxGeometry(0.68, 0.72, 0.92, 2, 0.03)),
+        jcbAmberMat
+      );
+      cab.position.set(0.78, -0.34, 0);
+      cab.castShadow = true;
+      truck.add(cab);
+
+      const bumper = new THREE.Mesh(
+        trackGeo(new RoundedBoxGeometry(0.24, 0.34, 0.86, 2, 0.02)),
+        cabBodyMat
+      );
+      bumper.position.set(1.18, -0.53, 0);
+      truck.add(bumper);
+
+      const glass = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.06, 0.34, 0.76)),
+        windshieldMat
+      );
+      glass.position.set(1.12, -0.22, 0);
+      truck.add(glass);
+
+      [
+        [-0.78, -0.98, 0.46],
+        [-0.78, -0.98, -0.46],
+        [0.82, -0.98, 0.46],
+        [0.82, -0.98, -0.46],
+      ].forEach(([wx, wy, wz]) => addWheel(truck, wx, wy, wz));
+
+      parent.add(truck);
+      return truck;
+    };
+
+    // ── STAGE 08: TRUCK LOADING (FORKLIFT LOADING BUNDLES ONTO FLATBED TRUCK) ────
+    const stage8Group = new THREE.Group();
+    lineRoot.add(stage8Group);
+
+    const truckLoadPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(4.4, 0.18, 2.2, 2, 0.02)), frameSteelMat);
+    truckLoadPad.position.set(0, -1.25, 0);
+    truckLoadPad.receiveShadow = true;
+    stage8Group.add(truckLoadPad);
+
+    const loadingTruck = addDeliveryTruck(stage8Group, 0.68, true);
+    // Front bundle already seated at head of truck bed
+    addCubeBundle(loadingTruck, -0.02, -0.58, 0, 1, 2, 3);
+
+    const loadForkGroup = new THREE.Group();
+    stage8Group.add(loadForkGroup);
+
+    const lForkBody = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.06, 0.5, 0.76, 2, 0.04)), jcbAmberMat);
+    lForkBody.position.set(-1.35, -0.68, 0);
+    lForkBody.castShadow = true;
+    loadForkGroup.add(lForkBody);
+
+    const lForkCab = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.66, 0.6, 0.62)), cabBodyMat);
+    lForkCab.position.set(-1.35, -0.12, 0);
+    loadForkGroup.add(lForkCab);
+
+    [
+      [-1.67, -0.98, 0.4],
+      [-1.67, -0.98, -0.4],
+      [-0.99, -0.98, 0.4],
+      [-0.99, -0.98, -0.4],
+    ].forEach(([wx, wy, wz]) => addWheel(loadForkGroup, wx, wy, wz));
+
+    [-0.22, 0.22].forEach((mz) => {
+      const rail = new THREE.Mesh(mastGeo, chromeSteelMat);
+      rail.position.set(-0.74, -0.18, mz);
+      rail.castShadow = true;
+      loadForkGroup.add(rail);
+    });
+
+    const loadCarriage = new THREE.Group();
+    loadForkGroup.add(loadCarriage);
+
+    const lBackplate = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.08, 0.44, 0.66)), accentRustMat);
+    lBackplate.position.set(-0.66, 0, 0);
+    loadCarriage.add(lBackplate);
+
+    [-0.2, 0.2].forEach((tz) => {
+      const tine = new THREE.Mesh(tineGeo, chromeSteelMat);
+      tine.position.set(-0.18, -0.2, tz);
+      loadCarriage.add(tine);
+    });
+
+    addCubeBundle(loadCarriage, -0.16, -0.18, 0, 1, 2, 2);
+
+    // ── STAGE 09: SITE ARRIVAL & UNLOADING AT PROJECT PLOT ───────────────────────
+    const stage9Group = new THREE.Group();
+    lineRoot.add(stage9Group);
+
+    const arrivalPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(4.4, 0.18, 2.2, 2, 0.02)), palletMat);
+    arrivalPad.position.set(0, -1.25, 0);
+    arrivalPad.receiveShadow = true;
+    stage9Group.add(arrivalPad);
+
+    const siteTruck = addDeliveryTruck(stage9Group, -0.78, false);
+    addCubeBundle(siteTruck, -0.15, -0.58, 0, 2, 2, 2);
+
+    // Lowered steel unloading ramp off rear of truck + ground skids on right
+    const unloadRamp = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(0.75, 0.06, 0.96, 2, 0.01)), moldSteelMat);
+    unloadRamp.rotation.z = -0.38;
+    unloadRamp.position.set(0.28, -0.88, 0);
+    stage9Group.add(unloadRamp);
+
+    const siteSkid = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.15, 0.08, 1.35, 2, 0.015)), palletMat);
+    siteSkid.position.set(1.25, -1.12, 0);
+    stage9Group.add(siteSkid);
+    addCubeBundle(stage9Group, 1.4, -1.08, 0, 1, 3, 3);
+
+    // Unloaded active bundle transitioning smoothly from ramp onto site skid
+    const unloadStackGroup = new THREE.Group();
+    addCubeBundle(unloadStackGroup, 0, 0, 0, 1, 2, 2);
+    stage9Group.add(unloadStackGroup);
+
+    // ── STAGE 10: ON-SITE STACKING BESIDE & BEHIND BUILDING UNDER CONSTRUCTION ───
+    const stage10Group = new THREE.Group();
+    lineRoot.add(stage10Group);
+
+    const sitePlotPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(4.5, 0.18, 2.6, 2, 0.02)), palletMat);
+    sitePlotPad.position.set(0, -1.25, 0);
+    sitePlotPad.receiveShadow = true;
+    stage10Group.add(sitePlotPad);
+
+    // Building under construction (front-center-left: RCC columns, rebar starters, slab & blockwork walls)
+    const bldgGroup = new THREE.Group();
+    bldgGroup.position.set(-0.55, 0, 0.18);
+    stage10Group.add(bldgGroup);
+
+    const bldgPlinth = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.95, 0.14, 1.48, 2, 0.02)), frameSteelMat);
+    bldgPlinth.position.set(0, -1.09, 0);
+    bldgPlinth.receiveShadow = true;
+    bldgGroup.add(bldgPlinth);
+
+    const bldgColGeo = trackGeo(new THREE.BoxGeometry(0.14, 1.65, 0.14));
+    const rebarGeo = trackGeo(new THREE.CylinderGeometry(0.014, 0.014, 0.26, 6));
+    [
+      [-0.86, -0.62],
+      [0.86, -0.62],
+      [-0.86, 0.62],
+      [0.86, 0.62],
+    ].forEach(([cx, cz]) => {
+      const col = new THREE.Mesh(bldgColGeo, moldSteelMat);
+      col.position.set(cx, -0.2, cz);
+      col.castShadow = true;
+      bldgGroup.add(col);
+      [-0.03, 0.03].forEach((rx) => {
+        const rebar = new THREE.Mesh(rebarGeo, chromeSteelMat);
+        rebar.position.set(cx + rx, 0.72, cz);
+        bldgGroup.add(rebar);
+      });
+    });
+
+    // Block masonry infill walls inside the RCC frame
+    const wallCourseGeo = trackGeo(new RoundedBoxGeometry(0.36, 0.18, 0.14, 2, 0.01));
+    const sideWallCourseGeo = trackGeo(new RoundedBoxGeometry(0.14, 0.18, 0.34, 2, 0.01));
+    for (let wr = 0; wr < 5; wr++) {
+      for (let wc = 0; wc < 4; wc++) {
+        // Leave clean window bay on front wall right-center
+        if (wr >= 2 && wr <= 3 && wc >= 1 && wc <= 2) continue;
+        const wallBlk = new THREE.Mesh(wallCourseGeo, (wr + wc) % 2 === 0 ? curedBlockMat : greenBlockMat);
+        wallBlk.position.set(-0.56 + wc * 0.37, -0.92 + wr * 0.19, 0.62);
+        wallBlk.castShadow = true;
+        bldgGroup.add(wallBlk);
+      }
+      // Left side wall courses
+      for (let wz = 0; wz < 3; wz++) {
+        const sideBlk = new THREE.Mesh(
+          sideWallCourseGeo,
+          (wr + wz) % 2 === 0 ? greenBlockMat : curedBlockMat
+        );
+        sideBlk.position.set(-0.86, -0.92 + wr * 0.19, -0.36 + wz * 0.36);
+        bldgGroup.add(sideBlk);
+      }
+    }
+
+    // First-floor RCC slab + upper starter parapet courses
+    const upperSlab = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.98, 0.12, 1.5, 2, 0.02)), frameSteelMat);
+    upperSlab.position.set(0, 0.08, 0);
+    upperSlab.castShadow = true;
+    bldgGroup.add(upperSlab);
+
+    for (let uc = 0; uc < 3; uc++) {
+      const topBlk = new THREE.Mesh(wallCourseGeo, curedBlockMat);
+      topBlk.position.set(-0.5 + uc * 0.38, 0.24, 0.62);
+      bldgGroup.add(topBlk);
+    }
+
+    // Neat on-site block stack BESIDE the building under construction (right yard)
+    const sideStackPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.25, 0.06, 1.15, 2, 0.01)), frameSteelMat);
+    sideStackPad.position.set(1.22, -1.13, 0.26);
+    stage10Group.add(sideStackPad);
+    addCubeBundle(stage10Group, 1.22, -1.1, 0.26, 2, 3, 3);
+
+    // Neat on-site block stack BEHIND the building under construction (rear yard)
+    const rearStackPad = new THREE.Mesh(trackGeo(new RoundedBoxGeometry(1.65, 0.06, 0.72, 2, 0.01)), frameSteelMat);
+    rearStackPad.position.set(-0.35, -1.13, -0.88);
+    stage10Group.add(rearStackPad);
+    addCubeBundle(stage10Group, -0.35, -1.1, -0.88, 3, 2, 2);
+
+    // Brand rust highlight cap block on beside stack (resembling site stencil tag)
+    const stencilCapBlock = new THREE.Mesh(bundleBlockA, accentRustMat);
+    stencilCapBlock.position.set(1.22, -0.06, 0.56);
+    stage10Group.add(stencilCapBlock);
+
     const stages = [
       stage1Group,
       stage2Group,
@@ -904,6 +1162,9 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
       stage5Group,
       stage6Group,
       stage7Group,
+      stage8Group,
+      stage9Group,
+      stage10Group,
     ];
     // Clone materials per stage so fading inactive stages never mutates active stage opacity
     stages.forEach((grp) => isolateStageMaterials(grp, trackMat));
@@ -950,7 +1211,7 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
       // Stage 03: Planetary Mixer blades spin briskly in wet mix
       mixerRotor.rotation.y = t * 1.65;
 
-      // Stage 04: Brightly Lit High-Stroke Hydraulic Punching into 4 block cavities
+      // Stage 04: Brightly Lit High-Stroke Hydraulic Punching into precision steel molds
       const rawSin = Math.sin(t * 2.1);
       const punchCycle = Math.pow((rawSin + 1) * 0.5, 1.6);
       ramHeadGroup.position.y = -0.35 + punchCycle * 0.85;
@@ -978,6 +1239,23 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
       const stackPhase = (Math.sin(t * 1.1) + 1) * 0.5;
       dispatchForkGroup.position.x = -0.24 + stackPhase * 0.46;
       dispatchCarriage.position.y = -0.74 + Math.sin(stackPhase * Math.PI) * 0.64;
+
+      // Stage 08: Forklift lifts cube bundle and loads onto transport truck bed
+      const loadPhase = (Math.sin(t * 1.05) + 1) * 0.5;
+      loadForkGroup.position.x = -0.18 + loadPhase * 0.36;
+      loadCarriage.position.y = -0.68 + Math.sin(loadPhase * Math.PI * 0.62) * 0.34;
+
+      // Stage 09: Delivery truck arrives at site and unloads bundle onto ground skids
+      const arrivePhase = (Math.sin(t * 0.95) + 1) * 0.5;
+      siteTruck.position.x = -0.92 + Math.min(1, arrivePhase * 1.6) * 0.14;
+      unloadStackGroup.position.set(
+        -0.06 + arrivePhase * 0.96,
+        -0.56 - Math.pow(arrivePhase, 1.3) * 0.52,
+        0
+      );
+
+      // Stage 10: Gentle mason inspection rise on active stacked stencil cap
+      stencilCapBlock.position.y = -0.06 + ((Math.sin(t * 1.5) + 1) * 0.5) * 0.08;
 
       // Ambient idle turntable showcase sway
       const idleActive = !isDragging && t - lastInteractionTime > 1.8;
@@ -1031,7 +1309,7 @@ export default function Manufacturing3DScene({ activeStage = 0 }) {
     <div
       ref={mountRef}
       className="w-full h-full cursor-grab active:cursor-grabbing touch-pan-y"
-      aria-label="Interactive 3D 7-Stage Block Manufacturing Workflow Model"
+      aria-label="Interactive 3D 10-Stage Block Manufacturing and Site Delivery Workflow Model"
     />
   );
 }

@@ -32,8 +32,8 @@ const PRODUCTION_STAGES = [
     id: 'pressing',
     step: '04',
     name: '4. Main Machine Hydraulic Press',
-    subsystem: 'Hydraulic Punch Ram · 4-Cavity Mold',
-    badge: 'HYDRO-PRESS',
+    subsystem: 'Hydraulic Punch Ram',
+    badge: 'AUTOMATIC PRESS',
     desc: 'Mixed charge fills steel molds where high-pressure hydraulic rams punch and compact dense, uniform 4", 6" & 8" blocks.',
   },
   {
@@ -58,7 +58,31 @@ const PRODUCTION_STAGES = [
     name: '7. Final Dispatch Stacking',
     subsystem: 'Forklift Yard Stacking · Dispatch Cube Bundle',
     badge: 'DISPATCH BUNDLE',
-    desc: 'Cured blocks are shifted to the dispatch side by forklift and arranged into tight, neat interlocking cube bundles ready for Bengaluru sites.',
+    desc: 'Cured blocks are shifted to the dispatch side by forklift and arranged into tight, neat interlocking cube bundles ready for loading.',
+  },
+  {
+    id: 'truck-loading',
+    step: '08',
+    name: '8. Truck Loading',
+    subsystem: 'Flatbed Delivery Truck · Plant Bay Loading',
+    badge: 'TRUCK LOADING',
+    desc: 'Forklifts lift cured cube bundles onto delivery vehicles at the dispatch bay, strapped cleanly for transit across Bengaluru.',
+  },
+  {
+    id: 'site-arrival',
+    step: '09',
+    name: '9. Site Arrival & Unloading',
+    subsystem: 'Site Arrival · Plot Access & Unloading',
+    badge: 'SITE ARRIVAL',
+    desc: 'Trucks arrive directly at the construction plot and unload cured block stacks systematically onto timber skids near the work area.',
+  },
+  {
+    id: 'onsite-stacking',
+    step: '10',
+    name: '10. On-Site Stacking',
+    subsystem: 'Neatly Stacked Beside & Behind Build',
+    badge: 'ON-SITE STACKING',
+    desc: 'Blocks are stacked neatly beside and behind the building under construction for organized mason access and crisp edge protection.',
   },
 ];
 
@@ -90,9 +114,9 @@ export default function ManufacturingJourney() {
   const currentStage = PRODUCTION_STAGES[activeStage] || PRODUCTION_STAGES[0];
 
   return (
-    <section ref={containerRef} className="relative bg-[#030303] h-[420vh]">
+    <section ref={containerRef} className="relative bg-[#030303] h-[540vh]">
       <div className="sticky top-0 min-h-[100dvh] lg:h-[100dvh] w-full flex flex-col lg:flex-row items-center gap-5 lg:gap-12 px-6 md:px-16 lg:px-20 pt-24 pb-8 overflow-y-auto lg:overflow-hidden border-b border-white/[0.06]">
-        {/* Left: Real-Time WebGL 3D 7-Stage Plant Lifecycle */}
+        {/* Left: Real-Time WebGL 3D 10-Stage Plant-to-Site Lifecycle */}
         <div className="w-full lg:w-[54%] h-[290px] sm:h-[360px] lg:h-[68vh] shrink-0 relative rounded-2xl overflow-hidden glass border border-white/10 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_72%)]">
           {/* Top HUD */}
           <div className="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
@@ -111,7 +135,7 @@ export default function ManufacturingJourney() {
                   transition={{ duration: 0.2 }}
                   className="text-[10px] tracking-[0.22em] font-bold uppercase text-jelly-rust"
                 >
-                  STAGE {currentStage.step} / 07
+                  STAGE {currentStage.step} / 10
                 </motion.span>
               </AnimatePresence>
             </div>
@@ -194,7 +218,7 @@ export default function ManufacturingJourney() {
           </div>
         </div>
 
-        {/* Right: 8-Stage Real Plant Flow Controls */}
+        {/* Right: 10-Stage Plant-to-Site Flow Controls */}
         <div className="w-full lg:w-[46%] flex flex-col justify-center">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -203,17 +227,17 @@ export default function ManufacturingJourney() {
             transition={{ duration: 0.45 }}
             className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase mb-1.5"
           >
-            REAL PLANT WORKFLOW · BATCHING TO DISPATCH
+            REAL PLANT TO SITE WORKFLOW · BATCHING TO UNLOADING
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.05 }}
-            className="font-display text-3xl md:text-5xl text-white leading-tight mb-2"
+            className="font-display text-3xl md:text-4xl xl:text-5xl text-white leading-tight mb-2"
           >
             From Batching Plant <br />
-            <span className="italic text-white/50">to Ready Dispatch.</span>
+            <span className="italic text-white/50">to On-Site Stacking.</span>
           </motion.h2>
 
           <motion.p
@@ -221,9 +245,9 @@ export default function ManufacturingJourney() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-white/55 font-light leading-relaxed mb-3.5 max-w-lg text-xs sm:text-sm"
+            className="text-white/55 font-light leading-relaxed mb-3 max-w-lg text-xs"
           >
-            Scroll or click any stage to follow the complete sequence — Batching Plant → Conveyor → Planetary Mixer → Hydraulic Press → Forklift to Curing → Water Curing → Dispatch Bundle.
+            Scroll or click any stage to follow the complete sequence — Batching Plant → Conveyor → Mixer → Hydraulic Press → Curing → Dispatch → Truck Loading → Site Arrival &amp; Unloading → On-Site Stacking.
           </motion.p>
 
           <div className="flex flex-col gap-0.5 max-w-md">
@@ -234,7 +258,7 @@ export default function ManufacturingJourney() {
                   key={stage.id}
                   type="button"
                   onClick={() => scrollToStage(idx)}
-                  className={`relative text-left px-3.5 py-2 border-l-2 transition-colors duration-300 cursor-pointer ${
+                  className={`relative text-left px-3.5 py-1.5 border-l-2 transition-colors duration-300 cursor-pointer ${
                     isActive
                       ? 'border-transparent bg-white/[0.04]'
                       : 'border-white/[0.08] opacity-55 hover:opacity-90'

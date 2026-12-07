@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-white/[0.06]">
           {/* Brand */}
           <div>
-            <img src="/assets/logo.png" alt="Jelly Briicks" className="h-12 w-auto opacity-85 mb-6" />
+            <img src="/assets/logo.png" alt="Jelly Briicks" className="w-44 sm:w-52 h-auto rounded-md opacity-95 mb-6" />
             <div className="text-[10px] tracking-[0.28em] font-bold text-jelly-rust uppercase mb-3">
               WE BUILT THE BASE.
             </div>
@@ -26,15 +26,47 @@ export default function Footer() {
                 </a>
               </Magnetic>
             </div>
-            <div className="mt-2">
+            <div className="mt-3 flex flex-wrap items-center gap-3">
               <Magnetic>
                 <a
                   href="tel:+919513001155"
-                  className="text-xs tracking-[0.15em] font-bold text-white/60 hover:text-white transition-colors inline-block"
+                  aria-label="Call +91 95130 01155"
+                  className="inline-flex items-center gap-1.5 text-xs tracking-[0.12em] font-bold text-white/70 hover:text-white transition-colors"
                 >
-                  +91 95130 01155
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span>CALL · +91 95130 01155</span>
                 </a>
               </Magnetic>
+              <a
+                href="https://wa.me/919513001155"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp +91 95130 01155"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] tracking-[0.16em] font-bold text-emerald-300 hover:bg-emerald-500/25 hover:text-white transition-colors uppercase"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92a11.86 11.86 0 0 0-3.46-8.42zM12.06 21.8a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.63-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z" />
+                </svg>
+                <span>WHATSAPP</span>
+              </a>
             </div>
             <a
               href="https://www.instagram.com/jellybriicks?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="

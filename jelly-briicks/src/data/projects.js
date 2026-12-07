@@ -98,6 +98,34 @@ export const projectsData = [
     specsNote: 'Partner: DMY Constructions Pvt. Ltd. · Hydro-pressed solid cement blocks (~6 N/mm² approx.)',
   },
   {
+    id: 'lekkanahalli-farmhouse-kunigal-road-nelamangala',
+    featured: false,
+    category: 'Residential',
+    location: 'Lekkanahalli, Kunigal Road, Nelamangala',
+    title: 'Farmhouse Residence — Lekkanahalli, Kunigal Road, Nelamangala',
+    materials: [
+      '6" AAC Blocks (600 × 200 × 150 mm)',
+      '6" Hydro-Pressed Solid Cement Blocks (400 × 200 × 150 mm)',
+    ],
+    summary:
+      'Combined structural blockwork supply for an independent farmhouse residence at Lekkanahalli off Kunigal Road in Nelamangala — delivering 6-inch lightweight AAC blocks alongside 6-inch hydro-pressed water-cured solid cement blocks by tractor trailer directly to the rural site.',
+    images: [
+      {
+        src: '/assets/journal-residential-build.jpg',
+        label: 'Farmhouse Structure (6" AAC & Solid Blocks)',
+      },
+      {
+        src: '/assets/journal-delivery-truck.jpg',
+        label: '6" Solid Blocks — Tractor Site Delivery',
+      },
+      {
+        src: '/assets/site-6inch-aac-blocks.jpg',
+        label: '6" AAC Block Batch Delivered',
+      },
+    ],
+    specsNote: 'AAC-06 & SCB-06 · 15–21 days cured · Tractor-trailer rural site dispatch',
+  },
+  {
     id: 'long-distance-6inch-aac-dispatch',
     featured: false,
     category: 'Container Dispatch',

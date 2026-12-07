@@ -5,7 +5,7 @@ import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 import { projectsData } from '../data/projects';
 
-const CATEGORY_TABS = ['All Projects', 'Sports & Commercial', 'Container Dispatch', 'Industrial', 'Residential'];
+const CATEGORY_TABS = ['All Projects', 'Sports & Commercial', 'Commercial & Mixed', 'Container Dispatch', 'Industrial', 'Residential'];
 
 function ProjectCard({ project, idx }) {
   const [imgIdx, setImgIdx] = useState(0);
@@ -48,7 +48,7 @@ function ProjectCard({ project, idx }) {
                 <span className="text-[9px] tracking-[0.16em] font-bold uppercase px-2.5 py-1 rounded bg-black/80 border border-white/15 text-white/85">
                   {currentImg.label}
                 </span>
-                <div className="flex gap-1.5">
+                <div className="flex gap-1.5 bg-black/80 backdrop-blur-md border border-white/25 p-1 rounded-md shadow-lg">
                   {project.images.map((img, i) => (
                     <button
                       key={img.src}
@@ -154,7 +154,7 @@ export default function Projects() {
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
       <SeoHead
         title="All Projects — Match Day New Court Pool, Industrial & Residential Sites | Jelly Briicks"
-        description="Explore completed and ongoing site deliveries from Jelly Briicks by Marutii Rocks, including the Nelamangala Match Day New Court Semi-Olympic swimming pool (4-inch solid blocks) and surrounding rooms (6-inch solid blocks) near BGS College."
+        description="Explore completed and ongoing site deliveries from Jelly Briicks by Marutii Rocks, including the Nelamangala Match Day New Court Semi-Olympic swimming pool, DMY Construction Company (Nelamangala T B Road), and DMY Site opposite BGS College."
         keywords={[
           'Nelamangala Match Day New Court swimming pool blocks',
           'BGS College Nelamangala construction blocks',

@@ -973,5 +973,136 @@ export const batch4Articles = [
       <p>Walk the top scaffolding lifts one final time with your painter and waterproofing supervisor before dismantling exterior poles. Confirm every parapet drip groove, rain-water spout collar, and window perimeter silicone bead is neatly sealed. Sound hydro-pressed solid blockwork and clean P-Sand plaster deserve a crisp exterior coat that survives many Bengaluru monsoons—and taking one patient week of post-rain inspection ensures your finish stays bonded cleanly from day one.</p>
     `,
   },
+  {
+    id: 61,
+    title: 'Mixed-Block Supply With DMY Constructions on T B Road, Nelamangala',
+    category: 'PROJECT CASE STUDY',
+    date: 'DEC 07',
+    clientName: 'DMY Constructions Pvt. Ltd.',
+    clientLogo: '/assets/dmy-logo.svg',
+    clientUrl: 'https://www.dmygroup.in',
+    image: '/assets/dmy-tb-road-aac-4inch-6inch.jpg',
+    secondaryImage: '/assets/dmy-tb-road-solid-6inch.jpg',
+    secondaryCaption:
+      'Stacked 6-inch solid cement blocks beside branded 4-inch & 6-inch wire-cut AAC stacks on the T B Road paved apron for DMY Constructions.',
+    videoTitle: 'SITE CASE STUDY REEL · DMY CONSTRUCTIONS (T B ROAD, NELAMANGALA)',
+    reelFrames: [
+      {
+        src: '/assets/dmy-tb-road-aac-4inch-6inch.jpg',
+        label: '01 · MIXED WALL STACK',
+        caption: 'Branded Jelly Briicks 4-inch & 6-inch AAC blocks stacked alongside 6-inch solid blocks on T B Road.',
+      },
+      {
+        src: '/assets/dmy-tb-road-aac-tractor.jpg',
+        label: '02 · TRACTOR AAC DROP',
+        caption: 'Precision wire-cut AAC batches delivered smoothly onto tight urban paver lanes by tractor trailer.',
+      },
+      {
+        src: '/assets/dmy-tb-road-solid-6inch.jpg',
+        label: '03 · 6-INCH SOLID BLOCKS',
+        caption: '15–21 day water-cured 6-inch solid concrete blocks staged neatly beside coarse aggregate heaps.',
+      },
+      {
+        src: '/assets/site-6inch-aac-blocks.jpg',
+        label: '04 · CLEAN APRON STAGING',
+        caption: 'Sorted block stacks positioned flush against perimeter railings to keep neighborhood lanes open.',
+      },
+    ],
+    excerpt:
+      'Project case study on DMY Constructions (dmygroup.in) along T B Road, Nelamangala—pairing 4" AAC partitions, 6" AAC upper framing walls, and 6" hydro-pressed solid blocks cleanly on a compact town frontage.',
+    content: `
+      <p>Active residential and commercial builds along T B Road inside Nelamangala town share an everyday site puzzle: tight interlocking-paver frontages bordered immediately by occupied neighboring homes, overhead utility lines, and brisk town traffic. Dropping four thousand mixed masonry blocks onto a crowded lane without choking driveways calls for clean wall planning and tightly choreographed batch deliveries.</p>
+      <br/>
+      <p>Working directly alongside Bengaluru turnkey contractor <strong>DMY Constructions Pvt. Ltd.</strong> (<a href="https://www.dmygroup.in" target="_blank" rel="noopener noreferrer" class="text-jelly-rust underline hover:text-white">www.dmygroup.in</a>), Jelly Briicks supplied a mixed-material schedule tailored around room loads and frontage access: <strong>4-inch AAC blocks</strong> (600 × 200 × 100 mm), <strong>6-inch AAC blocks</strong> (600 × 200 × 150 mm), and cured <strong>6-inch solid cement blocks</strong> (400 × 200 × 150 mm).</p>
+      <br/>
+      <h3 class="text-2xl font-display text-white my-6">Why Mixed 6" Solid &amp; 4"/6" AAC Specifications Fit Turnkey Builds</h3>
+      <p>As a full-scope residential and commercial engineering firm handling planning, structural execution, smart automation, and turnkey finishing out of Vidyaranyapura and across North Bengaluru, DMY Constructions separates wall specifications carefully rather than ordering a single heavy block size across an entire structure:</p>
+      <ul class="list-disc pl-6 space-y-2 my-4 text-white/75">
+        <li><strong>6-Inch Hydro-Pressed Solid Cement Blocks (~6 N/mm² approx.):</strong> Positioned cleanly where wet conditions, heavy door holdfast anchors, plumbing risers, and lower-level mechanical durability take priority. Every solid unit supplied from our Nelamangala press line arrives after 15 to 21 days of normal open water curing so early concrete shrinkage finishes inside our yard rather than behind site plaster.</li>
+        <li><strong>6-Inch Wire-Cut AAC Blocks (600 × 200 × 150 mm):</strong> Deployed across framed exterior bays and principal upper infill spans to trim dead structural weight on columns and slabs while cutting afternoon thermal heat transfer into occupied living floors.</li>
+        <li><strong>4-Inch Wire-Cut AAC Blocks (600 × 200 × 100 mm):</strong> Used strictly for clean internal partitions, wardrobe wings, and utility screens—maximizing net usable carpet area inside room interiors while supporting straight 3–4 mm thin-bed block-joining adhesive courses.</li>
+      </ul>
+      <br/>
+      <h3 class="text-2xl font-display text-white my-6">Tractor Trailer Agility &amp; Zero-Obstruction Street Staging</h3>
+      <p>Notice closely in the T B Road site photos how narrow town lanes behave during daytime hours. Oversized highway tippers struggle to clear tight corner radii or lift dump rams under residential overhead service cables. Dispatching 4-inch and 6-inch AAC loads neatly stacked on low-bed tractor trailers allowed drivers to position loads cleanly right beside DMY Construction's paved frontage.</p>
+      <br/>
+      <p>Instead of dumping blocks into a chaotic gravel heap, offloading crews hand-passed units smoothly into tight vertical stacks flush against the front compound grill—separating dense grey 6-inch solid cement blocks from white/light-grey Jelly Briicks branded AAC batches while leaving vehicle lane clearance intact for residents and coarse granite aggregate deliveries nearby.</p>
+      <br/>
+      <h3 class="text-2xl font-display text-white my-6">Field Quality Discipline Between Solid &amp; AAC Crews</h3>
+      <p>Mixing dense hydraulic cement blocks and lightweight aerated concrete blocks on the same active project works smoothly when supervisors separate laying consumables clearly per zone:</p>
+      <ul class="list-disc pl-6 space-y-2 my-4 text-white/75">
+        <li><strong>Mortar separation:</strong> Masons kept clean 8–10 mm graded M-Sand / C-Sand cement mortar strictly for 6-inch solid cement block courses, switching neatly to 3–4 mm notched-trowel thin-bed polymer adhesive on wire-cut 4-inch and 6-inch AAC rows after a coarse 1:4 cement leveling course on the slab.</li>
+        <li><strong>Junction reinforcement:</strong> Continuous horizontal concrete sill coping bands and column wall-ties kept mixed infill spans straight without column-edge hairline cracks.</li>
+        <li><strong>Moisture prep awareness:</strong> Mature 15–21 day solid concrete blocks took light pre-wetting ahead of bedding, whereas dry T B Road AAC lots stayed stacked vertically off ground splash, brushed clean of cutting dust prior to adhesive spreading.</li>
+      </ul>
+      <br/>
+      <h3 class="text-2xl font-display text-white my-6">Project Takeaway With DMY Constructions</h3>
+      <p>Matching 6-inch hydro-pressed solid strength in wet and heavy structural zones with fast, lightweight 4-inch and 6-inch AAC upper partitions helped DMY Constructions keep floor framing weight low, interior carpet width open, and T B Road frontage logistics tidy from first offload through plaster readiness. Learn more about the partner contractor at <a href="https://www.dmygroup.in" target="_blank" rel="noopener noreferrer" class="text-jelly-rust underline hover:text-white">dmygroup.in</a>, or run your mixed Solid + AAC quantities directly inside <strong>JELLY ESTIMATE</strong>.</p>
+    `,
+  },
+  {
+    id: 62,
+    title: 'Foundation & Plinth Block Supply for DMY Constructions Opposite BGS College, Nelamangala',
+    category: 'PROJECT CASE STUDY',
+    date: 'DEC 07',
+    clientName: 'DMY Constructions Pvt. Ltd.',
+    clientLogo: '/assets/dmy-logo.svg',
+    clientUrl: 'https://www.dmygroup.in',
+    image: '/assets/dmy-bgs-opposite-tractor.jpg',
+    secondaryImage: '/assets/dmy-bgs-opposite-site.jpg',
+    secondaryCaption:
+      'Branded Jelly Briicks (9513001155) solid cement blocks neatly stacked between active RCC column rebar cages opposite BGS College, Nelamangala.',
+    videoTitle: 'SITE CASE STUDY REEL · DMY SITE OPPOSITE BGS COLLEGE',
+    reelFrames: [
+      {
+        src: '/assets/dmy-bgs-opposite-tractor.jpg',
+        label: '01 · OPP. BGS ARRIVAL',
+        caption: 'Fully loaded tractor trailer carrying cured solid cement blocks positioned right opposite BGS College campus.',
+      },
+      {
+        src: '/assets/dmy-bgs-opposite-site.jpg',
+        label: '02 · COLUMN FOOTING STAGING',
+        caption: 'Branded solid cement blocks neatly lined beside vertical RCC column cages for quick masonry mobilization.',
+      },
+      {
+        src: '/assets/journal-forklift-loading.jpg',
+        label: '03 · PLANT CURING AISLES',
+        caption: 'Forklift handling inside Jelly Briicks Nelamangala yard after 15–21 day open water curing.',
+      },
+      {
+        src: '/assets/house-solid-blocks.jpg',
+        label: '04 · PLINTH & WALLING',
+        caption: 'Uniform solid concrete walling ready for ground plinth beams and multi-storey framing.',
+      },
+    ],
+    excerpt:
+      'Case study covering cured hydro-pressed solid cement block deliveries to DMY Constructions (dmygroup.in) directly opposite BGS College in Nelamangala—from open footing staging to plinth masonry discipline.',
+    content: `
+      <p>Directly opposite the BGS College campus stretch in Nelamangala, rapid institutional and residential growth has turned open suburban plots into busy active construction grids. Yet open foundation-stage sites present their own distinct logistics hurdles compared with paved town lanes: deep open footing trenches, red earth spoil mounds, exposed vertical column steel starters, and soft unpaved site tracks after rain.</p>
+      <br/>
+      <p>For <strong>DMY Constructions Pvt. Ltd.</strong> (<a href="https://www.dmygroup.in" target="_blank" rel="noopener noreferrer" class="text-jelly-rust underline hover:text-white">www.dmygroup.in</a>) executing structural civil works opposite BGS College, Jelly Briicks delivered hydro-pressed <strong>Solid Cement Blocks</strong> engineered cleanly for heavy substructure, plinth, and ground-level masonry right beside newly raised column reinforcement cages.</p>
+      <br/>
+      <h3 class="text-2xl font-display text-white my-6">Why Hydro-Pressed Solid Cement Blocks Fit Active Open Plots</h3>
+      <p>When a building is still coming out of footing pits—before protective concrete slabs or perimeter compound walls exist—lower wall masonry handles tough exposure. Soil backfill dampness, construction wheelbarrow knocks, ground splash during monsoon showers, and heavy plinth loads demand dense stone-aggregate concrete rather than porous fragile bricks:</p>
+      <ul class="list-disc pl-6 space-y-2 my-4 text-white/75">
+        <li><strong>6 mm Granite Skeleton &amp; Hydraulic Compaction:</strong> Compacted in automatic hydraulic presses using hard-rock 6 mm baby jelly, clean stone dust, and Portland cement, Jelly Briicks solid blocks reach dependable ~6 N/mm² approx. strength across crisp rectangular profiles.</li>
+        <li><strong>15–21 Days Open Water Curing Before Dispatch:</strong> Leaving freshly pressed blocks under scheduled yard sprinkling for 15 to 21 days ensures hydration completes and drying shrinkage stabilizes before blocks ever step onto ground footing courses.</li>
+        <li><strong>Zero Hollow Core Water Trap:</strong> Along plinth walls and ground perimeter bays exposed to soil splash, 100% solid concrete mass eliminates internal moisture pockets.</li>
+      </ul>
+      <br/>
+      <h3 class="text-2xl font-display text-white my-6">Staging Safely Around Footings &amp; Rebar Cages</h3>
+      <p>Inspecting the BGS College site photographs reveals smart field staging that keeps ground crews productive without blocking carpenters tying column steel:</p>
+      <ul class="list-disc pl-6 space-y-2 my-4 text-white/75">
+        <li><strong>Tractor-trailer access across unpaved red earth:</strong> Unlike heavy multi-axle highway flatbeds that bog down near soft excavated margins, tractor trailers maneuver smoothly into firm track zones right beside the active footing bays.</li>
+        <li><strong>Keeping stacks clear of footing pit lips:</strong> Notice how branded Jelly Briicks stacks sit firmly on stable level earth back from open excavation edges—preventing heavy block surcharge from collapsing vertical trench banks while still keeping carrying distance under five metres for masons.</li>
+        <li><strong>Clear site branding &amp; batch traceability:</strong> Every dispatched batch arrives clearly stenciled (JELLY BRIICKS · 9513001155) and countable per stack row so site engineers verify landed quantity cleanly at unloading.</li>
+      </ul>
+      <br/>
+      <h3 class="text-2xl font-display text-white my-6">Preparing Plinth Courses &amp; First-Lift Bedding</h3>
+      <p>As column concrete cures and ground plinth beams are stripped, DMY Construction's site masons prepare solid cement blocks cleanly: sweeping red soil grit off bottom courses, applying a continuous damp-proof bitumen or polymer course atop the concrete plinth beam, and setting blocks tightly inside 10 mm M-Sand / C-Sand cement mortar joints with staggered vertical bonds. Representative batch test logs remain available directly on request for project engineering records.</p>
+      <br/>
+      <p>Working alongside dedicated engineering contractors like <strong>DMY Constructions Pvt. Ltd.</strong> (<a href="https://www.dmygroup.in" target="_blank" rel="noopener noreferrer" class="text-jelly-rust underline hover:text-white">dmygroup.in</a>) across multiple Nelamangala projects reflects our simple plant rule: dependable curing, punctual tractor or tipper dispatch, and straight material specs from footing pit to parapet. Planning a Nelamangala or North Bengaluru build? Calculate required block counts inside <strong>JELLY ESTIMATE</strong> or call <strong>9513001155</strong> directly.</p>
+    `,
+  },
 ];
 

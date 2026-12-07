@@ -100,6 +100,40 @@ function ProjectCard({ project, idx }) {
               {project.summary}
             </p>
 
+            {project.client && (
+              <div className="mb-6 flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.08]">
+                <div className="flex items-center gap-3 min-w-0">
+                  {project.clientLogo && (
+                    <img
+                      src={project.clientLogo}
+                      alt={`${project.client} logo`}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-10 h-10 rounded-lg object-contain bg-white p-0.5 shrink-0"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <div className="text-[8px] tracking-[0.2em] font-bold uppercase text-white/45">
+                      PROJECT PARTNER
+                    </div>
+                    <div className="text-xs font-semibold text-white truncate">
+                      {project.client}
+                    </div>
+                  </div>
+                </div>
+                {project.clientUrl && (
+                  <a
+                    href={project.clientUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[9px] tracking-[0.18em] font-bold uppercase text-jelly-rust hover:text-white transition-colors shrink-0"
+                  >
+                    WEBSITE ↗
+                  </a>
+                )}
+              </div>
+            )}
+
             <div className="mb-6">
               <div className="text-[10px] tracking-[0.2em] font-bold uppercase text-jelly-rust mb-2.5">
                 MATERIALS SUPPLIED
@@ -127,7 +161,7 @@ function ProjectCard({ project, idx }) {
                 to={`/journal/${project.journalArticleId}`}
                 className="inline-flex items-center gap-2 text-[10px] tracking-[0.2em] font-bold uppercase text-white bg-jelly-rust px-4 py-2.5 rounded-lg hover:bg-white hover:text-black transition-colors"
               >
-                READ FIELD REPORT (5 MIN) <span>→</span>
+                READ CASE STUDY <span>→</span>
               </Link>
             )}
             <Link

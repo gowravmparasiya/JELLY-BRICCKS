@@ -430,6 +430,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
+  <url>
+    <loc>https://jelly-briccks.vercel.app/journal/61</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://jelly-briccks.vercel.app/journal/62</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
   <!-- Legal -->
   <url>
     <loc>https://jelly-briccks.vercel.app/privacy-policy</loc>

@@ -1,0 +1,9 @@
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DMY Constructions Pvt. Ltd. Logo">
+  <rect width="500" height="500" rx="56" fill="#FFFFFF" />
+  <circle cx="150" cy="250" r="80" fill="#F9A825" />
+  <path d="M220 200 L250 180 V250 H220 Z" fill="#1A1A1A" />
+  <path d="M255 150 L285 130 V250 H255 Z" fill="#1A1A1A" />
+  <path d="M290 100 L320 80 V250 H290 Z" fill="#1A1A1A" />
+  <text x="110" y="320" font-family="Montserrat, Arial, sans-serif" font-size="112" font-weight="800" fill="#000000" letter-spacing="-2">DMY</text>
+  <text x="112" y="362" font-family="Montserrat, Arial, sans-serif" font-size="34" font-weight="900" fill="#000000" letter-spacing="22">GROUP</text>
+</svg>

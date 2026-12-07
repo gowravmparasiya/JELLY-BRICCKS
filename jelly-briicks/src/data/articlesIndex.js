@@ -1,4 +1,4 @@
-// Auto-generated lightweight index for all 60 Journal articles (keeps /journal bundle tiny)
+// Auto-generated lightweight index for all 62 Journal articles (keeps /journal bundle tiny)
 export const articlesIndex = [
   {
     "id": 7,
@@ -9,6 +9,28 @@ export const articlesIndex = [
     "excerpt": "A closer look at how 4-inch hydro-pressed solid cement blocks lined the semi-Olympic swimming pool basin while 6-inch solid blocks formed the surrounding rooms at Match Day New Court in Nelamangala.",
     "batch": "article7",
     "hasVideo": true,
+    "hasReel": true
+  },
+  {
+    "id": 61,
+    "title": "Mixed-Block Supply With DMY Constructions on T B Road, Nelamangala",
+    "category": "PROJECT CASE STUDY",
+    "date": "DEC 07",
+    "image": "/assets/dmy-tb-road-aac-4inch-6inch.jpg",
+    "excerpt": "Project case study on DMY Constructions (dmygroup.in) along T B Road, Nelamangala—pairing 4\" AAC partitions, 6\" AAC upper framing walls, and 6\" hydro-pressed solid blocks cleanly on a compact town frontage.",
+    "batch": "batch4",
+    "hasVideo": false,
+    "hasReel": true
+  },
+  {
+    "id": 62,
+    "title": "Foundation & Plinth Block Supply for DMY Constructions Opposite BGS College, Nelamangala",
+    "category": "PROJECT CASE STUDY",
+    "date": "DEC 07",
+    "image": "/assets/dmy-bgs-opposite-tractor.jpg",
+    "excerpt": "Case study covering cured hydro-pressed solid cement block deliveries to DMY Constructions (dmygroup.in) directly opposite BGS College in Nelamangala—from open footing staging to plinth masonry discipline.",
+    "batch": "batch4",
+    "hasVideo": false,
     "hasReel": true
   },
   {

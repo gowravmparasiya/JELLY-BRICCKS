@@ -122,9 +122,41 @@ export default function Article() {
           ← BACK TO JOURNAL
         </Link>
 
-        <p className="text-xl md:text-2xl font-light text-white/85 italic mb-12 leading-relaxed border-l-2 border-jelly-rust pl-6">
+        <p className="text-xl md:text-2xl font-light text-white/85 italic mb-10 leading-relaxed border-l-2 border-jelly-rust pl-6">
           {meta.excerpt}
         </p>
+
+        {(article.clientName || article.clientUrl) && (
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
+            <div className="flex items-center gap-4 min-w-0">
+              {article.clientLogo && (
+                <img
+                  src={article.clientLogo}
+                  alt={`${article.clientName || 'Project Partner'} logo`}
+                  className="w-12 h-12 rounded-xl object-contain bg-white p-0.5 shrink-0"
+                />
+              )}
+              <div className="min-w-0">
+                <div className="text-[9px] tracking-[0.24em] font-bold uppercase text-jelly-rust mb-0.5">
+                  PROJECT PARTNER
+                </div>
+                <div className="font-display text-xl sm:text-2xl text-white truncate">
+                  {article.clientName}
+                </div>
+              </div>
+            </div>
+            {article.clientUrl && (
+              <a
+                href={article.clientUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-lg border border-white/15 text-[10px] tracking-[0.2em] font-bold uppercase text-white/85 hover:border-jelly-rust hover:text-jelly-rust transition-colors shrink-0"
+              >
+                VISIT DMYGROUP.IN ↗
+              </a>
+            )}
+          </div>
+        )}
 
         {/* Uploaded Site Video */}
         {article.video && (

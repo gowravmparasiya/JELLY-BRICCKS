@@ -54,7 +54,7 @@ function ProjectCard({ project, idx }) {
                       key={img.src}
                       type="button"
                       onClick={() => setImgIdx(i)}
-                      className={`w-11 h-8 rounded overflow-hidden border transition-all cursor-pointer ${
+                      className={`w-9 h-7 rounded overflow-hidden border transition-all cursor-pointer shrink-0 ${
                         i === imgIdx
                           ? 'border-jelly-rust ring-1 ring-jelly-rust'
                           : 'border-white/25 opacity-75 hover:opacity-100'
@@ -91,6 +91,7 @@ function ProjectCard({ project, idx }) {
           <div>
             <div className="text-[10px] tracking-[0.22em] font-bold uppercase text-white/45 mb-2">
               {project.location}
+              {project.client && <span className="text-jelly-rust"> · {project.client}</span>}
             </div>
             <h2 className="font-display text-3xl sm:text-4xl text-white leading-tight mb-4">
               {project.title}

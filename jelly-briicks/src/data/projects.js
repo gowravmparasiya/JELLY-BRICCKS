@@ -28,52 +28,58 @@ export const projectsData = [
   {
     id: 'dmy-construction-nelamangala-tb-road',
     featured: false,
+    client: 'DMY Construction Company',
     category: 'Commercial & Mixed',
-    location: 'Nelamangala T B Road, Bengaluru',
-    title: 'DMY Construction Company — Multi-Block Site Supply',
+    location: 'T B Road, Nelamangala, Bengaluru',
+    title: 'DMY Construction Company — Nelamangala T B Road',
     materials: [
       '4" AAC Blocks (600 × 200 × 100 mm)',
       '6" AAC Blocks (600 × 200 × 150 mm)',
-      '6" Solid Concrete Blocks (400 × 200 × 150 mm)',
+      '6" Solid Cement Blocks (400 × 200 × 150 mm)',
     ],
     summary:
-      'Coordinated masonry block deliveries to DMY Construction Company along Nelamangala T B Road — supplying lightweight 4-inch and 6-inch wire-cut AAC blocks paired with cured 6-inch hydro-pressed solid concrete blocks.',
+      'Multi-batch masonry supply to DMY Construction Company on T B Road, Nelamangala — delivering branded 4-inch and 6-inch wire-cut AAC blocks by tractor trailer alongside stacked 6-inch hydro-pressed solid cement blocks.',
     images: [
       {
+        src: '/assets/dmy-tb-road-aac-4inch-6inch.jpg',
+        label: '4" & 6" AAC + Solid Stack',
+      },
+      {
+        src: '/assets/dmy-tb-road-aac-tractor.jpg',
+        label: 'AAC Tractor Load',
+      },
+      {
+        src: '/assets/dmy-tb-road-solid-6inch.jpg',
+        label: '6" Solid Cement Blocks',
+      },
+      {
         src: '/assets/site-6inch-aac-blocks.jpg',
-        label: '6" AAC Block Batch',
-      },
-      {
-        src: '/assets/site-4inch-aac-blocks.jpg',
-        label: '4" AAC Block Partition Stock',
-      },
-      {
-        src: '/assets/6-inch-solid-blocks.jpg',
-        label: '6" Solid Concrete Blocks',
+        label: '6" AAC Branded Batch',
       },
     ],
-    specsNote: 'AAC-04 & AAC-06 wire-cut units + SCB-06 (15–21 days open water curing)',
+    specsNote: 'Partner: DMY Construction Company · AAC-04, AAC-06 & SCB-06 (15–21 days cured)',
   },
   {
     id: 'dmy-site-opposite-bgs-college-nelamangala',
     featured: false,
+    client: 'DMY Construction Company',
     category: 'Residential',
-    location: 'Opposite BGS College, Nelamangala',
-    title: 'DMY Site — Opposite BGS College, Nelamangala',
-    materials: ['Solid Cement Blocks (Hydro-Pressed)'],
+    location: 'Opposite BGS College, Nelamangala, Bengaluru',
+    title: 'DMY Construction Site — Opposite BGS College, Nelamangala',
+    materials: ['Hydro-Pressed Solid Cement Blocks (15–21 Days Water-Cured)'],
     summary:
-      'Scheduled yard-to-site dispatch of hydro-pressed Solid Cement Blocks (~6 N/mm² approx.) cured naturally in open water for 15–21 days for DMY site walling work opposite BGS College in Nelamangala.',
+      'Scheduled tractor-trailer delivery and plot staging of Jelly Briicks hydro-pressed solid cement blocks (~6 N/mm² approx.) for DMY Construction Company right opposite BGS College in Nelamangala.',
     images: [
       {
-        src: '/assets/journal-delivery-truck.jpg',
-        label: 'Solid Cement Block Delivery On Site',
+        src: '/assets/dmy-bgs-opposite-tractor.jpg',
+        label: 'Solid Blocks Tractor Unload',
       },
       {
-        src: '/assets/house-solid-blocks.jpg',
-        label: 'Solid Block Walling Construction',
+        src: '/assets/dmy-bgs-opposite-site.jpg',
+        label: 'Site Staging by Footings',
       },
     ],
-    specsNote: 'Hydro-pressed solid cement blocks · 15–21 days normal open water curing',
+    specsNote: 'Partner: DMY Construction Company · Hydro-pressed solid cement blocks (~6 N/mm² approx.)',
   },
   {
     id: 'long-distance-6inch-aac-dispatch',

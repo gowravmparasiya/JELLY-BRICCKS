@@ -25,8 +25,7 @@ const OWNED_BRANDS = [
     category: 'Hydro-Pressed Blocks · AAC · Aggregates · Sands',
     description:
       'Flagship structural walling and aggregate brand delivering hydro-pressed Solid Cement Blocks (~6 N/mm² approx.), AAC Blocks, graded stone, and construction sands across Bengaluru.',
-    logoType: 'image-dark',
-    logoSrc: '/assets/logo.png',
+    logoSrc: '/assets/jelly-briicks-logo-horiz.png',
     ctaLabel: 'Explore Materials',
     ctaHref: '/products',
     external: false,
@@ -36,7 +35,6 @@ const OWNED_BRANDS = [
     category: 'Digital Marketing · Web Design · Branding',
     description:
       'NaavSoch Studio — Bengaluru digital marketing, web design, SEO, and branding agency helping modern brands build performance growth systems.',
-    logoType: 'image-dark',
     logoSrc: '/assets/naavsoch-logo-horiz.png',
     ctaLabel: 'Visit naavsochstudios.in',
     ctaHref: 'https://naavsochstudios.in',
@@ -119,27 +117,14 @@ export default function MarutiiGroup() {
               >
                 <div>
                   {/* Brand Logo Container */}
-                  <div className="h-28 rounded-xl mb-6 flex items-center justify-center overflow-hidden border border-white/[0.08] bg-white/[0.02] px-6">
-                    {brand.logoType === 'image-dark' && (
-                      <img
-                        src={brand.logoSrc}
-                        alt={brand.name}
-                        loading="lazy"
-                        decoding="async"
-                        className="max-h-14 w-auto object-contain"
-                      />
-                    )}
-                    {brand.logoType === 'image-light' && (
-                      <div className="bg-[#f8f7f4] rounded-lg px-5 py-2.5 flex items-center justify-center shadow-sm">
-                        <img
-                          src={brand.logoSrc}
-                          alt={`${brand.name} — UPVC Windows & Doors`}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-14 w-auto object-contain"
-                        />
-                      </div>
-                    )}
+                  <div className="h-28 rounded-xl mb-6 flex items-center justify-center overflow-hidden border border-white/[0.08] bg-white/[0.02]">
+                    <img
+                      src={brand.logoSrc}
+                      alt={brand.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-contain px-6 py-4"
+                    />
                   </div>
 
                   <div className="text-[10px] tracking-[0.22em] text-jelly-rust font-bold uppercase mb-2">

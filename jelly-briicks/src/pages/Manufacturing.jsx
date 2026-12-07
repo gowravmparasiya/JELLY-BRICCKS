@@ -5,6 +5,7 @@ import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 import Magnetic from '../components/Magnetic';
 import ManufacturingJourney from '../components/ManufacturingJourney';
+import CrusherJourney from '../components/CrusherJourney';
 import PlantSimulator from '../components/PlantSimulator';
 
 const STAGES = [
@@ -18,65 +19,6 @@ const STAGES = [
   { step: '08', name: 'Truck Loading', desc: 'Forklifts load strapped cured cube bundles onto delivery vehicles at the dispatch bay ready for highway transit.' },
   { step: '09', name: 'Site Arrival & Unloading', desc: 'Delivery trucks reach the project plot and unload cured block bundles cleanly onto ground skids near the build zone.' },
   { step: '10', name: 'On-Site Stacking', desc: 'Blocks are stacked neatly beside and behind the building under construction for organized mason access and edge protection.' },
-];
-
-const CRUSHER_STAGES = [
-  {
-    step: '01',
-    name: 'Extraction and Hauling',
-    tag: 'QUARRY FACE HAULAGE',
-    img: '/assets/quarry-mines-overview.jpg',
-    imgPos: 'object-center',
-    desc: 'Excavators and dumpers haul blasted rock from the quarry face to the crushing plant.',
-  },
-  {
-    step: '02',
-    name: 'Feeding',
-    tag: 'HOPPER & VIBRATING FEEDER',
-    img: '/assets/granite-quarry.jpg',
-    imgPos: 'object-[center_68%]',
-    desc: 'A hopper and vibrating feeder meter raw stones into the primary crusher at a steady rate.',
-  },
-  {
-    step: '03',
-    name: 'Primary Crushing',
-    tag: 'JAW / GYRATORY REDUCTION',
-    img: '/assets/shiv-shakthi-crusher.jpg',
-    imgPos: 'object-center',
-    desc: 'A jaw or gyratory crusher compresses large boulders into smaller fragments.',
-  },
-  {
-    step: '04',
-    name: 'Secondary Crushing',
-    tag: 'CONE & IMPACTOR CIRCUIT',
-    img: '/assets/crusher-conveyor-plant.jpg',
-    imgPos: 'object-[center_40%]',
-    desc: 'Cone crushers or horizontal shaft impactors reduce stone size further and improve grain shape.',
-  },
-  {
-    step: '05',
-    name: 'Screening and Recirculation',
-    tag: 'MESH SORTING & RETURN LOOP',
-    img: '/assets/crusher-screening-plant.jpg',
-    imgPos: 'object-center',
-    desc: 'Vibrating screens sort stones by mesh size and loop oversized pieces back to the crushers.',
-  },
-  {
-    step: '06',
-    name: 'Tertiary Crushing (Optional)',
-    tag: 'VERTICAL SHAFT IMPACTOR (VSI)',
-    img: '/assets/sand-crusher.jpg',
-    imgPos: 'object-center',
-    desc: 'Vertical shaft impactors (VSI) shape fine aggregates or produce manufactured sand (M-sand).',
-  },
-  {
-    step: '07',
-    name: 'Washing and Stockpiling',
-    tag: 'GRADED AGGREGATES & M-SAND BAYS',
-    img: '/assets/aggregates.png',
-    imgPos: 'object-center',
-    desc: 'Belt conveyors move graded aggregates and M-Sand into final stockpiles.',
-  },
 ];
 
 const CRUSHER_GALLERY = [
@@ -155,7 +97,6 @@ const FAQS = [
 
 export default function Manufacturing() {
   const [openFaq, setOpenFaq] = useState(0);
-  const [activeCrusherStep, setActiveCrusherStep] = useState(0);
 
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
@@ -244,115 +185,41 @@ export default function Manufacturing() {
         </div>
       </section>
 
-      {/* Crusher & Quarry Production Process */}
+      {/* Continuous Connected 3D Crusher & Quarry Scroll Journey */}
+      <CrusherJourney />
+
+      {/* Quarry & Stone Crusher Plant Gallery */}
       <section className="px-6 md:px-20 py-20 border-b border-white/[0.06] bg-[#050505]">
         <div className="max-w-[1600px] mx-auto">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <div className="text-[10px] tracking-[0.3em] text-jelly-rust font-bold uppercase">
-              02 — SEVEN-STAGE CRUSHER &amp; AGGREGATE PRODUCTION PROCESS
-            </div>
-            <Link
-              to="/simulator"
-              className="text-[10px] tracking-[0.2em] font-bold uppercase text-white/70 hover:text-jelly-rust transition-colors border-b border-white/15 hover:border-jelly-rust pb-0.5"
-            >
-              Launch Full Plant Simulator ↗
-            </Link>
+          <div className="text-[10px] tracking-[0.28em] text-white/45 font-bold uppercase mb-6">
+            QUARRY &amp; STONE CRUSHER PLANT GALLERY
           </div>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-            <h2 className="font-display text-3xl md:text-5xl text-white">
-              From Quarry Face to Calibrated Stockpiles<span className="text-jelly-rust">.</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-white/55 font-light max-w-xl leading-relaxed">
-              Every block and concrete mix relies on our 7-stage crushing circuit: Extraction and Hauling → Feeding → Primary Crushing → Secondary Crushing → Screening and Recirculation → Tertiary Crushing (VSI) → Washing and Stockpiling (6mm, 12mm, 20mm, 40mm &amp; M-Sand / P-Sand).
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-14">
-            {/* Step-by-Step Interactive 7 Stages */}
-            <div className="lg:col-span-6 flex flex-col justify-between gap-2.5">
-              {CRUSHER_STAGES.map((stage, idx) => {
-                const isActive = activeCrusherStep === idx;
-                return (
-                  <button
-                    key={stage.step}
-                    type="button"
-                    onClick={() => setActiveCrusherStep(idx)}
-                    className={`text-left glass rounded-xl p-4 sm:p-5 border transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? 'border-jelly-rust/60 bg-white/[0.05]'
-                        : 'border-white/[0.06] hover:border-white/20 opacity-75 hover:opacity-100'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-3 mb-1">
-                      <span className="text-[10px] tracking-[0.22em] font-bold uppercase text-jelly-rust">
-                        STAGE {stage.step} · {stage.tag}
-                      </span>
-                      <span className={`w-2 h-2 rounded-full ${isActive ? 'bg-jelly-rust' : 'bg-white/20'}`} />
-                    </div>
-                    <h3 className="font-display text-xl sm:text-2xl text-white mb-1">{stage.name}</h3>
-                    <p className="text-xs text-white/60 font-light leading-relaxed">{stage.desc}</p>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Crusher Stage Showcase */}
-            <div className="lg:col-span-6 glass rounded-2xl overflow-hidden border border-white/[0.08] flex flex-col">
-              <div className="relative aspect-[4/3] lg:flex-1 overflow-hidden bg-black/50 min-h-[320px]">
-                <img
-                  src={CRUSHER_STAGES[activeCrusherStep].img}
-                  alt={CRUSHER_STAGES[activeCrusherStep].name}
-                  className={`w-full h-full object-cover ${CRUSHER_STAGES[activeCrusherStep].imgPos} transition-all duration-500`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5">
-                  <div className="text-[10px] tracking-[0.24em] font-bold uppercase text-jelly-rust mb-1">
-                    STAGE {CRUSHER_STAGES[activeCrusherStep].step} / 07 · {CRUSHER_STAGES[activeCrusherStep].tag}
-                  </div>
-                  <div className="font-display text-2xl sm:text-3xl text-white">
-                    {CRUSHER_STAGES[activeCrusherStep].name}
-                  </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {CRUSHER_GALLERY.map((item) => (
+              <div
+                key={item.src}
+                className="glass rounded-2xl overflow-hidden border border-white/[0.08] flex flex-col group"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-black/50">
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    decoding="async"
+                    className={`w-full h-full object-cover ${item.pos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700`}
+                  />
+                  <span className="absolute top-3 left-3 text-[9px] tracking-[0.18em] font-bold uppercase px-2.5 py-1 rounded bg-black/80 border border-white/15 text-jelly-rust">
+                    {item.badge}
+                  </span>
+                </div>
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <h3 className="font-display text-xl text-white mb-2 group-hover:text-jelly-rust transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-white/55 font-light leading-relaxed">{item.caption}</p>
                 </div>
               </div>
-              <div className="p-5 sm:p-6 bg-black/40 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-[10px] tracking-[0.18em] font-bold uppercase text-white/65">
-                <span>GRADED OUTPUT: 6MM · 12MM · 20MM · 40MM</span>
-                <span className="text-jelly-rust">WASHED M-SAND · P-SAND · C-SAND</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Quarry & Stone Crusher Plant Gallery */}
-          <div>
-            <div className="text-[10px] tracking-[0.28em] text-white/45 font-bold uppercase mb-6">
-              QUARRY &amp; STONE CRUSHER PLANT GALLERY
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {CRUSHER_GALLERY.map((item) => (
-                <div
-                  key={item.src}
-                  className="glass rounded-2xl overflow-hidden border border-white/[0.08] flex flex-col group"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-black/50">
-                    <img
-                      src={item.src}
-                      alt={item.title}
-                      loading="lazy"
-                      decoding="async"
-                      className={`w-full h-full object-cover ${item.pos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700`}
-                    />
-                    <span className="absolute top-3 left-3 text-[9px] tracking-[0.18em] font-bold uppercase px-2.5 py-1 rounded bg-black/80 border border-white/15 text-jelly-rust">
-                      {item.badge}
-                    </span>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <h3 className="font-display text-xl text-white mb-2 group-hover:text-jelly-rust transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-white/55 font-light leading-relaxed">{item.caption}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </section>

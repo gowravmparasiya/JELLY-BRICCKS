@@ -46,7 +46,7 @@ const LINES = {
           { label: 'Output Flow', value: 'Coarse Surge Stock' },
           { label: 'Discharge', value: 'Inclined Transfer Conveyor' },
         ],
-        img: '/assets/shiv-shakthi-crusher.jpg',
+        img: '/assets/primary-crusher-plant.jpg',
       },
       {
         step: '04',

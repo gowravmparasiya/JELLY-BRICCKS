@@ -108,7 +108,7 @@ jelly-briicks/
 └── vite.config.js
 ```
 
---
+---
 
 ## ⚙️ Local Development
 

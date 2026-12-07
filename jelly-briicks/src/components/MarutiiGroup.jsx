@@ -25,7 +25,7 @@ const OWNED_BRANDS = [
     category: 'Hydro-Pressed Blocks · AAC · Aggregates · Sands',
     description:
       'Flagship structural walling and aggregate brand delivering hydro-pressed Solid Cement Blocks (~6 N/mm² approx.), AAC Blocks, graded stone, and construction sands across Bengaluru.',
-    logoSrc: '/assets/jelly-briicks-logo-horiz.png',
+    logoSrc: '/assets/logo.png',
     ctaLabel: 'Explore Materials',
     ctaHref: '/products',
     external: false,

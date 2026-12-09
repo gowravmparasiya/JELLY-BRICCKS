@@ -1,478 +1,478 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://jelly-briccks.vercel.app/</loc>
+    <loc>https://jellybriicks.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products</loc>
+    <loc>https://jellybriicks.com/products</loc>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/solid-blocks</loc>
+    <loc>https://jellybriicks.com/products/solid-blocks</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/aac-blocks</loc>
+    <loc>https://jellybriicks.com/products/aac-blocks</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/aggregates</loc>
+    <loc>https://jellybriicks.com/products/aggregates</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/sands</loc>
+    <loc>https://jellybriicks.com/products/sands</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/estimator</loc>
+    <loc>https://jellybriicks.com/estimator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/manufacturing</loc>
+    <loc>https://jellybriicks.com/manufacturing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/simulator</loc>
+    <loc>https://jellybriicks.com/simulator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/about</loc>
+    <loc>https://jellybriicks.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/technical-specs</loc>
+    <loc>https://jellybriicks.com/technical-specs</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/applications</loc>
+    <loc>https://jellybriicks.com/applications</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/projects</loc>
+    <loc>https://jellybriicks.com/projects</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/sustainability</loc>
+    <loc>https://jellybriicks.com/sustainability</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal</loc>
+    <loc>https://jellybriicks.com/journal</loc>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/contact</loc>
+    <loc>https://jellybriicks.com/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <!-- Solid Cement Blocks -->
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/solid-cement-blocks/4-inch</loc>
+    <loc>https://jellybriicks.com/products/solid-cement-blocks/4-inch</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/solid-cement-blocks/6-inch</loc>
+    <loc>https://jellybriicks.com/products/solid-cement-blocks/6-inch</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/solid-cement-blocks/8-inch</loc>
+    <loc>https://jellybriicks.com/products/solid-cement-blocks/8-inch</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <!-- AAC Blocks -->
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/aac-blocks/4-inch</loc>
+    <loc>https://jellybriicks.com/products/aac-blocks/4-inch</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/aac-blocks/6-inch</loc>
+    <loc>https://jellybriicks.com/products/aac-blocks/6-inch</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/aac-blocks/8-inch</loc>
+    <loc>https://jellybriicks.com/products/aac-blocks/8-inch</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <!-- Aggregates -->
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/aggregates/6mm</loc>
+    <loc>https://jellybriicks.com/products/aggregates/6mm</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/aggregates/12mm</loc>
+    <loc>https://jellybriicks.com/products/aggregates/12mm</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/aggregates/20mm</loc>
+    <loc>https://jellybriicks.com/products/aggregates/20mm</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/aggregates/40mm</loc>
+    <loc>https://jellybriicks.com/products/aggregates/40mm</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/aggregates/stone-dust</loc>
+    <loc>https://jellybriicks.com/products/aggregates/stone-dust</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <!-- Construction Sands -->
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/sand/m-sand</loc>
+    <loc>https://jellybriicks.com/products/sand/m-sand</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/sand/p-sand</loc>
+    <loc>https://jellybriicks.com/products/sand/p-sand</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/products/sand/c-sand</loc>
+    <loc>https://jellybriicks.com/products/sand/c-sand</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <!-- Journal Articles -->
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/1</loc>
+    <loc>https://jellybriicks.com/journal/1</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/2</loc>
+    <loc>https://jellybriicks.com/journal/2</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/3</loc>
+    <loc>https://jellybriicks.com/journal/3</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/4</loc>
+    <loc>https://jellybriicks.com/journal/4</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/5</loc>
+    <loc>https://jellybriicks.com/journal/5</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/6</loc>
+    <loc>https://jellybriicks.com/journal/6</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/7</loc>
+    <loc>https://jellybriicks.com/journal/7</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/8</loc>
+    <loc>https://jellybriicks.com/journal/8</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/9</loc>
+    <loc>https://jellybriicks.com/journal/9</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/10</loc>
+    <loc>https://jellybriicks.com/journal/10</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/11</loc>
+    <loc>https://jellybriicks.com/journal/11</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/12</loc>
+    <loc>https://jellybriicks.com/journal/12</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/13</loc>
+    <loc>https://jellybriicks.com/journal/13</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/14</loc>
+    <loc>https://jellybriicks.com/journal/14</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/15</loc>
+    <loc>https://jellybriicks.com/journal/15</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/16</loc>
+    <loc>https://jellybriicks.com/journal/16</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/17</loc>
+    <loc>https://jellybriicks.com/journal/17</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/18</loc>
+    <loc>https://jellybriicks.com/journal/18</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/19</loc>
+    <loc>https://jellybriicks.com/journal/19</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/20</loc>
+    <loc>https://jellybriicks.com/journal/20</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/21</loc>
+    <loc>https://jellybriicks.com/journal/21</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/22</loc>
+    <loc>https://jellybriicks.com/journal/22</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/23</loc>
+    <loc>https://jellybriicks.com/journal/23</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/24</loc>
+    <loc>https://jellybriicks.com/journal/24</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/25</loc>
+    <loc>https://jellybriicks.com/journal/25</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/26</loc>
+    <loc>https://jellybriicks.com/journal/26</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/27</loc>
+    <loc>https://jellybriicks.com/journal/27</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/28</loc>
+    <loc>https://jellybriicks.com/journal/28</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/29</loc>
+    <loc>https://jellybriicks.com/journal/29</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/30</loc>
+    <loc>https://jellybriicks.com/journal/30</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/31</loc>
+    <loc>https://jellybriicks.com/journal/31</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/32</loc>
+    <loc>https://jellybriicks.com/journal/32</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/33</loc>
+    <loc>https://jellybriicks.com/journal/33</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/34</loc>
+    <loc>https://jellybriicks.com/journal/34</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/35</loc>
+    <loc>https://jellybriicks.com/journal/35</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/36</loc>
+    <loc>https://jellybriicks.com/journal/36</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/37</loc>
+    <loc>https://jellybriicks.com/journal/37</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/38</loc>
+    <loc>https://jellybriicks.com/journal/38</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/39</loc>
+    <loc>https://jellybriicks.com/journal/39</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/40</loc>
+    <loc>https://jellybriicks.com/journal/40</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/41</loc>
+    <loc>https://jellybriicks.com/journal/41</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/42</loc>
+    <loc>https://jellybriicks.com/journal/42</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/43</loc>
+    <loc>https://jellybriicks.com/journal/43</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/44</loc>
+    <loc>https://jellybriicks.com/journal/44</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/45</loc>
+    <loc>https://jellybriicks.com/journal/45</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/46</loc>
+    <loc>https://jellybriicks.com/journal/46</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/47</loc>
+    <loc>https://jellybriicks.com/journal/47</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/48</loc>
+    <loc>https://jellybriicks.com/journal/48</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/49</loc>
+    <loc>https://jellybriicks.com/journal/49</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/50</loc>
+    <loc>https://jellybriicks.com/journal/50</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/51</loc>
+    <loc>https://jellybriicks.com/journal/51</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/52</loc>
+    <loc>https://jellybriicks.com/journal/52</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/53</loc>
+    <loc>https://jellybriicks.com/journal/53</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/54</loc>
+    <loc>https://jellybriicks.com/journal/54</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/55</loc>
+    <loc>https://jellybriicks.com/journal/55</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/56</loc>
+    <loc>https://jellybriicks.com/journal/56</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/57</loc>
+    <loc>https://jellybriicks.com/journal/57</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/58</loc>
+    <loc>https://jellybriicks.com/journal/58</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/59</loc>
+    <loc>https://jellybriicks.com/journal/59</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/60</loc>
+    <loc>https://jellybriicks.com/journal/60</loc>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/61</loc>
+    <loc>https://jellybriicks.com/journal/61</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/journal/62</loc>
+    <loc>https://jellybriicks.com/journal/62</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <!-- Legal -->
   <url>
-    <loc>https://jelly-briccks.vercel.app/privacy-policy</loc>
+    <loc>https://jellybriicks.com/privacy-policy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://jelly-briccks.vercel.app/terms</loc>
+    <loc>https://jellybriicks.com/terms</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>

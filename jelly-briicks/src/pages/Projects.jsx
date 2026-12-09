@@ -1,13 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
+import TaglineBanner from '../components/TaglineBanner';
 import { projectsData } from '../data/projects';
 
 const CATEGORY_TABS = ['All Projects', 'Sports & Commercial', 'Commercial & Mixed', 'Container Dispatch', 'Industrial', 'Residential'];
 
-function ProjectCard({ project, idx }) {
+function ProjectCard({ project, idx, onExpandVideo }) {
   const [imgIdx, setImgIdx] = useState(0);
   const currentImg = project.images[imgIdx] || project.images[0];
 
@@ -63,10 +64,76 @@ function ProjectCard({ project, idx }) {
                       <img src={img.src} alt={img.label} className="w-full h-full object-cover" />
                     </button>
                   ))}
+                  {project.unloadingVideo && (
+                    <button
+                      type="button"
+                      onClick={() => onExpandVideo(project.unloadingVideo)}
+                      title="Watch 0:25 Tractor Unloading Drop Test"
+                      className="px-2 h-7 rounded border border-emerald-400/50 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/35 text-[9px] font-bold tracking-[0.12em] uppercase inline-flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
+                    >
+                      <span>▶</span>
+                      <span>{project.unloadingVideo.duration}</span>
+                    </button>
+                  )}
                 </div>
               </div>
             )}
           </div>
+
+          {/* Unloading Durability Test Video + Strength Proof Caption */}
+          {project.unloadingVideo && (
+            <div className="p-4 sm:p-5 border-t border-white/[0.06] bg-gradient-to-br from-jelly-rust/[0.08] via-black/50 to-emerald-500/[0.04]">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-center">
+                <div className="md:col-span-6 relative group rounded-xl overflow-hidden border border-white/15 bg-black aspect-video">
+                  <video
+                    src={project.unloadingVideo.src}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster={project.images[0]?.src}
+                    aria-label={project.unloadingVideo.title}
+                    onClick={() => onExpandVideo(project.unloadingVideo)}
+                    className="w-full h-full object-cover cursor-pointer"
+                  />
+                  <div className="pointer-events-none absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/80 border border-emerald-400/35 text-[9px] tracking-[0.18em] font-bold uppercase text-emerald-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>{project.unloadingVideo.duration} · LIVE UNLOADING</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onExpandVideo(project.unloadingVideo)}
+                    aria-label="Expand unloading video with full playback controls"
+                    className="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-lg bg-black/85 hover:bg-jelly-rust border border-white/20 text-[9px] tracking-[0.16em] font-bold uppercase text-white transition-colors cursor-pointer"
+                  >
+                    Expand Controls ↗
+                  </button>
+                </div>
+
+                <div className="md:col-span-6 flex flex-col justify-center">
+                  <div className="inline-flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[9px] tracking-[0.2em] font-bold uppercase text-emerald-300 mb-2.5">
+                    <span>✓</span>
+                    <span>{project.unloadingVideo.badge}</span>
+                  </div>
+                  <h3 className="font-display text-xl sm:text-2xl text-white leading-snug mb-2">
+                    {project.unloadingVideo.title}
+                  </h3>
+                  <p className="text-xs text-white/75 font-light leading-relaxed mb-3.5">
+                    {project.unloadingVideo.description}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onExpandVideo(project.unloadingVideo)}
+                    className="w-fit inline-flex items-center gap-2 text-[10px] tracking-[0.18em] font-bold uppercase text-jelly-rust hover:text-white transition-colors cursor-pointer"
+                  >
+                    <span>WATCH FULL PLAYER WITH CONTROLS</span>
+                    <span>↗</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Site Video when provided */}
           {project.video && (
@@ -179,6 +246,16 @@ function ProjectCard({ project, idx }) {
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState('All Projects');
+  const [expandedVideo, setExpandedVideo] = useState(null);
+
+  useEffect(() => {
+    if (!expandedVideo) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setExpandedVideo(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [expandedVideo]);
 
   const visibleProjects =
     selectedCategory === 'All Projects'
@@ -186,7 +263,7 @@ export default function Projects() {
       : projectsData.filter((p) => p.category === selectedCategory);
 
   return (
-    <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 pb-24 font-body overflow-x-clip">
+    <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body overflow-x-clip">
       <SeoHead
         title="All Projects — Match Day New Court Pool, Industrial & Residential Sites | Jelly Briicks"
         description="Explore completed and ongoing site deliveries from Jelly Briicks by Marutii Rocks, including the Nelamangala Match Day New Court Semi-Olympic swimming pool, DMY Construction Company (Nelamangala T B Road), and DMY Site opposite BGS College."
@@ -263,13 +340,74 @@ export default function Projects() {
       </section>
 
       {/* Projects Grid */}
-      <section className="px-6 md:px-20 pt-14">
+      <section className="px-6 md:px-20 pt-14 pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {visibleProjects.map((project, idx) => (
-            <ProjectCard key={project.id} project={project} idx={idx} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              idx={idx}
+              onExpandVideo={setExpandedVideo}
+            />
           ))}
         </div>
       </section>
+
+      {/* Tailored Projects Tagline Banner */}
+      <TaglineBanner
+        tagline="Proven on real sites. Built to last for decades."
+        brandMark="JELLY BRIICKS"
+        brandSub="WE BUILT THE BASE."
+      />
+
+      {/* Expanded Video Player Modal */}
+      {expandedVideo && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={expandedVideo.title}
+          onClick={() => setExpandedVideo(null)}
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-4xl rounded-2xl bg-[#0e0e0e] border border-white/15 overflow-hidden shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-white/10">
+              <div className="min-w-0">
+                <div className="text-[9px] tracking-[0.2em] font-bold uppercase text-emerald-300 mb-1">
+                  {expandedVideo.badge}
+                </div>
+                <h4 className="font-display text-lg sm:text-2xl text-white truncate">
+                  {expandedVideo.title}
+                </h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setExpandedVideo(null)}
+                aria-label="Close expanded video player"
+                className="px-3.5 py-2 rounded-lg border border-white/15 bg-white/[0.04] hover:bg-jelly-rust hover:border-jelly-rust text-[10px] tracking-[0.18em] font-bold uppercase text-white transition-colors cursor-pointer shrink-0"
+              >
+                ✕ Close
+              </button>
+            </div>
+            <div className="bg-black">
+              <video
+                src={expandedVideo.src}
+                controls
+                autoPlay
+                playsInline
+                className="w-full max-h-[72vh] aspect-video object-contain bg-black"
+              />
+            </div>
+            <div className="px-5 py-4 border-t border-white/10 bg-[#0b0b0b]">
+              <p className="text-xs sm:text-sm text-white/80 font-light leading-relaxed">
+                {expandedVideo.description}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

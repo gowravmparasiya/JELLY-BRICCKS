@@ -32,8 +32,16 @@ export const projectsData = [
       },
     ],
     video: '/assets/matchday-court-video.mp4',
+    unloadingVideo: {
+      src: '/assets/matchday-tractor-unloading.mp4',
+      duration: '0:25',
+      badge: 'ZERO BREAKAGE · ON-SITE DROP TEST',
+      title: 'Direct Tractor Trolley Unloading — Zero Breakage',
+      description:
+        'Unloaded directly via tractor trolley tipper (not manual unloading) as a live on-site durability test — every single hydro-pressed solid cement block remained intact with zero breakage.',
+    },
     journalArticleId: 7,
-    specsNote: 'Client: MatchDay Sports Arena & Cafe · ~6 N/mm² strength · 15–21 days open water curing',
+    specsNote: 'Client: MatchDay Sports Arena & Cafe · ~6 N/mm² strength · 15–21 days water curing',
   },
   {
     id: 'dmy-construction-nelamangala-tb-road',
@@ -118,10 +126,6 @@ export const projectsData = [
         src: '/assets/journal-delivery-truck.jpg',
         label: '6" Solid Blocks — Tractor Site Delivery',
       },
-      {
-        src: '/assets/site-6inch-aac-blocks.jpg',
-        label: '6" AAC Block Batch Delivered',
-      },
     ],
     specsNote: 'AAC-06 & SCB-06 · 15–21 days cured · Tractor-trailer rural site dispatch',
   },
@@ -141,10 +145,6 @@ export const projectsData = [
       {
         src: '/assets/dispatch-6inch-aac-container.jpg',
         label: 'Enclosed Container Truck Loading',
-      },
-      {
-        src: '/assets/site-6inch-aac-blocks.jpg',
-        label: 'Site Unloaded 6" AAC Batch',
       },
     ],
     specsNote: 'AAC-06 · Weather-shielded enclosed container transport for zero transit chipping',

@@ -62,7 +62,7 @@ const CATEGORY_FAQS = {
     },
     {
       q: 'Do you supply hydro-pressed solid concrete blocks wholesale by tractor load direct from the factory?',
-      a: 'Yes — our 4", 6", and 8" solid concrete blocks (400×200 mm nominal face, 15–21 days open water curing) are manufactured at our Nelamangala plant and supplied wholesale in tractor loads and flatbed trucks across Tumkur Road, Makali, Madavara, Dabaspet, and Yeshwanthpur.',
+      a: 'Yes — our 4", 6", and 8" solid concrete blocks (400×200 mm nominal face, 15–21 days water curing) are manufactured at our Nelamangala plant and supplied wholesale in tractor loads and flatbed trucks across Tumkur Road, Makali, Madavara, Dabaspet, and Yeshwanthpur.',
     },
   ],
   aac: [
@@ -115,7 +115,7 @@ const CATEGORY_SEO = {
   blocks: {
     title: 'Cement Block Manufacturers in Nelamangala, Bengaluru & Bangalore | Solid Concrete Blocks Wholesale',
     description:
-      'Factory-direct 4", 6" & 8" hydro-pressed solid concrete blocks (400×200 mm, 15–21 days open water curing). Request latest 6 inch & 4 inch cement block price in Bangalore for tractor loads & wholesale dispatch across Dasanapura, Peenya, Tumkur Road & Nelamangala.',
+      'Factory-direct 4", 6" & 8" hydro-pressed solid concrete blocks (400×200 mm, 15–21 days water curing). Request latest 6 inch & 4 inch cement block price in Bangalore for tractor loads & wholesale dispatch across Dasanapura, Peenya, Tumkur Road & Nelamangala.',
     keywords: [
       'cement block manufacturers Bangalore',
       'solid concrete blocks Bangalore',

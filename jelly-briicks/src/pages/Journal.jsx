@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
+import TaglineBanner from '../components/TaglineBanner';
 import { articlesData } from '../data/articles';
 
 const FILTER_TABS = [
@@ -81,11 +82,11 @@ export default function Journal() {
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24">
       <SeoHead
         title="Material Notes & Technical Guides (60 Articles) | Nelamangala, Bengaluru — Jelly Briicks Journal"
-        description="Sixty practical field guides, M-Sand grading comparisons, 15–21 day open water curing insights, AAC vs solid cement block engineering guides, and site logistics notes from Jelly Briicks by Marutii Rocks in Nelamangala, Bengaluru."
+        description="Sixty practical field guides, M-Sand grading comparisons, 15–21 day water curing insights, AAC vs solid cement block engineering guides, and site logistics notes from Jelly Briicks by Marutii Rocks in Nelamangala, Bengaluru."
         keywords={[
           'Jelly Briicks Journal',
           'M-Sand vs river sand Nelamangala Bengaluru',
-          'solid cement block open water curing guide',
+          'solid cement block water curing guide',
           'AAC blocks vs solid cement blocks India',
           'crushed aggregate gradation guide',
         ]}
@@ -316,6 +317,13 @@ export default function Journal() {
           </div>
         )}
       </section>
+
+      {/* Tailored Journal Tagline Banner */}
+      <TaglineBanner
+        tagline="Field knowledge, testing standards, and building insights."
+        brandMark="JELLY BRIICKS"
+        brandSub="WE BUILT THE BASE."
+      />
     </div>
   );
 }

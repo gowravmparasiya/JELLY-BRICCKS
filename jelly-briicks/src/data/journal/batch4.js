@@ -58,7 +58,7 @@ export const batch4Articles = [
       <p>Launching JELLY BRIICKS was the logical next step inside the same Nelamangala campus. Because we already controlled the hard granite quarry stone, 6 mm precast chips, and stone dust leaving our own crushers, pressing hydro-pressed solid cement blocks in 4-inch, 6-inch, and 8-inch sizes meant zero guesswork on aggregate strength or silt contamination. Raw materials never had to travel from third-party brokers; crushed 6 mm jelly and graded fines moved straight from crusher bays to automatic batching weigh-bins.</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">Why Heritage Matters on Today's Construction Sites</h3>
-      <p>Many new buyers ask why a modern block plant still highlights an old 1998 crusher photograph on its journal wall. The answer is simple: machines alone do not guarantee a sound wall. An automatic hydraulic press can mould thousands of blocks in a shift, yet if a plant rushes blocks out after three days of sprinkling instead of holding them through 15 to 21 days of open water curing, site walls still crack at plaster stage.</p>
+      <p>Many new buyers ask why a modern block plant still highlights an old 1998 crusher photograph on its journal wall. The answer is simple: machines alone do not guarantee a sound wall. An automatic hydraulic press can mould thousands of blocks in a shift, yet if a plant rushes blocks out after three days of sprinkling instead of holding them through 15 to 21 days of water curing, site walls still crack at plaster stage.</p>
       <br/>
       <ul class="list-disc pl-6 space-y-2 my-4 text-white/75">
         <li><strong>Full 15–21 day yard curing:</strong> Every solid block batch still rests on our Nelamangala curing yard under systematic water spraying until hydration settles and compressive strength reaches ~6 N/mm² approx.</li>
@@ -606,7 +606,7 @@ export const batch4Articles = [
       </ul>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">2. Reviewing Curing Logs &amp; Dispatch Batch Numbers</h3>
-      <p>Any serious plant running automatic hydraulic presses produces multiple batches daily. Ask your supplier's plant coordinator for batch-date traceability on the dispatch slip. At JELLY BRIICKS in Nelamangala, curing lanes follow a strict 15 to 21 day open water curing schedule—adjusted for cool monsoon days versus dry summer heat—so early cement drying shrinkage finishes inside our yard rather than inside your finished plastered wall.</p>
+      <p>Any serious plant running automatic hydraulic presses produces multiple batches daily. Ask your supplier's plant coordinator for batch-date traceability on the dispatch slip. At JELLY BRIICKS in Nelamangala, curing lanes follow a strict 15 to 21 day water curing schedule—adjusted for cool monsoon days versus dry summer heat—so early cement drying shrinkage finishes inside our yard rather than inside your finished plastered wall.</p>
       <br/>
       <p>If an urgent site pressures a yard for same-week delivery and a vendor agrees to ship three-day-old stock straight off machine racks, turn down the early drop. Uncured blocks shrink steadily as trapped mixing water leaves the wall, opening vertical hairline cracks straight through wall putty weeks after painting wraps up.</p>
       <br/>
@@ -754,7 +754,7 @@ export const batch4Articles = [
       <p>Rather than dumping unwashed quarry dust onto active plots, Marutii Rocks separated structural concrete sand grading from soft-finishing plaster sand so site masons achieved clean renders without excessive hairline shrinkage.</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">Today: JELLY BRIICKS Integrated Block &amp; Bulk Supply</h3>
-      <p>Launching JELLY BRIICKS completed the link from raw granite quarry bench to finished wall unit inside one coordinated Nelamangala campus. Today, automatic hydraulic presses compact 4", 6", and 8" solid cement blocks (400 × 200 × 100 / 150 / 200 mm) directly from our own 6 mm granite chips and stone dust, curing every batch patiently for 15 to 21 days in open water-curing bays to reach ~6 N/mm² approx. strength—paired with covered-carrier dispatch of modular 6-inch AAC blocks (600 × 200 × 150 mm).</p>
+      <p>Launching JELLY BRIICKS completed the link from raw granite quarry bench to finished wall unit inside one coordinated Nelamangala campus. Today, automatic hydraulic presses compact 4", 6", and 8" solid cement blocks (400 × 200 × 100 / 150 / 200 mm) directly from our own 6 mm granite chips and stone dust, curing every batch patiently for 15 to 21 days in water-curing bays to reach ~6 N/mm² approx. strength—paired with covered-carrier dispatch of modular 6-inch AAC blocks (600 × 200 × 150 mm).</p>
       <br/>
       <ul class="list-disc pl-6 space-y-2 my-4 text-white/75">
         <li><strong>Single-group accountability:</strong> From quarry bench to weighbridge, block press, and site tipper or closed container, every stage reports to the same family leadership.</li>
@@ -1018,7 +1018,7 @@ export const batch4Articles = [
       <h3 class="text-2xl font-display text-white my-6">Why Mixed 6" Solid &amp; 4"/6" AAC Specifications Fit Turnkey Builds</h3>
       <p>As a full-scope residential and commercial engineering firm handling planning, structural execution, smart automation, and turnkey finishing out of Vidyaranyapura and across North Bengaluru, DMY Constructions separates wall specifications carefully rather than ordering a single heavy block size across an entire structure:</p>
       <ul class="list-disc pl-6 space-y-2 my-4 text-white/75">
-        <li><strong>6-Inch Hydro-Pressed Solid Cement Blocks (~6 N/mm² approx.):</strong> Positioned cleanly where wet conditions, heavy door holdfast anchors, plumbing risers, and lower-level mechanical durability take priority. Every solid unit supplied from our Nelamangala press line arrives after 15 to 21 days of open water curing so early concrete shrinkage finishes inside our yard rather than behind site plaster.</li>
+        <li><strong>6-Inch Hydro-Pressed Solid Cement Blocks (~6 N/mm² approx.):</strong> Positioned cleanly where wet conditions, heavy door holdfast anchors, plumbing risers, and lower-level mechanical durability take priority. Every solid unit supplied from our Nelamangala press line arrives after 15 to 21 days of water curing so early concrete shrinkage finishes inside our yard rather than behind site plaster.</li>
         <li><strong>6-Inch Wire-Cut AAC Blocks (600 × 200 × 150 mm):</strong> Deployed across framed exterior bays and principal upper infill spans to trim dead structural weight on columns and slabs while cutting afternoon thermal heat transfer into occupied living floors.</li>
         <li><strong>4-Inch Wire-Cut AAC Blocks (600 × 200 × 100 mm):</strong> Used strictly for clean internal partitions, wardrobe wings, and utility screens—maximizing net usable carpet area inside room interiors while supporting straight 3–4 mm thin-bed block-joining adhesive courses.</li>
       </ul>
@@ -1067,7 +1067,7 @@ export const batch4Articles = [
       {
         src: '/assets/journal-forklift-loading.jpg',
         label: '03 · PLANT CURING AISLES',
-        caption: 'Forklift handling inside Jelly Briicks Nelamangala yard after 15–21 day open water curing.',
+        caption: 'Forklift handling inside Jelly Briicks Nelamangala yard after 15–21 day water curing.',
       },
       {
         src: '/assets/house-solid-blocks.jpg',
@@ -1086,7 +1086,7 @@ export const batch4Articles = [
       <p>When a building is still coming out of footing pits—before protective concrete slabs or perimeter compound walls exist—lower wall masonry handles tough exposure. Soil backfill dampness, construction wheelbarrow knocks, ground splash during monsoon showers, and heavy plinth loads demand dense stone-aggregate concrete rather than porous fragile bricks:</p>
       <ul class="list-disc pl-6 space-y-2 my-4 text-white/75">
         <li><strong>6 mm Granite Skeleton &amp; Hydraulic Compaction:</strong> Compacted in automatic hydraulic presses using hard-rock 6 mm baby jelly, clean stone dust, and Portland cement, Jelly Briicks solid blocks reach dependable ~6 N/mm² approx. strength across crisp rectangular profiles.</li>
-        <li><strong>15–21 Days Open Water Curing Before Dispatch:</strong> Leaving freshly pressed blocks under scheduled yard sprinkling for 15 to 21 days ensures hydration completes and drying shrinkage stabilizes before blocks ever step onto ground footing courses.</li>
+        <li><strong>15–21 Days Water Curing Before Dispatch:</strong> Leaving freshly pressed blocks under scheduled yard sprinkling for 15 to 21 days ensures hydration completes and drying shrinkage stabilizes before blocks ever step onto ground footing courses.</li>
         <li><strong>Zero Hollow Core Water Trap:</strong> Along plinth walls and ground perimeter bays exposed to soil splash, 100% solid concrete mass eliminates internal moisture pockets.</li>
       </ul>
       <br/>

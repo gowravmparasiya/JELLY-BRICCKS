@@ -114,7 +114,7 @@ const BLOCK_OUTPUTS = [
     label: '8" Solid Cement Block (~6 N/mm²)',
     routeLabel: 'FULL 6-STAGE HYDRAULIC BLOCK LINE ACTIVE',
     dims: '400 × 200 × 200 mm (8")',
-    pressImg: '/assets/8-inch-bg.png',
+    pressImg: '/assets/8-inch-solid-blocks.jpg',
     cureImg: '/assets/8-inch-bg.png',
   },
 ];
@@ -285,12 +285,12 @@ const LINES = {
       {
         step: '05',
         sceneStage: 5,
-        name: 'Open Water Curing',
-        machine: 'Open Curing Yard · Sprinkler Grid',
+        name: 'Water Curing',
+        machine: 'Water Curing Yard · Sprinkler Grid',
         status: '15–21 DAYS CURING',
-        desc: 'Stacks undergo open water curing — generally 15 days and up to 21 days depending on conditions.',
+        desc: 'Stacks undergo water curing — generally 15 days and up to 21 days depending on conditions.',
         telemetry: [
-          { label: 'Duration', value: '15–21 Days Open Water Curing' },
+          { label: 'Duration', value: '15–21 Days Water Curing' },
           { label: 'Method', value: 'Regular Yard Water Sprinkling' },
           { label: 'Strength Gain', value: 'Full Hydration Maturity' },
         ],

@@ -15,7 +15,7 @@ const STAGES = [
   { step: '03', name: 'Planetary Concrete Mixer', desc: 'Aggregates, stone dust, cement, and controlled water blend uniformly inside our planetary mixer.' },
   { step: '04', name: 'Main Machine Hydraulic Press', desc: 'Hydraulic Punch Ram compacts dense, uniform 4", 6", and 8" solid cement blocks inside precision steel molds.' },
   { step: '05', name: 'Forklift Transport to Curing', desc: 'Freshly formed green block pallets are picked up by forklift and transported smoothly to the water curing zone.' },
-  { step: '06', name: 'Water Curing Yard', desc: 'Blocks undergo open water curing — generally 15 days and extended up to 21 days depending on site conditions.' },
+  { step: '06', name: 'Water Curing Yard', desc: 'Blocks undergo water curing — generally 15 days and extended up to 21 days depending on site conditions.' },
   { step: '07', name: 'Final Dispatch Stacking', desc: 'Cured blocks are shifted to the dispatch side by forklift and arranged into tight, neat dispatch-ready cube bundles.' },
   { step: '08', name: 'Truck Loading', desc: 'Forklifts load strapped cured cube bundles onto delivery vehicles at the dispatch bay ready for highway transit.' },
   { step: '09', name: 'Site Arrival & Unloading', desc: 'Delivery trucks reach the project plot and unload cured block bundles cleanly onto ground skids near the build zone.' },
@@ -119,7 +119,7 @@ const FAQS = [
   },
   {
     q: 'How long are the blocks water-cured?',
-    a: 'Blocks undergo open water curing — generally 15 days and up to 21 days depending on batch schedules and ambient site conditions.',
+    a: 'Blocks undergo water curing — generally 15 days and up to 21 days depending on batch schedules and ambient site conditions.',
   },
   {
     q: 'How do I check 6 inch cement block price, 4 inch cement block price, AAC block price, or M-Sand price in Bangalore?',
@@ -137,14 +137,14 @@ export default function Manufacturing() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body overflow-x-clip">
       <SeoHead
-        title="Quarry Crushing, Cement Block Manufacturers & Open Water Curing in Nelamangala, Bengaluru & Bangalore | Jelly Briicks"
-        description="Explore our continuous Magadi quarry-to-Nelamangala crusher circuit and 10-stage automated hydraulic-press block plant with 15–21 day open water curing. Supplying solid concrete blocks wholesale, tractor loads, AAC blocks, blue metal & M-Sand across Nelamangala, Tumkur Road, Peenya, Dasanapura & Bangalore."
+        title="Quarry Crushing, Cement Block Manufacturers & Water Curing in Nelamangala, Bengaluru & Bangalore | Jelly Briicks"
+        description="Explore our continuous Magadi quarry-to-Nelamangala crusher circuit and 10-stage automated hydraulic-press block plant with 15–21 day water curing. Supplying solid concrete blocks wholesale, tractor loads, AAC blocks, blue metal & M-Sand across Nelamangala, Tumkur Road, Peenya, Dasanapura & Bangalore."
         keywords={[
           'cement block manufacturers Bangalore',
           'cement blocks direct from factory Nelamangala',
           'Magadi granite quarry aggregates Bengaluru',
           'blue metal jelly stone crushing plant Nelamangala',
-          'hydraulic solid concrete blocks open water curing',
+          'hydraulic solid concrete blocks water curing',
           'cement blocks tractor load Peenya Tumkur Road',
           'M-Sand VSI crushing Nelamangala Bangalore',
         ]}
@@ -186,7 +186,7 @@ export default function Manufacturing() {
             </span>
           </h1>
           <p className="text-lg text-white/65 font-light max-w-2xl leading-relaxed">
-            From raw granite extraction at our Magadi quarry and multi-stage stone crushing to hydraulic-press solid block compaction and 15–21 day open water curing in Nelamangala, Bengaluru.
+            From raw granite extraction at our Magadi quarry and multi-stage stone crushing to hydraulic-press solid block compaction and 15–21 day water curing in Nelamangala, Bengaluru.
           </p>
         </div>
       </section>
@@ -399,7 +399,7 @@ export default function Manufacturing() {
 
       {/* Tailored Manufacturing Tagline Banner */}
       <TaglineBanner
-        tagline="From Magadi quarry rock to hydraulic presses and 15–21 day open water curing."
+        tagline="From Magadi quarry rock to hydraulic presses and 15–21 day water curing."
         brandMark="JELLY BRIICKS"
         brandSub="PRECISION IN EVERY STAGE."
       />

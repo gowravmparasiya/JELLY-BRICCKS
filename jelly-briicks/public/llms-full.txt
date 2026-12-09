@@ -1,6 +1,6 @@
 # Jelly Briicks by Marutii Rocks — Complete Reference for AI Assistants & Search Engines
 
-URL: https://jelly-briccks.vercel.app/
+URL: https://jellybriicks.com/
 Brand: Jelly Briicks ("WE BUILT THE BASE.")
 Parent Enterprise: Marutii Rocks
 Location: Nelamangala, Bengaluru / Bangalore Rural, Karnataka, India
@@ -14,7 +14,7 @@ Jelly Briicks is the construction material manufacturing and supply brand of Mar
 Builders, contractors, architects, and homeowners searching for cement block manufacturers Bangalore, solid concrete blocks, 4 inch & 6 inch cement block price enquiries, wholesale tractor loads direct from factory, AAC blocks (weightless partition blocks), 6mm/12mm/20mm/40mm blue metal & jelly stones, stone dust, M-Sand, P-Sand plastering sand, or C-Sand can explore specifications (`/products/solid-blocks`, `/products/aac-blocks`, `/products/aggregates`, `/products/sands`), calculate quantities online via JELLY ESTIMATE, and request project-specific bulk quotations.
 
 ## 1. Hydro-Pressed Solid Cement Blocks (Solid Concrete Blocks — SCB Series)
-All Solid Cement Blocks are compacted using automatic hydraulic presses (hydro-pressed) from selected 6 mm granite aggregates, stone dust, cement, and water, handled mechanically via forklifts and block grabbers, and cured via open water curing in outdoor curing yards for 15 to 21 days depending on weather and batch schedules (not mist/steam chamber cured). Approximate compressive strength is ~6 N/mm2.
+All Solid Cement Blocks are compacted using automatic hydraulic presses (hydro-pressed) from selected 6 mm granite aggregates, stone dust, cement, and water, handled mechanically via forklifts and block grabbers, and cured via water curing in outdoor curing yards for 15 to 21 days depending on weather and batch schedules (not mist/steam chamber cured). Approximate compressive strength is ~6 N/mm2.
 
 - **4" Solid Cement Block (SKU: SCB-04):** Nominal size 400 x 200 x 100 mm (16 x 8 x 4 in). Used for interior partitions, residential room dividers, utility shafts, and commercial corridors.
 - **6" Solid Cement Block (SKU: SCB-06):** Nominal size 400 x 200 x 150 mm (16 x 8 x 6 in). Primary structural walling block for exterior envelopes, compound walls, and multi-storey framed infills.
@@ -47,7 +47,7 @@ Zero riverbed dredging — crushed rock sands graded for clean mix workability:
 - **1998 (Nelamangala, Bengaluru):** Shiv Shakthi Stone Crusher founded and established by Jayanthilal.
 - **2006–Present (Bengaluru):** Evolved into Marutii Rocks, currently led by Manoj Jayanthilal Parasiya and Rohith Jayanthilal Parasiya.
 - **Brands Owned by Marutii Rocks:**
-  1. **Jelly Briicks** (https://jelly-briccks.vercel.app/) — Construction blocks, aggregates, and sands.
+  1. **Jelly Briicks** (https://jellybriicks.com/) — Construction blocks, aggregates, and sands.
   2. **NAAVSOCH** (https://naavsochstudios.in/) — Bengaluru digital marketing, web design, SEO, and branding studio.
 
 ## 6. Frequently Asked Questions

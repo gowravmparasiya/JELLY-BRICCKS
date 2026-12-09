@@ -1,0 +1,4 @@
+https://jellybriicks.in/*       https://jellybriicks.com/:splat  301!
+https://www.jellybriicks.in/*   https://jellybriicks.com/:splat  301!
+https://www.jellybriicks.com/*  https://jellybriicks.com/:splat  301!
+/*  /index.html  200

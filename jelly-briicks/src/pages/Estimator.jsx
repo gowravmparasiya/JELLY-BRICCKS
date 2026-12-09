@@ -5,6 +5,7 @@ import SeoHead, { SITE_URL } from '../components/SeoHead';
 import SplitText from '../components/SplitText';
 import Magnetic from '../components/Magnetic';
 import WallAssembly from '../components/WallAssembly';
+import TaglineBanner from '../components/TaglineBanner';
 import { trackEvent } from '../utils/analytics';
 import { productsData } from '../data/products';
 import {
@@ -1051,6 +1052,13 @@ export default function Estimator() {
           }}
         />
       </div>
+
+      {/* Tailored Estimator Tagline Banner */}
+      <TaglineBanner
+        tagline="Accurate quantities. Zero guesswork before you build."
+        brandMark="JELLY BRIICKS"
+        brandSub="WE BUILT THE BASE."
+      />
     </div>
   );
 }

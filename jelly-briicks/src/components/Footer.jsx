@@ -220,10 +220,29 @@ export default function Footer() {
         </div>
 
         {/* Bottom row */}
-        <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-[10px] tracking-[0.2em] font-bold text-white/40 uppercase">
+        <div className="pt-8 flex flex-col lg:flex-row justify-between items-center gap-5">
+          <div className="text-[10px] tracking-[0.2em] font-bold text-white/40 uppercase text-center lg:text-left">
             © JELLY BRIICKS · MARUTII ROCKS · ALL RIGHTS RESERVED.
           </div>
+
+          <a
+            href="https://naavsochstudios.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Behind the pixels. NAAVSOCH"
+            className="group inline-flex items-baseline gap-2 text-[11px] leading-none"
+          >
+            <span className="text-[#9CA3AF] tracking-[0.06em] font-normal">
+              Behind the pixels.
+            </span>
+            <span
+              className="text-xs font-bold uppercase tracking-[0.28em] text-[#FFFFFF] group-hover:text-[#F59E0B] transition-colors"
+              style={{ fontFamily: "'Cinzel', 'Cormorant Garamond', serif" }}
+            >
+              NAAVSOCH
+            </span>
+          </a>
+
           <div className="flex items-center gap-6">
             <a
               href="https://www.instagram.com/jellybriicks?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="

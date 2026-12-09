@@ -32,11 +32,11 @@ export const batch1Articles = [
       },
     ],
     excerpt:
-      'Why JCB weigh-bins, planetary mixing, automatic hydraulic press compaction, and 15 to 21 days of open water curing separate dense solid blocks from crumbly site-cast units.',
+      'Why JCB weigh-bins, planetary mixing, automatic hydraulic press compaction, and 15 to 21 days of water curing separate dense solid blocks from crumbly site-cast units.',
     content: `
       <p>Every contractor working around Nelamangala, Peenya, or Tumkur Road has seen what happens when under-compacted blocks reach a site too early. Corners crumble when a mason picks them up with one hand, edges round off under the trowel, and mortar bed thickness creeps past 15 mm just to keep a string line level. Those headaches start inside the block yard long before a tipper rolls through your plot gate.</p>
       <br/>
-      <p>At Jelly Briicks by Marutii Rocks, consistent solid cement blockwork begins with controlled batching and finishes with patient yard hydration. Rather than relying on shovel guesswork beside a roadside pan mixer, every batch of 4-inch, 6-inch, and 8-inch solid blocks moves through calibrated JCB weigh-bins, high-shear planetary mixing, automatic hydraulic press compaction, and 15 to 21 days of open water curing.</p>
+      <p>At Jelly Briicks by Marutii Rocks, consistent solid cement blockwork begins with controlled batching and finishes with patient yard hydration. Rather than relying on shovel guesswork beside a roadside pan mixer, every batch of 4-inch, 6-inch, and 8-inch solid blocks moves through calibrated JCB weigh-bins, high-shear planetary mixing, automatic hydraulic press compaction, and 15 to 21 days of water curing.</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">From JCB Weigh-Bins to the Planetary Mixer</h3>
       <p>Consistent compressive strength across thousands of blocks starts with keeping aggregate and cement proportions steady from morning shift to evening shift. In manual yards, loaders toss head-pans of stone dust and 6 mm baby jelly into a drum mixer, which causes wide swings in water demand and cement paste coverage. One pallet comes out sandy and porous while the next turns overly wet and slumps off the pallet board.</p>
@@ -52,7 +52,7 @@ export const batch1Articles = [
       <br/>
       <p>For masons running a plumb line across a 12-foot bay, uniform block height keeps cement mortar bed joints cleanly around 10 mm without shimming stones or thick paste corrections. Verification documents and test reports covering batch strength (~6 N/mm² approx.) are available on request for structural engineers reviewing site submittals.</p>
       <br/>
-      <h3 class="text-2xl font-display text-white my-6">Why 15 to 21 Days of Open Water Curing Cannot Be Rushed</h3>
+      <h3 class="text-2xl font-display text-white my-6">Why 15 to 21 Days of Water Curing Cannot Be Rushed</h3>
       <p>Once green blocks exit the press onto curing pallets, mechanical compaction is only half the job. Cement needs steady water over weeks—not a quick sprinkle for two mornings—to complete calcium silicate hydrate growth inside a dense semi-dry block.</p>
       <br/>
       <p>In hot Bengaluru afternoons or brisk winds blowing across open Nelamangala plots, thin surface moisture evaporates in under twenty minutes. If a yard dispatches blocks at day four or day five just to clear floor space, hydration stalls permanently. Those half-cured blocks then pull mixing water out of your mortar bed on site and continue drying-shrinkage movement inside your finished wall, leading to hairline cracks along plaster joints months later.</p>
@@ -199,7 +199,7 @@ export const batch1Articles = [
       <h3 class="text-2xl font-display text-white my-6">When to Specify 8-Inch (200 mm) Solid Blocks</h3>
       <p>Eight-inch hydro-pressed solid blocks (400 × 200 × 200 mm) bring serious mass and lateral stiffness where frames are wide or walls stand partly independent. Around Nelamangala and Tumkur Road industrial zones, 8-inch blocks are standard for tall factory shed skirt walls, compound boundary walls exposed to high wind and soil backfill, basement retaining skins, and ground-floor load-bearing zones where structural drawings specify thick masonry.</p>
       <br/>
-      <p>With ~6 N/mm² (approx.) compressive strength from planetary-mixed 6 mm baby jelly and 15 to 21 day open water curing, 8-inch blocks also serve acoustic barrier walls around generator yards and west-facing facades exposed to harsh afternoon sun. Because 200 mm blocks match standard 8-inch RCC structural beam and column widths edge-to-edge, external facades stay flush without tricky plaster step-outs or column-edge joint patches. Verification documents and batch test reports are available on request when consultants review wall load tables.</p>
+      <p>With ~6 N/mm² (approx.) compressive strength from planetary-mixed 6 mm baby jelly and 15 to 21 day water curing, 8-inch blocks also serve acoustic barrier walls around generator yards and west-facing facades exposed to harsh afternoon sun. Because 200 mm blocks match standard 8-inch RCC structural beam and column widths edge-to-edge, external facades stay flush without tricky plaster step-outs or column-edge joint patches. Verification documents and batch test reports are available on request when consultants review wall load tables.</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">Quick Selection Matrix for Site Supervisors</h3>
       <p>Before placing your phased block order, verify these points against the structural and architectural drawings:</p>
@@ -219,7 +219,7 @@ export const batch1Articles = [
   },
   {
     id: 10,
-    title: 'Why 15 to 21 Days of Open Water Curing Prevents Plaster Shrinkage Cracks',
+    title: 'Why 15 to 21 Days of Water Curing Prevents Plaster Shrinkage Cracks',
     category: 'SITE ENGINEERING',
     date: 'NOV 28',
     image: '/assets/6-inch-solid-blocks.jpg',
@@ -236,7 +236,7 @@ export const batch1Articles = [
       {
         src: '/assets/stack-4inch-solid-blocks.jpg',
         label: '02 · FULL HYDRATION',
-        caption: '15 to 21 days of open water curing lets internal cement gel lock 6 mm aggregates tight.',
+        caption: '15 to 21 days of water curing lets internal cement gel lock 6 mm aggregates tight.',
       },
       {
         src: '/assets/house-solid-blocks.jpg',
@@ -250,11 +250,11 @@ export const batch1Articles = [
       },
     ],
     excerpt:
-      'How green, under-cured blocks cause map-cracking in interior and exterior plaster—and why 15 to 21 days of open water curing solves drying shrinkage before delivery.',
+      'How green, under-cured blocks cause map-cracking in interior and exterior plaster—and why 15 to 21 days of water curing solves drying shrinkage before delivery.',
     content: `
       <p>Every builder dreads the call six months after handover: fine spider-web cracks tracing horizontal and vertical block lines straight through newly painted exterior plaster. Most people immediately blame the plastering sand or the painter's primer. On site inspections around Bengaluru, however, the real culprit is often hidden underneath the plaster—green, freshly pressed cement blocks laid into the wall before curing and drying shrinkage ever finished.</p>
       <br/>
-      <p>Understanding how cement paste behaves inside a pressed concrete block explains why Jelly Briicks insists on 15 to 21 days of open water curing at our Nelamangala yard before blocks head to your site.</p>
+      <p>Understanding how cement paste behaves inside a pressed concrete block explains why Jelly Briicks insists on 15 to 21 days of water curing at our Nelamangala yard before blocks head to your site.</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">What Happens Inside an Under-Cured Block</h3>
       <p>A hydro-pressed solid cement block is concrete made with 6 mm baby jelly, graded stone dust, cement, and controlled mixing water. When the hydraulic press ejects a fresh block, cement hydration has barely started. Over the next two to three weeks, chemical reactions bind water into dense calcium silicate crystals, building compressive strength (~6 N/mm² approx.) while the paste undergoes natural early-age shrinkage.</p>
@@ -284,7 +284,7 @@ export const batch1Articles = [
       <br/>
       <p>One more detail experienced Bengaluru plasterers watch closely is curing the finished plaster coat itself. Even over mature 15 to 21 day cured solid blocks, thin exterior P-Sand plaster exposed to afternoon wind needs steady misting for at least seven days after floating. Rushing straight into primer and exterior emulsion on fresh unhydrated plaster traps moisture behind elastomeric paint coats and triggers blistering or patchy efflorescence later.</p>
       <br/>
-      <p>Patience at both ends—full open water curing inside our Nelamangala block yard before dispatch, followed by steady 7-day joint and plaster curing on your scaffold—delivers flat, quiet wall surfaces that stay crack-free long after handover.</p>
+      <p>Patience at both ends—full water curing inside our Nelamangala block yard before dispatch, followed by steady 7-day joint and plaster curing on your scaffold—delivers flat, quiet wall surfaces that stay crack-free long after handover.</p>
       <br/>
       <p>Looking for genuinely 15–21 day water-cured 4-inch, 6-inch, and 8-inch solid cement blocks in Bengaluru? Calculate quantities with <strong>JELLY ESTIMATE</strong> or call <strong>9513001155</strong> to inspect or book cured Nelamangala stock.</p>
     `,
@@ -983,7 +983,7 @@ export const batch1Articles = [
       <h3 class="text-2xl font-display text-white my-6">How Cubical 6 mm Baby Jelly Locks Together Under Hydraulic Pressure</h3>
       <p>Properly screened 6 mm crushed granite (locally known across Bengaluru yards as 6 mm baby jelly) carries sharp, cubical fracture faces rather than flat needle-like flakes. When blended in exact proportion with graded stone dust inside our JCB weigh-bins and high-shear planetary mixer, smaller stone dust grains fill the spaces between 6 mm granite chips cleanly.</p>
       <br/>
-      <p>As the automatic hydraulic press cycles downward, those angular 6 mm stone particles lock mechanically against one another while cement paste coats every interface evenly. Because the aggregate skeleton carries compression naturally, the finished block reaches ~6 N/mm² (approx.) after 15 to 21 days of open water curing without excess shrinkage. Uniform stone grading also prevents harsh mould-plate gouging, keeping block dimensions consistent across thousands of production cycles.</p>
+      <p>As the automatic hydraulic press cycles downward, those angular 6 mm stone particles lock mechanically against one another while cement paste coats every interface evenly. Because the aggregate skeleton carries compression naturally, the finished block reaches ~6 N/mm² (approx.) after 15 to 21 days of water curing without excess shrinkage. Uniform stone grading also prevents harsh mould-plate gouging, keeping block dimensions consistent across thousands of production cycles.</p>
       <br/>
       <h3 class="text-2xl font-display text-white my-6">Why Finer Pressed Faces Matter to Your Plastering Crew</h3>
       <p>Block texture directly affects finishing cost once walling wraps up. Coarse, honeycombed blockwork acts like sandpaper full of deep pockets: plasterers throw thick first dash coats just to plug surface cavities, increasing P-Sand and cement consumption per square foot. Conversely, glass-smooth surfaces offer poor mechanical grip unless hacked or dashed carefully.</p>
@@ -999,7 +999,7 @@ export const batch1Articles = [
         <li><strong>Verify batch specs on request:</strong> Ask dispatch for sieve and strength verification documentation whenever project engineers audit raw mix consistency.</li>
       </ul>
       <br/>
-      <p>Because Marutii Rocks operates hard granite quarry and crushing lines right alongside Jelly Briicks block presses in Nelamangala, screened 6 mm baby jelly never sits exposed on muddy third-party depots picking up red earth contamination. Freshly crushed, cubical granite feeds cleanly through JCB weigh-bins into planetary mixers, producing consistent 4-inch, 6-inch, and 8-inch solid cement blocks that hold crisp edges through 15 to 21 days of open water curing and mechanical forklift loading.</p>
+      <p>Because Marutii Rocks operates hard granite quarry and crushing lines right alongside Jelly Briicks block presses in Nelamangala, screened 6 mm baby jelly never sits exposed on muddy third-party depots picking up red earth contamination. Freshly crushed, cubical granite feeds cleanly through JCB weigh-bins into planetary mixers, producing consistent 4-inch, 6-inch, and 8-inch solid cement blocks that hold crisp edges through 15 to 21 days of water curing and mechanical forklift loading.</p>
       <br/>
       <p>For contractors billing tight plastering budgets across residential apartments or commercial interiors, cleaner aggregate gradation inside the block shows up directly in lower cement-P-Sand plaster wastage, tighter plumb lines, and sharper wall reveals around every door and window frame.</p>
       <br/>

@@ -218,17 +218,27 @@ export default function GuidedQuoteForm() {
 
     const refId = generateLeadRef();
     const utm = getStoredUtm();
-    const webhookUrl = import.meta.env.VITE_ENQUIRY_WEBHOOK_URL;
+    const web3formsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
+    const googleSheetWebhookUrl = import.meta.env.VITE_GOOGLE_SHEET_WEBHOOK_URL?.trim();
+    const webhookUrl = import.meta.env.VITE_ENQUIRY_WEBHOOK_URL?.trim();
     setSubmitError('');
     setStatus('submitting');
+
+    const selectedMaterials = formData.materials.length
+      ? formData.materials.join(', ')
+      : 'Need recommendation';
 
     const payload = {
       leadId: refId,
       timestamp: new Date().toISOString(),
       customerName: formData.name,
       mobile: formData.phone,
+      email: formData.email || 'Not provided',
+      company: formData.company || 'Not provided',
       customerType: formData.customerType,
-      category: formData.materials.join(', '),
+      projectType: selectedProjectObj?.label || formData.projectType,
+      projectScale: selectedScaleObj?.label || formData.projectScale,
+      category: selectedMaterials,
       size: showBlockSizePicker ? formData.blockSize : 'N/A',
       estimatedQuantity: formData.quantity || 'Not specified',
       location: formData.location,
@@ -238,15 +248,84 @@ export default function GuidedQuoteForm() {
       ownerRemarks: formData.notes,
     };
 
+    const sheetPayload = {
+      leadId: refId,
+      timestamp: payload.timestamp,
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email || 'Not provided',
+      company: formData.company || 'Not provided',
+      customerType: formData.customerType,
+      projectType: payload.projectType,
+      projectScale: payload.projectScale,
+      material: showBlockSizePicker
+        ? `${selectedMaterials} (${formData.blockSize})`
+        : selectedMaterials,
+      quantity: formData.quantity || 'Not specified',
+      location: formData.location,
+      requiredDate: payload.requiredDate,
+      message: formData.notes || '',
+      utmSource: payload.utmSource,
+    };
+
     try {
-      if (webhookUrl) {
-        const res = await fetch(webhookUrl, {
+      // Fire Google Sheets Apps Script POST in the background alongside Web3Forms
+      const googleSheetPromise = googleSheetWebhookUrl
+        ? fetch(googleSheetWebhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(sheetPayload),
+          }).catch(() => null)
+        : Promise.resolve(null);
+
+      if (web3formsKey) {
+        const web3Payload = {
+          access_key: web3formsKey,
+          subject: `New Quote Request (${refId}) — ${formData.name}`,
+          from_name: 'Jelly Briicks Website',
+          ...(formData.email ? { replyto: formData.email } : {}),
+          botcheck: false,
+          ...payload,
+        };
+
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(web3Payload),
         });
-        if (!res.ok) throw new Error('Webhook rejected request');
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Web3Forms rejected request');
+        }
       }
+
+      if (webhookUrl) {
+        const isAppsScript =
+          webhookUrl.includes('script.google.com') ||
+          webhookUrl.includes('script.googleusercontent.com');
+
+        if (isAppsScript) {
+          await fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          });
+        } else {
+          const res = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error('Webhook rejected request');
+        }
+      }
+
+      await googleSheetPromise;
       setLeadRef(refId);
       setStatus('success');
       trackEvent('generate_lead', {
@@ -255,7 +334,7 @@ export default function GuidedQuoteForm() {
         has_materials: formData.materials.length > 0,
       });
     } catch {
-      setSubmitError('Unable to reach online sheet endpoint right now — please send directly on WhatsApp below.');
+      setSubmitError('Unable to submit quote request right now — please try again or message us directly on WhatsApp.');
       setStatus('idle');
     }
   };

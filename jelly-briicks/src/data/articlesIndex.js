@@ -57,11 +57,11 @@ export const articlesIndex = [
   },
   {
     "id": 10,
-    "title": "Why 15 to 21 Days of Open Water Curing Prevents Plaster Shrinkage Cracks",
+    "title": "Why 15 to 21 Days of Water Curing Prevents Plaster Shrinkage Cracks",
     "category": "SITE ENGINEERING",
     "date": "NOV 28",
     "image": "/assets/6-inch-solid-blocks.jpg",
-    "excerpt": "How green, under-cured blocks cause map-cracking in interior and exterior plaster—and why 15 to 21 days of open water curing solves drying shrinkage before delivery.",
+    "excerpt": "How green, under-cured blocks cause map-cracking in interior and exterior plaster—and why 15 to 21 days of water curing solves drying shrinkage before delivery.",
     "batch": "batch1",
     "hasVideo": false,
     "hasReel": true
@@ -633,7 +633,7 @@ export const articlesIndex = [
     "category": "SOLID BLOCKS",
     "date": "DEC 04",
     "image": "/assets/journal-forklift-loading.jpg",
-    "excerpt": "Why JCB weigh-bins, planetary mixing, automatic hydraulic press compaction, and 15 to 21 days of open water curing separate dense solid blocks from crumbly site-cast units.",
+    "excerpt": "Why JCB weigh-bins, planetary mixing, automatic hydraulic press compaction, and 15 to 21 days of water curing separate dense solid blocks from crumbly site-cast units.",
     "batch": "batch1",
     "hasVideo": false,
     "hasReel": true

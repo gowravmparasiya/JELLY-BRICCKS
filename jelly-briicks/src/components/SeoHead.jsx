@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 
-export const SITE_URL = 'https://jelly-briccks.vercel.app';
+export const SITE_URL = 'https://jellybriicks.com';
 export const DEFAULT_IMAGE = `${SITE_URL}/assets/granite-quarry.jpg`;
 
 function toAbsoluteUrl(pathOrUrl) {

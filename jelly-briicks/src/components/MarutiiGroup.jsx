@@ -10,7 +10,7 @@ const MARUTII_SERVICES = [
   {
     code: '02 · WALLING SYSTEMS',
     title: 'Hydro-Pressed Solid & AAC Blocks',
-    desc: 'Automatic hydraulic-pressed Solid Cement Blocks cured naturally with open water (15–21 days) plus lightweight precision AAC Blocks in 4", 6", and 8" sizes.',
+    desc: 'Automatic hydraulic-pressed Solid Cement Blocks cured naturally via water curing (15–21 days) plus lightweight precision AAC Blocks in 4", 6", and 8" sizes.',
   },
   {
     code: '03 · SAND & BATCH SUPPLY',

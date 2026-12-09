@@ -42,15 +42,15 @@ const PRODUCTION_STAGES = [
     name: '5. Forklift Transport to Curing',
     subsystem: 'Forklift · Pallet Transfer to Curing Zone',
     badge: 'TO CURING ZONE',
-    desc: 'Forklift picks up freshly pressed green block pallets and transports them steadily over to the open water curing zone.',
+    desc: 'Forklift picks up freshly pressed green block pallets and transports them steadily over to the water curing zone.',
   },
   {
     id: 'curing',
     step: '06',
     name: '6. Water Curing',
-    subsystem: 'Open Water Curing Yard · 15–21 Days',
+    subsystem: 'Water Curing Yard · 15–21 Days',
     badge: 'WATER CURING',
-    desc: 'Pallet stacks undergo extended open water curing (15–21 days depending on conditions) to build ~6 N/mm² approx. strength.',
+    desc: 'Pallet stacks undergo extended water curing (15–21 days depending on conditions) to build ~6 N/mm² approx. strength.',
   },
   {
     id: 'dispatch',

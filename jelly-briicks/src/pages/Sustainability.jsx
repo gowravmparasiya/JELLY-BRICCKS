@@ -7,7 +7,7 @@ export default function Sustainability() {
     <div className="bg-[#080808] text-white min-h-[100dvh] font-body pt-32 pb-24 px-8 md:px-20">
       <SeoHead
         title="Sustainable Quarrying & Water-Cured Manufacturing | Jelly Briicks by Marutii Rocks"
-        description="Zero river sand dredging via manufactured M-Sand, cold hydraulic-press solid block forming, and natural 15–21 day open water curing at Marutii Rocks, Nelamangala."
+        description="Zero river sand dredging via manufactured M-Sand, cold hydraulic-press solid block forming, and natural 15–21 day water curing at Marutii Rocks, Nelamangala."
         keywords={[
           'sustainable construction materials Bengaluru',
           'zero river dredging M-Sand Karnataka',
@@ -51,7 +51,7 @@ export default function Sustainability() {
             <div className="border-l-2 border-jelly-rust pl-6">
               <h3 className="text-white text-2xl font-display mb-3">Cold-Pressed Blocks Without Kiln Firing</h3>
               <p className="text-sm leading-relaxed">
-                Our hydro-pressed solid cement blocks are formed on automatic hydraulic presses from 6 mm aggregates, stone dust, cement, and water — avoiding topsoil excavation and kiln coal emissions, followed by open water curing (15–21 days).
+                Our hydro-pressed solid cement blocks are formed on automatic hydraulic presses from 6 mm aggregates, stone dust, cement, and water — avoiding topsoil excavation and kiln coal emissions, followed by water curing (15–21 days).
               </p>
             </div>
           </div>

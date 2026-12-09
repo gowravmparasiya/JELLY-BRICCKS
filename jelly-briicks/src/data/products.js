@@ -14,8 +14,8 @@ export const categoryBriefings = {
     eyebrow: 'LINE 01 · SOLID CEMENT BLOCKS',
     title: 'Hydro-Pressed Solid Cement Blocks',
     summary:
-      'Automatic hydraulic-pressed solid concrete blocks produced in 4", 6", and 8" nominal thicknesses (400 × 200 × 100 / 150 / 200 mm) with an approximate compressive strength of ~6 N/mm², cured naturally via open water curing for 15–21 days.',
-    highlights: ['Approx. ~6 N/mm² Strength', 'Open Water Curing (15–21 Days)', '400 × 200 mm Nominal Face'],
+      'Automatic hydraulic-pressed solid concrete blocks produced in 4", 6", and 8" nominal thicknesses (400 × 200 × 100 / 150 / 200 mm) with an approximate compressive strength of ~6 N/mm², cured naturally via water curing for 15–21 days.',
+    highlights: ['Approx. ~6 N/mm² Strength', 'Water Curing (15–21 Days)', '400 × 200 mm Nominal Face'],
     img: '/assets/6-inch-solid-blocks.jpg',
     imgPos: 'object-center',
     imgAlt: 'Stacked hydro-pressed solid cement blocks',
@@ -27,9 +27,9 @@ export const categoryBriefings = {
     summary:
       'Lightweight precision wire-cut white AAC blocks in 4", 6", and 8" modular thicknesses (600 × 200 × 100 / 150 / 200 mm) for fast installation, lower structural dead-load, and superior thermal insulation.',
     highlights: ['600 × 200 mm Modular Face', 'Thin-Bed Adhesive Ready (3 mm)', 'Thermal & Acoustic Efficiency'],
-    img: '/assets/site-6inch-aac-blocks.jpg',
+    img: '/assets/aac-6inch.png',
     imgPos: 'object-center',
-    imgAlt: 'Wire-cut white Autoclaved Aerated Concrete 6-inch AAC blocks stacked on site',
+    imgAlt: 'Wire-cut white Autoclaved Aerated Concrete 6-inch AAC blocks',
     imgBadge: 'AAC-04 · AAC-06 · AAC-08',
   },
   aggregates: {
@@ -67,7 +67,7 @@ export const productsData = [
     name: '4" Solid Cement Block',
     slug: '4-inch',
     grade: 'SKU: SCB-04 · Partition Walling',
-    specs: ['Nominal Size: 400 × 200 × 100 mm', 'Approx. Strength: ~6 N/mm²', 'Open Water Curing: 15–21 Days'],
+    specs: ['Nominal Size: 400 × 200 × 100 mm', 'Approx. Strength: ~6 N/mm²', 'Water Curing: 15–21 Days'],
     img: '/assets/stack-4inch-solid-blocks.jpg',
     gallery: [
       { src: '/assets/stack-4inch-solid-blocks.jpg', label: 'Stacked Yard Batch' },
@@ -82,7 +82,7 @@ export const productsData = [
       },
     ],
     overview:
-      'Hydro-pressed 4-inch solid concrete cement block (400 × 200 × 100 mm) direct from factory — engineered for clean interior partition walls and non-load-bearing utility dividers, open water-cured for 15–21 days and dispatched by tractor load or wholesale delivery across Nelamangala & Bangalore.',
+      'Hydro-pressed 4-inch solid concrete cement block (400 × 200 × 100 mm) direct from factory — engineered for clean interior partition walls and non-load-bearing utility dividers, water-cured for 15–21 days and dispatched by tractor load or wholesale delivery across Nelamangala & Bangalore.',
     idealApplications: [
       'Internal residential and apartment partitions',
       'Commercial cabin and corridor walls',
@@ -93,7 +93,7 @@ export const productsData = [
       { label: 'Nominal Dimensions', value: '400 × 200 × 100 mm (16" × 8" × 4")' },
       { label: 'Manufacturing Method', value: 'Automatic Hydraulic Press (Hydro-Pressed)' },
       { label: 'Compressive Strength', value: '~6 N/mm² (Approx.)' },
-      { label: 'Curing Protocol', value: 'Open Water Curing (15–21 Days)' },
+      { label: 'Curing Protocol', value: 'Water Curing (15–21 Days)' },
       { label: 'Key Raw Mix', value: '6 mm Granite Aggregates, Stone Dust & Cement' },
       { label: 'Service Area', value: 'Nelamangala, Bengaluru & Surrounding Sites' },
     ],
@@ -107,7 +107,7 @@ export const productsData = [
     name: '6" Solid Cement Block',
     slug: '6-inch',
     grade: 'SKU: SCB-06 · Primary Structural Walling',
-    specs: ['Nominal Size: 400 × 200 × 150 mm', 'Approx. Strength: ~6 N/mm²', 'Open Water Curing: 15–21 Days'],
+    specs: ['Nominal Size: 400 × 200 × 150 mm', 'Approx. Strength: ~6 N/mm²', 'Water Curing: 15–21 Days'],
     img: '/assets/6-inch-solid-blocks.jpg',
     gallery: [
       { src: '/assets/6-inch-solid-blocks.jpg', label: 'Stacked 6" Solid Batch' },
@@ -117,7 +117,7 @@ export const productsData = [
     siteImg: '/assets/house-solid-blocks.jpg',
     siteCaption: 'Actual Site Showcase — 6-Inch Hydro-Pressed Solid Cement Blocks In Residential Construction',
     overview:
-      'Our highest-volume structural 6-inch solid concrete cement block (400 × 200 × 150 mm) direct from our Nelamangala factory, formed via high-pressure hydraulic compaction and extended open water curing for wholesale & tractor load orders across Bengaluru / Bangalore.',
+      'Our highest-volume structural 6-inch solid concrete cement block (400 × 200 × 150 mm) direct from our Nelamangala factory, formed via high-pressure hydraulic compaction and extended water curing for wholesale & tractor load orders across Bengaluru / Bangalore.',
     idealApplications: [
       'Primary exterior and perimeter residential walls',
       'Load-bearing and framed-structure infill panels',
@@ -128,7 +128,7 @@ export const productsData = [
       { label: 'Nominal Dimensions', value: '400 × 200 × 150 mm (16" × 8" × 6")' },
       { label: 'Manufacturing Method', value: 'Automatic Hydraulic Press (Hydro-Pressed)' },
       { label: 'Compressive Strength', value: '~6 N/mm² (Approx.)' },
-      { label: 'Curing Protocol', value: 'Open Water Curing (15–21 Days)' },
+      { label: 'Curing Protocol', value: 'Water Curing (15–21 Days)' },
       { label: 'Recommended Joint', value: '8–10 mm Cement Mortar (M-Sand)' },
       { label: 'Service Area', value: 'Nelamangala, Bengaluru & Surrounding Sites' },
     ],
@@ -142,8 +142,12 @@ export const productsData = [
     name: '8" Solid Cement Block',
     slug: '8-inch',
     grade: 'SKU: SCB-08 · Heavy-Duty Structural',
-    specs: ['Nominal Size: 400 × 200 × 200 mm', 'Approx. Strength: ~6 N/mm²', 'Open Water Curing: 15–21 Days'],
-    img: '/assets/8-inch-bg.png',
+    specs: ['Nominal Size: 400 × 200 × 200 mm', 'Approx. Strength: ~6 N/mm²', 'Water Curing: 15–21 Days'],
+    img: '/assets/8-inch-solid-blocks.jpg',
+    gallery: [
+      { src: '/assets/8-inch-solid-blocks.jpg', label: '8" Solid Cement Block' },
+      { src: '/assets/8-inch-bg.png', label: 'Curing Yard Stack' },
+    ],
     overview:
       'Full 8-inch solid concrete walling unit compacted on automatic hydraulic presses from selected 6 mm aggregates, stone dust, and cement — built for thick exterior, compound, and substructure walls.',
     idealApplications: [
@@ -156,7 +160,7 @@ export const productsData = [
       { label: 'Nominal Dimensions', value: '400 × 200 × 200 mm (16" × 8" × 8")' },
       { label: 'Manufacturing Method', value: 'Automatic Hydraulic Press (Hydro-Pressed)' },
       { label: 'Compressive Strength', value: '~6 N/mm² (Approx.)' },
-      { label: 'Curing Protocol', value: 'Open Water Curing (15–21 Days)' },
+      { label: 'Curing Protocol', value: 'Water Curing (15–21 Days)' },
       { label: 'Face Profile', value: 'Straight Hydraulic-Moulded Edges' },
       { label: 'Service Area', value: 'Nelamangala, Bengaluru & Surrounding Sites' },
     ],
@@ -207,11 +211,11 @@ export const productsData = [
     slug: '6-inch',
     grade: 'SKU: AAC-06 · Multi-Storey Walling',
     specs: ['Nominal Size: 600 × 200 × 150 mm', 'Thermal & Sound Insulation', '600 × 200 mm Large Face'],
-    img: '/assets/site-6inch-aac-blocks.jpg',
+    img: '/assets/aac-6inch.png',
     gallery: [
+      { src: '/assets/aac-6inch.png', label: '6" AAC Block Trio' },
+      { src: '/assets/aac-6inch.jpg', label: 'Stacked 6" Course' },
       { src: '/assets/site-6inch-aac-blocks.jpg', label: 'On-Site 6" Batch' },
-      { src: '/assets/dmy-tb-road-aac-4inch-6inch.jpg', label: 'Delivered Site Stack' },
-      { src: '/assets/dispatch-6inch-aac-container.jpg', label: 'Container Dispatch' },
     ],
     siteImg: '/assets/site-6inch-aac-blocks.jpg',
     siteCaption: 'Actual Site Delivery — Stacked 6-Inch AAC Blocks (Jelly Briicks Branded Batch)',
@@ -251,6 +255,7 @@ export const productsData = [
     img: '/assets/aac-8inch.jpg',
     gallery: [
       { src: '/assets/aac-8inch.jpg', label: 'Wire-Cut 8" AAC Stack' },
+      { src: '/assets/aac-8inch-stack.jpg', label: '8" White AAC Course' },
       { src: '/assets/journal-aac-container-ka25.jpg', label: 'Bulk Dispatch Load' },
     ],
     overview:

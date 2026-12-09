@@ -56,7 +56,7 @@ export default function TechnicalSpecs() {
                   <span>Compressive Strength</span> <span className="text-white">~6 N/mm² (Approx.)</span>
                 </li>
                 <li className="flex justify-between border-b border-white/10 pb-2">
-                  <span>Curing Protocol</span> <span className="text-white">Open Water Curing (15–21 Days)</span>
+                  <span>Curing Protocol</span> <span className="text-white">Water Curing (15–21 Days)</span>
                 </li>
               </ul>
             </div>

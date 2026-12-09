@@ -25,7 +25,7 @@ const AccordionItem = ({ title, content, idx, waterAccent }) => {
               <span className="inline-flex flex-wrap items-center gap-2">
                 <span>04 ·</span>
                 <WaterCuringHighlight className="text-xl md:text-2xl">
-                  Open Water Curing (15–21 Days)
+                  Water Curing (15–21 Days)
                 </WaterCuringHighlight>
               </span>
             ) : (
@@ -71,7 +71,7 @@ const HorizontalScroll = () => {
   const featured = [
     { title: '4" SOLID BLOCK', sub: 'Partition walling', img: '/assets/stack-4inch-solid-blocks.jpg', href: '/products/solid-cement-blocks/4-inch' },
     { title: '6" SOLID BLOCK', sub: 'In active residential builds', img: '/assets/house-solid-blocks.jpg', href: '/products/solid-cement-blocks/6-inch' },
-    { title: '6" AAC BLOCK', sub: 'Lightweight wire-cut unit', img: '/assets/site-6inch-aac-blocks.jpg', href: '/products/aac-blocks/6-inch' },
+    { title: '6" AAC BLOCK', sub: 'Lightweight wire-cut unit', img: '/assets/aac-6inch.png', href: '/products/aac-blocks/6-inch' },
     { title: 'M-SAND', sub: 'Graded concrete sand', img: '/assets/sand-2.jpg', href: '/products/sand/m-sand' },
     { title: '20mm Aggregate', sub: 'Structural grade', img: '/assets/agg-20mm.jpg', href: '/products/aggregates/20mm' },
     { title: '6mm Aggregate (Baby Jelly)', sub: 'Nominal 6 mm · Core block & precast mix', img: '/assets/agg-6mm.jpg', href: '/products/aggregates/6mm' },
@@ -177,11 +177,11 @@ const MaterialFilter = () => {
     blocks: [
       { name: '4" SOLID BLOCK', image: '/assets/stack-4inch-solid-blocks.jpg', desc: '400×200×100 mm hydro-pressed block (~6 N/mm²).', href: '/products/solid-cement-blocks/4-inch' },
       { name: '6" SOLID BLOCK', image: '/assets/6-inch-solid-blocks.jpg', desc: '400×200×150 mm structural walling block.', href: '/products/solid-cement-blocks/6-inch' },
-      { name: '8" SOLID BLOCK', image: '/assets/8-inch-bg.png', desc: '400×200×200 mm heavy perimeter & plinth block.', href: '/products/solid-cement-blocks/8-inch' },
+      { name: '8" SOLID BLOCK', image: '/assets/8-inch-solid-blocks.jpg', desc: '400×200×200 mm heavy perimeter & plinth block.', href: '/products/solid-cement-blocks/8-inch' },
     ],
     aac: [
       { name: '4" AAC BLOCK', image: '/assets/site-4inch-aac-blocks.jpg', desc: '600×200×100 mm lightweight internal partition unit.', href: '/products/aac-blocks/4-inch' },
-      { name: '6" AAC BLOCK', image: '/assets/site-6inch-aac-blocks.jpg', desc: '600×200×150 mm multi-storey & villa walling.', href: '/products/aac-blocks/6-inch' },
+      { name: '6" AAC BLOCK', image: '/assets/aac-6inch.png', desc: '600×200×150 mm multi-storey & villa walling.', href: '/products/aac-blocks/6-inch' },
       { name: '8" AAC BLOCK', image: '/assets/aac-8inch.jpg', desc: '600×200×200 mm high-insulation exterior block.', href: '/products/aac-blocks/8-inch' },
     ],
     aggregates: [
@@ -274,8 +274,8 @@ export default function Home({ ready = true }) {
   ];
 
   const materials = [
-    { num: '01', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Concrete Blocks (4", 6", 8")', description: 'Nominal 400×200mm solid concrete blocks (~6 N/mm² approx.) pressed at our Nelamangala plant, open water-cured 15–21 days, and dispatched wholesale or by tractor load direct from factory.', img: '/assets/6-inch-solid-blocks.jpg', href: '/products/solid-blocks' },
-    { num: '02', title: 'AAC BLOCKS', subtitle: 'Weightless & Lightweight AAC Blocks (4", 6", 8")', description: 'Precision wire-cut 600×200mm lightweight blocks for partition walls and residential or commercial RCC frames across Nelamangala & Bangalore.', img: '/assets/site-6inch-aac-blocks.jpg', href: '/products/aac-blocks' },
+    { num: '01', title: 'SOLID BLOCKS', subtitle: 'Hydro-Pressed Solid Concrete Blocks (4", 6", 8")', description: 'Nominal 400×200mm solid concrete blocks (~6 N/mm² approx.) pressed at our Nelamangala plant, water-cured 15–21 days, and dispatched wholesale or by tractor load direct from factory.', img: '/assets/6-inch-solid-blocks.jpg', href: '/products/solid-blocks' },
+    { num: '02', title: 'AAC BLOCKS', subtitle: 'Weightless & Lightweight AAC Blocks (4", 6", 8")', description: 'Precision wire-cut 600×200mm lightweight blocks for partition walls and residential or commercial RCC frames across Nelamangala & Bangalore.', img: '/assets/aac-6inch.png', href: '/products/aac-blocks' },
     { num: '03', title: 'AGGREGATES', subtitle: 'Blue Metal & Jelly Stone (6mm, 12mm, 20mm, 40mm)', description: 'Magadi-quarried blue metal, calibrated 6mm baby jelly, 12mm, 20mm, 40mm jelly stone, and quarry stone dust for RCC & block production.', img: '/assets/agg-20mm.jpg', href: '/products/aggregates' },
     { num: '04', title: 'SANDS', subtitle: 'M-Sand, P-Sand Plastering Sand & C-Sand', description: 'Factory-crushed M-Sand (concrete sand), fine P-Sand plastering sand, and C-Sand graded for uniform mortar workability and strength.', img: '/assets/sand-2.jpg', href: '/products/sands' },
   ];
@@ -284,7 +284,7 @@ export default function Home({ ready = true }) {
     { title: '01 · Material Selection & Mixing', content: 'Selected 6 mm aggregates, stone dust, and cement are proportioned and mixed uniformly with water before entering press moulds.' },
     { title: '02 · Automatic Hydraulic Pressing', content: 'Our solid concrete blocks undergo controlled moulding and hydraulic compaction (~6 N/mm² approx.) for consistent nominal dimensions and defined edges.' },
     { title: '03 · Mechanical Handling', content: 'Forklifts and mechanical block grabbers move fresh cured-yard stacks methodically to protect edges during curing and staging.' },
-    { title: '04 · Open Water Curing (15–21 Days)', waterAccent: true, content: 'Blocks undergo open water curing in outdoor curing yards — generally 15 days and up to 21 days depending on batch schedules and ambient weather.' },
+    { title: '04 · Water Curing (15–21 Days)', waterAccent: true, content: 'Blocks undergo water curing in outdoor curing yards — generally 15 days and up to 21 days depending on batch schedules and ambient weather.' },
   ];
 
   return (
@@ -406,7 +406,7 @@ export default function Home({ ready = true }) {
                 <span className="text-jelly-rust">◆</span>
                 <span>AAC Blocks (4" · 6" · 8")</span>
                 <span className="text-jelly-rust">◆</span>
-                <WaterCuringHighlight compact>15–21 Days Open Water Curing</WaterCuringHighlight>
+                <WaterCuringHighlight compact>15–21 Days Water Curing</WaterCuringHighlight>
                 <span className="text-jelly-rust">◆</span>
                 <span>6mm · 12mm · 20mm · 40mm Aggregates</span>
                 <span className="text-jelly-rust">◆</span>
@@ -506,7 +506,7 @@ export default function Home({ ready = true }) {
             </h2>
             <p className="text-white/60 font-light leading-relaxed mb-12 max-w-md">
               From 6 mm aggregates and automatic hydraulic pressing to{' '}
-              <WaterCuringHighlight>15–21 day open water curing</WaterCuringHighlight> — every stage follows controlled plant practice.
+              <WaterCuringHighlight>15–21 day water curing</WaterCuringHighlight> — every stage follows controlled plant practice.
             </p>
             <div className="relative">
               <ImageReveal

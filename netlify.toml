@@ -1,0 +1,27 @@
+[build]
+  base = "jelly-briicks"
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "https://jellybriicks.in/*"
+  to = "https://jellybriicks.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.jellybriicks.in/*"
+  to = "https://jellybriicks.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.jellybriicks.com/*"
+  to = "https://jellybriicks.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

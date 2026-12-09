@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import SplitText from '../components/SplitText';
 import GuidedQuoteForm from '../components/GuidedQuoteForm';
+import TaglineBanner from '../components/TaglineBanner';
 import SeoHead, { SITE_URL } from '../components/SeoHead';
 
 export default function Contact() {
@@ -134,6 +135,13 @@ export default function Contact() {
           </motion.div>
         </div>
       </section>
+
+      {/* Tailored Contact Tagline Banner */}
+      <TaglineBanner
+        tagline="Direct from factory to site. Request your custom quote today."
+        brandMark="JELLY BRIICKS"
+        brandSub="WE BUILT THE BASE."
+      />
     </div>
   );
 }

@@ -28,7 +28,7 @@ function DropletIcon({ className = 'w-2.5 h-3', style, filled = true }) {
 
 /**
  * Subtle decorative and gently animated water-droplet cluster placed around
- * "Normal Water Curing" / "Normal Open Water Curing" highlights.
+ * "Water Curing" highlights.
  */
 export function WaterCuringHighlight({ children, compact = false, className = '' }) {
   return (

@@ -5,19 +5,13 @@
 
 [[redirects]]
   from = "https://jellybriicks.in/*"
-  to = "https://jellybriicks.com/:splat"
+  to = "https://www.jellybriicks.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://www.jellybriicks.in/*"
-  to = "https://jellybriicks.com/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "https://www.jellybriicks.com/*"
-  to = "https://jellybriicks.com/:splat"
+  to = "https://www.jellybriicks.com/:splat"
   status = 301
   force = true
 

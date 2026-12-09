@@ -26,5 +26,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://jellybriicks.com/sitemap.xml
-# LLM-readable summary: https://jellybriicks.com/llms.txt
+Sitemap: https://www.jellybriicks.com/sitemap.xml
+# LLM-readable summary: https://www.jellybriicks.com/llms.txt

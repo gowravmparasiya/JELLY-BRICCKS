@@ -12,19 +12,19 @@
 - **Pricing Model:** Project-specific factory-direct quotations (request latest quotation / bulk order price; no fixed public online storefront pricing)
 
 ## Product Lines
-- [All Materials Catalog](https://jellybriicks.com/products): Full catalog across Solid Concrete Blocks, AAC Blocks, Blue Metal Aggregates, and Construction Sands.
-- [Solid Cement Blocks Category](https://jellybriicks.com/products/solid-blocks): Cement blocks direct from factory in wholesale & tractor load dispatches.
-- [4" Solid Cement Block (SCB-04)](https://jellybriicks.com/products/solid-cement-blocks/4-inch): 400 x 200 x 100 mm, hydro-pressed, ~6 N/mm2 approx., water curing (15-21 days).
-- [6" Solid Cement Block (SCB-06)](https://jellybriicks.com/products/solid-cement-blocks/6-inch): 400 x 200 x 150 mm, hydro-pressed, ~6 N/mm2 approx., water curing (15-21 days).
-- [8" Solid Cement Block (SCB-08)](https://jellybriicks.com/products/solid-cement-blocks/8-inch): 400 x 200 x 200 mm, hydro-pressed, ~6 N/mm2 approx., water curing (15-21 days).
-- [4", 6" & 8" AAC Blocks](https://jellybriicks.com/products/aac-blocks): Weightless / lightweight Autoclaved Aerated Concrete blocks for partition walls and RCC frames (600 x 200 x 100 / 150 / 200 mm, thin-bed 3-4 mm adhesive).
-- [Blue Metal & Jelly Stone Aggregates](https://jellybriicks.com/products/aggregates): 6mm (baby jelly), 12mm, 20mm, 40mm crushed granite aggregates (blue metal / jelly stone), and quarry stone dust from Magadi granite quarry.
-- [Construction Sands (M-Sand, P-Sand, C-Sand)](https://jellybriicks.com/products/sands): M-Sand (concrete sand), P-Sand (plastering sand), and C-Sand (crushed concrete & blockwork mortar sand).
+- [All Materials Catalog](https://www.jellybriicks.com/products): Full catalog across Solid Concrete Blocks, AAC Blocks, Blue Metal Aggregates, and Construction Sands.
+- [Solid Cement Blocks Category](https://www.jellybriicks.com/products/solid-blocks): Cement blocks direct from factory in wholesale & tractor load dispatches.
+- [4" Solid Cement Block (SCB-04)](https://www.jellybriicks.com/products/solid-cement-blocks/4-inch): 400 x 200 x 100 mm, hydro-pressed, ~6 N/mm2 approx., water curing (15-21 days).
+- [6" Solid Cement Block (SCB-06)](https://www.jellybriicks.com/products/solid-cement-blocks/6-inch): 400 x 200 x 150 mm, hydro-pressed, ~6 N/mm2 approx., water curing (15-21 days).
+- [8" Solid Cement Block (SCB-08)](https://www.jellybriicks.com/products/solid-cement-blocks/8-inch): 400 x 200 x 200 mm, hydro-pressed, ~6 N/mm2 approx., water curing (15-21 days).
+- [4", 6" & 8" AAC Blocks](https://www.jellybriicks.com/products/aac-blocks): Weightless / lightweight Autoclaved Aerated Concrete blocks for partition walls and RCC frames (600 x 200 x 100 / 150 / 200 mm, thin-bed 3-4 mm adhesive).
+- [Blue Metal & Jelly Stone Aggregates](https://www.jellybriicks.com/products/aggregates): 6mm (baby jelly), 12mm, 20mm, 40mm crushed granite aggregates (blue metal / jelly stone), and quarry stone dust from Magadi granite quarry.
+- [Construction Sands (M-Sand, P-Sand, C-Sand)](https://www.jellybriicks.com/products/sands): M-Sand (concrete sand), P-Sand (plastering sand), and C-Sand (crushed concrete & blockwork mortar sand).
 
 ## Tools & Pages
-- [JELLY ESTIMATE — Construction Calculator](https://jellybriicks.com/estimator): Calculate Solid Cement Block and AAC Block counts (with custom wall/room/full-house sizes, openings deductions, editable joint thickness, and wastage %) plus aggregate/sand volume-to-tonnage conversions.
-- [Manufacturing & Quality](https://jellybriicks.com/manufacturing): 7-stage hydraulic-press workflow, water curing (15-21 days), verification summary, and FAQs.
-- [Technical Specifications](https://jellybriicks.com/technical-specs): Nominal dimensions and material spec summary.
-- [About Us & Marutii Rocks](https://jellybriicks.com/about): 1975-present heritage, family story, Marutii Rocks services, and owned brands.
-- [Request a Quote](https://jellybriicks.com/contact): Guided multi-step project enquiry form and direct WhatsApp quotation workflow.
+- [JELLY ESTIMATE — Construction Calculator](https://www.jellybriicks.com/estimator): Calculate Solid Cement Block and AAC Block counts (with custom wall/room/full-house sizes, openings deductions, editable joint thickness, and wastage %) plus aggregate/sand volume-to-tonnage conversions.
+- [Manufacturing & Quality](https://www.jellybriicks.com/manufacturing): 7-stage hydraulic-press workflow, water curing (15-21 days), verification summary, and FAQs.
+- [Technical Specifications](https://www.jellybriicks.com/technical-specs): Nominal dimensions and material spec summary.
+- [About Us & Marutii Rocks](https://www.jellybriicks.com/about): 1975-present heritage, family story, Marutii Rocks services, and owned brands.
+- [Request a Quote](https://www.jellybriicks.com/contact): Guided multi-step project enquiry form and direct WhatsApp quotation workflow.
 - [Full Context Document](/llms-full.txt): Detailed AI reference covering specifications, dimensions, applications, and FAQs.

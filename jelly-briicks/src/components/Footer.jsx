@@ -220,8 +220,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom row */}
-        <div className="pt-8 flex flex-col lg:flex-row justify-between items-center gap-5">
-          <div className="text-[10px] tracking-[0.2em] font-bold text-white/40 uppercase text-center lg:text-left">
+        <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="text-[10px] tracking-[0.2em] font-bold text-white/40 uppercase text-center md:text-left">
             © JELLY BRIICKS · MARUTII ROCKS · ALL RIGHTS RESERVED.
           </div>
 
@@ -242,25 +242,6 @@ export default function Footer() {
               NAAVSOCH
             </span>
           </a>
-
-          <div className="flex items-center gap-6">
-            <a
-              href="https://www.instagram.com/jellybriicks?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=="
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[10px] tracking-[0.2em] font-bold text-white/45 hover:text-jelly-rust transition-colors uppercase"
-            >
-              INSTAGRAM
-            </a>
-            <a
-              href="https://www.facebook.com/p/Bricks-Unlimited-100083357641492/?locale=fy_NL"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[10px] tracking-[0.2em] font-bold text-white/45 hover:text-jelly-rust transition-colors uppercase"
-            >
-              FACEBOOK
-            </a>
-          </div>
         </div>
       </div>
     </footer>

@@ -44,6 +44,30 @@ export const projectsData = [
     specsNote: 'Client: MatchDay Sports Arena & Cafe · ~6 N/mm² strength · 15–21 days water curing',
   },
   {
+    id: 'vishal-mart-nelamangala-commercial',
+    featured: false,
+    client: 'Vishal Mega Mart',
+    category: 'Commercial & Mixed',
+    location: 'Nelamangala, Bengaluru',
+    title: 'Vishal Mart — Commercial Retail Complex',
+    materials: [
+      '6" AAC Blocks (Autoclaved Aerated Concrete)',
+    ],
+    summary:
+      'High-precision wire-cut 6" AAC blocks supplied for lightweight, fast-track commercial partition and infill masonry with high thermal insulation and zero site wastage.',
+    images: [
+      {
+        src: '/assets/vishal-mart-6inch-aac-delivery.jpg',
+        label: '6" AAC Blocks Unloading at Vishal Mart Site',
+      },
+      {
+        src: '/assets/vishal-mart-nelamangala-exterior.jpg',
+        label: 'Vishal Mega Mart Retail Facade — Nelamangala',
+      },
+    ],
+    specsNote: 'AAC-06 (600 × 200 × 150 mm) · Lightweight fast-track commercial partition & infill masonry · Zero site wastage',
+  },
+  {
     id: 'dmy-construction-nelamangala-tb-road',
     featured: false,
     client: 'DMY Constructions Pvt. Ltd.',

@@ -1,14 +1,41 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import Magnetic from './Magnetic';
+
+const footerEase = [0.22, 1, 0.36, 1];
+
+const gridVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const columnVariants = {
+  hidden: { opacity: 0, y: 22 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: footerEase },
+  },
+};
 
 export default function Footer() {
   return (
-    <footer className="bg-[#050505] border-t border-white/[0.06] text-white py-20 px-10 md:px-20">
+    <footer className="bg-[#050505] border-t border-white/[0.06] text-white py-20 px-10 md:px-20 overflow-x-clip">
       <div className="max-w-[1600px] mx-auto">
         {/* Top row */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-white/[0.06]">
+        <motion.div
+          variants={gridVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 'some' }}
+          className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-white/[0.06]"
+        >
           {/* Brand */}
-          <div>
+          <motion.div variants={columnVariants}>
             <img src="/assets/logo.png" alt="Jelly Briicks" className="w-44 sm:w-52 h-auto rounded-md opacity-95 mb-6" />
             <div className="text-[10px] tracking-[0.28em] font-bold text-jelly-rust uppercase mb-3">
               WE BUILT THE BASE.
@@ -114,10 +141,10 @@ export default function Footer() {
                 FACEBOOK
               </a>
             </div>
-          </div>
+          </motion.div>
 
           {/* Navigation */}
-          <div>
+          <motion.div variants={columnVariants}>
             <h4 className="text-[10px] tracking-[0.25em] font-bold text-white/45 uppercase mb-8">
               Navigation
             </h4>
@@ -134,17 +161,17 @@ export default function Footer() {
                 <li key={name}>
                   <Link
                     to={path}
-                    className="text-xs tracking-[0.15em] font-semibold text-white/65 hover:text-jelly-rust transition-colors uppercase"
+                    className="inline-block text-xs tracking-[0.15em] font-semibold text-white/65 hover:text-jelly-rust hover:translate-x-1 transition-all duration-300 uppercase"
                   >
                     {name}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Resources */}
-          <div>
+          <motion.div variants={columnVariants}>
             <h4 className="text-[10px] tracking-[0.25em] font-bold text-white/45 uppercase mb-8">
               Resources
             </h4>
@@ -161,7 +188,7 @@ export default function Footer() {
                     <Magnetic>
                       <Link
                         to={path}
-                        className="text-xs tracking-[0.15em] font-semibold text-white/65 hover:text-jelly-rust transition-colors uppercase inline-block"
+                        className="inline-block text-xs tracking-[0.15em] font-semibold text-white/65 hover:text-jelly-rust hover:translate-x-1 transition-all duration-300 uppercase"
                       >
                         {name}
                       </Link>
@@ -169,7 +196,7 @@ export default function Footer() {
                   ) : (
                     <Link
                       to={path}
-                      className="text-xs tracking-[0.15em] font-semibold text-white/65 hover:text-jelly-rust transition-colors uppercase"
+                      className="inline-block text-xs tracking-[0.15em] font-semibold text-white/65 hover:text-jelly-rust hover:translate-x-1 transition-all duration-300 uppercase"
                     >
                       {name}
                     </Link>
@@ -177,10 +204,10 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Map */}
-          <div>
+          <motion.div variants={columnVariants}>
             <h4 className="text-[10px] tracking-[0.25em] font-bold text-white/45 uppercase mb-8">
               Find Us
             </h4>
@@ -192,19 +219,19 @@ export default function Footer() {
               className="block group"
             >
               {/* Map Preview iframe */}
-              <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-white/[0.06] group-hover:border-jelly-rust/40 transition-colors mb-3">
+              <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-white/[0.06] group-hover:border-jelly-rust/40 transition-colors duration-300 mb-3">
                 <iframe
                   title="Marutii Rocks (Jelly Briicks) Google Business Location"
                   src="https://www.google.com/maps?cid=16655880860491447083&output=embed"
                   width="100%"
                   height="100%"
-                  className="pointer-events-none opacity-65 group-hover:opacity-95 transition-opacity grayscale"
+                  className="pointer-events-none opacity-65 group-hover:opacity-95 transition-opacity duration-500 grayscale"
                   style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg)' }}
                   loading="lazy"
                   allowFullScreen
                 />
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-                <div className="absolute bottom-3 left-3 text-[9px] tracking-[0.2em] font-bold text-white/85 group-hover:text-jelly-rust transition-colors uppercase">
+                <div className="absolute bottom-3 left-3 text-[9px] tracking-[0.2em] font-bold text-white/85 group-hover:text-jelly-rust group-hover:translate-x-0.5 transition-all duration-300 uppercase">
                   Open in Maps ↗
                 </div>
               </div>
@@ -216,11 +243,17 @@ export default function Footer() {
               <br />
               Nelamangala, Bengaluru 562123
             </p>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Bottom row */}
-        <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.55, delay: 0.12, ease: footerEase }}
+          className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+        >
           <div className="text-[10px] tracking-[0.2em] font-bold text-white/40 uppercase text-center md:text-left">
             © JELLY BRIICKS · MARUTII ROCKS · ALL RIGHTS RESERVED.
           </div>
@@ -230,19 +263,23 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Behind the pixels. NAAVSOCH"
-            className="group inline-flex items-baseline gap-2 text-[11px] leading-none"
+            className="group relative inline-flex items-baseline gap-2 text-[11px] leading-none py-1"
           >
-            <span className="text-[#9CA3AF] tracking-[0.06em] font-normal">
+            <span className="text-[#9CA3AF] group-hover:text-white/75 tracking-[0.06em] font-normal transition-colors duration-300">
               Behind the pixels.
             </span>
             <span
-              className="text-xs font-bold uppercase tracking-[0.28em] text-[#FFFFFF] group-hover:text-[#F59E0B] transition-colors"
+              className="text-xs font-bold uppercase tracking-[0.28em] text-[#FFFFFF] group-hover:text-[#F59E0B] group-hover:tracking-[0.34em] transition-all duration-300"
               style={{ fontFamily: "'Cinzel', 'Cormorant Garamond', serif" }}
             >
               NAAVSOCH
             </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#F59E0B]/70 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"
+            />
           </a>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );

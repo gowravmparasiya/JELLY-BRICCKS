@@ -265,13 +265,14 @@ export default function Projects() {
   return (
     <div className="bg-[#080808] text-white min-h-[100dvh] pt-24 font-body overflow-x-clip">
       <SeoHead
-        title="All Projects — Match Day New Court Pool, Industrial & Residential Sites | Jelly Briicks"
-        description="Explore completed and ongoing site deliveries from Jelly Briicks by Marutii Rocks, including the Nelamangala Match Day New Court Semi-Olympic swimming pool, DMY Construction Company (Nelamangala T B Road), and DMY Site opposite BGS College."
+        title="Projects & Site Deliveries — Vishal Mart, Match Day Pool & Commercial Sites | Jelly Briicks"
+        description="Explore completed commercial & residential site deliveries from Jelly Briicks by Marutii Rocks, including Vishal Mart Commercial Retail Complex (6&quot; AAC blocks, Nelamangala), Match Day New Court Semi-Olympic pool, and DMY Construction sites."
         keywords={[
+          'Vishal Mart Nelamangala 6 inch AAC blocks',
           'Nelamangala Match Day New Court swimming pool blocks',
           'BGS College Nelamangala construction blocks',
           'semi Olympic swimming pool 4 inch solid cement blocks',
-          '6 inch solid cement blocks surrounding rooms Bengaluru',
+          'commercial retail masonry AAC blocks Bengaluru',
           'Jelly Briicks all projects Nelamangala',
         ]}
         path="/projects"

@@ -33,7 +33,7 @@
     <meta data-static-seo="true" name="twitter:description" content="Factory-direct solid concrete blocks, AAC blocks, blue metal aggregates, and M-Sand in Nelamangala, Bengaluru / Bangalore." />
     <meta data-static-seo="true" name="twitter:image" content="https://www.jellybriicks.com/assets/granite-quarry.jpg" />
 
-    <!-- Structured Data (Organization, LocalBusiness & WebSite) -->
+    <!-- Structured Data (Organization, LocalBusiness, WebSite & SiteNavigationElement for Google Sitelinks) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -42,11 +42,26 @@
             "@type": "Organization",
             "@id": "https://www.jellybriicks.com/#organization",
             "name": "Marutii Rocks",
+            "alternateName": "Jelly Briicks",
             "url": "https://www.jellybriicks.com/",
             "logo": "https://www.jellybriicks.com/assets/logo.png",
             "foundingDate": "1975",
             "email": "office.jellybriicks@gmail.com",
             "telephone": "+91-95130-01155",
+            "sameAs": [
+              "https://www.instagram.com/jellybriicks",
+              "https://www.facebook.com/p/Bricks-Unlimited-100083357641492/",
+              "https://www.google.com/maps/place/MARUTII+ROCKS+(JELLY+BRIICKS)/@13.0994004,77.3849762,17z"
+            ],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+91-95130-01155",
+                "contactType": "sales",
+                "areaServed": "IN",
+                "availableLanguage": ["English", "Kannada", "Hindi"]
+              }
+            ],
             "brand": [
               {
                 "@type": "Brand",
@@ -70,6 +85,7 @@
             "image": "https://www.jellybriicks.com/assets/granite-quarry.jpg",
             "telephone": "+91-95130-01155",
             "email": "office.jellybriicks@gmail.com",
+            "priceRange": "$$",
             "parentOrganization": {
               "@id": "https://www.jellybriicks.com/#organization"
             },
@@ -109,10 +125,75 @@
             "@id": "https://www.jellybriicks.com/#website",
             "url": "https://www.jellybriicks.com/",
             "name": "Jelly Briicks by Marutii Rocks",
+            "alternateName": "JELLY BRIICKS",
             "inLanguage": "en-IN",
             "publisher": {
               "@id": "https://www.jellybriicks.com/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://www.jellybriicks.com/journal?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
             }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://www.jellybriicks.com/#sitenavigation",
+            "name": "Primary Site Navigation",
+            "itemListElement": [
+              {
+                "@type": "SiteNavigationElement",
+                "position": 1,
+                "name": "Products",
+                "description": "4\", 6\" & 8\" hydro-pressed solid cement blocks, AAC blocks, crushed blue metal aggregates & M-Sand.",
+                "url": "https://www.jellybriicks.com/products"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 2,
+                "name": "Material Estimator",
+                "description": "JELLY ESTIMATE block count & aggregate tonnage calculator with custom wall deductions.",
+                "url": "https://www.jellybriicks.com/estimator"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 3,
+                "name": "Manufacturing",
+                "description": "Continuous crushing plant, automated hydraulic presses & 15-21 day water curing process.",
+                "url": "https://www.jellybriicks.com/manufacturing"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 4,
+                "name": "Projects",
+                "description": "Completed commercial & residential deliveries including Vishal Mart & Match Day New Court.",
+                "url": "https://www.jellybriicks.com/projects"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 5,
+                "name": "About Us",
+                "description": "Marutii Rocks heritage, Magadi quarry extraction & Nelamangala manufacturing facility.",
+                "url": "https://www.jellybriicks.com/about"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 6,
+                "name": "Journal",
+                "description": "Sixty field guides on solid cement blocks, AAC blocks, curing standards & graded M-Sand.",
+                "url": "https://www.jellybriicks.com/journal"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 7,
+                "name": "Request Quote",
+                "description": "Direct factory bulk pricing & tractor/tipper dispatch across Nelamangala & Bengaluru.",
+                "url": "https://www.jellybriicks.com/contact"
+              }
+            ]
           }
         ]
       }

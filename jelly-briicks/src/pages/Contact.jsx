@@ -83,7 +83,7 @@ export default function Contact() {
                 +91 95130 01155
               </a>
               <a
-                href="https://wa.me/917892881650"
+                href="https://wa.me/919513001155"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 mt-3 text-xs tracking-[0.15em] font-bold text-white/50 hover:text-green-400 transition-colors"

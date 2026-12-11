@@ -290,9 +290,12 @@ export default function Home({ ready = true }) {
   return (
     <div className="bg-[#080808] text-white font-body overflow-clip">
       <SeoHead
-        title="JELLY BRIICKS | Cement Block Manufacturers, Solid Concrete Blocks, AAC Blocks & M-Sand in Nelamangala, Bengaluru & Bangalore"
-        description="WE BUILT THE BASE. Cement block manufacturers in Nelamangala serving Bengaluru / Bangalore (Tumkur Road, Peenya, Dasanapura, Makali, Madavara, Dabaspet, Hesaraghatta, Yeshwanthpur & Magadi). Direct from factory solid concrete blocks, 4/6/8 AAC blocks, blue metal jelly stone, stone dust, M-Sand, P-Sand & C-Sand."
+        title="JellyBriicks (Jelly Briicks) | Cement Block Manufacturers, Solid & AAC Blocks & M-Sand in Nelamangala, Bengaluru"
+        description="WE BUILT THE BASE. jellybriicks (Jelly Briicks by Marutii Rocks): cement block manufacturers in Nelamangala serving Bengaluru / Bangalore. Direct from factory solid concrete blocks, 4/6/8 AAC blocks, blue metal jelly stone, stone dust, M-Sand, P-Sand & C-Sand."
         keywords={[
+          'jellybriicks',
+          'jellybriicks nelamangala',
+          'jelly briicks bangalore',
           'cement block manufacturers Bangalore',
           'solid concrete blocks Bangalore',
           '6 inch cement block price Bangalore',

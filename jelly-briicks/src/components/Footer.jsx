@@ -237,7 +237,7 @@ export default function Footer() {
               </div>
             </a>
             <p className="text-xs text-white/55 font-light leading-relaxed">
-              Marutii Rocks (Jelly Briicks)
+              Marutii Rocks (Jelly Briicks · jellybriicks.com)
               <br />
               Kunigal Bypass Rd, Visveswarapura
               <br />

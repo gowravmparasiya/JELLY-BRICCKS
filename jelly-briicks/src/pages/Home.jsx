@@ -293,6 +293,9 @@ export default function Home({ ready = true }) {
         title="JellyBriicks (Jelly Briicks) | Cement Block Manufacturers, Solid & AAC Blocks & M-Sand in Nelamangala, Bengaluru"
         description="WE BUILT THE BASE. jellybriicks (Jelly Briicks by Marutii Rocks): cement block manufacturers in Nelamangala serving Bengaluru / Bangalore. Direct from factory solid concrete blocks, 4/6/8 AAC blocks, blue metal jelly stone, stone dust, M-Sand, P-Sand & C-Sand."
         keywords={[
+          'jelly',
+          'jellybricks',
+          'bricks',
           'jellybriicks',
           'jellybriicks nelamangala',
           'jelly briicks bangalore',

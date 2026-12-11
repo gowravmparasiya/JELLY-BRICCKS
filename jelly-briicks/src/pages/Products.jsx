@@ -103,6 +103,10 @@ const CATEGORY_SEO = {
     description:
       'Direct factory catalog from Nelamangala serving Bengaluru / Bangalore: solid concrete blocks, 4" & 6" cement block tractor loads, lightweight AAC blocks, blue metal jelly stone (6mm–40mm), M-Sand, P-Sand plastering sand, and C-Sand.',
     keywords: [
+      'jelly',
+      'jellybricks',
+      'bricks',
+      'jellybriicks',
       'cement block manufacturers Bangalore',
       'solid concrete blocks Nelamangala Bengaluru',
       'AAC block suppliers Bangalore',
@@ -143,8 +147,9 @@ const CATEGORY_SEO = {
     description:
       'Magadi-quarried blue metal suppliers & jelly stone suppliers in Nelamangala, Bengaluru / Bangalore: 6mm baby jelly, 12mm, 20mm, 40mm coarse metal & stone dust dispatched to Tumkur Road, Peenya, Dabaspet, Dasanapura & Makali.',
     keywords: [
-      'blue metal suppliers Bangalore',
+      'jelly',
       'jelly stone suppliers Nelamangala Bangalore',
+      'blue metal suppliers Bangalore',
       'stone dust suppliers Nelamangala Peenya',
       '6mm 12mm 20mm 40mm aggregates Tumkur Road',
       'Magadi quarry crushed granite aggregates',

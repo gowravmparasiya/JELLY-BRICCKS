@@ -36,7 +36,7 @@ const CORE_ROUTES = [
     description:
       'WE BUILT THE BASE. jellybriicks (Jelly Briicks by Marutii Rocks · jellybriicks.com): cement block manufacturers & aggregate suppliers in Nelamangala serving Bengaluru / Bangalore. Direct from factory solid concrete blocks, tractor loads, AAC blocks, blue metal jelly stone, M-Sand, P-Sand & C-Sand.',
     keywords:
-      'jellybriicks, jellybriicks com, jelly briicks, jellybriicks nelamangala, jellybriicks bangalore, cement block manufacturers Bangalore, solid concrete blocks Bangalore, AAC block suppliers Bangalore, M sand suppliers near me, blue metal suppliers Bangalore',
+      'jelly, jellybricks, bricks, jellybriicks, jellybriicks com, jelly briicks, jellybricks nelamangala, jellybriicks bangalore, cement block manufacturers Bangalore, solid concrete blocks Bangalore, AAC block suppliers Bangalore, M sand suppliers near me, blue metal suppliers Bangalore',
     image: `${SITE_URL}/assets/granite-quarry.jpg`,
     h1: 'We Built The Base. Blocks & Aggregates.',
     lead:
@@ -57,7 +57,7 @@ const CORE_ROUTES = [
     description:
       'Explore factory-direct products from jellybriicks (Marutii Rocks): 4", 6" & 8" hydro-pressed solid concrete blocks, lightweight AAC blocks, blue metal aggregates (6mm–40mm), M-Sand, P-Sand & C-Sand in Nelamangala, Bengaluru.',
     keywords:
-      'jellybriicks products, solid concrete blocks Bangalore, AAC block suppliers Bangalore, M sand suppliers Nelamangala, blue metal suppliers Bangalore',
+      'jelly, jellybricks, bricks, jellybriicks products, solid concrete blocks Bangalore, AAC block suppliers Bangalore, M sand suppliers Nelamangala, blue metal suppliers Bangalore',
     image: `${SITE_URL}/assets/granite-quarry.jpg`,
     h1: 'Precision-Engineered Construction Materials',
     lead: categoryBriefings.all.summary,
@@ -75,7 +75,7 @@ const CORE_ROUTES = [
     description:
       'Factory-direct 4-inch, 6-inch, and 8-inch hydro-pressed solid cement blocks (~6 N/mm² approx., 15–21 days water curing) delivered by tractor load across Nelamangala & Bengaluru.',
     keywords:
-      'solid concrete blocks Bangalore, 6 inch cement block price Bangalore, 4 inch cement block price, cement blocks tractor load, jellybriicks solid blocks',
+      'bricks, jellybricks, solid concrete blocks Bangalore, 6 inch cement block price Bangalore, 4 inch cement block price, cement blocks tractor load, jellybriicks solid blocks',
     image: `${SITE_URL}/assets/6-inch-solid-blocks.jpg`,
     h1: categoryBriefings.blocks.title,
     lead: categoryBriefings.blocks.summary,
@@ -109,7 +109,7 @@ const CORE_ROUTES = [
     description:
       'Calibrated hard-rock granite blue metal jelly stone (6mm, 12mm, 20mm, 40mm & stone dust) from Magadi quarries & Nelamangala multi-stage crushers.',
     keywords:
-      'blue metal suppliers Bangalore, jelly stone suppliers Nelamangala, 20mm aggregate Bengaluru, stone dust suppliers, jellybriicks aggregates',
+      'jelly, jelly stone suppliers Nelamangala, blue metal suppliers Bangalore, 20mm aggregate Bengaluru, stone dust suppliers, jellybriicks aggregates',
     image: `${SITE_URL}/assets/crusher-conveyor-plant.jpg`,
     h1: categoryBriefings.aggregates.title,
     lead: categoryBriefings.aggregates.summary,
